@@ -944,6 +944,14 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <li><span class="sub-k">৩. স্থানীয় মান (Place Value):</span> অবস্থানের সাপেক্ষে ওজন $r^p$ (যেমন $(11)_{10}$-তে বামের $1 = 10$ এবং ডানের $1 = 1$, তাই এটি পজিশনাল <button class="ref-pill tp" data-ref="tpcq_94" onclick="openRef('tpcq_94')" type="button">📕 #94 য. ’১৭ খ</button>)।</li>
 </ul>
 </li>
+<li>
+<div class="pt-cap">নন-পজিশনাল রহস্য (রোমান <code>IV, V, VI</code>) ও রোমান গণনার নিয়ম</div>
+<p class="pt-body">নন-পজিশনাল সংখ্যায় <mark class="hl-y">প্রতীকের নিজস্ব মান সব অবস্থানেই একই থাকে</mark> — যেমন <code>IV</code> ($4$), <code>V</code> ($5$), <code>VI</code> ($6$) প্রতিটিতেই <code>V</code>-এর মান সর্বদা $5$ (পজিশনালের মতো ১০ বা ২৫ হয় না)। রোমান গণনার নিয়ম হলো বড় প্রতীকের <b>বামে</b> ছোট প্রতীক থাকলে বিয়োগ (<code>IV = 5 - 1 = 4</code>) এবং <b>ডানে</b> ছোট প্রতীক থাকলে যোগ (<code>VI = 5 + 1 = 6</code>)।</p>
+</li>
+<li>
+<div class="pt-cap">নতুন সংখ্যা কীভাবে তৈরি হয়? (কম্বিনেশন নিয়ম: $9 \to 10$, $7_8 \to 10_8$, $F_{16} \to 10_{16}$)</div>
+<p class="pt-body">যেকোনো বেজের এক-অঙ্কের মৌলিক প্রতীক ($0–9$) শেষ হলে বামে আরেকটি ঘর খুলে <mark class="hl-y">ক্রমান্বয়ে কম্বিনেশন ট্রাই</mark> করা হয় — যেমন $9$-এর পর প্রথমে $1$-এর সাথে $0$ জুড়ে $10$, তারপর $1$-এর সাথে $1$ জুড়ে $11$, $12 \dots 19$ এবং এরপর $2$-এর কম্বিনেশন $20$। ঠিক একই নিয়মে বাইনারিতে $1$-এর পর $10$, অক্টালে $7$-এর পর $10$ এবং হেক্সায় $F$-এর পর $10$ আসে।</p>
+</li>
 </ol>
 <h4>নন-পজিশনাল বনাম পজিশনাল সংখ্যা পদ্ধতির পার্থক্য</h4><div class="tbl-wrap compact">
 <table>
@@ -1022,30 +1030,30 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <div class="dhap-sep"><span>ধাপ 3 সমাপ্ত</span></div>
 <h2 id="sec-4">৪. ধাপ ৪ — সংখ্যা পদ্ধতির ১২টি রূপান্তর, শর্টকাট, ইন্টারেক্টিভ ল্যাব ও টপিক ১ CQ ব্যাংক</h2>
 <h3 data-tier="S" id="sub-6"><input class="sub-cb" data-sub="sub-6" onchange="toggleSubDone(this)" title="সম্পন্ন হিসেবে চিহ্নিত করুন" type="checkbox"/><span class="h3-body"><span class="h3-main">৪.১ সংখ্যা পদ্ধতির সব ১২টি রূপান্তর (৩-কেস + কাস্টম বেজ $n$ মাস্টার নিয়ম)</span><span class="h3-badges"><span class="tier-tag tier-s">Tier S</span><span class="qtype-tag">গ / ঘ / MCQ</span></span></span></h3>
-<h4>সংখ্যা রূপান্তরের ৩টি মাস্টার কেস ও কাস্টম বেজ নিয়ম</h4><ol class="air-list">
+<h4>সংখ্যা রূপান্তরের ৩টি ভাগ (কীওয়ার্ড হাইলাইট) ও ৮-৪-২-১ শর্টকাট</h4><ol class="air-list">
 <li>
-<div class="pt-cap">কেস ১: দশমিক ($10$) $→$ যেকোনো বেজ ($2, 8, 16, n$) <button class="ref-pill m" data-ref="mp1_conv_overview_rules" onclick="openRef('mp1_conv_overview_rules')" type="button">📘 মাহবুব পৃ. 185</button> <button class="ref-pill m" data-ref="mp1_conv_dec_to_bin_ex" onclick="openRef('mp1_conv_dec_to_bin_ex')" type="button">📘 মাহবুব পৃ. 186</button> <span class="ts-chip">Rakib 00:19:40</span></div>
-<p class="pt-body">পূর্ণাংশ এবং ভগ্নাংশকে আলাদাভাবে রূপান্তর করতে হয়:</p>
+<div class="pt-cap">ভাগ ১: Decimal ($10$) $→$ Others (<code>Bin / Oct / Hexa / n</code>) <button class="ref-pill m" data-ref="mp1_conv_overview_rules" onclick="openRef('mp1_conv_overview_rules')" type="button">📘 মাহবুব পৃ. 185</button> <button class="ref-pill m" data-ref="mp1_conv_dec_to_bin_ex" onclick="openRef('mp1_conv_dec_to_bin_ex')" type="button">📘 মাহবুব পৃ. 186</button> <span class="ts-chip">Rakib 00:19:40</span></div>
+<p class="pt-body">সংখ্যাটিকে ২ অংশে (Integer ও Fraction) ভেঙে <mark class="hl-y">যেটাতে যাব তার Base ($n$)</mark> দিয়ে কাজ করতে হয়:</p>
 <ul class="air-sub">
-<li><span class="sub-k">পূর্ণাংশ:</span> লক্ষ্য বেজ দিয়ে ক্রমাগত <b>ভাগ</b> করে ভাগশেষগুলো নিচ থেকে উপরে (MSB → LSB) সাজাতে হয়।</li>
-<li><span class="sub-k">ভগ্নাংশ:</span> লক্ষ্য বেজ দিয়ে ক্রমাগত <b>গুণ</b> করে পূর্ণাংশগুলো উপর থেকে নিচে নিতে হয় ($0.00$ না মিললে ৩–৫ ঘর পর <code>...</code> দিয়ে শেষ করুন — যেমন $(42.39)_{10} \approx (101010.01100)_2$)।</li>
+<li><span class="sub-k">পূর্ণাংশ (Integer):</span> <mark class="hl-y">যেটাতে যাব ওটার Base ($n$)</mark> দিয়ে ক্রমাগত <b>ভাগ</b> করব <mark class="hl-y">until ভাগফল = 0 হয়</mark> (অর্থাৎ ভাজক &gt; ভাজ্য হওয়া পর্যন্ত) এবং প্রতিক্ষেত্রে <mark class="hl-y">ভাগশেষ Store</mark> করব — শেষে নিচ থেকে উপরে (MSB → LSB) সাজাব (যেমন $(38)_{10} = (100110)_2$)।</li>
+<li><span class="sub-k">ভগ্নাংশ (Fraction):</span> দশমিক অংশটিকেও <mark class="hl-y">যেখানে যাব তার Base</mark> দিয়ে ক্রমাগত <b>গুণ</b> করব <mark class="hl-y">until ভগ্নাংশ = 0 হয়</mark> (না মিললে ৪–৫ ঘর পর <code>...</code>) এবং প্রতিক্ষেত্রে <mark class="hl-y">Integer / পূর্ণসংখ্যার অংশ Store</mark> করে উপর থেকে নিচে (MSB → LSB) সাজাব (যেমন $(.05)_{10} = (.00001\dots)_2 \Rightarrow (38.05)_{10} = (100110.00001\dots)_2$)।</li>
 </ul>
 </li>
 <li>
-<div class="pt-cap">কেস ২: যেকোনো বেজ $→$ দশমিক ($10$) ও $1,2,4,8,16$ শর্টকাট <button class="ref-pill m" data-ref="mp1_conv_bin_to_dec" onclick="openRef('mp1_conv_bin_to_dec')" type="button">📘 মাহবুব পৃ. 191</button> <button class="ref-pill m" data-ref="mp1_conv_oct_hex_to_dec" onclick="openRef('mp1_conv_oct_hex_to_dec')" type="button">📘 মাহবুব পৃ. 193</button> <span class="ts-chip">00:38:16</span></div>
-<p class="pt-body">প্রতিটি অঙ্ককে তার স্থানীয় মান $r^p$ দিয়ে গুণ করে যোগ করুন:</p>
+<div class="pt-cap">ভাগ ২: Others (<code>Bin / Oct / Hexa / n</code>) $→$ Decimal ও <code>64 32 16 8 4 2 1</code> শর্টকাট <button class="ref-pill m" data-ref="mp1_conv_bin_to_dec" onclick="openRef('mp1_conv_bin_to_dec')" type="button">📘 মাহবুব পৃ. 191</button> <button class="ref-pill m" data-ref="mp1_conv_oct_hex_to_dec" onclick="openRef('mp1_conv_oct_hex_to_dec')" type="button">📘 মাহবুব পৃ. 193</button> <span class="ts-chip">00:38:16</span></div>
+<p class="pt-body"><mark class="hl-y">যেখানে আছি</mark> তার প্রতিটি অঙ্ককে নিজের <mark class="hl-y">Positional Value ($\text{Base}^{\text{position}}$)</mark> দিয়ে <b>গুণ</b> দিয়ে <b>যোগ</b> করতে হয়:</p>
 <ul class="air-sub">
-<li><span class="sub-k">সূত্র:</span> র‍্যাডিক্স পয়েন্টের বামে $d_0 \cdot r^0 + d_1 \cdot r^1 + \dots$ এবং ডানে $d_{-1} \cdot r^{-1} + d_{-2} \cdot r^{-2} + \dots$।</li>
-<li><span class="sub-k">রাকিব স্যারের দ্রুত শর্টকাট:</span> বাইনারি পূর্ণসংখ্যার নিচে ডান থেকে $(1, 2, 4, 8, 16, 32, 64\dots)$ লিখে শুধু যেগুলোর ওপরে $1$ আছে সেগুলো যোগ করলেই দশমিক পাওয়া যায়!</li>
-<li><span class="sub-k">উদাহরণ:</span> $(4D.3C)_{16} = 4\times 16^1 + 13\times 16^0 + 3\times 16^{-1} + 12\times 16^{-2} = 64 + 13 + 0.1875 + 0.046875 = (77.234375)_{10}$।</li>
+<li><span class="sub-k">মূল সূত্র ও উদাহরণ:</span> $(6F.3C)_{16} = 6\times 16^1 + F(15)\times 16^0 + 3\times 16^{-1} + C(12)\times 16^{-2} = 96 + 15 + \frac{3}{16} + \frac{12}{16^2} = (111.234375)_{10}$; একইভাবে $(36F)_{16} = 3\times 256 + 6\times 16 + 15\times 1$।</li>
+<li><span class="sub-k">দুইমুখী <code>8 4 2 1</code> (<code>64 32 16 8 4 2 1</code>) শর্টকাট (Dec ↔ Bin):</span> <b>Dec → Bin:</b> ডান থেকে $1, 2, 4, 8, 16, 32, 64\dots$ লিখে যেগুলোর যোগফলে সংখ্যাটি মিলে সেগুলোর নিচে $1$ ও বাকিগুলোতে $0$ বসান (যেমন $68 = 64 + 4 \Rightarrow (1000100)_2$)। <b>Bin → Dec:</b> বিটগুলোর নিচে ওজন বসিয়ে শুধু $1$-এর নিচের মানগুলো যোগ করুন ($(1000100)_2 \Rightarrow 64 + 4 = 68$)।</li>
 </ul>
 </li>
 <li>
-<div class="pt-cap">কেস ৩: বাইনারি $\leftrightarrow$ অক্টাল (৩-বিট 4-2-1) ও বাইনারি $\leftrightarrow$ হেক্সা (৪-বিট 8-4-2-1) <button class="ref-pill m" data-ref="mp1_conv_bin_to_oct" onclick="openRef('mp1_conv_bin_to_oct')" type="button">📘 মাহবুব পৃ. 194</button> <button class="ref-pill m" data-ref="mp1_conv_bin_hex_oct" onclick="openRef('mp1_conv_bin_hex_oct')" type="button">📘 মাহবুব পৃ. 195</button></div>
-<p class="pt-body">এই ৪টি রূপান্তরে কোনো ভাগ-গুণ লাগে না — শুধু সঠিক দিকে শূন্য (<code>0</code>) বসিয়ে বিট-গ্রুপ করলেই হয়:</p>
+<div class="pt-cap">ভাগ ৩: Others $→$ Others (<code>Bin ↔ Oct/Hex</code> ও <code>Oct ↔ Hex</code> ব্রিজ) <button class="ref-pill m" data-ref="mp1_conv_bin_to_oct" onclick="openRef('mp1_conv_bin_to_oct')" type="button">📘 মাহবুব পৃ. 194</button> <button class="ref-pill m" data-ref="mp1_conv_bin_hex_oct" onclick="openRef('mp1_conv_bin_hex_oct')" type="button">📘 মাহবুব পৃ. 195</button> <button class="ref-pill m" data-ref="mp1_conv_oct_hex_bridge" onclick="openRef('mp1_conv_oct_hex_bridge')" type="button">📘 মাহবুব পৃ. 196</button></div>
+<p class="pt-body">এখানে ভাগ-গুণ লাগে না — শুধু <code>4 2 1</code> (৩-বিট) ও <code>8 4 2 1</code> (৪-বিট) গ্রুপিং করে সরাসরি রূপান্তর করা যায়:</p>
 <ul class="air-sub">
-<li><span class="sub-k">বাইনারি → অক্টাল / হেক্স:</span> <mark class="hl-y">পূর্ণাংশ ডান থেকে বামে</mark> (বামে শূন্য বসবে) এবং <mark class="hl-y">ভগ্নাংশ বাম থেকে ডানে</mark> (ডানে শূন্য বসবে) ৩-বিট বা ৪-বিট গ্রুপ করুন।</li>
-<li><span class="sub-k">বাইনারি ছাড়া অক্টাল $\leftrightarrow$ হেক্স <button class="ref-pill m" data-ref="mp1_conv_oct_hex_bridge" onclick="openRef('mp1_conv_oct_hex_bridge')" type="button">📘 মাহবুব পৃ. 196</button>:</span> মাঝখানে বাইনারিকে সেতু বানান — অক্টাল → ৩-বিট বাইনারি → ৪-বিট হেক্স (উদাহরণ: $(BFE)_{16} = 1011\ 1111\ 1110_2 = 101\ 111\ 111\ 110_2 = (5776)_8$) <span class="ts-chip">Emon 05:42:26</span>।</li>
+<li><span class="sub-k">Bin → Oct / Hex:</span> <mark class="hl-y">পূর্ণাংশ ডান থেকে বামে</mark> (বামে <code>0</code> প্যাডিং) ও <mark class="hl-y">ভগ্নাংশ বাম থেকে ডানে</mark> (ডানে <code>0</code> প্যাডিং) ৩-বিট/৪-বিট গ্রুপ করুন — যেমন $(010\ 100\ 101)_2 = (245)_8$ এবং $(1010\ 0101)_2 = (A5)_{16}$।</li>
+<li><span class="sub-k">Oct / Hex → Bin:</span> প্রতিটি অঙ্ককে <code>4 2 1</code> (৩-বিট) বা <code>8 4 2 1</code> (৪-বিটে) খুলুন — যেমন $(245)_8 = (010\ 100\ 101)_2$, $(A5)_{16} = (1010\ 0101)_2$।</li>
+<li><span class="sub-k">Octal ↔ Hex (মাঝে বাইনারি ব্রিজ):</span> $(73)_8 \to (111\ 011)_2 \to (0011\ 1011)_2 \to (3B)_{16}$ এবং উল্টো $(3B)_{16} \to (0011\ 1011)_2 \to (000\ 111\ 011)_2 \to (73)_8$ <span class="ts-chip">Emon 05:42:26</span>।</li>
 </ul>
 </li>
 <li>
