@@ -1522,49 +1522,43 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 </tbody>
 </table>
 </div>
-<h4>সর্বনিম্ন–সর্বোচ্চ মানের ইকুয়েশন, রেঞ্জ ও ডুয়েল জিরো (<code>+0 / −0</code>) বনাম <code>−128</code> সমাধান</h4>
-<div class="math-steps">
-  <div class="m-title">মূল ভিত্তি ($n$-বিট চিহ্নযুক্ত রেজিস্টার)</div>
-  <div class="m-row"><span class="m-eq">সর্ববামের $1$টি হলো <b>Sign Bit</b> (`0` = $+$, `1` = $-$), বাকি $(n-1)$টি হলো <b>মান (Magnitude) বিট</b>; $(n-1)$ বিটে সর্বোচ্চ unsigned মান $= \sum_{i=0}^{n-2} 2^i = 2^{n-1}-1$।</span><span class="m-note">৮-বিটে মোট $2^8 = 256$টি প্যাটার্ন</span></div>
-</div>
-<div class="gen-stack">
-  <div class="gen-card">
-    <div class="gen-head">
-      <span class="gen-title">১. প্রকৃত মান পদ্ধতি (Sign-Magnitude)</span>
-      <span class="gen-meta"><span class="gen-era">রেঞ্জ: −127 থেকে +127 · ২টি জিরো</span></span>
-    </div>
-    <div class="kv-list">
-      <div class="kv-row"><div class="kv-k">সর্বোচ্চ মান ও ইকুয়েশন</div><div class="kv-v">Sign <code>0</code> + সব মান বিট <code>1</code> → ৮-বিটে <code>01111111</code> $= \mathbf{+127}$  |  ইকুয়েশন: $\text{Max} = \mathbf{+(2^{n-1}-1)}$</div></div>
-      <div class="kv-row"><div class="kv-k">সর্বনিম্ন মান ও ইকুয়েশন</div><div class="kv-v">Sign <code>1</code> + সব মান বিট <code>1</code> → ৮-বিটে <code>11111111</code> $= \mathbf{-127}$  |  ইকুয়েশন: $\text{Min} = \mathbf{-(2^{n-1}-1)}$</div></div>
-      <div class="kv-row"><div class="kv-k">পূর্ণ রেঞ্জ (Range)</div><div class="kv-v">$[-(2^{n-1}-1),\; +(2^{n-1}-1)]$ → ৮-বিটে <mark class="hl-y"><b>$-127$ থেকে $+127$</b></mark> (২৫৫টি অনন্য মান)</div></div>
-      <div class="kv-row"><div class="kv-k">ডুয়েল জিরো সমস্যা</div><div class="kv-v"><mark class="hl-r"><code>+0 = 00000000</code> এবং <code>-0 = 10000000</code></mark> — জিরোর জন্য ২টি প্যাটার্ন খরচ হওয়ায় $-127$-এর নিচে নামা যায় না।</div></div>
-    </div>
-  </div>
-  <div class="gen-card">
-    <div class="gen-head">
-      <span class="gen-title">২. ১-এর পরিপূরক পদ্ধতি (1’s Complement)</span>
-      <span class="gen-meta"><span class="gen-era">রেঞ্জ: −127 থেকে +127 · ২টি জিরো</span></span>
-    </div>
-    <div class="kv-list">
-      <div class="kv-row"><div class="kv-k">সর্বোচ্চ মান ও ইকুয়েশন</div><div class="kv-v">Sign <code>0</code> + সব মান বিট <code>1</code> → ৮-বিটে <code>01111111</code> $= \mathbf{+127}$  |  ইকুয়েশন: $\text{Max} = \mathbf{+(2^{n-1}-1)}$</div></div>
-      <div class="kv-row"><div class="kv-k">সর্বনিম্ন মান ও ইকুয়েশন</div><div class="kv-v">$+127$ (<code>01111111</code>)-এর সব বিট উল্টিয়ে পাই <code>10000000</code> $= \mathbf{-127}$  |  Sign বিটের ওজন $-(2^{n-1}-1)$, তাই $\text{Min} = \mathbf{-(2^{n-1}-1)}$</div></div>
-      <div class="kv-row"><div class="kv-k">পূর্ণ রেঞ্জ (Range)</div><div class="kv-v">$[-(2^{n-1}-1),\; +(2^{n-1}-1)]$ → ৮-বিটে <mark class="hl-y"><b>$-127$ থেকে $+127$</b></mark> (২৫৫টি অনন্য মান)</div></div>
-      <div class="kv-row"><div class="kv-k">ডুয়েল জিরো সমস্যা</div><div class="kv-v"><mark class="hl-r"><code>+0 = 00000000</code> উল্টালে <code>-0 = 11111111</code></mark> — এখানেও শূন্য ২টি বলে ঋণাত্মকে $-127$-ই শেষ সীমা।</div></div>
-    </div>
-  </div>
-  <div class="gen-card" style="border-left-color: var(--green);">
-    <div class="gen-head">
-      <span class="gen-title" style="color: var(--green);">৩. ২-এর পরিপূরক পদ্ধতি (2’s Complement — স্থায়ী সমাধান)</span>
-      <span class="gen-meta"><span class="gen-era" style="border-color: var(--green-line); color: var(--green);">রেঞ্জ: −128 থেকে +127 · একক জিরো</span></span>
-    </div>
-    <div class="kv-list">
-      <div class="kv-row"><div class="kv-k">সর্বোচ্চ মান ও ইকুয়েশন</div><div class="kv-v">Sign <code>0</code> + সব মান বিট <code>1</code> → ৮-বিটে <code>01111111</code> $= \mathbf{+127}$  |  ইকুয়েশন: $\text{Max} = \mathbf{+(2^{n-1}-1)}$</div></div>
-      <div class="kv-row"><div class="kv-k">সর্বনিম্ন মান ও ইকুয়েশন</div><div class="kv-v">Sign বিটের সরাসরি ঋণাত্মক ওজন $\mathbf{-2^{n-1}}$, বাকি বিট <code>0</code> → <code>10000000</code> $= -2^7 = \mathbf{-128}$  |  ইকুয়েশন: $\text{Min} = \mathbf{-2^{n-1}}$</div></div>
-      <div class="kv-row"><div class="kv-k">পূর্ণ রেঞ্জ (Range)</div><div class="kv-v">$[-2^{n-1},\; +(2^{n-1}-1)]$ → ৮-বিটে <mark class="hl-y"><b>$-128$ থেকে $+127$</b></mark> (পুরো $2^8 = 256$টিই অনন্য মান)</div></div>
-      <div class="kv-row"><div class="kv-k">জিরো সমাধান ও $-128$</div><div class="kv-v"><code>00000000</code>-কে ২-এর পরিপূরক করলে <code>11111111 + 1 = (1) 00000000</code> হয়; ৯ম ক্যারি বাদ দিলে <mark class="hl-y">আবার <code>00000000</code></mark> থাকে — অর্থাৎ <b>$-0$ নেই, একটাই জিরো</b>। ফলে ডুয়েল জিরোতে আটকে থাকা অতিরিক্ত প্যাটার্ন (<code>-127 = 10000001</code>-এর ঠিক আগের খালি <b><code>10000000</code></b>)-কে সরাসরি <b>$-128$</b> দেওয়া যায় — তাই ২-এর পরিপূরক নেগেটিভে ১ ঘর বেশি যেতে পারে।</div></div>
-    </div>
-  </div>
-</div>
+<h4>সর্বনিম্ন–সর্বোচ্চ মান, ইকুয়েশন, রেঞ্জ ও ডুয়েল জিরো বনাম <code>−128</code></h4>
+<ol class="air-list">
+  <li>
+    <div class="pt-cap">১. প্রকৃত মান পদ্ধতি (Sign-Magnitude)</div>
+    <ul class="air-sub">
+      <li><span class="sub-k">সর্বোচ্চ সংখ্যা (৮-বিট):</span> <code>01111111</code> $= +127$</li>
+      <li><span class="sub-k">সর্বোচ্চ ইকুয়েশন ($n$-বিট):</span> $+127 = +(2^7 - 1) \implies \mathbf{+(2^{n-1} - 1)}$</li>
+      <li><span class="sub-k">সর্বনিম্ন সংখ্যা (৮-বিট):</span> <code>11111111</code> $= -127$</li>
+      <li><span class="sub-k">সর্বনিম্ন ইকুয়েশন ($n$-বিট):</span> $-127 = -(2^7 - 1) \implies \mathbf{-(2^{n-1} - 1)}$</li>
+      <li><span class="sub-k">পূর্ণ রেঞ্জ:</span> $[-(2^{n-1}-1),\; +(2^{n-1}-1)]$ → <mark class="hl-y">$-127$ থেকে $+127$</mark></li>
+      <li><span class="sub-k">ডুয়েল জিরো সমস্যা:</span> $+0$ (<code>00000000</code>) ও $-0$ (<code>10000000</code>) — ২টি জিরোর কারণে $-127$-এর নিচে নামা যায় না।</li>
+    </ul>
+  </li>
+  <li>
+    <div class="pt-cap">২. ১-এর পরিপূরক পদ্ধতি (1’s Complement)</div>
+    <ul class="air-sub">
+      <li><span class="sub-k">সর্বোচ্চ সংখ্যা (৮-বিট):</span> <code>01111111</code> $= +127$</li>
+      <li><span class="sub-k">সর্বোচ্চ ইকুয়েশন ($n$-বিট):</span> $+127 = +(2^7 - 1) \implies \mathbf{+(2^{n-1} - 1)}$</li>
+      <li><span class="sub-k">সর্বনিম্ন সংখ্যা (৮-বিট):</span> $+127$-এর সব বিট উল্টিয়ে <code>10000000</code> $= -127$</li>
+      <li><span class="sub-k">সর্বনিম্ন ইকুয়েশন ($n$-বিট):</span> $-127 = -(2^7 - 1) \implies \mathbf{-(2^{n-1} - 1)}$</li>
+      <li><span class="sub-k">পূর্ণ রেঞ্জ:</span> $[-(2^{n-1}-1),\; +(2^{n-1}-1)]$ → <mark class="hl-y">$-127$ থেকে $+127$</mark></li>
+      <li><span class="sub-k">ডুয়েল জিরো সমস্যা:</span> $+0$ (<code>00000000</code>) উল্টালে $-0$ (<code>11111111</code>) হয় — ২টি জিরো থাকায় $-127$-ই শেষ সীমা।</li>
+    </ul>
+  </li>
+  <li>
+    <div class="pt-cap">৩. ২-এর পরিপূরক পদ্ধতি (2’s Complement — স্থায়ী সমাধান)</div>
+    <ul class="air-sub">
+      <li><span class="sub-k">সর্বোচ্চ সংখ্যা (৮-বিট):</span> <code>01111111</code> $= +127$</li>
+      <li><span class="sub-k">সর্বোচ্চ ইকুয়েশন ($n$-বিট):</span> $+127 = +(2^7 - 1) \implies \mathbf{+(2^{n-1} - 1)}$</li>
+      <li><span class="sub-k">সর্বনিম্ন সংখ্যা (৮-বিট):</span> <code>10000000</code> $= -128$</li>
+      <li><span class="sub-k">সর্বনিম্ন ইকুয়েশন ($n$-বিট):</span> $-128 = -2^7 \implies \mathbf{-2^{n-1}}$ (চিহ্ন বিটের ঋণাত্মক ওজন)</li>
+      <li><span class="sub-k">পূর্ণ রেঞ্জ:</span> $[-2^{n-1},\; +(2^{n-1}-1)]$ → <mark class="hl-y">$-128$ থেকে $+127$</mark> (২৫৬টি অনন্য মান)</li>
+      <li><span class="sub-k">ডুয়েল জিরো সমাধান:</span> <code>00000000</code>-এর ২-এর পরিপূরক করলে আবার <code>00000000</code>-ই আসে — তাই <mark class="hl-y">$-0$ নেই, একটাই জিরো</mark>।</li>
+      <li><span class="sub-k">নেগেটিভে ১ ঘর বেশি ($-128$) কেন?:</span> ডুয়েল জিরোর জায়গা খালি হওয়ায় <code>10000000</code> প্যাটার্নটি সরাসরি $-128$ পায় — তাই $-127$ ছাড়িয়ে $-128$ পর্যন্ত যাওয়া যায়।</li>
+    </ul>
+  </li>
+</ol>
 <h4>নিগেশন শর্টকাট ও ১৬-বিট ওভারফ্লো নীতি</h4><ol class="air-list">
 <li>
 <div class="pt-cap">ডান থেকে প্রথম <code>1</code> টগল শর্টকাট ও নিগেশন (Negation) <span class="ts-chip">Rakib 01:41:36</span> <button class="ref-pill m" data-ref="mp1_2s_negation_table" onclick="openRef('mp1_2s_negation_table')" type="button">📘 মাহবুব পৃ. 207</button></div>
