@@ -1522,6 +1522,56 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 </tbody>
 </table>
 </div>
+<h4>সর্বনিম্ন–সর্বোচ্চ মানের ইকুয়েশন, রেঞ্জ ও জিরো (<code>+0 / −0</code>) বনাম <code>−128</code> রহস্য</h4>
+<div class="tbl-wrap compact">
+<table>
+<thead><tr><th>পদ্ধতি ($n$-বিট)</th><th>সর্বোচ্চ মান (Max)</th><th>সর্বনিম্ন মান (Min)</th><th>রেঞ্জ ($n$-বিট ও ৮-বিট) ও শূন্য ($0$)</th></tr></thead>
+<tbody>
+<tr>
+  <td class="col-key">প্রকৃত মান<br>(Sign-Mag.)</td>
+  <td>$+(2^{n-1}-1)$<br>৮-বিট: <code>01111111</code> $= \mathbf{+127}$</td>
+  <td>$-(2^{n-1}-1)$<br>৮-বিট: <code>11111111</code> $= \mathbf{-127}$</td>
+  <td>$[-(2^{n-1}-1),\; +(2^{n-1}-1)]$<br><mark class="hl-y"><b>$-127$ থেকে $+127$</b></mark> · <mark class="hl-r">২টি জিরো</mark> (<code>00000000</code>, <code>10000000</code>)</td>
+</tr>
+<tr>
+  <td class="col-key">১-এর পরিপূরক<br>(1’s Comp.)</td>
+  <td>$+(2^{n-1}-1)$<br>৮-বিট: <code>01111111</code> $= \mathbf{+127}$</td>
+  <td>$-(2^{n-1}-1)$<br>৮-বিট: <code>10000000</code> $= \mathbf{-127}$</td>
+  <td>$[-(2^{n-1}-1),\; +(2^{n-1}-1)]$<br><mark class="hl-y"><b>$-127$ থেকে $+127$</b></mark> · <mark class="hl-r">২টি জিরো</mark> (<code>00000000</code>, <code>11111111</code>)</td>
+</tr>
+<tr>
+  <td class="col-key">২-এর পরিপূরক<br>(2’s Comp.)</td>
+  <td>$+(2^{n-1}-1)$<br>৮-বিট: <code>01111111</code> $= \mathbf{+127}$</td>
+  <td><mark class="hl-y">$\mathbf{-2^{n-1}}$</mark><br>৮-বিট: <code>10000000</code> $= \mathbf{-128}$</td>
+  <td>$[-2^{n-1},\; +(2^{n-1}-1)]$<br><mark class="hl-y"><b>$-128$ থেকে $+127$</b></mark> · <mark class="hl-y"><b>১টি জিরো</b></mark> (কেবল <code>00000000</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="math-steps">
+  <div class="m-title">বিট প্যাটার্ন থেকে সর্বোচ্চ ও সর্বনিম্ন ইকুয়েশন কীভাবে আসে? ($n$-বিট রেজিস্টার)</div>
+  <div class="m-row"><span class="m-eq"><b>মূল কাঠামো:</b> সর্ববামের $1$টি হলো <b>Sign Bit</b>, বাকি $(n-1)$টি <b>মান (Magnitude) বিট</b>।</span><span class="m-note">মোট কম্বিনেশন $= 2^n$ (৮-বিটে $2^8 = 256$টি)</span></div>
+  <div class="m-row"><span class="m-eq"><b>১. সর্বোচ্চ মান (সব পদ্ধতিতে এক):</b> Sign বিট $= 0$, বাকি $(n-1)$টি বিট সবগুলোই $1$ (<code>0 111...1</code>)।</span><span class="m-note">$\sum_{i=0}^{n-2} 2^i = 2^{n-1} - 1 \implies +(2^7-1) = +127$</span></div>
+  <div class="m-row"><span class="m-eq"><b>২. Sign-Magnitude সর্বনিম্ন:</b> Sign বিট $= 1$, আর বাকি $(n-1)$টি মান বিট সবগুলো $1$ (<code>1 111...1</code>)।</span><span class="m-note">সামনে $-$ বসালে $\text{Min} = -(2^{n-1}-1) = -127$</span></div>
+  <div class="m-row"><span class="m-eq"><b>৩. ১-এর পরিপূরক সর্বনিম্ন:</b> সর্বোচ্চ $+127$ (<code>01111111</code>)-কে $0\leftrightarrow 1$ উল্টালে হয় <code>10000000</code>; Sign বিটের ওজন $= -(2^{n-1}-1)$।</span><span class="m-note">$-(2^{n-1}-1) + 0 = -(2^7-1) = -127$</span></div>
+  <div class="m-row"><span class="m-eq"><b>৪. ২-এর পরিপূরক সর্বনিম্ন:</b> এখানে Sign বিটের (MSB) সরাসরি ঋণাত্মক ওজন $= \mathbf{-2^{n-1}}$, বাকি সব বিট $0$ (<code>10000000</code>)।</span><span class="m-note">$-2^{n-1} + 0 = -2^7 = \mathbf{-128}$!</span></div>
+</div>
+<div class="side-cmp">
+  <div class="side-card">
+    <div class="side-card-t">সমস্যা: ডুয়েল জিরো ($+0$ ও $-0$) — Sign-Magnitude ও 1’s Comp.</div>
+    <div>৮-বিটে মোট $2^8 = 256$টি বাইনারি প্যাটার্ন আছে। কিন্তু শূন্য ($0$)-এর জন্যই <mark class="hl-r"><b>২টি আলাদা প্যাটার্ন</b></mark> খরচ হয়ে যায়:</div>
+    <div class="eq-line">• <b>Sign-Magnitude:</b> $+0 = \texttt{00000000}$ এবং $-0 = \texttt{10000000}$</div>
+    <div class="eq-line">• <b>1’s Complement:</b> $+0 = \texttt{00000000}$, উল্টালে $-0 = \texttt{11111111}$</div>
+    <div>ফলে বাকি $256 - 2 = 254$টি প্যাটার্ন সমান দুভাগে ভাগ হয় ($+1\dots +127$ এবং $-1\dots -127$) — তাই <b>$-127$-এর নিচে যাওয়া যায় না</b> এবং হার্ডওয়্যারে $+0 = -0$ কিনা আলাদা চেক করতে হয়।</div>
+  </div>
+  <div class="side-card fast">
+    <div class="side-card-t">সমাধান: ২-এর পরিপূরকে একটাই জিরো — কীভাবে $-128$-এ যাওয়া যায়?</div>
+    <div>২-এর পরিপূরকে $0$ (<code>00000000</code>)-এর নেগেশন করলে: <code>11111111 + 1 = (1) 00000000</code> $\rightarrow$ ৯ম ক্যারি বিট বাদ দিলে <mark class="hl-y"><b>আবার <code>00000000</code></b></mark> আসে!</div>
+    <div class="eq-line">• ফলে <b>$-0$ নেই; শূন্য মাত্র ১টি (<code>00000000</code>)</b> $\implies$ ১টি প্যাটার্ন বেঁচে যায়!</div>
+    <div class="eq-line">• $-127 = \texttt{10000001}$ (যার ওজন $-128 + 1 = -127$)-এর ঠিক আগের অব্যবহৃত <b><code>10000000</code></b> প্যাটার্নটি পাওয়া যায়।</div>
+    <div>এই <b>বাড়তি জিরো-মুক্ত কম্বিনেশন <code>10000000</code>-কে সরাসরি $\mathbf{-128}$ দেওয়া হয়</b> — তাই $+127$ হলেও ঋণাত্মকে ১ ঘর বেশি <b>$-128$ পর্যন্ত</b> যাওয়া যায় ($128 + 1 + 127 = 256$টি অনন্য মান)।</div>
+  </div>
+</div>
 <h4>নিগেশন শর্টকাট ও ১৬-বিট ওভারফ্লো নীতি</h4><ol class="air-list">
 <li>
 <div class="pt-cap">ডান থেকে প্রথম <code>1</code> টগল শর্টকাট ও নিগেশন (Negation) <span class="ts-chip">Rakib 01:41:36</span> <button class="ref-pill m" data-ref="mp1_2s_negation_table" onclick="openRef('mp1_2s_negation_table')" type="button">📘 মাহবুব পৃ. 207</button></div>
