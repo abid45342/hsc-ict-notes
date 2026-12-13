@@ -814,6 +814,8 @@ html[data-theme="light"] .qa-btn:hover { color: #ffffff; }
 .v-sym { color: var(--green); text-decoration: underline; text-underline-thickness: 2px; text-underline-offset: 4px; }
 .v-top { color: var(--green); font-weight: 700; }
 .min-side-rule { border-left: 2px solid var(--border); padding-left: 14px; color: var(--muted); font-size: 0.90em; line-height: 1.65; }
+.min-side-rule.msr-red { border-left: 2.5px solid var(--red); background: var(--red-bg); padding: 10px 14px; border-radius: 0 8px 8px 0; color: var(--note-text); }
+.min-side-rule.msr-red .msr-title { color: var(--red); }
 .min-side-rule .msr-title { color: var(--accent); font-weight: 700; font-size: 0.96em; margin-bottom: 5px; }
 .min-side-rule ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .num-map-tbl { width: 100%; border-collapse: collapse; font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; }
@@ -1219,10 +1221,10 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
       <text x="165" y="262" fill="#f1f5f9" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">(38)₁₀ = (100110)₂</text>
     </svg>
   </div>
-  <div class="min-side-rule">
+  <div class="min-side-rule msr-red">
     <div class="msr-title">শেষ ধাপে ভাগ করার নিয়ম (গুরুত্বপূর্ণ নোট):</div>
     <ul>
-      <li>• <b>ছোট সংখ্যাকে বড় সংখ্যা দ্বারা ভাগ করলে ভাগফল = 0 এবং ভাগশেষ ঐ ছোট সংখ্যাই হয়।</b></li>
+      <li>• <mark class="hl-r"><b>ছোট সংখ্যাকে বড় সংখ্যা দ্বারা ভাগ করলে ভাগফল = 0 এবং ভাগশেষ ঐ ছোট সংখ্যাই হয়।</b></mark></li>
       <li>• যেমন শেষ ধাপে $1 &lt; 2$ বলে $1 \div 2$ করলে ভাগফল = $0$ ও ভাগশেষ = $1$ (একইভাবে অক্টালে $6 \div 8 \Rightarrow$ ভাগফল $0$, ভাগশেষ $6$)।</li>
     </ul>
   </div>
