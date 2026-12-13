@@ -1227,7 +1227,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <p class="pt-body">Yes পথে আয়তক্ষেত্রে আপডেট (<code>s = s + term; i = i + step;</code>) করে তীর দিয়ে শর্তের ওপরে ফেরত নিন; আর No পথে <code>Print s</code> দেখিয়ে <code>End</code> করুন।</p>
 </li>
 </ul>
-<div class="sub-label">ইউটিউব লেকচারে অ্যালগরিদম ↔ ফ্লোচার্ট বানানোর ৩টি বিশেষ নিয়ম ও কৌশল <span class="ref-group">(<span class="ts-chip">▶ Rakib 01:18:44</span>, <span class="ts-chip">▶ Emon 02:56:22–03:13:50</span>)</span></div>
+<div class="sub-label">ইউটিউব লেকচারে অ্যালগরিদম ↔ ফ্লোচার্ট বানানোর ৪টি বিশেষ নিয়ম ও কৌশল <span class="ref-group">(<span class="ts-chip">▶ Rakib 01:18:44</span>, <span class="ts-chip">▶ Emon 02:56:22–03:13:50</span>)</span></div>
 <ul class="air-list rule-list">
 <li>
 <div class="pt-cap"><span class="rule-num">নিয়ম ১</span> আগে ফ্লোচার্ট, পরে অ্যালগরিদম <span class="ts-chip">▶ Emon 02:56:22</span></div>
@@ -1240,6 +1240,14 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <li>
 <div class="pt-cap"><span class="rule-num">নিয়ম ৩</span> বক্স নাম্বারিং অগ্রাধিকার — শর্ত/প্রসেস আগে, <code>Print</code> পরে</div>
 <p class="pt-body">একটি সিদ্ধান্ত হীরক (Diamond) থেকে বের হওয়া দুটি পথের একটিতে <b>আরেকটি শর্ত বা লুপ প্রক্রিয়া</b> থাকলে সেটিকে অগ্রাধিকার দিয়ে <mark class="hl-y">ছোট নম্বর (যেমন <code>৪</code>)</mark> দিন, আর যে পথে সরাসরি <b><code>Print</code> / ফলাফল</b> থাকে সেটিকে <mark class="hl-y">বড় নম্বর (যেমন <code>৫</code>, <code>৬</code>, <code>৭</code>)</mark> দিয়ে নিচে রাখুন — সবশেষে <code>End</code> (যেমন <code>else if</code>, <code>Leap Year</code> ও <code>Prime</code>)।</p>
+</li>
+<li>
+<div class="pt-cap"><span class="rule-num">নিয়ম ৪</span> শর্ত (Diamond) দেখলেই চোখ বন্ধ করে <code>(ক)</code> ও <code>(খ)</code> <span class="ts-chip">▶ Emon 02:59:47</span></div>
+<p class="pt-body">অ্যালগরিদমে যেকোনো শর্ত (<code>Diamond</code>) দেখলেই চোখ বন্ধ করে নিচে-নিচে দুটি শাখা লিখে ফেলুন:</p>
+<ul class="air-sub">
+<li><span class="sub-k">(ক)</span> যদি সত্য (<code>Yes</code>) হয় → নির্দিষ্ট একটি ধাপে গমন।</li>
+<li><span class="sub-k">(খ)</span> যদি মিথ্যা (<code>No</code>) হয় → অন্য আরেকটি ধাপে গমন।</li>
+</ul>
 </li>
 </ul>
 <div class="widget-card" id="fcLabWidget">
