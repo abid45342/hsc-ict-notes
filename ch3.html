@@ -19,23 +19,23 @@ window.MathJax = {
   --note-fs: 19px;
   --font-body: 'Kalpurush', 'Nirmala UI', 'Vrinda', sans-serif;
   --font-head: 'Kalpurush', 'Nirmala UI', 'Vrinda', sans-serif;
-  --bg: #0f141a;
-  --panel: #151c24;
-  --panel-2: #1a232d;
-  --border: #263240;
-  --border-soft: #202a36;
+  --bg: #121418;
+  --panel: #191c22;
+  --panel-2: #20242c;
+  --border: #2b323e;
+  --border-soft: #222832;
   --tp-bg: rgba(248, 113, 113, 0.14); --tp-fg: #fca5a5; --tp-bd: rgba(248, 113, 113, 0.36);
   --mcq-bg: rgba(250, 204, 21, 0.14); --mcq-fg: #fde047; --mcq-bd: rgba(250, 204, 21, 0.36);
   --bk-bg: rgba(56, 189, 248, 0.14); --bk-fg: #7dd3fc; --bk-bd: rgba(56, 189, 248, 0.36);
-  --text: #f1f5f9;
-  --cap-fg: #7dd3fc;
-  --cap-bar: #38bdf8;
+  --text: #f8fafc;
+  --cap-fg: #93c5fd;
+  --cap-bar: #60a5fa;
   --note-text: #e2e8f0;
   --muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-soft: rgba(56, 189, 248, 0.11);
-  --blue-bg: rgba(56, 189, 248, 0.08);
-  --blue-line: rgba(56, 189, 248, 0.34);
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.11);
+  --blue-bg: rgba(96, 165, 250, 0.08);
+  --blue-line: rgba(96, 165, 250, 0.34);
   --red: #f87171;
   --red-bg: rgba(248, 113, 113, 0.08);
   --red-line: rgba(248, 113, 113, 0.36);
@@ -43,16 +43,16 @@ window.MathJax = {
   --amber: #fbbf24;
   --green-bg: rgba(52, 211, 153, 0.08);
   --green-line: rgba(52, 211, 153, 0.34);
-  --inline-code-bg: rgba(148, 163, 184, 0.11);
-  --inline-code-fg: #dde6f0;
+  --inline-code-bg: rgba(148, 163, 184, 0.13);
+  --inline-code-fg: #f1f5f9;
   --m-y: rgba(250, 204, 21, 0.12);
-  --m-r: rgba(248, 113, 113, 0.12);
-  --code-bg: #0b1016;
+  --m-r: rgba(248, 113, 113, 0.14);
+  --code-bg: #0c0f14;
   --code-text: #e2e8f0;
-  --tbl-head: #1a232f;
+  --tbl-head: #1b2029;
   --tbl-zebra: rgba(255, 255, 255, 0.018);
-  --quote-bg: rgba(56, 189, 248, 0.045);
-  --shadow: 0 6px 20px rgba(0, 0, 0, 0.26);
+  --quote-bg: rgba(96, 165, 250, 0.045);
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
 }
 html[data-theme="light"] {
   --bg: #ffffff;
@@ -64,25 +64,25 @@ html[data-theme="light"] {
   --mcq-bg: #fefce8; --mcq-fg: #854d0e; --mcq-bd: #fde68a;
   --bk-bg: #eff6ff; --bk-fg: #1d4ed8; --bk-bd: #bfdbfe;
   --text: #0f172a;
-  --cap-fg: #0b4f82;
-  --cap-bar: #0284c7;
+  --cap-fg: #1e40af;
+  --cap-bar: #2563eb;
   --note-text: #000000;
-  --muted: #334155;
-  --accent: #0284c7;
-  --accent-soft: rgba(2, 132, 199, 0.08);
-  --blue-bg: rgba(2, 132, 199, 0.06);
-  --blue-line: rgba(2, 132, 199, 0.30);
+  --muted: #475569;
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --blue-bg: rgba(29, 78, 216, 0.06);
+  --blue-line: rgba(29, 78, 216, 0.30);
   --red: #dc2626;
   --red-bg: rgba(220, 38, 38, 0.055);
   --red-line: rgba(220, 38, 38, 0.32);
   --green: #047857;
   --amber: #b45309;
-  --green-bg: rgba(4, 120, 87, 0.065);
-  --green-line: rgba(4, 120, 87, 0.30);
+  --green-bg: rgba(4, 120, 87, 0.06);
+  --green-line: rgba(4, 120, 87, 0.32);
   --inline-code-bg: rgba(15, 23, 42, 0.06);
   --inline-code-fg: #000000;
   --m-y: rgba(250, 204, 21, 0.22);
-  --m-r: rgba(239, 68, 68, 0.11);
+  --m-r: rgba(220, 38, 38, 0.11);
   --code-bg: #161f2c;
   --code-text: #f1f5f9;
   --tbl-head: #f1f5f9;
@@ -562,7 +562,7 @@ html[data-theme="light"] .tag-4 { color: #be185d; }
 .air-list > li .pt-body { color: var(--note-text); margin: 0; }
 .air-sub { margin: 8px 0 2px; padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
 .air-sub > li { margin: 0; color: var(--note-text); line-height: 1.72; }
-.air-sub .sub-k { color: var(--cap-fg); font-weight: 400; }
+.air-sub .sub-k { color: var(--cap-fg); font-weight: 600; }
 
 .gen-stack { display: flex; flex-direction: column; gap: 13px; margin: 14px 0 20px; }
 .gen-card { background: var(--panel); border: 1px solid var(--border); border-left: 3.5px solid var(--cap-bar); border-radius: 9px; padding: 13px 16px; }
@@ -662,7 +662,7 @@ html[data-theme="light"] .ref-pill.nctb { background: #ecfdf5; color: #047857; b
 }
 .bit-cell.sign { border-color: #f59e0b; background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
 html[data-theme="light"] .bit-cell.sign { color: #92400e; background: #fef3c7; }
-.bit-cell.grp-a { border-color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+.bit-cell.grp-a { border-color: var(--accent); background: var(--accent-soft); }
 .bit-cell.grp-b { border-color: #34d399; background: rgba(52, 211, 153, 0.12); }
 .bit-sub { font-size: 11.5px; color: var(--muted); }
 .mono-line { font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.92em; line-height: 1.7; }
@@ -792,8 +792,8 @@ html[data-theme="light"] .qa-btn:hover { color: #ffffff; }
   margin: 26px 0 14px;
   padding: 12px 16px;
   border-radius: 10px;
-  border: 1px solid rgba(56,189,248,0.32);
-  background: linear-gradient(135deg, rgba(56,189,248,0.10), rgba(52,211,153,0.06));
+  border: 1px solid var(--blue-line);
+  background: linear-gradient(135deg, rgba(96,165,250,0.10), rgba(52,211,153,0.06));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -826,7 +826,6 @@ html[data-theme="light"] .qa-btn:hover { color: #ffffff; }
 .num-map-tbl td.note-c { font-family: var(--font-body); font-size: 0.88em; color: var(--muted); text-align: left; }
 
 </style>
-
 <style id="gh-public-guard">
 #openPdfLink, #newTabLink, #btnPdfMode { display: none !important; }
 img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
@@ -847,7 +846,6 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 }
 .gh-home-pill:hover { transform: translateY(-1px); border-color: #38bdf8; color: #7dd3fc; }
 </style>
-
 </head>
 <body>
 <header class="topbar">
@@ -1162,16 +1160,16 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
   <div class="stair-svg-wrap" style="padding:12px 10px 10px;">
     <svg viewBox="0 0 330 278" width="100%" style="max-width:330px;height:auto;display:block;margin:0 auto;">
       <!-- Top column headers matching hand note -->
-      <text x="108" y="18" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">ভাগফল ↓</text>
+      <text x="108" y="18" fill="#93c5fd" font-size="12" font-weight="700" text-anchor="middle">ভাগফল ↓</text>
       <text x="190" y="18" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">ভাগশেষ ↓</text>
 
       <!-- Row 0: 2 | 38 (underline) -->
-      <text x="58" y="45" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
+      <text x="58" y="45" fill="#93c5fd" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
       <path d="M 68 29 V 53 H 140" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
       <text x="106" y="46" fill="#f1f5f9" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">38</text>
 
       <!-- Row 1: 2 | 19 -> 0 (LSB) -->
-      <text x="58" y="74" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
+      <text x="58" y="74" fill="#93c5fd" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
       <path d="M 68 58 V 82 H 140" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
       <text x="106" y="75" fill="#f1f5f9" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">19</text>
       <text x="155" y="75" fill="#94a3b8" font-size="14">→</text>
@@ -1179,28 +1177,28 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
       <text x="220" y="75" fill="#94a3b8" font-size="12" font-weight="700">LSB</text>
 
       <!-- Row 2: 2 | 9 -> 1 -->
-      <text x="58" y="103" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
+      <text x="58" y="103" fill="#93c5fd" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
       <path d="M 68 87 V 111 H 140" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
       <text x="106" y="104" fill="#f1f5f9" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">9</text>
       <text x="155" y="104" fill="#94a3b8" font-size="14">→</text>
       <text x="190" y="104" fill="#fbbf24" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">1</text>
 
       <!-- Row 3: 2 | 4 -> 1 -->
-      <text x="58" y="132" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
+      <text x="58" y="132" fill="#93c5fd" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
       <path d="M 68 116 V 140 H 140" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
       <text x="106" y="133" fill="#f1f5f9" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">4</text>
       <text x="155" y="133" fill="#94a3b8" font-size="14">→</text>
       <text x="190" y="133" fill="#fbbf24" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">1</text>
 
       <!-- Row 4: 2 | 2 -> 0 -->
-      <text x="58" y="161" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
+      <text x="58" y="161" fill="#93c5fd" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
       <path d="M 68 145 V 169 H 140" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
       <text x="106" y="162" fill="#f1f5f9" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">2</text>
       <text x="155" y="162" fill="#94a3b8" font-size="14">→</text>
       <text x="190" y="162" fill="#fbbf24" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">0</text>
 
       <!-- Row 5: 2 | 1 -> 0 -->
-      <text x="58" y="190" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
+      <text x="58" y="190" fill="#93c5fd" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
       <path d="M 68 174 V 198 H 140" fill="none" stroke="#34d399" stroke-width="2"/>
       <text x="106" y="191" fill="#34d399" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">1</text>
       <text x="155" y="191" fill="#94a3b8" font-size="14">→</text>
@@ -2392,7 +2390,7 @@ function buildStairSvg(intVal, base) {
   steps.forEach((s, idx) => {
     const y = padT + idx * rowH;
     const tag = idx === 0 ? ' ← LSB' : (idx === steps.length - 1 ? ' ← MSB' : '');
-    els += `<text x="48" y="${y + 18}" fill="#7dd3fc" font-size="14" font-weight="700" text-anchor="end" font-family="Consolas, monospace">${s.base}</text>`;
+    els += `<text x="48" y="${y + 18}" fill="#93c5fd" font-size="14" font-weight="700" text-anchor="end" font-family="Consolas, monospace">${s.base}</text>`;
     els += `<path d="M56 ${y + 2} V ${y + 24} H 146" fill="none" stroke="#94a3b8" stroke-width="1.8"/>`;
     els += `<text x="101" y="${y + 18}" fill="#f1f5f9" font-size="14" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">${s.div}</text>`;
     els += `<text x="160" y="${y + 18}" fill="#94a3b8" font-size="13">-</text>`;
@@ -2826,10 +2824,10 @@ function renderRegLab() {
       els += `<rect x="${x}" y="${y0}" width="${boxW}" height="${boxH}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${active?2.2:1.5}"/>`;
       els += `<text x="${x+boxW/2}" y="${y0+18}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">D-FF ${k}</text>`;
       els += `<text x="${x+boxW/2}" y="${y0+48}" text-anchor="middle" fill="#f1f5f9" font-size="18" font-weight="700">A${k} = ${val}</text>`;
-      els += `<text x="${x+8}" y="${y0+boxH-10}" fill="${active?'#38bdf8':'#94a3b8'}" font-size="10.5">▷ CLK</text>`;
+      els += `<text x="${x+8}" y="${y0+boxH-10}" fill="${active?'#60a5fa':'#94a3b8'}" font-size="10.5">▷ CLK</text>`;
     }
-    els += `<line x1="20" y1="${y0+boxH+14}" x2="${startX+3*(boxW+gap)+10}" y2="${y0+boxH+14}" stroke="#38bdf8" stroke-width="1.8"/>`;
-    els += `<text x="6" y="${y0+boxH+18}" fill="#38bdf8" font-size="11" font-weight="700">CLK</text>`;
+    els += `<line x1="20" y1="${y0+boxH+14}" x2="${startX+3*(boxW+gap)+10}" y2="${y0+boxH+14}" stroke="#60a5fa" stroke-width="1.8"/>`;
+    els += `<text x="6" y="${y0+boxH+18}" fill="#60a5fa" font-size="11" font-weight="700">CLK</text>`;
   } else {
     const dirR = mode === 'SISO_R';
     els += `<text x="6" y="${y0+42}" fill="#fbbf24" font-size="11" font-weight="700">${dirR ? 'Serial In' : 'Out ←'}</text>`;
@@ -2838,8 +2836,8 @@ function renderRegLab() {
       const x = startX + k * (boxW + gap);
       const val = q[k];
       const active = val === 1 || pulse > 0;
-      const stroke = pulse === 4 ? '#34d399' : (pulse > 0 ? '#38bdf8' : '#475569');
-      const fill = val === 1 ? 'rgba(56,189,248,0.14)' : 'rgba(15,23,42,0.55)';
+      const stroke = pulse === 4 ? '#34d399' : (pulse > 0 ? '#60a5fa' : '#475569');
+      const fill = val === 1 ? 'rgba(96,165,250,0.14)' : 'rgba(15,23,42,0.55)';
       els += `<rect x="${x}" y="${y0}" width="${boxW}" height="${boxH}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${pulse>0?2:1.5}"/>`;
       els += `<text x="${x+boxW/2}" y="${y0+18}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">D-FF ${k}</text>`;
       els += `<text x="${x+10}" y="${y0+44}" fill="#fbbf24" font-size="11" font-weight="700">${dirR?'D':'Q'}</text>`;
@@ -2861,7 +2859,7 @@ function renderRegLab() {
   let tbl = '<div class="tbl-wrap compact" style="margin-top:8px;"><table><thead><tr><th>ক্লক পালস</th><th>নতুন ইনপুট বিট</th><th>রেজিস্টার অবস্থা (FF0..FF3)</th><th>ঘটনা</th></tr></thead><tbody>';
   history.forEach((h, i) => {
     const isCur = i === history.length - 1;
-    tbl += `<tr style="${isCur ? 'background:rgba(56,189,248,0.12);font-weight:700;' : ''}"><td>${h.p}</td><td><code>${h.inBit}</code></td><td><code>${h.q.join(' ')}</code></td><td>${h.note}</td></tr>`;
+    tbl += `<tr style="${isCur ? 'background:rgba(96,165,250,0.12);font-weight:700;' : ''}"><td>${h.p}</td><td><code>${h.inBit}</code></td><td><code>${h.q.join(' ')}</code></td><td>${h.note}</td></tr>`;
   });
   tbl += '</tbody></table></div>';
   document.getElementById('regReadout').innerHTML = `
@@ -2940,7 +2938,7 @@ function renderCounterLab() {
   const svgH = 154;
   let els = '';
   // External clock arrow into FF0
-  const clkColor = pulse > 0 ? '#38bdf8' : '#94a3b8';
+  const clkColor = pulse > 0 ? '#60a5fa' : '#94a3b8';
   els += `<text x="6" y="${y0+60}" fill="${clkColor}" font-size="11.5" font-weight="700">CLK${edge==='falling'?'↓':'↑'}</text>`;
   els += `<line x1="36" y1="${y0+56}" x2="${startX}" y2="${y0+56}" stroke="${clkColor}" stroke-width="2.2"/>`;
 
@@ -2957,7 +2955,7 @@ function renderCounterLab() {
     const inLbl = ff === 'D' ? `D=${qb} (Q̄)` : 'T=1';
     els += `<text x="${x+8}" y="${y0+36}" fill="#fbbf24" font-size="11.5" font-weight="700">${inLbl}</text>`;
     // CLK pin label
-    els += `<text x="${x+8}" y="${y0+60}" fill="${active?'#38bdf8':'#94a3b8'}" font-size="11">▷ CLK</text>`;
+    els += `<text x="${x+8}" y="${y0+60}" fill="${active?'#60a5fa':'#94a3b8'}" font-size="11">▷ CLK</text>`;
     // Q and Qbar outputs
     els += `<text x="${x+boxW-8}" y="${y0+36}" text-anchor="end" fill="#f1f5f9" font-size="13" font-weight="700">Q${k}=${qv}</text>`;
     els += `<text x="${x+boxW-8}" y="${y0+72}" text-anchor="end" fill="#94a3b8" font-size="11.5">Q̄${k}=${qb}</text>`;
@@ -2995,7 +2993,7 @@ function renderCounterLab() {
   history.forEach((hq, pIdx) => {
     const isCur = pIdx === history.length - 1;
     const revS = [...hq].reverse().join('');
-    histHtml += `<tr style="${isCur ? 'background:rgba(56,189,248,0.12);font-weight:700;' : ''}"><td>${pIdx}</td><td><code>${hq.join(' ')}</code></td><td><b style="color:var(--green);">${revS}</b></td><td>${parseInt(revS,2)}</td></tr>`;
+    histHtml += `<tr style="${isCur ? 'background:rgba(96,165,250,0.12);font-weight:700;' : ''}"><td>${pIdx}</td><td><code>${hq.join(' ')}</code></td><td><b style="color:var(--green);">${revS}</b></td><td>${parseInt(revS,2)}</td></tr>`;
   });
   histHtml += '</tbody></table></div>';
 
@@ -3059,8 +3057,6 @@ function initLeadCaptions() {
   loadPage('M_P1', 1, [], null, '📘 মাহবুব স্যার — অধ্যায় ৩ শিরোনাম (PDF 1)');
 })();
 </script>
-
-<a class="gh-home-pill" href="./" title="সব অধ্যায়ের সূচিপত্রে ফিরে যান">🏠 সব অধ্যায়</a>
 <script id="gh-public-guard-js">
 (function(){
   document.addEventListener('contextmenu', function(e){
@@ -3078,6 +3074,5 @@ function initLeadCaptions() {
   });
 })();
 </script>
-
 </body>
 </html>
