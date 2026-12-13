@@ -816,6 +816,12 @@ html[data-theme="light"] .qa-btn:hover { color: #ffffff; }
 .min-side-rule { border-left: 2px solid var(--border); padding-left: 14px; color: var(--muted); font-size: 0.90em; line-height: 1.65; }
 .min-side-rule .msr-title { color: var(--accent); font-weight: 700; font-size: 0.96em; margin-bottom: 5px; }
 .min-side-rule ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.num-map-tbl { width: 100%; border-collapse: collapse; font-family: 'Cascadia Code', Consolas, monospace; font-size: 0.88em; }
+.num-map-tbl th { font-family: var(--font-head); font-size: 0.94em; font-weight: 600; color: var(--cap-fg); text-align: center; padding: 6px 8px; background: var(--tbl-head); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.num-map-tbl td { text-align: center; padding: 4px 8px; border-bottom: 1px solid var(--border-soft); white-space: nowrap; }
+.num-map-tbl tbody tr:nth-child(even) { background: var(--tbl-zebra); }
+.num-map-tbl td.roll { color: var(--green); font-weight: 700; }
+.num-map-tbl td.note-c { font-family: var(--font-body); font-size: 0.88em; color: var(--muted); text-align: left; }
 
 </style>
 
@@ -1032,9 +1038,37 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <div class="pt-cap">নতুন সংখ্যা কীভাবে তৈরি হয়? (কম্বিনেশন নিয়ম: $9 \to 10$)</div>
 <p class="pt-body">যেকোনো বেজের এক-অঙ্কের মৌলিক প্রতীক শেষ হলে বামে আরেকটি ঘর খুলে <mark class="hl-y">ক্রমান্বয়ে নতুন কম্বিনেশন</mark> তৈরি করা হয়:</p>
 <ul class="air-sub">
-<li><span class="sub-k">দশমিকে (Base 10):</span> $9$-এর পর বামে $1$ এনে $0\dots 9$-এর সাথে জুড়ে $10, 11, \dots 19$, এবং শেষে $2$-এর সাথে $20$ আসে।</li>
-<li><span class="sub-k">অন্যান্য বেজে (ম্যাজিক ট্রিক):</span> প্রতিটি বেজের সর্বোচ্চ অঙ্কের পরের সংখ্যাই হলো $(10)$ — বাইনারিতে $1 \to 10$, অক্টালে $7 \to 10$, হেক্সাডেসিমেলে $F \to 10$।</li>
+<li><span class="sub-k">দশমিকে (Base 10):</span> 9-এর পর বামে 1 এনে 0–9 এর সাথে জুড়ে 10, 11 … 19 এবং শেষে 20 আসে।</li>
+<li><span class="sub-k">সব বেজে রোলওভার নিয়ম:</span> প্রতিটি বেজের সর্বোচ্চ অঙ্কের পরের সংখ্যাই <code>(10)</code> — বাইনারিতে 1→10, অক্টালে 7→10, হেক্সায় F→10।</li>
 </ul>
+<div class="tbl-wrap compact" style="margin-top:10px;margin-bottom:4px;">
+<table class="num-map-tbl">
+<thead><tr><th>দশমিক (10)</th><th>বাইনারি (2)</th><th>অক্টাল (8)</th><th>হেক্সা (16)</th><th>রোলওভার / ধাপ নোট</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td class="note-c">চারটিতেই শুরু 0 থেকে</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td class="note-c">বাইনারি সর্বোচ্চ অঙ্ক (1) শেষ</td></tr>
+<tr><td>2</td><td class="roll">10</td><td>2</td><td>2</td><td class="note-c">বাইনারিতে নতুন ঘর: 1 → 10</td></tr>
+<tr><td>3</td><td>11</td><td>3</td><td>3</td><td class="note-c"></td></tr>
+<tr><td>4</td><td class="roll">100</td><td>4</td><td>4</td><td class="note-c">বাইনারি ২-অঙ্ক (11) শেষ → 100</td></tr>
+<tr><td>5</td><td>101</td><td>5</td><td>5</td><td class="note-c"></td></tr>
+<tr><td>6</td><td>110</td><td>6</td><td>6</td><td class="note-c"></td></tr>
+<tr><td>7</td><td>111</td><td>7</td><td>7</td><td class="note-c">অক্টাল সর্বোচ্চ অঙ্ক (7) শেষ</td></tr>
+<tr><td>8</td><td class="roll">1000</td><td class="roll">10</td><td>8</td><td class="note-c">অক্টালে নতুন ঘর: 7 → 10</td></tr>
+<tr><td>9</td><td>1001</td><td>11</td><td>9</td><td class="note-c">দশমিক সর্বোচ্চ অঙ্ক (9) শেষ</td></tr>
+<tr><td class="roll">10</td><td>1010</td><td>12</td><td>A</td><td class="note-c">দশমিকে 9 → 10; হেক্সায় A শুরু</td></tr>
+<tr><td>11</td><td>1011</td><td>13</td><td>B</td><td class="note-c">হেক্সা: B = 11</td></tr>
+<tr><td>12</td><td>1100</td><td>14</td><td>C</td><td class="note-c">হেক্সা: C = 12</td></tr>
+<tr><td>13</td><td>1101</td><td>15</td><td>D</td><td class="note-c">হেক্সা: D = 13</td></tr>
+<tr><td>14</td><td>1110</td><td>16</td><td>E</td><td class="note-c">হেক্সা: E = 14</td></tr>
+<tr><td>15</td><td>1111</td><td>17</td><td>F</td><td class="note-c">হেক্সা সর্বোচ্চ প্রতীক (F) শেষ</td></tr>
+<tr><td>16</td><td class="roll">10000</td><td class="roll">20</td><td class="roll">10</td><td class="note-c">হেক্সায় F → 10; অক্টালে 17 → 20</td></tr>
+<tr><td>17</td><td>10001</td><td>21</td><td>11</td><td class="note-c"></td></tr>
+<tr><td>18</td><td>10010</td><td>22</td><td>12</td><td class="note-c"></td></tr>
+<tr><td>19</td><td>10011</td><td>23</td><td>13</td><td class="note-c">দশমিক 1-এর কম্বিনেশন (10–19) শেষ</td></tr>
+<tr><td class="roll">20</td><td>10100</td><td>24</td><td>14</td><td class="note-c">দশমিকে 19 → 20 (2-এর সারি শুরু)</td></tr>
+</tbody>
+</table>
+</div>
 </li>
 </ol>
 <h4>নন-পজিশনাল বনাম পজিশনাল সংখ্যা পদ্ধতির পার্থক্য</h4><div class="tbl-wrap compact">
