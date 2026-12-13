@@ -225,7 +225,7 @@ html[data-theme="light"] .toc-seg-tab.active { color: #ffffff; }
   width: 54%; min-width: 340px; overflow-y: auto; overflow-x: hidden; padding: 32px 42px 110px;
   background: var(--bg); scroll-behavior: smooth;
 }
-.note-pane mjx-container { max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+.note-pane mjx-container { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
 .note-inner { max-width: 100%; width: 100%; margin: 0 auto; font-size: var(--note-fs); line-height: 1.82; color: var(--note-text); }
 .note-pane.full-view { padding: 30px clamp(40px, 6vw, 110px) 110px; }
 .note-pane.full-view .note-inner { max-width: 1380px; }
@@ -772,8 +772,9 @@ html[data-theme="light"] .qa-btn:hover { color: #ffffff; }
 .cnt-box.warn { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.08); }
 .cnt-box.ok { border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.08); }
 .cnt-bits { font-family: 'Cascadia Code', Consolas, monospace; font-size: 1.25em; font-weight: 700; letter-spacing: 3px; color: var(--text); margin-top: 4px; }
-.side-cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin: 12px 0; }
-.side-card { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.side-cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 12px; margin: 12px 0; }
+.side-card { min-width: 0; overflow-x: auto; overflow-wrap: break-word; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; line-height: 1.78; }
+.eq-line { display: block; margin: 4px 0; max-width: 100%; overflow-x: auto; }
 .side-card.fast { border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.06); }
 .side-card-t { font-weight: 700; color: var(--cap-fg); margin-bottom: 6px; font-size: 0.96em; }
 .side-card.fast .side-card-t { color: var(--green); }
@@ -1443,13 +1444,22 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <div class="pt-cap">ট্রিক ১: ৩ বার $ABC$ যোগ (<code>3×ABC</code>) বনাম $A+\overline{A}B=A+B$ শর্টকাট (পাশাপাশি তুলনা) <button class="ref-pill m" data-ref="mp2_full_adder" onclick="openRef('mp2_full_adder')" type="button">📘 মাহবুব পৃ. ২৮১</button><button class="ref-pill nctb" data-ref="nctb2_full_adder" onclick="openRef('nctb2_full_adder')" type="button">📗 NCTB পৃ. ১০৭</button></div>
 <p class="pt-body">বই ও টেস্ট পেপারে ফুল-অ্যাডার ক্যারি $C_o = \overline{A}BC + A\overline{B}C + AB\overline{C} + ABC$ সরলীকরণে $ABC$-কে ৩ বার যোগ করে (<code>X+X=X</code>) করা হয় যা পরীক্ষার হলে অনেকে ভুলে যায় — দেখুন দুটোই পাশাপাশি:</p>
 <div class="side-cmp">
-<div class="side-card"><div class="side-card-t">বইয়ের প্রচলিত নিয়ম (৩ বার ABC যোগ)</div>$C_o = \overline{A}BC + A\overline{B}C + AB\overline{C} + ABC$<br>$= (\overline{A}BC+ABC) + (A\overline{B}C+ABC) + (AB\overline{C}+ABC)$<br>$= BC(\overline{A}+A) + AC(\overline{B}+B) + AB(\overline{C}+C)$<br>$= \mathbf{AB + BC + CA}$</div>
-<div class="side-card fast"><div class="side-card-t">⭐ সহজ শর্টকাট (A + A̅B = A + B ব্যবহার করে)</div>$C_o = \overline{A}BC + A\overline{B}C + AB(\overline{C}+C) = \overline{A}BC + A\overline{B}C + AB$<br>$= A(B + \overline{B}C) + \overline{A}BC \xrightarrow{B+\overline{B}C=B+C} AB + AC + \overline{A}BC$<br>$= B(A + \overline{A}C) + AC \xrightarrow{A+\overline{A}C=A+C} \mathbf{AB + BC + AC}$<br><small>৩ বার $ABC$ মনে না রাখলেও হুবহু মিলে যায়!</small></div>
+<div class="side-card"><div class="side-card-t">বইয়ের প্রচলিত নিয়ম (৩ বার ABC যোগ)</div>
+<span class="eq-line">$C_o = \overline{A}BC + A\overline{B}C + AB\overline{C} + ABC$</span>
+<span class="eq-line">$= (\overline{A}BC+ABC) + (A\overline{B}C+ABC) + (AB\overline{C}+ABC)$</span>
+<span class="eq-line">$= BC(\overline{A}+A) + AC(\overline{B}+B) + AB(\overline{C}+C)$</span>
+<span class="eq-line">$= \mathbf{AB + BC + CA}$</span></div>
+<div class="side-card fast"><div class="side-card-t">⭐ সহজ শর্টকাট ($A + \overline{A}B = A + B$ ব্যবহার করে)</div>
+<span class="eq-line">$C_o = \overline{A}BC + A\overline{B}C + AB(\overline{C}+C)$</span>
+<span class="eq-line">$= \overline{A}BC + A\overline{B}C + AB$</span>
+<span class="eq-line">$= A(B + \overline{B}C) + \overline{A}BC = AB + AC + \overline{A}BC$</span>
+<span class="eq-line">$= B(A + \overline{A}C) + AC = \mathbf{AB + BC + AC}$</span>
+<small>৩ বার $ABC$ মনে না রাখলেও হুবহু মিলে যায়!</small></div>
 </div>
 </li>
 <li>
 <div class="pt-cap">ট্রিক ২: সরলীকরণ আটকে গেলে Missing Variable $(A + \overline{A})$ গুণ কৌশল (ভেরিফাইড ✅) <button class="ref-pill tp" data-ref="tpcq_4" onclick="openRef('tpcq_4')" type="button">📕 #4 ম. ’২৫</button><button class="ref-pill tp" data-ref="tpcq_62" onclick="openRef('tpcq_62')" type="button">📕 #62 রা. ’১৯</button><button class="ref-pill tp" data-ref="tpcq_192" onclick="openRef('tpcq_192')" type="button">📕 #192 মহসিন</button></div>
-<p class="pt-body">বুলিয়ান বীজগণিতে <mark class="hl-y">$X + \overline{X} = 1$</mark>। তাই যখন কোনো প্রমাণে বা সরলীকরণে সামনে আর কমন নেওয়া যায় না, তখন যে পদে কোনো চলক অনুপস্থিত সেই পদের সাথে $(\text{অনুপস্থিত চলক} + \overline{\text{অনুপস্থিত চলক}})$ গুণ করলে ১০০% সঠিক ও মিনটার্মে ভেঙে কমন নেওয়া যায়:</p>
+<p class="pt-body">বুলিয়ান বীজগণিতে <mark class="hl-y">$X + \overline{X} = 1$</mark>। তাই যখন কোনো প্রমাণে বা সরলীকরণে সামনে আর কমন নেওয়া যায় না, তখন যে পদে কোনো চলক অনুপস্থিত সেই পদের সাথে অনুপস্থিত চলক $X$-এর $(X + \overline{X})$ গুণ করলে ১০০% সঠিক ও মিনটার্মে ভেঙে কমন নেওয়া যায়:</p>
 <ul class="air-sub">
 <li><span class="sub-k">উদাহরণ ১ (Consensus উপপাদ্য):</span> $AB + \overline{A}C + BC = AB + \overline{A}C$ প্রমাণে ৩য় পদ $BC$-তে $A$ নেই → $(A+\overline{A})$ গুণ করুন: $AB + \overline{A}C + BC(A+\overline{A}) = AB(1+C) + \overline{A}C(1+B) = \mathbf{AB + \overline{A}C}$!</li>
 <li><span class="sub-k">উদাহরণ ২ (ময়মনসিংহ ’২৫ #4):</span> $X = \overline{A}BC + A\overline{B}C + AB$-তে ৩য় পদ $AB$-তে $C$ নেই → $(C+\overline{C})$ গুণ করলেই $AB\overline{C}+ABC$ তৈরি হয়ে $\mathbf{AB+BC+CA}$ হয়ে যায়!</li>
