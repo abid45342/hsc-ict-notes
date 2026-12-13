@@ -783,6 +783,45 @@ html[data-theme="light"] .qa-btn:hover { color: #ffffff; }
 .side-card-t { font-weight: 700; color: var(--cap-fg); margin-bottom: 6px; font-size: 0.96em; }
 .side-card.fast .side-card-t { color: var(--green); }
 
+/* Clean Step-by-Step Math Proof & Conversion Visuals */
+.math-steps {
+  margin: 7px 0 11px; padding: 8px 14px;
+  border-left: 2.5px solid var(--blue-line); background: var(--panel);
+  border-radius: 0 8px 8px 0; display: flex; flex-direction: column; gap: 4px;
+}
+.math-steps .m-title { font-weight: 600; color: var(--cap-fg); font-size: 0.92em; margin-bottom: 2px; }
+.m-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; line-height: 1.72; }
+.m-eq { color: var(--text); }
+.m-note { font-size: 0.85em; color: var(--muted); }
+.cap-refs { display: inline-flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+.d1-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 12px; }
+@media (max-width: 720px) { .d1-rules { grid-template-columns: 1fr; } }
+.d1-rule { padding: 8px 12px; border-radius: 8px; border-left: 3px solid var(--accent); background: var(--blue-bg); font-size: 0.93em; line-height: 1.62; }
+.d1-rule.frac { border-left-color: var(--amber); background: rgba(251, 191, 36, 0.06); }
+.d1-rule b { color: var(--cap-fg); }
+.d1-rule.frac b { color: var(--amber); }
+.d1-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--border-soft); }
+.d1-row:first-of-type { border-top: 0; padding-top: 2px; }
+.d1-lbl { min-width: 170px; }
+.d1-lbl .k { font-weight: 600; color: var(--text); display: block; }
+.d1-lbl .w { font-size: 0.85em; color: var(--muted); }
+.grp-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: 'Cascadia Code', Consolas, monospace; }
+.bgrp { display: inline-flex; flex-direction: column; align-items: center; padding: 3px 8px; border-radius: 7px; border: 1px solid var(--blue-line); background: var(--blue-bg); }
+.bgrp.g2 { border-color: var(--green-line); background: var(--green-bg); }
+.bgrp .bits { font-size: 14.5px; font-weight: 700; color: var(--text); letter-spacing: 1px; }
+.bgrp .pad { color: var(--red); border-bottom: 1.5px dashed var(--red); }
+.bgrp .val { font-size: 11.5px; font-weight: 700; color: var(--cap-fg); margin-top: 1px; }
+.bgrp.g2 .val { color: var(--green); }
+.dot-sep { font-size: 19px; font-weight: 700; color: var(--amber); padding: 0 2px; }
+.eq-res { font-family: 'Cascadia Code', Consolas, monospace; font-size: 14.5px; font-weight: 700; color: var(--green); padding: 3px 9px; border-radius: 7px; background: var(--green-bg); border: 1px solid var(--green-line); }
+.bridge-bar { margin-top: 8px; padding: 9px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.br-tag { font-family: 'Cascadia Code', Consolas, monospace; font-weight: 700; font-size: 14px; padding: 3px 8px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--border); color: var(--text); }
+.br-tag.oct { border-color: var(--blue-line); color: var(--cap-fg); }
+.br-tag.hex { border-color: var(--green-line); color: var(--green); }
+.br-mid { font-family: 'Cascadia Code', Consolas, monospace; font-size: 13.5px; color: var(--amber); font-weight: 700; }
+.br-arr { color: var(--muted); font-size: 12.5px; }
+
 
 .part-banner {
   margin: 26px 0 14px;
@@ -958,11 +997,14 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <ol class="air-list">
 <li>
 <div class="pt-cap">প্রাচীন গণনা পদ্ধতি <button class="ref-pill m" data-ref="mp1_intro_history" onclick="openRef('mp1_intro_history')" type="button">📘 মাহবুব পৃ. ১৭৪</button> <button class="ref-pill nctb" data-ref="nctb_sec31_history" onclick="openRef('nctb_sec31_history')" type="button">📗 NCTB পৃ. 79</button></div>
-<p class="pt-body">সংখ্যা আবিষ্কারের পূর্বে আদিম মানুষ <mark class="hl-y">হাতের আঙুল, নুড়িপাথর, কাঠিতে দাগ বা রশিতে গিঁট</mark> দিয়ে হিসাব রাখত; পরবর্তীতে ট্যালি চিহ্ন ও চিত্রভিত্তিক হায়ারোগ্লিফিক্স ব্যবহৃত হয় <span class="ts-chip">00:02:57</span>।</p>
+<p class="pt-body">সংখ্যা আবিষ্কারের পূর্বে আদিম মানুষ <mark class="hl-y">হাতের আঙুল, নুড়িপাথর ও কাঠি</mark> দিয়ে হিসাব রাখত; পরবর্তীতে ট্যালি চিহ্ন ও চিত্রভিত্তিক হায়ারোগ্লিফিক্স ব্যবহৃত হয় <span class="ts-chip">00:02:57</span>।</p>
 </li>
 <li>
-<div class="pt-cap">শূন্য (0) ও দশমিক পদ্ধতির উৎপত্তি <button class="ref-pill m" data-ref="mp1_ancient_table_zero" onclick="openRef('mp1_ancient_table_zero')" type="button">📘 মাহবুব পৃ. ১৭৫</button> <button class="ref-pill m" data-ref="mp1_decimal_aryabhata" onclick="openRef('mp1_decimal_aryabhata')" type="button">📘 পৃ. ১৭৬</button></div>
-<p class="pt-body">প্রাচীন ভারতবর্ষে দশভিত্তিক সংখ্যা ও শূন্যের ব্যবহার শুরু হয় — আর্যভট্টের বিখ্যাত উক্তি "স্থানম স্থানম দশ গুণম" (স্থান পরিবর্তনে মান ১০ গুণ বাড়ে); আরব গণিতবিদ <mark class="hl-y">মুসা আল-খোয়ারিজমি</mark> এটি বিশ্বব্যাপী ছড়িয়ে দেন (যদিও একসময় ইউরোপের খ্রিস্টীয় শাসকেরা শূন্যকে শয়তানের রূপ ভাবতেন <button class="ref-pill mcq" data-ref="bmcq_mym24_q14" onclick="openRef('bmcq_mym24_q14')" type="button">📒 ম. ’২৪ #14</button>)।</p>
+<div class="pt-cap">শূন্য (0) ও দশমিক পদ্ধতির উৎপত্তি <span class="cap-refs"><button class="ref-pill m" data-ref="mp1_ancient_table_zero" onclick="openRef('mp1_ancient_table_zero')" type="button">📘 মাহবুব পৃ. ১৭৫</button><button class="ref-pill m" data-ref="mp1_decimal_aryabhata" onclick="openRef('mp1_decimal_aryabhata')" type="button">📘 পৃ. ১৭৬</button><button class="ref-pill mcq" data-ref="bmcq_mym24_q14" onclick="openRef('bmcq_mym24_q14')" type="button">📒 ম. ’২৪ #14</button></span></div>
+<ul class="air-sub">
+<li><span class="sub-k">ভারতীয় উৎপত্তি:</span> প্রাচীন ভারতবর্ষে দশভিত্তিক সংখ্যা ও শূন্যের ব্যবহার শুরু হয় — আর্যভট্টের উক্তি <i>"স্থানম স্থানম দশ গুণম"</i> (স্থান পরিবর্তনে মান ১০ গুণ বাড়ে)।</li>
+<li><span class="sub-k">বিশ্বব্যাপী প্রসার:</span> আরব গণিতবিদ <mark class="hl-y">মুসা আল-খোয়ারিজমি</mark> এটি বিশ্বে ছড়িয়ে দেন (যদিও একসময় ইউরোপের শাসকেরা শূন্যকে ভ্রান্তভাবে বর্জন করেছিলেন)।</li>
+</ul>
 </li>
 </ol>
 <div class="sub-label">প্রাচীন সভ্যতার ৭টি সংখ্যা পদ্ধতি (NCTB পৃ. ৮০ ও ২০২৭ সংস্করণ ছক) <button class="ref-pill nctb" data-ref="nctb_fig31_sec32" onclick="openRef('nctb_fig31_sec32')" type="button">📗 NCTB পৃ. 80</button></div>
@@ -1218,29 +1260,65 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
   <div class="min-side-rule msr-red">
     <div class="msr-title">শেষ ধাপে ভাগ করার নিয়ম (গুরুত্বপূর্ণ নোট):</div>
     <ul>
-      <li>• <mark class="hl-r"><b>ছোট সংখ্যাকে বড় সংখ্যা দ্বারা ভাগ করলে ভাগফল = 0 এবং ভাগশেষ ঐ ছোট সংখ্যাই হয়।</b></mark></li>
+      <li>• ছোট সংখ্যাকে বড় সংখ্যা দ্বারা ভাগ করলে <mark class="hl-r"><b>ভাগফল = 0</b> ও <b>ভাগশেষ ঐ ছোট সংখ্যাই</b></mark> হয়।</li>
       <li>• যেমন শেষ ধাপে $1 &lt; 2$ বলে $1 \div 2$ করলে ভাগফল = $0$ ও ভাগশেষ = $1$ (একইভাবে অক্টালে $6 \div 8 \Rightarrow$ ভাগফল $0$, ভাগশেষ $6$)।</li>
     </ul>
   </div>
 </div>
 </li>
 <li>
-<div class="pt-cap">ভাগ ২: Others (<code>Bin / Oct / Hexa / n</code>) $→$ Decimal ও <code>64 32 16 8 4 2 1</code> শর্টকাট <button class="ref-pill m" data-ref="mp1_conv_bin_to_dec" onclick="openRef('mp1_conv_bin_to_dec')" type="button">📘 মাহবুব পৃ. 191</button> <button class="ref-pill m" data-ref="mp1_conv_oct_hex_to_dec" onclick="openRef('mp1_conv_oct_hex_to_dec')" type="button">📘 মাহবুব পৃ. 193</button> <span class="ts-chip">00:38:16</span></div>
-<p class="pt-body"><mark class="hl-y">যেখানে আছি</mark> তার প্রতিটি অঙ্ককে নিজের <mark class="hl-y">Positional Value ($\text{Base}^{\text{position}}$)</mark> দিয়ে <b>গুণ</b> দিয়ে <b>যোগ</b> করতে হয়:</p>
+<div class="pt-cap">ভাগ ২: Others (<code>Bin / Oct / Hexa / n</code>) $→$ Decimal ও <code>64 32 16 8 4 2 1</code> শর্টকাট <span class="cap-refs"><button class="ref-pill m" data-ref="mp1_conv_bin_to_dec" onclick="openRef('mp1_conv_bin_to_dec')" type="button">📘 মাহবুব পৃ. 191</button><button class="ref-pill m" data-ref="mp1_conv_oct_hex_to_dec" onclick="openRef('mp1_conv_oct_hex_to_dec')" type="button">📘 মাহবুব পৃ. 193</button><span class="ts-chip">00:38:16</span></span></div>
+<p class="pt-body"><mark class="hl-y">যেখানে আছি</mark> তার প্রতিটি অঙ্ককে নিজের <mark class="hl-y">$\text{Base}^{\text{position}}$</mark> দিয়ে <b>গুণ</b> করে <b>যোগ</b> করতে হয়:</p>
+<div class="math-steps">
+  <div class="m-title">মূল সূত্রের ধাপে ধাপে উদাহরণ: $(6F.3C)_{16} \to$ দশমিক</div>
+  <div class="m-row"><span class="m-eq">$(6F.3C)_{16} = 6\times 16^1 + F(15)\times 16^0 + 3\times 16^{-1} + C(12)\times 16^{-2}$</span><span class="m-note">অবস্থান ঘাত ($1, 0, -1, -2$)</span></div>
+  <div class="m-row"><span class="m-eq">$= 96 + 15 + \frac{3}{16} + \frac{12}{256}$</span><span class="m-note">মান বসিয়ে</span></div>
+  <div class="m-row"><span class="m-eq">$= (111.234375)_{10}$</span><span class="m-note">একইভাবে $(36F)_{16} = 3\times 256 + 6\times 16 + 15\times 1$</span></div>
+</div>
 <ul class="air-sub">
-<li><span class="sub-k">মূল সূত্র ও উদাহরণ:</span> $(6F.3C)_{16} = 6\times 16^1 + F(15)\times 16^0 + 3\times 16^{-1} + C(12)\times 16^{-2}$<br>$= 96 + 15 + \frac{3}{16} + \frac{12}{16^2} = (111.234375)_{10}$; একইভাবে $(36F)_{16} = 3\times 256 + 6\times 16 + 15\times 1$।</li>
-<li><span class="sub-k"><code>64 32 16 8 4 2 1</code> (Dec → Bin শর্টকাট):</span> ডান থেকে $1, 2, 4, 8, 16, 32, 64\dots$ লিখে যেগুলোর যোগফলে সংখ্যাটি মিলে সেখানে $1$ ও বাকিগুলোতে $0$ বসান (যেমন $68 = 64 + 4 \Rightarrow (1000100)_2$)।</li>
-<li><span class="sub-k"><code>64 32 16 8 4 2 1</code> (Bin → Dec শর্টকাট):</span> বিটগুলোর নিচে ওজন বসিয়ে কেবল $1$-এর নিচের মানগুলো যোগ করুন (যেমন $(1000100)_2 \Rightarrow 64 + 4 = 68$)।</li>
+<li><span class="sub-k"><code>64 32 16 8 4 2 1</code> (Dec → Bin):</span> ডান থেকে ওজন লিখে যেগুলোর যোগফলে সংখ্যাটি মিলে সেখানে <code>1</code> ও বাকিগুলোতে <code>0</code> বসান — যেমন <span class="nw">$68 = 64 + 4 \Rightarrow (1000100)_2$।</span></li>
+<li><span class="sub-k"><code>64 32 16 8 4 2 1</code> (Bin → Dec):</span> বিটগুলোর নিচে ওজন বসিয়ে কেবল <code>1</code>-এর নিচের মানগুলো যোগ করুন — যেমন $(1000100)_2 \Rightarrow 64 + 4 = 68$।</li>
 </ul>
 </li>
 <li>
-<div class="pt-cap">ভাগ ৩: Others $→$ Others (<code>Bin ↔ Oct/Hex</code> ও <code>Oct ↔ Hex</code> ব্রিজ) <button class="ref-pill m" data-ref="mp1_conv_bin_to_oct" onclick="openRef('mp1_conv_bin_to_oct')" type="button">📘 মাহবুব পৃ. 194</button> <button class="ref-pill m" data-ref="mp1_conv_bin_hex_oct" onclick="openRef('mp1_conv_bin_hex_oct')" type="button">📘 মাহবুব পৃ. 195</button> <button class="ref-pill m" data-ref="mp1_conv_oct_hex_bridge" onclick="openRef('mp1_conv_oct_hex_bridge')" type="button">📘 মাহবুব পৃ. 196</button></div>
+<div class="pt-cap">ভাগ ৩: Others $→$ Others (<code>Bin ↔ Oct/Hex</code> ও <code>Oct ↔ Hex</code> ব্রিজ) <span class="cap-refs"><button class="ref-pill m" data-ref="mp1_conv_bin_to_oct" onclick="openRef('mp1_conv_bin_to_oct')" type="button">📘 মাহবুব পৃ. 194</button><button class="ref-pill m" data-ref="mp1_conv_bin_hex_oct" onclick="openRef('mp1_conv_bin_hex_oct')" type="button">📘 মাহবুব পৃ. 195</button><button class="ref-pill m" data-ref="mp1_conv_oct_hex_bridge" onclick="openRef('mp1_conv_oct_hex_bridge')" type="button">📘 মাহবুব পৃ. 196</button><span class="ts-chip">Emon 05:42:26</span></span></div>
 <p class="pt-body">এখানে ভাগ-গুণ লাগে না — শুধু <code>4 2 1</code> (৩-বিট) ও <code>8 4 2 1</code> (৪-বিট) গ্রুপিং করে সরাসরি রূপান্তর করা যায়:</p>
-<ul class="air-sub">
-<li><span class="sub-k">Bin → Oct / Hex:</span> <mark class="hl-y">পূর্ণাংশ ডান থেকে বামে</mark> (বামে <code>0</code> প্যাডিং) ও <mark class="hl-y">ভগ্নাংশ বাম থেকে ডানে</mark> (ডানে <code>0</code> প্যাডিং) ৩-বিট/৪-বিট গ্রুপ করুন — যেমন $(010\ 100\ 101)_2 = (245)_8$ এবং $(1010\ 0101)_2 = (A5)_{16}$।</li>
-<li><span class="sub-k">Oct / Hex → Bin:</span> প্রতিটি অঙ্ককে <code>4 2 1</code> (৩-বিট) বা <code>8 4 2 1</code> (৪-বিটে) খুলুন — যেমন $(245)_8 = (010\ 100\ 101)_2$, $(A5)_{16} = (1010\ 0101)_2$।</li>
-<li><span class="sub-k">Octal ↔ Hex (মাঝে বাইনারি ব্রিজ):</span> $(73)_8 \to (111\ 011)_2 \to (0011\ 1011)_2 \to (3B)_{16}$ এবং উল্টো $(3B)_{16} \to (0011\ 1011)_2 \to (000\ 111\ 011)_2 \to (73)_8$ <span class="ts-chip">Emon 05:42:26</span>।</li>
-</ul>
+<div class="d1-rules">
+  <div class="d1-rule"><b>← পূর্ণাংশ (ডান থেকে বামে):</b> ৩/৪ বিট করে ভাগ, কম পড়লে <span style="color:var(--red);font-weight:700;">বামে 0</span> প্যাডিং।</div>
+  <div class="d1-rule frac"><b>ভগ্নাংশ (বাম থেকে ডানে) →:</b> ৩/৪ বিট করে ভাগ, কম পড়লে <span style="color:var(--red);font-weight:700;">ডানে 0</span> প্যাডিং।</div>
+</div>
+<div class="d1-row">
+  <div class="d1-lbl"><span class="k">Bin ↔ Oct (৩-বিট)</span><span class="w">ওজন: <code>4 2 1</code> · যেমন $(101001.11)_2$</span></div>
+  <div class="grp-flow">
+    <span class="bgrp"><span class="bits"><span class="pad">0</span>10</span><span class="val">2</span></span>
+    <span class="bgrp"><span class="bits">100</span><span class="val">4</span></span>
+    <span class="bgrp"><span class="bits">101</span><span class="val">5</span></span>
+    <span class="dot-sep">.</span>
+    <span class="bgrp"><span class="bits">11<span class="pad">0</span></span><span class="val">6</span></span>
+    <span style="color:var(--muted);">=</span>
+    <span class="eq-res">(245.6)₈</span>
+  </div>
+</div>
+<div class="d1-row">
+  <div class="d1-lbl"><span class="k">Bin ↔ Hex (৪-বিট)</span><span class="w">ওজন: <code>8 4 2 1</code> · যেমন $(10100101)_2$</span></div>
+  <div class="grp-flow">
+    <span class="bgrp g2"><span class="bits">1010</span><span class="val">A (10)</span></span>
+    <span class="bgrp g2"><span class="bits">0101</span><span class="val">5</span></span>
+    <span style="color:var(--muted);">=</span>
+    <span class="eq-res">(A5)₁₆</span>
+  </div>
+</div>
+<div class="bridge-bar">
+  <span style="font-size:13px;color:var(--muted);font-weight:700;">Oct ↔ Hex ব্রিজ:</span>
+  <span class="br-tag oct">(73)₈</span>
+  <span class="br-arr">→ ৩-বিট</span>
+  <span class="br-mid">[111] [011]</span>
+  <span class="br-arr">→ ৪-বিট রিগ্রুপ</span>
+  <span class="br-mid">[<span style="color:var(--red);">00</span>11] [1011]</span>
+  <span class="br-arr">→</span>
+  <span class="br-tag hex">(3B)₁₆</span>
+  <span style="font-size:12.5px;color:var(--muted);margin-left:auto;">(উল্টো: ৩B → ০০১১ ১০১১ → ০০০ ১১১ ০১১ → ৭৩)</span>
+</div>
 </li>
 <li>
 <div class="pt-cap">কাস্টম বেজ ও অজানা বেজ $n$ নির্ণয় নিয়ম <button class="ref-pill m" data-ref="mp1_conv_custom_base" onclick="openRef('mp1_conv_custom_base')" type="button">📘 মাহবুব পৃ. 197</button> <button class="ref-pill tp" data-ref="tpcq_1" onclick="openRef('tpcq_1')" type="button">📕 #1 ঢাকা ’২৫</button> <button class="ref-pill tp" data-ref="tpcq_48" onclick="openRef('tpcq_48')" type="button">📕 #48 চট্টগ্রাম ’২৩</button></div>
@@ -1332,8 +1410,11 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <h3 data-tier="S" id="sub-8"><input class="sub-cb" data-sub="sub-8" onchange="toggleSubDone(this)" title="সম্পন্ন হিসেবে চিহ্নিত করুন" type="checkbox"/><span class="h3-body"><span class="h3-main">৫.১ বেজ যোগ-বিয়োগের গোল্ডেন নিয়ম, ওডোমিটার রিসেট ও ক্যালকুলেটর কৌশল</span><span class="h3-badges"><span class="tier-tag tier-s">Tier S</span><span class="qtype-tag">খ-২ / MCQ / গ</span></span></span></h3>
 <h4>যেকোনো বেজের যোগ-বিয়োগ ও ওডোমিটার রিস্টার্ট নিয়ম</h4><ol class="air-list">
 <li>
-<div class="pt-cap">বাইনারি যোগ ও বিয়োগের সত্যক সারণি <button class="ref-pill m" data-ref="mp1_bin_add_sub" onclick="openRef('mp1_bin_add_sub')" type="button">📘 মাহবুব পৃ. ২০৩</button> <button class="ref-pill nctb" data-ref="nctb_sec33_bin_arith" onclick="openRef('nctb_sec33_bin_arith')" type="button">📗 NCTB পৃ. ৮৮</button></div>
-<p class="pt-body">যোগে $1+1 = 0$ (হাতে থাকে/Carry $1$) এবং $1+1+1 = 1$ (Carry $1$); আর বিয়োগে $0 - 1 = 1$ (ধার/Borrow $1$) — মনে রাখবেন, $10_2 - 1_2 = 1_2$।</p>
+<div class="pt-cap">বাইনারি যোগ ও বিয়োগের মৌলিক নিয়ম <span class="cap-refs"><button class="ref-pill m" data-ref="mp1_bin_add_sub" onclick="openRef('mp1_bin_add_sub')" type="button">📘 মাহবুব পৃ. ২০৩</button><button class="ref-pill nctb" data-ref="nctb_sec33_bin_arith" onclick="openRef('nctb_sec33_bin_arith')" type="button">📗 NCTB পৃ. ৮৮</button></span></div>
+<ul class="air-sub">
+<li><span class="sub-k">যোগ:</span> $1+1 = 0$ (হাতে থাকে/Carry $1$) এবং $1+1+1 = 1$ (Carry $1$)।</li>
+<li><span class="sub-k">বিয়োগ:</span> $0 - 1 = 1$ (ধার/Borrow $1$) — মনে রাখবেন, $10_2 - 1_2 = 1_2$।</li>
+</ul>
 </li>
 <li>
 <div class="pt-cap">যেকোনো বেজের যোগ নিয়ম (Base-Common Carry Rule) <button class="ref-pill m" data-ref="mp1_oct_hex_mixed_arith" onclick="openRef('mp1_oct_hex_mixed_arith')" type="button">📘 পৃ. ২০৫</button> <span class="ts-chip">Rakib 00:14:08</span></div>
@@ -1451,7 +1532,8 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <p class="pt-body">$n$-বিট চিহ্নযুক্ত রেজিস্টারে সংখ্যা ধারণের সীমা $[-2^{n-1}, +2^{n-1}-1]$:</p>
 <ul class="air-sub">
 <li><span class="sub-k">৮-বিট রেজিস্টার:</span> মাত্র <b>$-128$ থেকে $+127$</b> পর্যন্ত রাখতে পারে (৭টি ডেটা বিট + ১টি চিহ্ন বিট)।</li>
-<li><span class="sub-k">১৬-বিট কখন বাধ্যতামূলক?:</span> উদ্দীপকের কোনো সংখ্যা বা যোগফল/বিয়োগফল যদি $+127$-এর বড় ($128, 188, 230, 375$) বা $-128$-এর ছোট ($-141, -145$) হয়, তবে ৮-বিটে $+188$ (<code>10111100</code>)-এর বামের <code>1</code>-কে মেশিন ঋণাত্মক ভেবে ভুল করে — তাই তখন <mark class="hl-r">অবশ্যই ১৬-বিট রেজিস্টার ($-32768$ থেকে $+32767$)</mark> নিতে হবে!</li>
+<li><span class="sub-k">১৬-বিট কখন বাধ্যতামূলক?:</span> মান $+127$-এর বড় ($128, 188, 230, 375$) বা $-128$-এর ছোট ($-141, -145$) হলে <mark class="hl-r">অবশ্যই ১৬-বিট রেজিস্টার</mark> ($-32768$ থেকে $+32767$) নিতে হবে।</li>
+<li><span class="sub-k">চিহ্ন-বিট ফাঁদ:</span> ৮-বিটে $+188$ (<code>10111100</code>)-এর বামের <code>1</code>-কে মেশিন ঋণাত্মক ভেবে ভুল করে।</li>
 </ul>
 </li>
 <li>
@@ -1507,7 +1589,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <ul class="air-sub">
 <li><span class="sub-k">৪টি প্রধান ওয়েটেড ধরন:</span> <b>BCD 8421 (NBCD — Natural BCD)</b> সবচেয়ে প্রচলিত; এছাড়াও <b>7421, 5421, 2421</b> এবং স্ব-পরিপূরক নন-ওয়েটেড <b>Excess-3</b> ($BCD + 3$) রয়েছে।</li>
 <li><span class="sub-k">BCD বনাম বাইনারি বিট ফাঁদ:</span> BCD কোডে <mark class="hl-y">সাধারণ বাইনারির চেয়ে বেশি বিট লাগে</mark> — যেমন $(14)_{10}$-কে সাধারণ বাইনারিতে লিখতে মাত্র ৪ বিট (<code>1110</code>) লাগে, কিন্তু BCD-তে $1$ ও $4$ আলাদা ৪-বিট করে মোট <mark class="hl-y">৮ বিট</mark> (<code>0001 0100</code>) লাগে <button class="ref-pill tp" data-ref="tpcq_46" onclick="openRef('tpcq_46')" type="button">📕 #46 কু. ’২৩ খ</button> <button class="ref-pill tp" data-ref="tpcq_216" onclick="openRef('tpcq_216')" type="button">📕 #216 (5)_10 ফাঁদ?</button>।</li>
-<li><span class="sub-k">মাহবুব ২০২৭ সংযোজন (৫টি সেতু রূপান্তর):</span> যেকোনো বেজের সংখ্যাকে BCD-তে নিতে (যেমন $(75)_8$, $(4F)_{16}$, $(10101)_2$ বা $(24)_6$) <b>আগে দশমিকে</b> নিয়ে তারপর প্রতি অঙ্ককে ৪-বিট করুন; বিপরীতভাবে BCD <code>1001 0101 1000</code> $→ (958)_{10}$ <button class="ref-pill mcq" data-ref="bmcq_shahid_anwar_q5" onclick="openRef('bmcq_shahid_anwar_q5')" type="button">📒 আনোয়ার #5</button>!</li>
+<li><span class="sub-k">সেতু রূপান্তর (যেকোনো বেজ → BCD):</span> $(75)_8, (4F)_{16}, (10101)_2$ বা $(24)_6$-কে <b>আগে দশমিকে</b> নিয়ে তারপর প্রতি অঙ্ক ৪-বিটে লিখুন; উল্টোটা: <code>1001 0101 1000</code> $→ (958)_{10}$ <button class="ref-pill mcq" data-ref="bmcq_shahid_anwar_q5" onclick="openRef('bmcq_shahid_anwar_q5')" type="button">📒 আনোয়ার #5</button>।</li>
 </ul>
 </li>
 </ol>
@@ -1584,44 +1666,53 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <p class="pt-body">জর্জ বুল (১৮৪৭/১৮৫৪) প্রবর্তিত বুলিয়ান অ্যালজেবরায় মাত্র ২টি মান: <mark class="hl-y">0 (0V–0.8V / মিথ্যা)</mark> এবং <mark class="hl-y">1 (2V–5V / সত্য)</mark>; এখানে ভগ্নাংশ, ঋণাত্মক সংখ্যা বা বর্গ নেই। <b>দ্বৈতনীতি:</b> যেকোনো বৈধ সমীকরণে <code>+ ↔ ·</code> এবং <code>0 ↔ 1</code> অদলবদল করলে নতুন বৈধ সমীকরণ পাওয়া যায়।</p>
 </li>
 <li>
-<div class="pt-cap">⭐ পরীক্ষার সবচেয়ে শক্তিশালী ২টি ফর্মুলা (হাইলাইটেড!) <button class="ref-pill m" data-ref="mp2_theorems" onclick="openRef('mp2_theorems')" type="button">📘 মাহবুব পৃ. ২৩৯</button><button class="ref-pill m" data-ref="mp2_truth_absorb" onclick="openRef('mp2_truth_absorb')" type="button">📘 মাহবুব পৃ. ২৪০</button><span class="ts-chip">HSC Crackers 02:21:47</span></div>
+<div class="pt-cap">পরীক্ষার সবচেয়ে শক্তিশালী ২টি বুলিয়ান ফর্মুলা <span class="cap-refs"><button class="ref-pill m" data-ref="mp2_theorems" onclick="openRef('mp2_theorems')" type="button">📘 মাহবুব পৃ. ২৩৯</button><button class="ref-pill m" data-ref="mp2_truth_absorb" onclick="openRef('mp2_truth_absorb')" type="button">📘 মাহবুব পৃ. ২৪০</button><span class="ts-chip">HSC Crackers 02:21:47</span></span></div>
 <p class="pt-body">জটিল ও ব্যতিক্রমী বুলিয়ান সরলীকরণের অধিকাংশই এই ২টি সূত্রে কয়েক লাইনে মিলে যায়:</p>
 <ul class="air-sub">
-<li><span class="sub-k">সূত্র ১ (Redundancy / শোষণ):</span> <mark class="hl-y">$A + \overline{A}B = A + B$</mark> &nbsp;এবং&nbsp; <mark class="hl-y">$\overline{A} + AB = \overline{A} + B$</mark> &nbsp;(সহজ কথা: <b>"যার ওপর বার/নট আছে, পরের পদে তার সহগটি উঠে যাবে!"</b> — দেখুন <button class="ref-pill mcq" data-ref="bmcq_dhaka24_q2_p2" onclick="openRef('bmcq_dhaka24_q2_p2')" type="button">📒 ঢা. ’২৪ #2</button>, <button class="ref-pill tp" data-ref="tpcq_132" onclick="openRef('tpcq_132')" type="button">📕 #132 আইডিয়াল</button>)।</li>
-<li><span class="sub-k">সূত্র ২ (২য় বিভাজন / বণ্টন):</span> <mark class="hl-y">$(A + B)(A + C) = A + BC$</mark> &nbsp;(গুণ খোলার শর্টকাট, আর রিভার্স করে $A + BC \to (A+B)(A+C)$ বসালে $B+\overline{B}$ কাটা যায় — দেখুন <button class="ref-pill tp" data-ref="tpcq_8" onclick="openRef('tpcq_8')" type="button">📕 #8 দি. ’২৫</button>, <button class="ref-pill m" data-ref="mp2_simp_ex2" onclick="openRef('mp2_simp_ex2')" type="button">📘 মাহবুব পৃ. ২৪৪ #১৬–#১৯</button>)।</li>
+<li><span class="sub-k">সূত্র ১ (Redundancy / শোষণ):</span> <mark class="hl-y">$A + \overline{A}B = A + B$</mark> ও <mark class="hl-y">$\overline{A} + AB = \overline{A} + B$</mark> — যার ওপর বার আছে, পরের পদে তার সহগটি বাদ যাবে (<button class="ref-pill mcq" data-ref="bmcq_dhaka24_q2_p2" onclick="openRef('bmcq_dhaka24_q2_p2')" type="button">📒 ঢা. ’২৪ #2</button>, <button class="ref-pill tp" data-ref="tpcq_132" onclick="openRef('tpcq_132')" type="button">📕 #132 আইডিয়াল</button>)।</li>
+<li><span class="sub-k">সূত্র ২ (২য় বিভাজন / বণ্টন):</span> <mark class="hl-y">$(A + B)(A + C) = A + BC$</mark> — গুণ খোলা বা রিভার্সে $B+\overline{B}$ কাটতে কাজে লাগে (<button class="ref-pill tp" data-ref="tpcq_8" onclick="openRef('tpcq_8')" type="button">📕 #8 দি. ’২৫</button>, <button class="ref-pill m" data-ref="mp2_simp_ex2" onclick="openRef('mp2_simp_ex2')" type="button">📘 পৃ. ২৪৪ #১৬–#১৯</button>)।</li>
 </ul>
 </li>
 <li>
-<div class="pt-cap">ট্রিক ১: ৩ বার $ABC$ যোগ (শর্টকাট) বনাম $A+\overline{A}B=A+B$ মূল নিয়ম (পাশাপাশি তুলনা) <button class="ref-pill m" data-ref="mp2_full_adder" onclick="openRef('mp2_full_adder')" type="button">📘 মাহবুব পৃ. ২৮১</button><button class="ref-pill nctb" data-ref="nctb2_full_adder" onclick="openRef('nctb2_full_adder')" type="button">📗 NCTB পৃ. ১০৭</button></div>
-<p class="pt-body">ফুল-অ্যাডার ক্যারি $C_o = \overline{A}BC + A\overline{B}C + AB\overline{C} + ABC$ সরলীকরণে শর্টকাট হিসেবে $ABC$-কে ৩ বার যোগ করা যায় (<code>X+X=X</code>) যা পরীক্ষার হলে ভুলে যাওয়ার সম্ভাবনা থাকে — তাই পাশাপাশি <b>শর্টকাট</b> ও বুলিয়ান সূত্রের <b>মূল নিয়ম</b> দুটিই দেখুন:</p>
+<div class="pt-cap">ট্রিক ১: ৩ বার $ABC$ যোগ (শর্টকাট) বনাম $A+\overline{A}B=A+B$ মূল নিয়ম <span class="cap-refs"><button class="ref-pill m" data-ref="mp2_full_adder" onclick="openRef('mp2_full_adder')" type="button">📘 মাহবুব পৃ. ২৮১</button><button class="ref-pill nctb" data-ref="nctb2_full_adder" onclick="openRef('nctb2_full_adder')" type="button">📗 NCTB পৃ. ১০৭</button></span></div>
+<p class="pt-body">ফুল-অ্যাডার ক্যারি $C_o = \overline{A}BC + A\overline{B}C + AB\overline{C} + ABC$ সরলীকরণে শর্টকাট ও বুলিয়ান সূত্রের মূল নিয়ম — পাশাপাশি দুটি পদ্ধতি দেখুন:</p>
 <div class="side-cmp">
-<div class="side-card"><div class="side-card-t">⚡ শর্টকাট পদ্ধতি (৩ বার $ABC$ যোগ — মুখস্থ রাখতে হয়)</div>
+<div class="side-card"><div class="side-card-t">শর্টকাট পদ্ধতি (৩ বার $ABC$ যোগ — মুখস্থ কৌশল)</div>
 <span class="eq-line">$C_o = \overline{A}BC + A\overline{B}C + AB\overline{C} + ABC$</span>
 <span class="eq-line">$= (\overline{A}BC+ABC) + (A\overline{B}C+ABC) + (AB\overline{C}+ABC)$</span>
 <span class="eq-line">$= BC(\overline{A}+A) + AC(\overline{B}+B) + AB(\overline{C}+C)$</span>
 <span class="eq-line">$= \mathbf{AB + BC + CA}$</span>
-<small>দ্রুত হয়, তবে ৩ বার $ABC$ যোগের ট্রিক মনে নাও থাকতে পারে।</small></div>
-<div class="side-card fast"><div class="side-card-t">⭐ মূল নিয়ম / সূত্রভিত্তিক পদ্ধতি ($A + \overline{A}B = A + B$ ব্যবহার করে)</div>
+<small>দ্রুত হয়, তবে ৩ বার $ABC$ যোগের ট্রিক পরীক্ষার হলে মনে নাও থাকতে পারে।</small></div>
+<div class="side-card fast"><div class="side-card-t">মূল নিয়ম / সূত্রভিত্তিক পদ্ধতি ($A + \overline{A}B = A + B$ ব্যবহার করে)</div>
 <span class="eq-line">$C_o = \overline{A}BC + A\overline{B}C + AB(\overline{C}+C)$</span>
 <span class="eq-line">$= \overline{A}BC + A\overline{B}C + AB$</span>
-<span class="eq-line">$= A(B + \overline{B}C) + \overline{A}BC = AB + AC + \overline{A}BC$</span>
+<span class="eq-line">$= A(B + \overline{B}C) + \overline{A}BC$</span>
 <span class="eq-line">$= B(A + \overline{A}C) + AC = \mathbf{AB + BC + CA}$</span>
-<small>শর্টকাট মনে না থাকলেও সাধারণ বুলিয়ান সূত্রেই ধাপে ধাপে হুবহু মিলে যায়!</small></div>
+<small>শর্টকাট মনে না থাকলেও সাধারণ বুলিয়ান সূত্রেই ধাপে ধাপে হুবহু মিলে যায়।</small></div>
 </div>
 </li>
 <li>
-<div class="pt-cap">ট্রিক ২: সরলীকরণ আটকে গেলে Missing Variable $(A + \overline{A})$ গুণ কৌশল (ভেরিফাইড ✅) <button class="ref-pill tp" data-ref="tpcq_4" onclick="openRef('tpcq_4')" type="button">📕 #4 ম. ’২৫</button><button class="ref-pill tp" data-ref="tpcq_62" onclick="openRef('tpcq_62')" type="button">📕 #62 রা. ’১৯</button><button class="ref-pill tp" data-ref="tpcq_192" onclick="openRef('tpcq_192')" type="button">📕 #192 মহসিন</button></div>
-<p class="pt-body">বুলিয়ান বীজগণিতে <mark class="hl-y">$X + \overline{X} = 1$</mark>। তাই যখন কোনো প্রমাণে বা সরলীকরণে সামনে আর কমন নেওয়া যায় না, তখন যে পদে কোনো চলক অনুপস্থিত সেই পদের সাথে অনুপস্থিত চলক $X$-এর $(X + \overline{X})$ গুণ করলে ১০০% সঠিক ও মিনটার্মে ভেঙে কমন নেওয়া যায়:</p>
-<ul class="air-sub">
-<li><span class="sub-k">উদাহরণ ১ (Consensus উপপাদ্য):</span> $AB + \overline{A}C + BC = AB + \overline{A}C$ প্রমাণে ৩য় পদ $BC$-তে $A$ নেই → $(A+\overline{A})$ গুণ করুন: $AB + \overline{A}C + BC(A+\overline{A}) = AB(1+C) + \overline{A}C(1+B) = \mathbf{AB + \overline{A}C}$!</li>
-<li><span class="sub-k">উদাহরণ ২ (ময়মনসিংহ ’২৫ #4):</span> $X = \overline{A}BC + A\overline{B}C + AB$-তে ৩য় পদ $AB$-তে $C$ নেই → $(C+\overline{C})$ গুণ করলেই $AB\overline{C}+ABC$ তৈরি হয়ে $\mathbf{AB+BC+CA}$ হয়ে যায়!</li>
-</ul>
+<div class="pt-cap">ট্রিক ২: সরলীকরণ আটকে গেলে Missing Variable $(A + \overline{A})$ গুণ কৌশল <span class="cap-refs"><button class="ref-pill tp" data-ref="tpcq_4" onclick="openRef('tpcq_4')" type="button">📕 #4 ম. ’২৫</button><button class="ref-pill tp" data-ref="tpcq_62" onclick="openRef('tpcq_62')" type="button">📕 #62 রা. ’১৯</button><button class="ref-pill tp" data-ref="tpcq_192" onclick="openRef('tpcq_192')" type="button">📕 #192 মহসিন</button></span></div>
+<p class="pt-body">যেহেতু <mark class="hl-y">$X + \overline{X} = 1$</mark>, সরলীকরণ আটকে গেলে যে পদে কোনো চলক অনুপস্থিত তার সাথে অনুপস্থিত চলকটির $(X + \overline{X})$ গুণ করে কমন নেওয়া যায়:</p>
+<div class="math-steps">
+  <div class="m-title">উদাহরণ ১ (Consensus উপপাদ্য): প্রমাণ করো $AB + \overline{A}C + BC = AB + \overline{A}C$</div>
+  <div class="m-row"><span class="m-eq">$LHS = AB + \overline{A}C + BC\cdot(A + \overline{A})$</span><span class="m-note">$3$য় পদ $BC$-তে $A$ নেই, তাই $(A+\overline{A})=1$ গুণ</span></div>
+  <div class="m-row"><span class="m-eq">$= AB + \overline{A}C + ABC + \overline{A}BC$</span><span class="m-note">বন্ধনী ভেঙে গুণ</span></div>
+  <div class="m-row"><span class="m-eq">$= AB(1 + C) + \overline{A}C(1 + B)$</span><span class="m-note">সদৃশ পদ কমন</span></div>
+  <div class="m-row"><span class="m-eq">$= \mathbf{AB + \overline{A}C} = RHS$</span><span class="m-note">যেহেতু $1 + C = 1$ এবং $1 + B = 1$</span></div>
+</div>
+<div class="math-steps">
+  <div class="m-title">উদাহরণ ২ (ময়মনসিংহ ’২৫ #4): সরল করো $X = \overline{A}BC + A\overline{B}C + AB$</div>
+  <div class="m-row"><span class="m-eq">$X = \overline{A}BC + A\overline{B}C + AB\cdot(C + \overline{C})$</span><span class="m-note">$AB$-তে $C$ নেই, তাই $(C+\overline{C})=1$ গুণ</span></div>
+  <div class="m-row"><span class="m-eq">$= \overline{A}BC + A\overline{B}C + ABC + AB\overline{C}$</span><span class="m-note">৪-মিনটার্ম পূর্ণ-অ্যাডার ক্যারি রূপ</span></div>
+  <div class="m-row"><span class="m-eq">$= \mathbf{AB + BC + CA}$</span><span class="m-note">ট্রিক ১-এর সূত্র প্রয়োগ করে</span></div>
+</div>
 </li>
 <li>
-<div class="pt-cap">ডি-মরগ্যানের উপপাদ্য ("প্যাকেট করে ভাঙো" নিয়ম) <button class="ref-pill m" data-ref="mp2_demorgan" onclick="openRef('mp2_demorgan')" type="button">📘 মাহবুব পৃ. ২৪১</button><button class="ref-pill nctb" data-ref="nctb2_dist_demorgan" onclick="openRef('nctb2_dist_demorgan')" type="button">📗 NCTB পৃ. ৯৭</button><span class="ts-chip">Rakib 03:06:58</span></div>
+<div class="pt-cap">ডি-মরগ্যানের উপপাদ্য ("প্যাকেট করে ভাঙো" নিয়ম) <span class="cap-refs"><button class="ref-pill m" data-ref="mp2_demorgan" onclick="openRef('mp2_demorgan')" type="button">📘 মাহবুব পৃ. ২৪১</button><button class="ref-pill nctb" data-ref="nctb2_dist_demorgan" onclick="openRef('nctb2_dist_demorgan')" type="button">📗 NCTB পৃ. ৯৭</button><span class="ts-chip">Rakib 03:06:58</span></span></div>
 <p class="pt-body"><mark class="hl-y">$\overline{A + B} = \overline{A} \cdot \overline{B}$</mark> এবং <mark class="hl-y">$\overline{A \cdot B} = \overline{A} + \overline{B}$</mark> (<i>"Break the line, change the sign"</i>)।</p>
 <ul class="air-sub">
-<li><span class="sub-k">⭐ গুরুত্বপূর্ণ ফাঁদ ("প্যাকেট" নিয়ম):</span> গুণ চিহ্নের নিচের যোগ ভাঙার সময় <b>অবশ্যই বন্ধনী <code>(...)</code> দেবেন</b> — ব্রাকেট না দিলে পুরো গুণফল ভুল হয়ে যায়!</li>
+<li><span class="sub-k">গুরুত্বপূর্ণ ফাঁদ ("প্যাকেট" নিয়ম):</span> গুণ চিহ্নের নিচের যোগ ভাঙার সময় <b>অবশ্যই বন্ধনী <code>(...)</code> দেবেন</b> — ব্রাকেট না দিলে পুরো গুণফল ভুল হয়ে যায়।</li>
 </ul>
 </li>
 </ol>
@@ -1670,21 +1761,29 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <h3 data-tier="S" id="sub-19"><input class="sub-cb" data-sub="sub-19" onchange="toggleSubDone(this)" type="checkbox"/><span class="h3-body"><span class="h3-main">১০.১ এনকোডার, ডিকোডার ও অ্যাডারের ক্যারি সূত্র পার্থক্য (NAND/NOR বনাম Half Adder)</span><span class="h3-badges"><span class="tier-tag tier-s">Tier S</span><span class="qtype-tag">গ / ঘ / MCQ</span></span></span></h3>
 <ol class="air-list">
 <li>
-<div class="pt-cap">এনকোডার ($2^n \to n$) বনাম ডিকোডার ($n \to 2^n$) <button class="ref-pill m" data-ref="mp2_encoder" onclick="openRef('mp2_encoder')" type="button">📘 মাহবুব পৃ. ২৭৬</button><button class="ref-pill m" data-ref="mp2_decoder" onclick="openRef('mp2_decoder')" type="button">📘 মাহবুব পৃ. ২৭৭</button></div>
+<div class="pt-cap">এনকোডার ($2^n \to n$) বনাম ডিকোডার ($n \to 2^n$) <span class="cap-refs"><button class="ref-pill m" data-ref="mp2_encoder" onclick="openRef('mp2_encoder')" type="button">📘 মাহবুব পৃ. ২৭৬</button><button class="ref-pill m" data-ref="mp2_decoder" onclick="openRef('mp2_decoder')" type="button">📘 মাহবুব পৃ. ২৭৭</button></span></div>
 <ul class="air-sub">
-<li><span class="sub-k">এনকোডার (Encoder — অনেক → কম):</span> মানুষের ভাষা (অক্টাল/কীবোর্ড) → মেশিনের বাইনারিতে নেয় (যেমন <code>8-to-3</code>: $A=D_4+D_5+D_6+D_7$, $B=D_2+D_3+D_6+D_7$, $C=D_1+D_3+D_5+D_7$) — এখানে শুধু <b>OR গেইট</b> লাগে।</li>
-<li><span class="sub-k">ডিকোডার (Decoder — কম → অনেক):</span> বাইনারি কোড → মানুষের বোধগম্য আউটপুট বা ডিসপ্লেতে দেখায় (<code>3-to-8</code>: $D_0=\overline{X}\overline{Y}\overline{Z}\dots D_7=XYZ$) — এখানে <b>NOT + AND গেইট</b> লাগে।</li>
+<li><span class="sub-k">এনকোডার (Encoder — অনেক → কম):</span> মানুষের ভাষা (অক্টাল/কীবোর্ড) → মেশিনের বাইনারিতে নেয় (শুধু <b>OR গেইট</b> লাগে):
+  <div class="math-steps"><div class="m-row"><span class="m-eq">$A=D_4+D_5+D_6+D_7$ &nbsp;·&nbsp; $B=D_2+D_3+D_6+D_7$ &nbsp;·&nbsp; $C=D_1+D_3+D_5+D_7$</span><span class="m-note"><code>8-to-3</code> সমীকরণ</span></div></div>
+</li>
+<li><span class="sub-k">ডিকোডার (Decoder — কম → অনেক):</span> বাইনারি কোড → মানুষের বোধগম্য আউটপুট বা ডিসপ্লেতে দেখায় (<b>NOT + AND গেইট</b> লাগে; যেমন <code>3-to-8</code>: $D_0=\overline{X}\overline{Y}\overline{Z}\dots D_7=XYZ$)।</li>
 </ul>
 </li>
 <li>
-<div class="pt-cap">হাফ অ্যাডার ও ফুল অ্যাডার (কী সূত্র দিয়ে কী বাস্তবায়ন করবেন — মার্কড চার্ট!) <button class="ref-pill m" data-ref="mp2_half_adder" onclick="openRef('mp2_half_adder')" type="button">📘 মাহবুব পৃ. ২৮০</button><button class="ref-pill m" data-ref="mp2_fa_from_ha" onclick="openRef('mp2_fa_from_ha')" type="button">📘 মাহবুব পৃ. ২৮২</button><button class="ref-pill m" data-ref="mp2_fa_nand_nor" onclick="openRef('mp2_fa_nand_nor')" type="button">📘 মাহবুব পৃ. ২৮৩</button></div>
+<div class="pt-cap">হাফ অ্যাডার ও ফুল অ্যাডার (কী সূত্র দিয়ে কী বাস্তবায়ন করবেন) <span class="cap-refs"><button class="ref-pill m" data-ref="mp2_half_adder" onclick="openRef('mp2_half_adder')" type="button">📘 পৃ. ২৮০</button><button class="ref-pill m" data-ref="mp2_fa_from_ha" onclick="openRef('mp2_fa_from_ha')" type="button">📘 পৃ. ২৮২</button><button class="ref-pill m" data-ref="mp2_fa_nand_nor" onclick="openRef('mp2_fa_nand_nor')" type="button">📘 পৃ. ২৮৩</button></span></div>
 <ul class="air-sub">
 <li><span class="sub-k">Half Adder (২ ইনপুট):</span> $S = A \oplus B$ এবং $C = AB$ (১টি XOR + ১টি AND গেইট)।</li>
-<li><span class="sub-k">Full Adder (৩ ইনপুট):</span> $A, B, C_i$ যোগ করে $S = A \oplus B \oplus C_i$ এবং ক্যারি $C_o$ দেয় — <b>অন্তত ২টি বিট <code>1</code> হলেই $C_o = 1$</b>। নিচে ক্যারি $C_o$-এর ২টি রূপ দেখুন:</li>
+<li><span class="sub-k">Full Adder (৩ ইনপুট):</span> $A, B, C_i$ যোগ করে $S = A \oplus B \oplus C_i$ দেয় — এবং <b>অন্তত ২টি বিট <code>1</code> হলেই $C_o = 1$</b>। ক্যারি $C_o$-এর ২টি রূপ:</li>
 </ul>
 <div class="side-cmp">
-<div class="side-card"><div class="side-card-t">📌 শুধু NAND / NOR / মৌলিক গেইট দিয়ে বাস্তবায়নে</div><mark class="hl-y">$C_o = AB + BC_i + CA$</mark> &nbsp;(অথবা সরাসরি ৪-মিনটার্ম SOP Double-Bar দিয়ে!)<br>$S = \overline{A}\overline{B}C_i + \overline{A}B\overline{C}_i + A\overline{B}\overline{C}_i + ABC_i$<br><small>⚠️ মাহবুব পৃ. ২৮৩-এ NOR ও NAND বক্সের ভেতরের বাংলা লাইনে পারস্পরিক মুদ্রণ-ভুল আছে — শিরোনাম ও চিত্রই সঠিক!</small></div>
-<div class="side-card fast"><div class="side-card-t">📌 ২টি Half Adder + OR দিয়ে Full Adder বাস্তবায়নে</div><mark class="hl-y">$C_o = AB + (A \oplus B)C_i$</mark> &nbsp;= $C_1 + C_2$<br>$S = (A \oplus B) \oplus C_i = S_1 \oplus C_i$<br><small>⚠️ সতর্কতা (<button class="ref-pill tp" data-ref="tpcq_209" onclick="openRef('tpcq_209')" type="button">📕 #209 শাহীন য.</button>): মাঝের OR গেইট বাদ দিলে $S_2 = (A\oplus B)\oplus AB = A+B$ (OR গেইট) হয়ে যায়, অ্যাডার থাকে না!</small></div>
+<div class="side-card"><div class="side-card-t">শুধু NAND / NOR / মৌলিক গেইট দিয়ে বাস্তবায়নে</div>
+<span class="eq-line"><mark class="hl-y">$C_o = AB + BC_i + CA$</mark> <small>(অথবা সরাসরি ৪-মিনটার্ম Double-Bar)</small></span>
+<span class="eq-line">$S = \overline{A}\overline{B}C_i + \overline{A}B\overline{C}_i + A\overline{B}\overline{C}_i + ABC_i$</span>
+<small><b>দ্রষ্টব্য:</b> মাহবুব পৃ. ২৮৩-এ NOR ও NAND বক্সের ভেতরের বাংলা লাইনে মুদ্রণ-ভুল আছে — শিরোনাম ও চিত্রই সঠিক।</small></div>
+<div class="side-card fast"><div class="side-card-t">২টি Half Adder + OR দিয়ে Full Adder বাস্তবায়নে</div>
+<span class="eq-line"><mark class="hl-y">$C_o = AB + (A \oplus B)C_i$</mark> $= C_1 + C_2$</span>
+<span class="eq-line">$S = (A \oplus B) \oplus C_i = S_1 \oplus C_i$</span>
+<small><b>সতর্কতা</b> (<button class="ref-pill tp" data-ref="tpcq_209" onclick="openRef('tpcq_209')" type="button">📕 #209 শাহীন য.</button>): মাঝের OR গেইট বাদ দিলে $S_2 = (A\oplus B)\oplus AB = A+B$ (OR গেইট) হয়ে যায়।</small></div>
 </div>
 </li>
 <li>
@@ -1786,13 +1885,13 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <h3 data-tier="S" id="sub-23"><input class="sub-cb" data-sub="sub-23" onchange="toggleSubDone(this)" type="checkbox"/><span class="h3-body"><span class="h3-main">১১.৩ D ও T ফ্লিপ-ফ্লপ কাউন্টার (আউটপুট উল্টানোর রহস্য) ও ইন্টারেক্টিভ সিমুলেটর</span><span class="h3-badges"><span class="tier-tag tier-s">Tier S</span><span class="qtype-tag">স্টেপ-বাই-স্টেপ ল্যাব</span></span></span></h3>
 <ol class="air-list">
 <li>
-<div class="pt-cap">ডি-ফ্লিপ-ফ্লপ ও টি-ফ্লিপ-ফ্লপ কাউন্টারে ডেটা কীভাবে লোড হয়? <span class="ts-chip">ACS 01:21:38–01:48:50</span> <button class="ref-pill tp" data-ref="tpcq_27" onclick="openRef('tpcq_27')" type="button">📕 #27 দি. ’২৪</button><button class="ref-pill tp" data-ref="tpcq_106" onclick="openRef('tpcq_106')" type="button">📕 #106 রা. ক্যা.</button></div>
-<p class="pt-body">অ্যাসিনক্রোনাস / রিপল আপ-কাউন্টারে (<mark class="hl-y">Falling-Edge Triggering: $1\to 0$</mark>) প্রথম ফ্লিপ-ফ্লপ $FF_0$-তে বাহ্যিক Clock দেওয়া হয় এবং আগেরটির $Q$ পরেরটির Clock ইনপুটে যায় (যদি <b>Rising-Edge</b> দিয়ে বানান, তবে পরেরটির Clock-এ $\overline{Q}$ দিতে হয়)।</p>
+<div class="pt-cap">ডি-ফ্লিপ-ফ্লপ ও টি-ফ্লিপ-ফ্লপ কাউন্টারে ডেটা কীভাবে লোড হয়? <span class="cap-refs"><span class="ts-chip">ACS 01:21:38–01:48:50</span><button class="ref-pill tp" data-ref="tpcq_27" onclick="openRef('tpcq_27')" type="button">📕 #27 দি. ’২৪</button><button class="ref-pill tp" data-ref="tpcq_106" onclick="openRef('tpcq_106')" type="button">📕 #106 রা. ক্যা.</button></span></div>
+<p class="pt-body">অ্যাসিনক্রোনাস রিপল আপ-কাউন্টারে (<mark class="hl-y">Falling-Edge: $1\to 0$</mark>) প্রথম $FF_0$-তে বাহ্যিক Clock যায় এবং আগেরটির $Q$ পরেরটির Clock-এ ঢোকে (Rising-Edge হলে পরের Clock-এ $\overline{Q}$ দিতে হয়):</p>
 <ul class="air-sub">
-<li><span class="sub-k">১. D-FF কাউন্টার ($\overline{Q} \to D$):</span> শুরুতে রিসেট থাকলে $Q=0, \overline{Q}=1$, ফলে $D$-এর গেইটে <code>1</code> এসে অপেক্ষা করে। ১ম ক্লক পালস এলেই <code>1</code> লোড হয়ে $Q=1$ ও $\overline{Q}=0$ হয়; ২য় পালসে সেই <code>0</code> লোড হয় — এভাবে প্রতি পালসে <b>টগল</b> ঘটে!</li>
-<li><span class="sub-k">২. T-FF কাউন্টার ($T=1$):</span> প্রতিটি T-FF-এ $T=1$ হাই ভোল্টেজ থাকায় প্রতিবার সক্রিয় ক্লক এজে সরাসরি আউটপুট উল্টে ($0\leftrightarrow 1$) যায়।</li>
-<li><span class="sub-k">⭐ আউটপুট উল্টে পড়া ($Q_0 Q_1 Q_2 \to Q_2 Q_1 Q_0$):</span> প্রথম $FF_0$ প্রতি পালসে টগল করে বলে সেটিই হলো <mark class="hl-y">LSB (সর্বডান)</mark> এবং শেষ $FF_2$ হলো <mark class="hl-y">MSB (সর্ববাম)</mark>।</li>
-<li><span class="sub-k">হাতে-কলমে উদাহরণ:</span> ১ম ক্লকে সার্কিটে বাম→ডানে $(Q_0, Q_1, Q_2) = (1, 0, 0)$ দেখালেও আসল মান পেতে <b>ডান থেকে বামে উল্টে $Q_2 Q_1 Q_0 = (001)_2 = 1$</b> পড়তে হবে!</li>
+<li><span class="sub-k">১. D-FF কাউন্টার ($\overline{Q} \to D$):</span> রিসেট অবস্থায় $Q=0 \implies \overline{Q}=1$ যা $D$-তে অপেক্ষা করে; ১ম পালসে <code>1</code> লোড হয়ে $Q=1, \overline{Q}=0$ ও ২য় পালসে <code>0</code> লোড হয়ে প্রতি পালসে <b>টগল</b> ঘটে।</li>
+<li><span class="sub-k">২. T-FF কাউন্টার ($T=1$):</span> প্রতিটি ফ্লিপ-ফ্লপে $T=1$ থাকায় সক্রিয় ক্লক এজে সরাসরি আউটপুট উল্টে ($0\leftrightarrow 1$) যায়।</li>
+<li><span class="sub-k">আউটপুট উল্টে পড়া ($Q_0 Q_1 Q_2 \to Q_2 Q_1 Q_0$):</span> প্রথম $FF_0$ প্রতি পালসে বদলায় বলে সেটি <mark class="hl-y">LSB (সর্বডান)</mark> এবং শেষ $FF_2$ হলো <mark class="hl-y">MSB (সর্ববাম)</mark>।</li>
+<li><span class="sub-k">হাতে-কলমে উদাহরণ:</span> ১ম ক্লকে সার্কিটে বাম→ডানে $(Q_0, Q_1, Q_2) = (1, 0, 0)$ দেখালেও আসল মান পেতে <b>উল্টে $Q_2 Q_1 Q_0 = (001)_2 = 1$</b> পড়তে হবে।</li>
 </ul>
 </li>
 </ol>
