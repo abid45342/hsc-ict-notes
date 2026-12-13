@@ -1153,15 +1153,38 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <div class="pt-cap">ভাগ ১: Decimal ($10$) $→$ Others (<code>Bin / Oct / Hexa / n</code>) <button class="ref-pill m" data-ref="mp1_conv_overview_rules" onclick="openRef('mp1_conv_overview_rules')" type="button">📘 মাহবুব পৃ. 185</button> <button class="ref-pill m" data-ref="mp1_conv_dec_to_bin_ex" onclick="openRef('mp1_conv_dec_to_bin_ex')" type="button">📘 মাহবুব পৃ. 186</button> <span class="ts-chip">Rakib 00:19:40</span></div>
 <p class="pt-body">সংখ্যাটিকে ২ অংশে (Integer ও Fraction) ভেঙে <mark class="hl-y">যেটাতে যাব তার Base ($n$)</mark> দিয়ে কাজ করতে হয়:</p>
 <ul class="air-sub">
-<li><span class="sub-k">পূর্ণাংশ (Integer):</span> <mark class="hl-y">যেটাতে যাব ওটার Base ($n$)</mark> দিয়ে ক্রমাগত <b>ভাগ</b> করব <mark class="hl-y">যতক্ষণ না ভাগফল = 0 হয়</mark> (অর্থাৎ ভাজক &gt; ভাজ্য হওয়া পর্যন্ত) এবং প্রতিক্ষেত্রে <mark class="hl-y">ভাগশেষ Store</mark> করব — শেষে নিচ থেকে উপরে (MSB → LSB) সাজাব (যেমন $(38)_{10} = (100110)_2$)।</li>
-<li><span class="sub-k">ভগ্নাংশ (Fraction):</span> দশমিক অংশটিকেও <mark class="hl-y">যেখানে যাব তার Base</mark> দিয়ে ক্রমাগত <b>গুণ</b> করব <mark class="hl-y">যতক্ষণ না ভগ্নাংশ = 0 হয়</mark> (না মিললে ৪–৫ ঘর পর <code>...</code>) এবং প্রতিক্ষেত্রে <mark class="hl-y">Integer / পূর্ণসংখ্যার অংশ Store</mark> করে উপর থেকে নিচে (MSB → LSB) সাজাব (যেমন $(.05)_{10} = (.00001\dots)_2 \Rightarrow (38.05)_{10} = (100110.00001\dots)_2$)।</li>
+<li><span class="sub-k">পূর্ণাংশ (Integer):</span> যেটাতে যাব ওটার Base ($n$) দিয়ে ক্রমাগত <b>ভাগ</b> করব <mark class="hl-y">যতক্ষণ না ভাগফল = 0 হয়</mark> এবং প্রতিক্ষেত্রে <mark class="hl-y">ভাগশেষ Store</mark> করব — শেষে নিচ থেকে উপরে (MSB → LSB) সাজাব।</li>
+<li><span class="sub-k">ভগ্নাংশ (Fraction):</span> দশমিক অংশটিকেও <mark class="hl-y">যেখানে যাব তার Base</mark> দিয়ে ক্রমাগত <b>গুণ</b> করব <mark class="hl-y">যতক্ষণ না ভগ্নাংশ = 0 হয়</mark> (না মিললে ৪–৫ ঘর পর <code>...</code>) এবং প্রতিক্ষেত্রে পূর্ণসংখ্যার অংশ Store করে উপর থেকে নিচে (MSB → LSB) সাজাব (যেমন $(.05)_{10} = (.00001\dots)_2 \Rightarrow (38.05)_{10} = (100110.00001\dots)_2$)।</li>
 </ul>
+<div class="min-split">
+  <div style="overflow-x:auto;">
+    <table class="min-tbl">
+      <thead><tr><th>ভাগ ($38 \div 2$)</th><th>ভাগফল</th><th>ভাগশেষ</th></tr></thead>
+      <tbody>
+        <tr><td class="min-roman">2 ) 38</td><td>19</td><td>0 <span style="color:var(--muted);font-size:0.85em;">(LSB ↑)</span></td></tr>
+        <tr><td class="min-roman">2 ) 19</td><td>9</td><td>1</td></tr>
+        <tr><td class="min-roman">2 ) 9</td><td>4</td><td>1</td></tr>
+        <tr><td class="min-roman">2 ) 4</td><td>2</td><td>0</td></tr>
+        <tr><td class="min-roman">2 ) 2</td><td>1</td><td>0</td></tr>
+        <tr><td class="min-roman v-top">2 ) 1</td><td class="v-top">0</td><td class="v-top">1 <span style="font-size:0.85em;">(MSB · $1&lt;2$)</span></td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:6px;font-size:0.90em;">ফলাফল (নিচ → উপর): <b>$(38)_{10} = (100110)_2$</b></div>
+  </div>
+  <div class="min-side-rule">
+    <div class="msr-title">শেষ ধাপে ভাগ করার নিয়ম (গুরুত্বপূর্ণ নোট):</div>
+    <ul>
+      <li>• <b>ছোট সংখ্যাকে বড় সংখ্যা দ্বারা ভাগ করলে ভাগফল = 0 এবং ভাগশেষ ঐ ছোট সংখ্যাই হয়।</b></li>
+      <li>• যেমন শেষ ধাপে $1 &lt; 2$ বলে $1 \div 2$ করলে ভাগফল = $0$ ও ভাগশেষ = $1$ (একইভাবে অক্টালে $6 \div 8 \Rightarrow$ ভাগফল $0$, ভাগশেষ $6$)।</li>
+    </ul>
+  </div>
+</div>
 </li>
 <li>
 <div class="pt-cap">ভাগ ২: Others (<code>Bin / Oct / Hexa / n</code>) $→$ Decimal ও <code>64 32 16 8 4 2 1</code> শর্টকাট <button class="ref-pill m" data-ref="mp1_conv_bin_to_dec" onclick="openRef('mp1_conv_bin_to_dec')" type="button">📘 মাহবুব পৃ. 191</button> <button class="ref-pill m" data-ref="mp1_conv_oct_hex_to_dec" onclick="openRef('mp1_conv_oct_hex_to_dec')" type="button">📘 মাহবুব পৃ. 193</button> <span class="ts-chip">00:38:16</span></div>
 <p class="pt-body"><mark class="hl-y">যেখানে আছি</mark> তার প্রতিটি অঙ্ককে নিজের <mark class="hl-y">Positional Value ($\text{Base}^{\text{position}}$)</mark> দিয়ে <b>গুণ</b> দিয়ে <b>যোগ</b> করতে হয়:</p>
 <ul class="air-sub">
-<li><span class="sub-k">মূল সূত্র ও উদাহরণ:</span> $(6F.3C)_{16} = 6\times 16^1 + F(15)\times 16^0 + 3\times 16^{-1} + C(12)\times 16^{-2} = 96 + 15 + \frac{3}{16} + \frac{12}{16^2} = (111.234375)_{10}$; একইভাবে $(36F)_{16} = 3\times 256 + 6\times 16 + 15\times 1$।</li>
+<li><span class="sub-k">মূল সূত্র ও উদাহরণ:</span> $(6F.3C)_{16} = 6\times 16^1 + F(15)\times 16^0 + 3\times 16^{-1} + C(12)\times 16^{-2}$<br>$= 96 + 15 + \frac{3}{16} + \frac{12}{16^2} = (111.234375)_{10}$; একইভাবে $(36F)_{16} = 3\times 256 + 6\times 16 + 15\times 1$।</li>
 <li><span class="sub-k"><code>64 32 16 8 4 2 1</code> (Dec → Bin শর্টকাট):</span> ডান থেকে $1, 2, 4, 8, 16, 32, 64\dots$ লিখে যেগুলোর যোগফলে সংখ্যাটি মিলে সেখানে $1$ ও বাকিগুলোতে $0$ বসান (যেমন $68 = 64 + 4 \Rightarrow (1000100)_2$)।</li>
 <li><span class="sub-k"><code>64 32 16 8 4 2 1</code> (Bin → Dec শর্টকাট):</span> বিটগুলোর নিচে ওজন বসিয়ে কেবল $1$-এর নিচের মানগুলো যোগ করুন (যেমন $(1000100)_2 \Rightarrow 64 + 4 = 68$)।</li>
 </ul>
