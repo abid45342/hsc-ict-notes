@@ -803,6 +803,20 @@ html[data-theme="light"] .qa-btn:hover { color: #ffffff; }
 .part-banner-title { font-family: var(--font-head); font-weight: 700; font-size: 1.05em; color: var(--accent); }
 .part-banner-sub { font-size: 0.88em; color: var(--muted); }
 
+
+.min-split { display: grid; grid-template-columns: minmax(210px, 1.15fr) minmax(220px, 1fr); gap: 16px; align-items: center; margin-top: 8px; }
+@media (max-width: 720px) { .min-split { grid-template-columns: 1fr; } }
+.min-tbl { width: 100%; border-collapse: collapse; font-size: 0.94em; }
+.min-tbl th { text-align: left; font-weight: 600; font-size: 0.86em; color: var(--muted); padding: 6px 10px 6px 2px; border-bottom: 1px solid var(--border); background: transparent !important; }
+.min-tbl td { padding: 7px 10px 7px 2px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; border-right: 0 !important; }
+.min-tbl tr:last-child td { border-bottom: 0; }
+.min-roman { font-family: 'Cascadia Code', Consolas, monospace; font-size: 1.12em; font-weight: 700; letter-spacing: 2px; white-space: nowrap; }
+.v-sym { color: var(--green); text-decoration: underline; text-underline-thickness: 2px; text-underline-offset: 4px; }
+.v-top { color: var(--green); font-weight: 700; }
+.min-side-rule { border-left: 2px solid var(--border); padding-left: 14px; color: var(--muted); font-size: 0.90em; line-height: 1.65; }
+.min-side-rule .msr-title { color: var(--accent); font-weight: 700; font-size: 0.96em; margin-bottom: 5px; }
+.min-side-rule ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+
 </style>
 
 <style id="gh-public-guard">
@@ -992,11 +1006,30 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 </ul>
 </li>
 <li>
-<div class="pt-cap">নন-পজিশনাল রহস্য (রোমান <code>IV, V, VI</code>) ও রোমান গণনার নিয়ম</div>
-<p class="pt-body">নন-পজিশনাল সংখ্যায় <mark class="hl-y">প্রতীকের নিজস্ব মান সব অবস্থানেই একই থাকে</mark> — যেমন <code>IV</code> ($4$), <code>V</code> ($5$), <code>VI</code> ($6$) প্রতিটিতেই <code>V</code>-এর মান সর্বদা $5$ (পজিশনালের মতো ১০ বা ২৫ হয় না)। রোমান গণনার নিয়ম হলো বড় প্রতীকের <b>বামে</b> ছোট প্রতীক থাকলে বিয়োগ (<code>IV = 5 - 1 = 4</code>) এবং <b>ডানে</b> ছোট প্রতীক থাকলে যোগ (<code>VI = 5 + 1 = 6</code>)।</p>
+<div class="pt-cap">নন-পজিশনাল রহস্য (রোমান IV, V, VI) ও মান বের করার নিয়ম</div>
+<p class="pt-body">নন-পজিশনাল সংখ্যায় <mark class="hl-y">প্রতীকের নিজস্ব মান সব অবস্থানেই একই থাকে</mark> (পজিশনালের মতো ১০ বা ২৫ হয় না):</p>
+<div class="min-split">
+  <div style="overflow-x:auto;">
+    <table class="min-tbl">
+      <thead><tr><th>উদাহরণ (<span class="v-top">V সর্বদা = ৫</span>)</th><th>মান</th></tr></thead>
+      <tbody>
+        <tr><td class="min-roman">&nbsp;<span class="v-sym">V</span>I</td><td><b>5 + 1 = 6</b></td></tr>
+        <tr><td class="min-roman">&nbsp;<span class="v-sym">V</span></td><td><b>5</b></td></tr>
+        <tr><td class="min-roman">I<span class="v-sym">V</span></td><td><b>5 − 1 = 4</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="min-side-rule">
+    <div class="msr-title">রোমান মান বের করার নিয়ম:</div>
+    <ul>
+      <li>• বড় প্রতীকের <b>পরে</b> ছোট বসলে বড় সংখ্যার সাথে ছোট <b>যোগ</b> (VI = 5 + 1)</li>
+      <li>• বড় প্রতীকের <b>আগে</b> ছোট বসলে বড় সংখ্যা থেকে ছোট <b>বিয়োগ</b> (IV = 5 − 1)</li>
+    </ul>
+  </div>
+</div>
 </li>
 <li>
-<div class="pt-cap">নতুন সংখ্যা কীভাবে তৈরি হয়? (কম্বিনেশন নিয়ম: $9 \to 10$, $7_8 \to 10_8$, $F_{16} \to 10_{16}$)</div>
+<div class="pt-cap">নতুন সংখ্যা কীভাবে তৈরি হয়? (কম্বিনেশন নিয়ম: $9 \to 10$)</div>
 <p class="pt-body">যেকোনো বেজের এক-অঙ্কের মৌলিক প্রতীক শেষ হলে বামে আরেকটি ঘর খুলে <mark class="hl-y">ক্রমান্বয়ে নতুন কম্বিনেশন</mark> তৈরি করা হয়:</p>
 <ul class="air-sub">
 <li><span class="sub-k">দশমিকে (Base 10):</span> $9$-এর পর বামে $1$ এনে $0\dots 9$-এর সাথে জুড়ে $10, 11, \dots 19$, এবং শেষে $2$-এর সাথে $20$ আসে।</li>
@@ -1371,7 +1404,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <div class="pt-cap">BCD (Binary Coded Decimal — ৪ বিট) <button class="ref-pill m" data-ref="mp1_bcd_table_ascii" onclick="openRef('mp1_bcd_table_ascii')" type="button">📘 পৃ. ২১৩</button> <button class="ref-pill mcq" data-ref="bmcq_raj24_q13" onclick="openRef('bmcq_raj24_q13')" type="button">📒 রা. ’২৪ #13</button></div>
 <p class="pt-body">দশমিক পদ্ধতির প্রতিটি অঙ্ক ($0–9$)-কে আলাদা আলাদা <mark class="hl-y">৪-বিট বাইনারিতে</mark> প্রকাশ করাকেই BCD কোড বলে — এটি কোনো সংখ্যা পদ্ধতি নয়, বরং এনকোডিং পদ্ধতি (ক্যালকুলেটর/ডিজিটাল ঘড়িতে প্রতি বাটন চাপ সংরক্ষণে ব্যবহৃত হয় <span class="ts-chip">Emon 01:35:20</span>)।</p>
 <ul class="air-sub">
-<li><span class="sub-k">৪টি প্রধান ওয়েটেড ধরন:</span> <b>BCD 8421 (NBCD — Natural BCD)</b> সবচেয়ে প্রচলিত; এছাড়া <code>7421</code>, <code>5421</code>, <code>2421</code> ও স্ব-পরিপূরক নন-ওয়েটেড <code>Excess-3</code> ($BCD + 3$) রয়েছে।</li>
+<li><span class="sub-k">৪টি প্রধান ওয়েটেড ধরন:</span> <b>BCD 8421 (NBCD — Natural BCD)</b> সবচেয়ে প্রচলিত; এছাড়াও <b>7421, 5421, 2421</b> এবং স্ব-পরিপূরক নন-ওয়েটেড <b>Excess-3</b> ($BCD + 3$) রয়েছে।</li>
 <li><span class="sub-k">BCD বনাম বাইনারি বিট ফাঁদ:</span> BCD কোডে <mark class="hl-y">সাধারণ বাইনারির চেয়ে বেশি বিট লাগে</mark> — যেমন $(14)_{10}$-কে সাধারণ বাইনারিতে লিখতে মাত্র ৪ বিট (<code>1110</code>) লাগে, কিন্তু BCD-তে $1$ ও $4$ আলাদা ৪-বিট করে মোট <mark class="hl-y">৮ বিট</mark> (<code>0001 0100</code>) লাগে <button class="ref-pill tp" data-ref="tpcq_46" onclick="openRef('tpcq_46')" type="button">📕 #46 কু. ’২৩ খ</button> <button class="ref-pill tp" data-ref="tpcq_216" onclick="openRef('tpcq_216')" type="button">📕 #216 (5)_10 ফাঁদ?</button>।</li>
 <li><span class="sub-k">মাহবুব ২০২৭ সংযোজন (৫টি সেতু রূপান্তর):</span> যেকোনো বেজের সংখ্যাকে BCD-তে নিতে (যেমন $(75)_8$, $(4F)_{16}$, $(10101)_2$ বা $(24)_6$) <b>আগে দশমিকে</b> নিয়ে তারপর প্রতি অঙ্ককে ৪-বিট করুন; বিপরীতভাবে BCD <code>1001 0101 1000</code> $→ (958)_{10}$ <button class="ref-pill mcq" data-ref="bmcq_shahid_anwar_q5" onclick="openRef('bmcq_shahid_anwar_q5')" type="button">📒 আনোয়ার #5</button>!</li>
 </ul>
@@ -1395,7 +1428,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <tr>
 <td class="col-key">ASCII-8</td>
 <td class="nw">৮ বিট ($2^8 = 256$)</td>
-<td>১ প্যারিটি <button class="ref-pill mcq" data-ref="tpmcq_230" onclick="openRef('tpmcq_230')" type="button">📒 MCQ #230</button> + ৩ জোন + <mark class="hl-y">৪ সংখ্যা বিট</mark> <button class="ref-pill mcq" data-ref="tpmcq_248" onclick="openRef('tpmcq_248')" type="button">📒 MCQ #248</button>। মান: <code>'0'=48</code>, <code>'A'=65 (0041_16)</code> <button class="ref-pill tp" data-ref="tpcq_5" onclick="openRef('tpcq_5')" type="button">📕 রা. ’২৫ খ</button>, <code>'a'=97</code>, <code>'g'=103</code> <button class="ref-pill mcq" data-ref="bmcq_mirpur_cantt_q11" onclick="openRef('bmcq_mirpur_cantt_q11')" type="button">📒 মিরপুর #11</button>।</td>
+<td>১ প্যারিটি <button class="ref-pill mcq" data-ref="tpmcq_230" onclick="openRef('tpmcq_230')" type="button">📒 MCQ #230</button> + ৩ জোন + <mark class="hl-y">৪ সংখ্যা বিট</mark> <button class="ref-pill mcq" data-ref="tpmcq_248" onclick="openRef('tpmcq_248')" type="button">📒 MCQ #248</button>।<br><b>মান:</b> <code>'0'=48</code> · <code>'A'=65</code> ($0041_{16}$ <button class="ref-pill tp" data-ref="tpcq_5" onclick="openRef('tpcq_5')" type="button">📕 রা. ’২৫ খ</button>) · <code>'a'=97</code> · <code>'g'=103</code> <button class="ref-pill mcq" data-ref="bmcq_mirpur_cantt_q11" onclick="openRef('bmcq_mirpur_cantt_q11')" type="button">📒 মিরপুর #11</button>।</td>
 </tr>
 <tr>
 <td class="col-key">Unicode <button class="ref-pill nctb" data-ref="nctb_table34_unicode" onclick="openRef('nctb_table34_unicode')" type="button">📗 NCTB পৃ. 94</button> <button class="ref-pill nctb" data-ref="nctb_table35_bangla_utf" onclick="openRef('nctb_table35_bangla_utf')" type="button">📗 NCTB পৃ. 95</button></td>
@@ -1412,7 +1445,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 </div>
 <ul class="air-sub">
 <li><span class="sub-k">Unicode ইতিহাস ও UTF রূপ (NCTB পৃ. ৯৫):</span> ১৯৯১ সালে Unicode Consortium v1.0-তে <mark class="hl-y">২৪টি ভাষা</mark> <button class="ref-pill mcq" data-ref="bmcq_raj25_q24" onclick="openRef('bmcq_raj25_q24')" type="button">📒 রা. ’২৫ #24</button> ও আধুনিক সংস্করণে ১৫৪+ লিপি রয়েছে।</li>
-<li><span class="sub-k">UTF-8 / 16 / 32 ও বাংলা ব্লক:</span> <code>UTF-8</code> (১–৪ বাইট), <code>UTF-16</code> (২ বা ৪ বাইট), <code>UTF-32</code> (সর্বদা ৪ বাইট); <mark class="hl-y">বাংলা ব্লক <code>U+0980–U+09FF</code></mark> (<code>অ = U+0985</code>, <code>ক = U+0995</code>)।</li>
+<li><span class="sub-k">UTF-8 / 16 / 32 ও বাংলা ব্লক:</span> <b>UTF-8</b> (১–৪ বাইট), <b>UTF-16</b> (২ বা ৪ বাইট), <b>UTF-32</b> (সর্বদা ৪ বাইট); <mark class="hl-y">বাংলা ব্লক U+0980–U+09FF</mark> (অ = <code>0985</code>, ক = <code>0995</code>)।</li>
 </ul>
 <div class="widget-card" id="codeLabWidget">
 <div class="wc-head">
@@ -1524,7 +1557,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <tbody>
 <tr><td class="col-key">OR, AND, NOT (মৌলিক)</td><td>OR ($A+B$): যেকোনো ১টি $1$ হলে $1$; AND ($AB$): সব $1$ হলে $1$; NOT ($\overline{A}$): বিপরীত।</td><td>OR = সমান্তরাল সুইচ; AND = শ্রেণি সুইচ; NOT = বাল্বের সমান্তরালে শর্ট-সার্কিট সুইচ <button class="ref-pill tp" data-ref="tpcq_96" onclick="openRef('tpcq_96')" type="button">📕 #96 ব. ’১৭</button>।</td></tr>
 <tr><td class="col-key">XOR ($\oplus$) ও XNOR</td><td><b>XOR:</b> <mark class="hl-y">বিজোড় সংখ্যক $1$</mark> হলে আউটপুট $1$ ($\overline{A}B+A\overline{B}$)। <b>XNOR:</b> ইনপুট একই/জোড় $1$ হলে $1$ ($AB+\overline{A}\overline{B}$)।</td><td>NAND দিয়ে XOR = <b>৪টি</b>, XNOR = <b>৫টি</b>; NOR দিয়ে XNOR = <b>৪টি</b>, XOR = <b>৫টি</b> <button class="ref-pill m" data-ref="mp2_xor_xnor" onclick="openRef('mp2_xor_xnor')" type="button">📘 মাহবুব পৃ. ২৫৭</button>।</td></tr>
-<tr><td class="col-key">NAND ও NOR (সর্বজনীন)</td><td><b>NAND গোল্ডেন রুল:</b> "কোনো <code>+</code> থাকবে না, শুধু <code>·</code> ও মাথায় বার (<code>Double Bar</code>)।" <b>NOR গোল্ডেন রুল:</b> "কোনো <code>·</code> থাকবে না, শুধু <code>+</code> ও মাথায় বার।"</td><td>NOT=১টি, AND=২টি(NAND)/৩টি(NOR), OR=৩টি(NAND)/২টি(NOR) <button class="ref-pill m" data-ref="mp2_univ_proofs" onclick="openRef('mp2_univ_proofs')" type="button">📘 মাহবুব পৃ. ২৫৯</button>।</td></tr>
+<tr><td class="col-key">NAND ও NOR (সর্বজনীন)</td><td><b>NAND গোল্ডেন রুল:</b> কোনো <b>+</b> থাকবে না, শুধু গুণ (<b>·</b>) ও ডাবল বার।<br><b>NOR গোল্ডেন রুল:</b> কোনো গুণ (<b>·</b>) থাকবে না, শুধু যোগ (<b>+</b>) ও ডাবল বার।</td><td>NOT=১টি, AND=২টি(NAND)/৩টি(NOR), OR=৩টি(NAND)/২টি(NOR) <button class="ref-pill m" data-ref="mp2_univ_proofs" onclick="openRef('mp2_univ_proofs')" type="button">📘 মাহবুব পৃ. ২৫৯</button>।</td></tr>
 </tbody>
 </table>
 </div>
