@@ -747,6 +747,11 @@ html[data-theme="light"] .bit-cell.sign { color: #92400e; background: #fef3c7; }
 }
 .sim-lbl { font-weight: 700; color: var(--muted); margin-right: 4px; white-space: nowrap; }
 
+.toc-jump-flash { animation: tocFlash 1.4s ease-out; }
+@keyframes tocFlash {
+  0% { box-shadow: 0 0 0 3px var(--accent); background: var(--accent-soft); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
 .qa-row { padding: 10px 4px; border-bottom: 1px solid var(--border-soft); }
 .qa-row:last-child { border-bottom: 0; }
 .qa-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
@@ -1993,11 +1998,40 @@ function tocCleanText(el) {
 function jumpTocTarget(id, openParentDrawer) {
   const target = document.getElementById(id);
   if (!target) return;
-  if (openParentDrawer) {
-    const det = target.tagName === 'DETAILS' ? target : target.closest('details.q-drawer');
-    if (det) det.open = true;
+  const note = document.getElementById('noteArea');
+  const isQ = openParentDrawer || target.tagName === 'DETAILS' || Boolean(target.closest('details.q-drawer')) || target.dataset.quickmap === '1';
+  if (isQ && note && note.classList.contains('clean-mode')) {
+    applyClean(false, true);
   }
-  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const det = target.tagName === 'DETAILS' ? target : target.closest('details.q-drawer');
+  if (openParentDrawer && det) det.open = true;
+  if (target.classList && target.classList.contains('tier-dim')) {
+    document.getElementById('searchBox').value = '';
+    state.activeFilter = null;
+    const tb = document.getElementById('tierBtn'); if (tb) tb.classList.remove('active');
+    filterSections();
+  }
+  requestAnimationFrame(() => {
+    if (note) {
+      const nRect = note.getBoundingClientRect();
+      const tRect = target.getBoundingClientRect();
+      const delta = tRect.top - nRect.top - 14;
+      const dest = Math.max(0, note.scrollTop + delta);
+      if (Math.abs(delta) > 1200 || openParentDrawer) {
+        const prevSB = note.style.scrollBehavior;
+        note.style.scrollBehavior = 'auto';
+        note.scrollTop = dest;
+        note.style.scrollBehavior = prevSB;
+      } else {
+        note.scrollTo({ top: dest, behavior: 'smooth' });
+      }
+    } else {
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+    target.classList.remove('toc-jump-flash');
+    void target.offsetWidth;
+    target.classList.add('toc-jump-flash');
+  });
 }
 function toggleTocGrp(btn, gid) {
   const grp = btn.closest('.toc-grp');
