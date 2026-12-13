@@ -647,6 +647,16 @@ html[data-theme="light"] .tag-4 { color: #be185d; }
 .air-sub { margin: 8px 0 2px; padding-left: 20px; display: flex; flex-direction: column; gap: 7px; }
 .air-sub > li { margin: 0; color: var(--note-text); line-height: 1.72; }
 .air-sub .sub-k { color: var(--cap-fg); font-weight: 600; }
+.air-list.rule-list > li { border-left-color: var(--blue-line); padding-left: 16px; }
+.air-list.rule-list > li .pt-cap { color: var(--cap-fg); font-weight: 700; gap: 8px; }
+.rule-num {
+  display: inline-flex; align-items: center;
+  padding: 1.5px 9px; border-radius: 6px;
+  background: var(--blue-bg); color: var(--accent);
+  border: 1px solid var(--blue-line);
+  font-size: 0.88em; font-weight: 700; letter-spacing: 0.01em;
+  flex-shrink: 0;
+}
 
 /* RED Semantic Alert / Exam Trap Blocks */
 .air-list > li.is-trap,
@@ -1217,31 +1227,35 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <p class="pt-body">Yes পথে আয়তক্ষেত্রে আপডেট (<code>s = s + term; i = i + step;</code>) করে তীর দিয়ে শর্তের ওপরে ফেরত নিন; আর No পথে <code>Print s</code> দেখিয়ে <code>End</code> করুন।</p>
 </li>
 </ul>
-<div class="sub-label">ইউটিউব লেকচারে অ্যালগরিদম ↔ ফ্লোচার্ট বানানোর ৬টি বিশেষ নিয়ম ও কৌশল <span class="ref-group">(<span class="ts-chip">▶ Rakib 01:10:52–01:21:58</span>, <span class="ts-chip">▶ Emon 02:56:22–03:13:50</span>)</span></div>
-<ul class="air-list">
+<div class="sub-label">ইউটিউব লেকচারে অ্যালগরিদম ↔ ফ্লোচার্ট বানানোর ৭টি বিশেষ নিয়ম ও কৌশল <span class="ref-group">(<span class="ts-chip">▶ Rakib 01:10:52–01:21:58</span>, <span class="ts-chip">▶ Emon 02:56:22–03:13:50</span>)</span></div>
+<ul class="air-list rule-list">
 <li>
-<div class="pt-cap">নিয়ম ১ — আগে ফ্লোচার্ট, পরে অ্যালগরিদম <span class="ts-chip">▶ Emon 02:56:22</span></div>
+<div class="pt-cap"><span class="rule-num">নিয়ম ১</span> আগে ফ্লোচার্ট, পরে অ্যালগরিদম <span class="ts-chip">▶ Emon 02:56:22</span></div>
 <p class="pt-body">অ্যালগরিদম লিখতে বললেও রাফে বা মনে মনে আগে <b>ফ্লোচার্ট</b> সাজিয়ে তারপর ধাপ দেখে দেখে অ্যালগরিদম লিখুন — এতে ধাপ ও লুপ ফেরার লাইন ভুল হয় না।</p>
 </li>
 <li>
-<div class="pt-cap">নিয়ম ২ — হীরকের ২ হাত + <code>___ / X</code> ড্যাশ ট্রিক <span class="ts-chip">▶ Emon 02:59:47–03:06:55</span> <span class="ts-chip">▶ Rakib 01:10:52</span></div>
+<div class="pt-cap"><span class="rule-num">নিয়ম ২</span> হীরকের ২ হাত + <code>___ / X</code> ড্যাশ ট্রিক <span class="ts-chip">▶ Emon 02:59:47–03:06:55</span> <span class="ts-chip">▶ Rakib 01:10:52</span></div>
 <p class="pt-body">সিদ্ধান্ত হীরক (Diamond) থেকে সবসময় ২টি পথ বের হয় (<b>Yes</b> ও <b>No</b>)। লেখার সময় গন্তব্য ধাপ জানা না থাকলে <code>ধাপ ___</code> বা <code>X</code> ফাঁকা রেখে পরের ধাপগুলো লিখে শেষে সঠিক নম্বর বসান।</p>
 </li>
 <li>
-<div class="pt-cap">নিয়ম ৩ — শর্তসাপেক্ষ অ্যালগরিদমে অবশ্যই <code>শেষ ধাপে গমন</code> <span class="ts-chip">▶ Rakib 01:11:30–01:13:04</span></div>
+<div class="pt-cap"><span class="rule-num">নিয়ম ৩</span> শর্তসাপেক্ষ অ্যালগরিদমে অবশ্যই <code>শেষ ধাপে গমন</code> <span class="ts-chip">▶ Rakib 01:11:30–01:13:04</span></div>
 <p class="pt-body"><code>if-else</code>-এর প্রথম বা মাঝের ফলাফল প্রিন্ট করেই থামলে কন্ট্রোল পরের ধাপেও চলে যাবে! তাই প্রতিটি অন্তর্বর্তী প্রিন্টের শেষে <code>এবং শেষ ধাপে গমন</code> (যেমন ধাপ <code>৬</code>-এ গমন) লিখতেই হবে।</p>
 </li>
 <li>
-<div class="pt-cap">নিয়ম ৪ — বৃহত্তম থেকে ক্ষুদ্রতম এক-চিহ্ন ফ্লিপ হ্যাক <span class="ts-chip">▶ Rakib 01:13:17</span></div>
+<div class="pt-cap"><span class="rule-num">নিয়ম ৪</span> বৃহত্তম থেকে ক্ষুদ্রতম এক-চিহ্ন ফ্লিপ হ্যাক <span class="ts-chip">▶ Rakib 01:13:17</span></div>
 <p class="pt-body">২ বা ৩ সংখ্যার বৃহত্তম নির্ণয় পারলে ক্ষুদ্রতম বানানোর জন্য আলাদা মুখস্থ লাগে না — কেবল শর্তের সব <code>&gt;</code> চিহ্ন উল্টে <code>&lt;</code> করে দিলেই ক্ষুদ্রতম হয়ে যায়।</p>
 </li>
 <li>
-<div class="pt-cap">নিয়ম ৫ — সিদ্ধান্ত (নিচে ○) vs লুপ (ওপরে ↺) ও <code>do...while</code> <span class="ts-chip">▶ Emon 03:10:41</span> <span class="ts-chip">▶ Rakib 01:18:44</span></div>
+<div class="pt-cap"><span class="rule-num">নিয়ম ৫</span> সিদ্ধান্ত (নিচে ○) vs লুপ (ওপরে ↺) ও <code>do...while</code> <span class="ts-chip">▶ Emon 03:10:41</span> <span class="ts-chip">▶ Rakib 01:18:44</span></div>
 <p class="pt-body"><code>if-else</code>-এ তীর নিচের দিকে গিয়ে বৃত্তাকার সংযোগকে (○) দিয়ে মেশে; লুপে <code>Yes</code> পথে কাজ ও কাউন্টার (<code>i = i + 1</code>) আপডেট করে তীর <b>ওপরে শর্তের মুখে</b> ফেরে। <code>for/while</code>-এ হীরক ওপরে, আর <code>do...while</code>-এ হীরক নিচে থাকে।</p>
 </li>
 <li>
-<div class="pt-cap">নিয়ম ৬ — ফ্লোচার্টে <code>Input / Print</code> ভাষা নিয়ম <span class="ts-chip">▶ Emon 02:57:04</span></div>
+<div class="pt-cap"><span class="rule-num">নিয়ম ৬</span> ফ্লোচার্টে <code>Input / Print</code> ভাষা নিয়ম <span class="ts-chip">▶ Emon 02:57:04</span></div>
 <p class="pt-body">অ্যালগরিদম বাংলা বা ইংরেজি যেকোনো ভাষায় লেখা যায়; তবে ফ্লোচার্টে কোডের <code>scanf / printf</code> না লিখে <code>Input / Read</code> ও <code>Print</code> লেখা বোর্ড স্ট্যান্ডার্ড।</p>
+</li>
+<li>
+<div class="pt-cap"><span class="rule-num">নিয়ম ৭</span> বক্স নাম্বারিং অগ্রাধিকার — শর্ত/প্রসেস আগে, <code>Print</code> পরে</div>
+<p class="pt-body">একটি সিদ্ধান্ত হীরক (Diamond) থেকে বের হওয়া দুটি পথের একটিতে <b>আরেকটি শর্ত বা লুপ প্রক্রিয়া</b> থাকলে সেটিকে অগ্রাধিকার দিয়ে <mark class="hl-y">ছোট নম্বর (যেমন <code>৪</code>)</mark> দিন, আর যে পথে সরাসরি <b><code>Print</code> / ফলাফল</b> থাকে সেটিকে <mark class="hl-y">বড় নম্বর (যেমন <code>৫</code>, <code>৬</code>, <code>৭</code>)</mark> দিয়ে নিচে রাখুন — সবশেষে <code>End</code> (যেমন <code>else if</code>, <code>Leap Year</code> ও <code>Prime</code>)।</p>
 </li>
 </ul>
 <div class="widget-card" id="fcLabWidget">
