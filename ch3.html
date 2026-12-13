@@ -1157,19 +1157,67 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <li><span class="sub-k">ভগ্নাংশ (Fraction):</span> দশমিক অংশটিকেও <mark class="hl-y">যেখানে যাব তার Base</mark> দিয়ে ক্রমাগত <b>গুণ</b> করব <mark class="hl-y">যতক্ষণ না ভগ্নাংশ = 0 হয়</mark> (না মিললে ৪–৫ ঘর পর <code>...</code>) এবং প্রতিক্ষেত্রে পূর্ণসংখ্যার অংশ Store করে উপর থেকে নিচে (MSB → LSB) সাজাব (যেমন $(.05)_{10} = (.00001\dots)_2 \Rightarrow (38.05)_{10} = (100110.00001\dots)_2$)।</li>
 </ul>
 <div class="min-split">
-  <div style="overflow-x:auto;">
-    <table class="min-tbl">
-      <thead><tr><th>ভাগ ($38 \div 2$)</th><th>ভাগফল</th><th>ভাগশেষ</th></tr></thead>
-      <tbody>
-        <tr><td class="min-roman">2 ) 38</td><td>19</td><td>0 <span style="color:var(--muted);font-size:0.85em;">(LSB ↑)</span></td></tr>
-        <tr><td class="min-roman">2 ) 19</td><td>9</td><td>1</td></tr>
-        <tr><td class="min-roman">2 ) 9</td><td>4</td><td>1</td></tr>
-        <tr><td class="min-roman">2 ) 4</td><td>2</td><td>0</td></tr>
-        <tr><td class="min-roman">2 ) 2</td><td>1</td><td>0</td></tr>
-        <tr><td class="min-roman v-top">2 ) 1</td><td class="v-top">0</td><td class="v-top">1 <span style="font-size:0.85em;">(MSB · $1&lt;2$)</span></td></tr>
-      </tbody>
-    </table>
-    <div style="margin-top:6px;font-size:0.90em;">ফলাফল (নিচ → উপর): <b>$(38)_{10} = (100110)_2$</b></div>
+  <div class="stair-svg-wrap" style="padding:12px 10px 10px;">
+    <svg viewBox="0 0 330 278" width="100%" style="max-width:330px;height:auto;display:block;margin:0 auto;">
+      <!-- Top column headers matching hand note -->
+      <text x="108" y="18" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">ভাগফল ↓</text>
+      <text x="190" y="18" fill="#fbbf24" font-size="12" font-weight="700" text-anchor="middle">ভাগশেষ ↓</text>
+
+      <!-- Row 0: 2 | 38 (underline) -->
+      <text x="58" y="45" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
+      <path d="M 68 29 V 53 H 140" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+      <text x="106" y="46" fill="#f1f5f9" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">38</text>
+
+      <!-- Row 1: 2 | 19 -> 0 (LSB) -->
+      <text x="58" y="74" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
+      <path d="M 68 58 V 82 H 140" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+      <text x="106" y="75" fill="#f1f5f9" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">19</text>
+      <text x="155" y="75" fill="#94a3b8" font-size="14">→</text>
+      <text x="190" y="75" fill="#fbbf24" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">0</text>
+      <text x="220" y="75" fill="#94a3b8" font-size="12" font-weight="700">LSB</text>
+
+      <!-- Row 2: 2 | 9 -> 1 -->
+      <text x="58" y="103" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
+      <path d="M 68 87 V 111 H 140" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+      <text x="106" y="104" fill="#f1f5f9" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">9</text>
+      <text x="155" y="104" fill="#94a3b8" font-size="14">→</text>
+      <text x="190" y="104" fill="#fbbf24" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">1</text>
+
+      <!-- Row 3: 2 | 4 -> 1 -->
+      <text x="58" y="132" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
+      <path d="M 68 116 V 140 H 140" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+      <text x="106" y="133" fill="#f1f5f9" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">4</text>
+      <text x="155" y="133" fill="#94a3b8" font-size="14">→</text>
+      <text x="190" y="133" fill="#fbbf24" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">1</text>
+
+      <!-- Row 4: 2 | 2 -> 0 -->
+      <text x="58" y="161" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
+      <path d="M 68 145 V 169 H 140" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+      <text x="106" y="162" fill="#f1f5f9" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">2</text>
+      <text x="155" y="162" fill="#94a3b8" font-size="14">→</text>
+      <text x="190" y="162" fill="#fbbf24" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">0</text>
+
+      <!-- Row 5: 2 | 1 -> 0 -->
+      <text x="58" y="190" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="end" font-family="Consolas, monospace">2</text>
+      <path d="M 68 174 V 198 H 140" fill="none" stroke="#34d399" stroke-width="2"/>
+      <text x="106" y="191" fill="#34d399" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">1</text>
+      <text x="155" y="191" fill="#94a3b8" font-size="14">→</text>
+      <text x="190" y="191" fill="#fbbf24" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">0</text>
+
+      <!-- Row 6 (final quotient 0 -> 1 MSB) -->
+      <rect x="78" y="203" width="134" height="26" rx="5" fill="rgba(52,211,153,0.12)" stroke="rgba(52,211,153,0.45)" stroke-width="1.2"/>
+      <text x="106" y="221" fill="#34d399" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">0</text>
+      <text x="155" y="221" fill="#34d399" font-size="14" font-weight="700">→</text>
+      <text x="190" y="221" fill="#34d399" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">1</text>
+      <text x="220" y="221" fill="#34d399" font-size="12" font-weight="700">MSB (1&lt;2)</text>
+
+      <!-- Upward arrow from MSB to LSB -->
+      <line x1="278" y1="210" x2="278" y2="74" stroke="#34d399" stroke-width="2.2"/>
+      <polygon points="278,66 273,76 283,76" fill="#34d399"/>
+
+      <!-- Bottom Result -->
+      <text x="165" y="262" fill="#f1f5f9" font-size="15.5" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">(38)₁₀ = (100110)₂</text>
+    </svg>
   </div>
   <div class="min-side-rule">
     <div class="msr-title">শেষ ধাপে ভাগ করার নিয়ম (গুরুত্বপূর্ণ নোট):</div>
