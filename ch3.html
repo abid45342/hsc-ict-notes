@@ -219,6 +219,54 @@ html[data-theme="light"] .toc-seg-tab.active { color: #ffffff; }
   font-size: 11px; font-weight: 700; padding: 0 6px; border-radius: 4px;
   background: var(--accent-soft); color: var(--accent); white-space: nowrap; flex-shrink: 0; margin-top: 2px;
 }
+.toc-now {
+  position: sticky; top: 0; z-index: 6;
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 8px; margin: 0 2px 8px;
+  border-radius: 7px; border: 1px solid var(--blue-line);
+  background: var(--panel-2); cursor: pointer;
+  font-size: calc(var(--note-fs) * 0.71); line-height: 1.35;
+  box-shadow: 0 -14px 0 var(--panel), 0 4px 10px rgba(0, 0, 0, 0.22);
+}
+html[data-theme="light"] .toc-now { box-shadow: 0 -14px 0 var(--panel), 0 2px 8px rgba(15, 23, 42, 0.08); }
+.toc-now:hover { border-color: var(--accent); }
+.toc-now-lbl { color: var(--accent); font-weight: 700; flex-shrink: 0; }
+.toc-now-txt { color: var(--text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.toc-h2.cur {
+  background: transparent !important;
+  box-shadow: inset 3px 0 0 var(--accent);
+  padding-left: 9px;
+}
+.toc-h3.cur {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--accent);
+  padding-left: 8px;
+}
+.toc-grp.open:has(.toc-sub.cur) > .toc-h3-row .toc-h3.cur {
+  background: transparent !important;
+  box-shadow: none;
+  padding-left: 5px;
+}
+.toc-h3.done.cur {
+  background: var(--green-bg) !important;
+  color: var(--green) !important;
+  box-shadow: inset 3px 0 0 var(--green);
+}
+.toc-sub.cur, .toc-ql-item.cur {
+  background: var(--accent-soft) !important;
+  color: var(--text) !important;
+  font-weight: 600;
+  box-shadow: inset 2.5px 0 0 var(--accent);
+  padding-left: 9px;
+}
+.toc-sub.cur .toc-dot, .toc-ql-item.cur .toc-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.toc-grp.has-cur:not(.open) > .toc-h3-row .toc-arr { color: var(--accent); }
 
 /* Left Note Pane */
 .note-pane {
@@ -861,6 +909,7 @@ html[data-theme="light"] .qa-btn:hover { color: #ffffff; }
 .num-map-tbl td.note-c { font-family: var(--font-body); font-size: 0.88em; color: var(--muted); text-align: left; }
 
 </style>
+
 <style id="gh-public-guard">
 #openPdfLink, #newTabLink, #btnPdfMode { display: none !important; }
 img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
@@ -917,6 +966,10 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <button class="toc-seg-tab active" data-toctab="all" id="tocTabAll" onclick="switchTocTab('all', this)" type="button">সব</button>
 <button class="toc-seg-tab" data-toctab="topics" id="tocTabTopics" onclick="switchTocTab('topics', this)" type="button">ধাপ</button>
 <button class="toc-seg-tab" data-toctab="ql" id="tocTabQl" onclick="switchTocTab('ql', this)" type="button">প্রশ্ন/ল্যাব</button>
+</div>
+<div class="toc-now" id="tocNow" onclick="focusCurInToc()" style="display:none;" title="সূচিপত্রে বর্তমান অবস্থানে যান">
+<span class="toc-now-lbl">এখন:</span>
+<span class="toc-now-txt" id="tocNowTxt">—</span>
 </div>
 <div id="tocList"></div>
 </aside>
@@ -2041,7 +2094,12 @@ function applyClean(on, save=true) {
   if (save) localStorage.setItem('ch3all_clean', on ? '1' : '0');
 }
 function toggleClean() { applyClean(!document.getElementById('noteArea').classList.contains('clean-mode'), true); }
-function toggleToc() { preserveNoteScroll(() => document.getElementById('tocDrawer').classList.toggle('open')); }
+function toggleToc() {
+  preserveNoteScroll(() => document.getElementById('tocDrawer').classList.toggle('open'));
+  if (document.getElementById('tocDrawer').classList.contains('open')) {
+    requestAnimationFrame(() => updateActiveToc({ autoScroll: true, forceCenter: true }));
+  }
+}
 function findVisibleNoteAnchor(n) {
   const nRect = n.getBoundingClientRect();
   const targetY = nRect.top + 80;
@@ -2126,7 +2184,12 @@ function toggleAllQA(btn) {
   btn.textContent = allQAOpen ? 'সব উত্তর লুকাও' : 'সব উত্তর দেখুন';
   btn.classList.toggle('active', allQAOpen);
 }
-const tocState = { tab: 'all', openMap: {}, allOpen: false };
+const tocState = {
+  tab: 'all', openMap: {}, allOpen: false,
+  h2s: [], h3s: [], idMeta: {},
+  active: { h2Id: null, h3Id: null, subId: null },
+  clickId: null, clickUntil: 0, progScroll: false, manualUntil: 0, spyRaf: 0, spyBound: false
+};
 function bnNum(n) {
   return String(n).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 }
@@ -2171,6 +2234,10 @@ function jumpTocTarget(id, openParentDrawer) {
     target.classList.remove('toc-jump-flash');
     void target.offsetWidth;
     target.classList.add('toc-jump-flash');
+    tocState.clickId = id;
+    tocState.clickUntil = Date.now() + 900;
+    updateActiveToc({ autoScroll: true, forceCenter: true });
+    setTimeout(() => { tocState.clickUntil = 0; updateActiveToc({ autoScroll: false }); }, 750);
   });
 }
 function toggleTocGrp(btn, gid) {
@@ -2205,6 +2272,7 @@ function switchTocTab(tab, btn) {
   tocState.tab = tab;
   document.querySelectorAll('.toc-seg-tab').forEach(b => b.classList.toggle('active', b.dataset.toctab === tab));
   renderToc();
+  requestAnimationFrame(() => scrollTocCurIntoView(true));
 }
 function extractShortQLabel(titleEl, badgeEl) {
   let t = tocCleanText(titleEl).replace(/^[📐🗺️⚡]\s*/u, '').replace(/\s*\(ক্লিক করে খুলুন\)/g, '');
@@ -2223,11 +2291,15 @@ function renderToc() {
   let subSeq = 0;
 
   const tree = [];
+  const idMeta = {};
+  const allH3s = [];
   let nH2 = 0, nH3 = 0, nSub = 0, nQL = 0;
   secEls.forEach(h2 => {
     const h2Id = h2.id || ('toc-h2-' + (++subSeq));
     if (!h2.id) h2.id = h2Id;
-    const h2Node = { id: h2Id, title: tocCleanText(h2), h3s: [] };
+    const h2Title = tocCleanText(h2);
+    const h2Node = { id: h2Id, el: h2, title: h2Title, h3s: [] };
+    idMeta[h2Id] = { id: h2Id, h2Id, h3Id: null, subId: null, h2Title, h3Title: '', subTitle: '', kind: 'h2' };
     tree.push(h2Node);
     nH2++;
 
@@ -2248,8 +2320,11 @@ function renderToc() {
           const m = tierEl.textContent.match(/Tier\s*[A-Z]/i);
           if (m) tierHint = ` — [${m[0]}]`;
         }
-        curH3Obj = { id: h3Id, subId, isDone, label: `${tocCleanText(h3Main)}${tierHint}`, subs: [] };
+        const h3Title = tocCleanText(h3Main);
+        curH3Obj = { id: h3Id, el: cur, h2Id, subId, isDone, shortTitle: h3Title, label: `${h3Title}${tierHint}`, subs: [] };
+        idMeta[h3Id] = { id: h3Id, h2Id, h3Id, subId: null, h2Title, h3Title, subTitle: '', kind: 'h3' };
         h2Node.h3s.push(curH3Obj);
+        allH3s.push(curH3Obj);
         nH3++;
       } else if (curH3Obj) {
         if (cur.tagName === 'H4' || (cur.classList && cur.classList.contains('sub-label'))) {
@@ -2257,7 +2332,8 @@ function renderToc() {
           if (!cur.id) cur.id = sid;
           const t = tocCleanText(cur);
           if (t) {
-            curH3Obj.subs.push({ kind: 'h4', id: sid, title: t, cnt: '' });
+            curH3Obj.subs.push({ kind: 'h4', id: sid, el: cur, title: t, cnt: '' });
+            idMeta[sid] = { id: sid, h2Id, h3Id: curH3Obj.id, subId: sid, h2Title, h3Title: curH3Obj.shortTitle, subTitle: t, kind: 'h4' };
             nSub++;
           }
         } else if (cur.classList && cur.classList.contains('widget-card')) {
@@ -2265,7 +2341,9 @@ function renderToc() {
           if (wTitle) {
             const sid = cur.id || ('toc-lab-' + (++subSeq));
             if (!cur.id) cur.id = sid;
-            curH3Obj.subs.push({ kind: 'lab', id: sid, title: tocCleanText(wTitle), cnt: '' });
+            const t = tocCleanText(wTitle);
+            curH3Obj.subs.push({ kind: 'lab', id: sid, el: cur, title: t, cnt: '' });
+            idMeta[sid] = { id: sid, h2Id, h3Id: curH3Obj.id, subId: sid, h2Title, h3Title: curH3Obj.shortTitle, subTitle: t, kind: 'lab' };
             nSub++; nQL++;
           }
         } else if (cur.tagName === 'DETAILS' && cur.classList.contains('q-drawer')) {
@@ -2275,7 +2353,8 @@ function renderToc() {
             const sid = cur.id || ('toc-q-' + (++subSeq));
             if (!cur.id) cur.id = sid;
             const info = extractShortQLabel(qTitle, qBadge);
-            curH3Obj.subs.push({ kind: 'q', id: sid, title: info.title, cnt: info.cnt });
+            curH3Obj.subs.push({ kind: 'q', id: sid, el: cur, title: info.title, cnt: info.cnt });
+            idMeta[sid] = { id: sid, h2Id, h3Id: curH3Obj.id, subId: sid, h2Title, h3Title: curH3Obj.shortTitle, subTitle: info.title, kind: 'q' };
             nSub++; nQL++;
           }
         }
@@ -2283,6 +2362,9 @@ function renderToc() {
       cur = cur.nextElementSibling;
     }
   });
+  tocState.h2s = tree;
+  tocState.h3s = allH3s;
+  tocState.idMeta = idMeta;
 
   const totAll = nH2 + nH3 + nSub;
   const totTopics = nH2 + nH3;
@@ -2294,10 +2376,10 @@ function renderToc() {
   let html = '';
   if (tocState.tab === 'topics') {
     tree.forEach(h2 => {
-      html += `<a class="toc-link toc-h2" href="#${h2.id}" onclick="event.preventDefault();jumpTocTarget('${h2.id}',false)">${h2.title}</a>`;
+      html += `<a class="toc-link toc-h2" data-toc-id="${h2.id}" href="#${h2.id}" onclick="event.preventDefault();jumpTocTarget('${h2.id}',false)">${h2.title}</a>`;
       h2.h3s.forEach(h3 => {
         const mark = h3.isDone ? '✓ ' : '';
-        html += `<a class="toc-link toc-h3 solo${h3.isDone ? ' done' : ''}" href="#${h3.id}" data-toc="${h3.subId}" onclick="event.preventDefault();jumpTocTarget('${h3.id}',false)">${mark}${h3.label}</a>`;
+        html += `<a class="toc-link toc-h3 solo${h3.isDone ? ' done' : ''}" data-toc-id="${h3.id}" href="#${h3.id}" data-toc="${h3.subId}" onclick="event.preventDefault();jumpTocTarget('${h3.id}',false)">${mark}${h3.label}</a>`;
       });
     });
   } else if (tocState.tab === 'ql') {
@@ -2307,17 +2389,17 @@ function renderToc() {
         h3.subs.forEach(s => { if (s.kind === 'lab' || s.kind === 'q') qlItems.push(s); });
       });
       if (!qlItems.length) return;
-      html += `<a class="toc-link toc-h2" href="#${h2.id}" onclick="event.preventDefault();jumpTocTarget('${h2.id}',false)">${h2.title}</a>`;
+      html += `<a class="toc-link toc-h2" data-toc-id="${h2.id}" href="#${h2.id}" onclick="event.preventDefault();jumpTocTarget('${h2.id}',false)">${h2.title}</a>`;
       qlItems.forEach(s => {
         const rightTag = s.kind === 'lab'
           ? '<span class="toc-tag-lab">ল্যাব</span>'
           : (s.cnt ? `<span class="toc-cnt">${s.cnt}</span>` : '');
-        html += `<a class="toc-ql-item" href="#${s.id}" onclick="event.preventDefault();jumpTocTarget('${s.id}',true)"><span class="toc-dot ${s.kind}"></span><span class="toc-sub-txt">${s.title}</span>${rightTag}</a>`;
+        html += `<a class="toc-ql-item" data-toc-id="${s.id}" href="#${s.id}" onclick="event.preventDefault();jumpTocTarget('${s.id}',true)"><span class="toc-dot ${s.kind}"></span><span class="toc-sub-txt">${s.title}</span>${rightTag}</a>`;
       });
     });
   } else {
     tree.forEach(h2 => {
-      html += `<a class="toc-link toc-h2" href="#${h2.id}" onclick="event.preventDefault();jumpTocTarget('${h2.id}',false)">${h2.title}</a>`;
+      html += `<a class="toc-link toc-h2" data-toc-id="${h2.id}" href="#${h2.id}" onclick="event.preventDefault();jumpTocTarget('${h2.id}',false)">${h2.title}</a>`;
       h2.h3s.forEach(h3 => {
         const mark = h3.isDone ? '✓ ' : '';
         if (h3.subs.length) {
@@ -2325,14 +2407,14 @@ function renderToc() {
           const subsHtml = h3.subs.map(s => {
             const openDrw = s.kind === 'q' ? 'true' : 'false';
             const rightCnt = s.kind === 'q' && s.cnt ? `<span class="toc-cnt">${s.cnt}</span>` : (s.kind === 'lab' ? '<span class="toc-tag-lab">ল্যাব</span>' : '');
-            return `<a class="toc-sub kind-${s.kind}" href="#${s.id}" onclick="event.preventDefault();jumpTocTarget('${s.id}',${openDrw})"><span class="toc-dot ${s.kind}"></span><span class="toc-sub-txt">${s.title}</span>${rightCnt}</a>`;
+            return `<a class="toc-sub kind-${s.kind}" data-toc-id="${s.id}" href="#${s.id}" onclick="event.preventDefault();jumpTocTarget('${s.id}',${openDrw})"><span class="toc-dot ${s.kind}"></span><span class="toc-sub-txt">${s.title}</span>${rightCnt}</a>`;
           }).join('');
           html += `<div class="toc-grp${isOpen ? ' open' : ''}" data-gid="${h3.id}">`
             + `<div class="toc-h3-row"><button class="toc-arr" onclick="toggleTocGrp(this,'${h3.id}')" type="button" title="সাব-সেকশন খুলুন/বন্ধ করুন">▸</button>`
-            + `<a class="toc-link toc-h3${h3.isDone ? ' done' : ''}" href="#${h3.id}" data-toc="${h3.subId}" onclick="event.preventDefault();jumpTocTarget('${h3.id}',false)">${mark}${h3.label}</a></div>`
+            + `<a class="toc-link toc-h3${h3.isDone ? ' done' : ''}" data-toc-id="${h3.id}" href="#${h3.id}" data-toc="${h3.subId}" onclick="event.preventDefault();jumpTocTarget('${h3.id}',false)">${mark}${h3.label}</a></div>`
             + `<div class="toc-subs">${subsHtml}</div></div>`;
         } else {
-          html += `<div class="toc-h3-row no-sub"><a class="toc-link toc-h3${h3.isDone ? ' done' : ''}" href="#${h3.id}" data-toc="${h3.subId}" onclick="event.preventDefault();jumpTocTarget('${h3.id}',false)">${mark}${h3.label}</a></div>`;
+          html += `<div class="toc-h3-row no-sub"><a class="toc-link toc-h3${h3.isDone ? ' done' : ''}" data-toc-id="${h3.id}" href="#${h3.id}" data-toc="${h3.subId}" onclick="event.preventDefault();jumpTocTarget('${h3.id}',false)">${mark}${h3.label}</a></div>`;
         }
       });
     });
@@ -2341,6 +2423,168 @@ function renderToc() {
   list.innerHTML = html;
   syncTocAllBtn();
   updateProg();
+  initTocScrollSpy();
+  updateActiveToc({ autoScroll: false });
+}
+function findActiveTocIds() {
+  if (tocState.clickId && Date.now() < tocState.clickUntil && tocState.idMeta[tocState.clickId]) {
+    const m = tocState.idMeta[tocState.clickId];
+    return { h2Id: m.h2Id, h3Id: m.h3Id, subId: m.subId || null };
+  }
+  const note = document.getElementById('noteArea');
+  if (!note || !tocState.h2s.length) return { h2Id: null, h3Id: null, subId: null };
+  const nRect = note.getBoundingClientRect();
+  const threshold = nRect.top + Math.min(130, Math.max(60, note.clientHeight * 0.22));
+  const atBottom = note.scrollHeight > note.clientHeight + 20 && (note.scrollTop + note.clientHeight >= note.scrollHeight - 20);
+  const isVis = el => el && el.offsetParent !== null && !el.classList.contains('tier-dim');
+
+  const visH2s = tocState.h2s.filter(h2 => isVis(h2.el));
+  if (!visH2s.length) return { h2Id: null, h3Id: null, subId: null };
+
+  let curH2 = visH2s[0];
+  if (atBottom) {
+    curH2 = visH2s[visH2s.length - 1];
+  } else {
+    for (const h2 of visH2s) {
+      if (h2.el.getBoundingClientRect().top <= threshold) curH2 = h2;
+      else break;
+    }
+  }
+
+  let curH3 = null;
+  const visH3s = curH2.h3s.filter(h3 => isVis(h3.el));
+  if (visH3s.length) {
+    if (atBottom) {
+      curH3 = visH3s[visH3s.length - 1];
+    } else {
+      for (const h3 of visH3s) {
+        if (h3.el.getBoundingClientRect().top <= threshold) curH3 = h3;
+        else break;
+      }
+    }
+  }
+
+  let curSub = null;
+  if (curH3 && curH3.subs.length) {
+    const visSubs = curH3.subs.filter(s => isVis(s.el));
+    if (atBottom && visSubs.length) {
+      curSub = visSubs[visSubs.length - 1];
+    } else {
+      for (const s of visSubs) {
+        if (s.el.getBoundingClientRect().top <= threshold) curSub = s;
+        else break;
+      }
+    }
+  }
+  return { h2Id: curH2.id, h3Id: curH3 ? curH3.id : null, subId: curSub ? curSub.id : null };
+}
+function scrollTocCurIntoView(forceCenter) {
+  const drawer = document.getElementById('tocDrawer');
+  const list = document.getElementById('tocList');
+  if (!drawer || !list || !drawer.classList.contains('open')) return;
+  if (!forceCenter && Date.now() < tocState.manualUntil) return;
+  const curEl = list.querySelector('.toc-sub.cur, .toc-ql-item.cur') || list.querySelector('.toc-h3.cur') || list.querySelector('.toc-h2.cur');
+  if (!curEl || curEl.offsetParent === null) return;
+  const nowEl = document.getElementById('tocNow');
+  const stickyH = (nowEl && nowEl.style.display !== 'none') ? nowEl.offsetHeight + 10 : 8;
+  const dRect = drawer.getBoundingClientRect();
+  const cRect = curEl.getBoundingClientRect();
+  const relTop = cRect.top - dRect.top;
+  const relBot = cRect.bottom - dRect.top;
+  if (!forceCenter && relTop >= stickyH && relBot <= drawer.clientHeight - 14) return;
+  const curScrollTop = drawer.scrollTop + relTop - (forceCenter ? drawer.clientHeight * 0.42 : stickyH + 14);
+  tocState.progScroll = true;
+  drawer.scrollTo({ top: Math.max(0, curScrollTop), behavior: forceCenter ? 'smooth' : 'auto' });
+  setTimeout(() => { tocState.progScroll = false; }, 350);
+}
+function updateActiveToc(opts = {}) {
+  const list = document.getElementById('tocList');
+  if (!list) return;
+  const { h2Id, h3Id, subId } = findActiveTocIds();
+  tocState.active = { h2Id, h3Id, subId };
+
+  list.querySelectorAll('.cur').forEach(el => el.classList.remove('cur'));
+  list.querySelectorAll('.has-cur').forEach(el => el.classList.remove('has-cur'));
+
+  if (h2Id) {
+    const e2 = list.querySelector(`.toc-h2[data-toc-id="${h2Id}"]`);
+    if (e2) e2.classList.add('cur');
+  }
+  if (h3Id) {
+    const e3 = list.querySelector(`.toc-h3[data-toc-id="${h3Id}"]`);
+    if (e3) {
+      e3.classList.add('cur');
+      const grp = e3.closest('.toc-grp');
+      if (grp) grp.classList.add('has-cur');
+    }
+  }
+  if (subId) {
+    const es = list.querySelector(`.toc-sub[data-toc-id="${subId}"], .toc-ql-item[data-toc-id="${subId}"]`);
+    if (es) es.classList.add('cur');
+  }
+
+  const nowBox = document.getElementById('tocNow');
+  const nowTxt = document.getElementById('tocNowTxt');
+  if (nowBox && nowTxt) {
+    const mSub = subId && tocState.idMeta[subId];
+    const mH3 = h3Id && tocState.idMeta[h3Id];
+    const mH2 = h2Id && tocState.idMeta[h2Id];
+    let label = '';
+    if (mSub) {
+      const prefix = mH3 ? (mH3.h3Title.match(/^[\d০-৯]+\.[\d০-৯]+/) || [mH3.h3Title.slice(0, 16)])[0] + ' › ' : '';
+      label = prefix + mSub.subTitle;
+    } else if (mH3) {
+      label = mH3.h3Title;
+    } else if (mH2) {
+      label = mH2.h2Title;
+    }
+    if (label) {
+      nowTxt.textContent = label;
+      nowBox.style.display = 'flex';
+    } else {
+      nowBox.style.display = 'none';
+    }
+  }
+
+  if (opts.autoScroll) {
+    scrollTocCurIntoView(Boolean(opts.forceCenter));
+  }
+}
+function focusCurInToc() {
+  const { h3Id, subId } = tocState.active;
+  if (tocState.tab === 'all' && h3Id && subId) {
+    const grp = document.querySelector(`#tocList .toc-grp[data-gid="${h3Id}"]`);
+    if (grp && !grp.classList.contains('open')) {
+      grp.classList.add('open');
+      tocState.openMap[h3Id] = true;
+      syncTocAllBtn();
+    }
+  }
+  scrollTocCurIntoView(true);
+}
+function initTocScrollSpy() {
+  if (tocState.spyBound) return;
+  tocState.spyBound = true;
+  const note = document.getElementById('noteArea');
+  const drawer = document.getElementById('tocDrawer');
+  if (note) {
+    const clearClick = () => { tocState.clickUntil = 0; };
+    note.addEventListener('wheel', clearClick, { passive: true });
+    note.addEventListener('touchstart', clearClick, { passive: true });
+    note.addEventListener('pointerdown', clearClick, { passive: true });
+    note.addEventListener('scroll', () => {
+      if (tocState.spyRaf) return;
+      tocState.spyRaf = requestAnimationFrame(() => {
+        tocState.spyRaf = 0;
+        updateActiveToc({ autoScroll: true, forceCenter: false });
+      });
+    }, { passive: true });
+  }
+  if (drawer) {
+    drawer.addEventListener('scroll', () => {
+      if (!tocState.progScroll) tocState.manualUntil = Date.now() + 2000;
+    }, { passive: true });
+  }
 }
 function toggleSubDone(cb) {
   const doneMap = JSON.parse(localStorage.getItem('ch3all_done') || '{}');

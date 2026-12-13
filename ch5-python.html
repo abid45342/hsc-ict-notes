@@ -153,6 +153,31 @@
     .toc-link:hover { background: var(--panel-2); color: var(--accent); }
     .toc-h2 { font-weight: 700; margin-top: 8px; color: var(--accent); }
     .toc-h3 { padding-left: 18px; font-size: 12.8px; color: var(--muted); }
+    .toc-now {
+      position: sticky; top: 0; z-index: 6;
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 8px; margin: 0 2px 8px;
+      border-radius: 7px; border: 1px solid var(--bq-border);
+      background: var(--panel-2); cursor: pointer;
+      font-size: 12.2px; line-height: 1.35;
+      box-shadow: 0 -14px 0 var(--panel), 0 3px 8px rgba(0, 0, 0, 0.22);
+    }
+    html[data-theme="light"] .toc-now { box-shadow: 0 -14px 0 var(--panel), 0 2px 6px rgba(15, 23, 42, 0.08); }
+    .toc-now-lbl { color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .toc-now-txt { color: var(--text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toc-h2.cur {
+      background: transparent !important;
+      color: var(--accent) !important;
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--bq-border);
+      padding-left: 11px;
+    }
+    .toc-h3.cur {
+      background: var(--bq-bg) !important;
+      color: var(--accent) !important;
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--bq-border);
+    }
     .note-pane {
       flex: 1 1 50%;
       min-width: 320px;
@@ -397,7 +422,6 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 }
 .gh-home-pill:hover { transform: translateY(-1px); border-color: #38bdf8; color: #7dd3fc; }
 </style>
-
 </head>
 <body>
   <header>
@@ -416,6 +440,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
   <div class="workspace">
     <nav id="tocDrawer" class="toc-drawer">
       <div style="font-size:13px; color:var(--muted); margin-bottom:6px; padding:0 6px;">অধ্যায় ৫ — ধাপ ১ → ধাপ ১০</div>
+      <div class="toc-now" id="tocNow" onclick="focusCurToc()" style="display:none;" title="সূচিপত্রে বর্তমান অবস্থানে যান"><span class="toc-now-lbl">এখন:</span><span class="toc-now-txt" id="tocNowTxt">—</span></div>
       <a href="#শূন্য-থেকে-পূর্ণাঙ্গ-প্রস্তুতি-এনসিটিবি-২০২৬-২৭-মাহবুবুর-রহমান-২০২৭-রূপান্তরিত-বোর্ড-cq-mcq-ও-সহজ-কৌশলের-সমন্বয়" class="toc-link toc-h2" onclick="jumpToc(event, 'শূন্য-থেকে-পূর্ণাঙ্গ-প্রস্তুতি-এনসিটিবি-২০২৬-২৭-মাহবুবুর-রহমান-২০২৭-রূপান্তরিত-বোর্ড-cq-mcq-ও-সহজ-কৌশলের-সমন্বয়')">শূন্য থেকে পূর্ণাঙ্গ প্রস্তুতি — এনসিটিবি ২০২৬–২৭, মাহবুবুর রহমান ২০২৭, রূপান্তরিত বোর্ড CQ–MCQ ও সহজ কৌশলের সমন্বয়</a>
 <a href="#১-অধ্যায়-পরিচিতি-রিসোর্স-সারসংক্ষেপ-ও-গুরুত্ব-স্তর" class="toc-link toc-h2" onclick="jumpToc(event, '১-অধ্যায়-পরিচিতি-রিসোর্স-সারসংক্ষেপ-ও-গুরুত্ব-স্তর')">১. অধ্যায় পরিচিতি, রিসোর্স সারসংক্ষেপ ও গুরুত্ব স্তর</a>
 <a href="#১-১-পরীক্ষার-নম্বর-বণ্টন-ও-নতুন-২০২৭-সিলেবাসে-যা-বদলেছে" class="toc-link toc-h3" onclick="jumpToc(event, '১-১-পরীক্ষার-নম্বর-বণ্টন-ও-নতুন-২০২৭-সিলেবাসে-যা-বদলেছে')">১.১ পরীক্ষার নম্বর বণ্টন ও নতুন ২০২৭ সিলেবাসে যা বদলেছে</a>
@@ -3581,12 +3606,103 @@ print(sales)
       }, 90);
     });
 
-    function toggleToc() { document.getElementById('tocDrawer').classList.toggle('open'); }
+    let tocManualUntil = 0, tocProgScroll = false, tocSpyRaf = 0, tocClickId = null, tocClickUntil = 0;
+    const tocItems = [...document.querySelectorAll('#tocDrawer .toc-link')].map(link => {
+      const href = link.getAttribute('href') || '';
+      const id = href.startsWith('#') ? href.slice(1) : '';
+      const el = id ? document.getElementById(id) : null;
+      return { id, link, el, isH2: link.classList.contains('toc-h2') };
+    }).filter(it => it.el);
+    function focusCurToc() { scrollTocCur(true); }
+    function scrollTocCur(forceCenter) {
+      const drawer = document.getElementById('tocDrawer');
+      if (!drawer || !drawer.classList.contains('open')) return;
+      if (!forceCenter && Date.now() < tocManualUntil) return;
+      const cur = drawer.querySelector('.toc-h3.cur') || drawer.querySelector('.toc-h2.cur');
+      if (!cur) return;
+      const nowEl = document.getElementById('tocNow');
+      const stickyH = (nowEl && nowEl.style.display !== 'none') ? nowEl.offsetHeight + 10 : 8;
+      const dRect = drawer.getBoundingClientRect();
+      const cRect = cur.getBoundingClientRect();
+      const relTop = cRect.top - dRect.top;
+      const relBot = cRect.bottom - dRect.top;
+      if (!forceCenter && relTop >= stickyH && relBot <= drawer.clientHeight - 14) return;
+      const top = drawer.scrollTop + relTop - (forceCenter ? drawer.clientHeight * 0.42 : stickyH + 14);
+      tocProgScroll = true;
+      drawer.scrollTo({ top: Math.max(0, top), behavior: forceCenter ? 'smooth' : 'auto' });
+      setTimeout(() => { tocProgScroll = false; }, 350);
+    }
+    function updateTocActive(autoScroll, forceCenter) {
+      const pane = document.getElementById('notePane');
+      if (!pane || !tocItems.length) return;
+      let cur = null;
+      if (tocClickId && Date.now() < tocClickUntil) {
+        cur = tocItems.find(it => it.id === tocClickId) || null;
+      }
+      if (!cur) {
+        const pRect = pane.getBoundingClientRect();
+        const threshold = pRect.top + Math.min(130, Math.max(60, pane.clientHeight * 0.22));
+        const atBottom = pane.scrollHeight > pane.clientHeight + 20 && (pane.scrollTop + pane.clientHeight >= pane.scrollHeight - 20);
+        cur = atBottom ? tocItems[tocItems.length - 1] : tocItems[0];
+        if (!atBottom) {
+          for (const it of tocItems) {
+            if (it.el.getBoundingClientRect().top <= threshold) cur = it;
+            else break;
+          }
+        }
+      }
+      let curH2 = null;
+      for (const it of tocItems) {
+        if (it.isH2) curH2 = it;
+        if (it === cur) break;
+      }
+      tocItems.forEach(it => it.link.classList.remove('cur'));
+      if (curH2) curH2.link.classList.add('cur');
+      if (cur) cur.link.classList.add('cur');
+      const nowBox = document.getElementById('tocNow');
+      const nowTxt = document.getElementById('tocNowTxt');
+      if (nowBox && nowTxt && cur) {
+        nowTxt.textContent = cur.link.textContent.trim();
+        nowBox.style.display = 'flex';
+      }
+      if (autoScroll) scrollTocCur(Boolean(forceCenter));
+    }
+    function toggleToc() {
+      const dr = document.getElementById('tocDrawer');
+      dr.classList.toggle('open');
+      if (dr.classList.contains('open')) requestAnimationFrame(() => updateTocActive(true, true));
+    }
     function jumpToc(e, id) {
       e.preventDefault();
       const target = document.getElementById(id);
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        tocClickId = id;
+        tocClickUntil = Date.now() + 900;
+        updateTocActive(true, true);
+        setTimeout(() => { tocClickUntil = 0; updateTocActive(false, false); }, 750);
+      }
     }
+    (function initChTocSpy() {
+      const pane = document.getElementById('notePane');
+      const drawer = document.getElementById('tocDrawer');
+      if (pane) {
+        const clr = () => { tocClickUntil = 0; };
+        pane.addEventListener('wheel', clr, { passive: true });
+        pane.addEventListener('touchstart', clr, { passive: true });
+        pane.addEventListener('pointerdown', clr, { passive: true });
+        pane.addEventListener('scroll', () => {
+          if (tocSpyRaf) return;
+          tocSpyRaf = requestAnimationFrame(() => { tocSpyRaf = 0; updateTocActive(true, false); });
+        }, { passive: true });
+      }
+      if (drawer) {
+        drawer.addEventListener('scroll', () => {
+          if (!tocProgScroll) tocManualUntil = Date.now() + 2000;
+        }, { passive: true });
+      }
+      updateTocActive(false, false);
+    })();
     function toggleTheme() {
       const root = document.documentElement;
       root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
@@ -3625,8 +3741,6 @@ print(sales)
       if (firstPill) openRef(firstPill, 'p001');
     });
   </script>
-
-<a class="gh-home-pill" href="./" title="সব অধ্যায়ের সূচিপত্রে ফিরে যান">🏠 সব অধ্যায়</a>
 <script id="gh-public-guard-js">
 (function(){
   document.addEventListener('contextmenu', function(e){
@@ -3645,5 +3759,6 @@ print(sales)
 })();
 </script>
 
+<a class="gh-home-pill" href="./" title="সব অধ্যায়ের সূচিপত্রে ফিরে যান">🏠 সব অধ্যায়</a>
 </body>
 </html>
