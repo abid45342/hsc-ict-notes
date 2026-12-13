@@ -1458,20 +1458,21 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 </ul>
 </li>
 <li>
-<div class="pt-cap">ট্রিক ১: ৩ বার $ABC$ যোগ (<code>3×ABC</code>) বনাম $A+\overline{A}B=A+B$ শর্টকাট (পাশাপাশি তুলনা) <button class="ref-pill m" data-ref="mp2_full_adder" onclick="openRef('mp2_full_adder')" type="button">📘 মাহবুব পৃ. ২৮১</button><button class="ref-pill nctb" data-ref="nctb2_full_adder" onclick="openRef('nctb2_full_adder')" type="button">📗 NCTB পৃ. ১০৭</button></div>
-<p class="pt-body">বই ও টেস্ট পেপারে ফুল-অ্যাডার ক্যারি $C_o = \overline{A}BC + A\overline{B}C + AB\overline{C} + ABC$ সরলীকরণে $ABC$-কে ৩ বার যোগ করে (<code>X+X=X</code>) করা হয় যা পরীক্ষার হলে অনেকে ভুলে যায় — দেখুন দুটোই পাশাপাশি:</p>
+<div class="pt-cap">ট্রিক ১: ৩ বার $ABC$ যোগ (শর্টকাট) বনাম $A+\overline{A}B=A+B$ মূল নিয়ম (পাশাপাশি তুলনা) <button class="ref-pill m" data-ref="mp2_full_adder" onclick="openRef('mp2_full_adder')" type="button">📘 মাহবুব পৃ. ২৮১</button><button class="ref-pill nctb" data-ref="nctb2_full_adder" onclick="openRef('nctb2_full_adder')" type="button">📗 NCTB পৃ. ১০৭</button></div>
+<p class="pt-body">ফুল-অ্যাডার ক্যারি $C_o = \overline{A}BC + A\overline{B}C + AB\overline{C} + ABC$ সরলীকরণে শর্টকাট হিসেবে $ABC$-কে ৩ বার যোগ করা যায় (<code>X+X=X</code>) যা পরীক্ষার হলে ভুলে যাওয়ার সম্ভাবনা থাকে — তাই পাশাপাশি <b>শর্টকাট</b> ও বুলিয়ান সূত্রের <b>মূল নিয়ম</b> দুটিই দেখুন:</p>
 <div class="side-cmp">
-<div class="side-card"><div class="side-card-t">বইয়ের প্রচলিত নিয়ম (৩ বার ABC যোগ)</div>
+<div class="side-card"><div class="side-card-t">⚡ শর্টকাট পদ্ধতি (৩ বার $ABC$ যোগ — মুখস্থ রাখতে হয়)</div>
 <span class="eq-line">$C_o = \overline{A}BC + A\overline{B}C + AB\overline{C} + ABC$</span>
 <span class="eq-line">$= (\overline{A}BC+ABC) + (A\overline{B}C+ABC) + (AB\overline{C}+ABC)$</span>
 <span class="eq-line">$= BC(\overline{A}+A) + AC(\overline{B}+B) + AB(\overline{C}+C)$</span>
-<span class="eq-line">$= \mathbf{AB + BC + CA}$</span></div>
-<div class="side-card fast"><div class="side-card-t">⭐ সহজ শর্টকাট ($A + \overline{A}B = A + B$ ব্যবহার করে)</div>
+<span class="eq-line">$= \mathbf{AB + BC + CA}$</span>
+<small>দ্রুত হয়, তবে ৩ বার $ABC$ যোগের ট্রিক মনে নাও থাকতে পারে।</small></div>
+<div class="side-card fast"><div class="side-card-t">⭐ মূল নিয়ম / সূত্রভিত্তিক পদ্ধতি ($A + \overline{A}B = A + B$ ব্যবহার করে)</div>
 <span class="eq-line">$C_o = \overline{A}BC + A\overline{B}C + AB(\overline{C}+C)$</span>
 <span class="eq-line">$= \overline{A}BC + A\overline{B}C + AB$</span>
 <span class="eq-line">$= A(B + \overline{B}C) + \overline{A}BC = AB + AC + \overline{A}BC$</span>
-<span class="eq-line">$= B(A + \overline{A}C) + AC = \mathbf{AB + BC + AC}$</span>
-<small>৩ বার $ABC$ মনে না রাখলেও হুবহু মিলে যায়!</small></div>
+<span class="eq-line">$= B(A + \overline{A}C) + AC = \mathbf{AB + BC + CA}$</span>
+<small>শর্টকাট মনে না থাকলেও সাধারণ বুলিয়ান সূত্রেই ধাপে ধাপে হুবহু মিলে যায়!</small></div>
 </div>
 </li>
 <li>
