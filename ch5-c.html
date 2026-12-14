@@ -39,6 +39,10 @@ window.MathJax = {
   --red: #f87171;
   --red-bg: rgba(248, 113, 113, 0.08);
   --red-line: rgba(248, 113, 113, 0.36);
+  --toc-cur-bg: rgba(248, 113, 113, 0.11);
+  --toc-cur-fg: #fca5a5;
+  --toc-cur-bar: #f87171;
+  --toc-cur-bd: rgba(248, 113, 113, 0.42);
   --green: #34d399;
   --green-bg: rgba(52, 211, 153, 0.08);
   --green-line: rgba(52, 211, 153, 0.34);
@@ -74,6 +78,10 @@ html[data-theme="light"] {
   --red: #dc2626;
   --red-bg: rgba(220, 38, 38, 0.055);
   --red-line: rgba(220, 38, 38, 0.32);
+  --toc-cur-bg: rgba(220, 38, 38, 0.08);
+  --toc-cur-fg: #b91c1c;
+  --toc-cur-bar: #ef4444;
+  --toc-cur-bd: rgba(220, 38, 38, 0.34);
   --green: #047857;
   --green-bg: rgba(4, 120, 87, 0.06);
   --green-line: rgba(4, 120, 87, 0.32);
@@ -221,26 +229,27 @@ html[data-theme="light"] .toc-seg-tab.active { color: #ffffff; }
   position: sticky; top: 0; z-index: 6;
   display: flex; align-items: center; gap: 6px;
   padding: 6px 8px; margin: 0 2px 8px;
-  border-radius: 7px; border: 1px solid var(--blue-line);
-  background: var(--panel-2); cursor: pointer;
+  border-radius: 7px; border: 1px solid var(--toc-cur-bd);
+  background-color: var(--panel-2);
+  background-image: linear-gradient(90deg, var(--toc-cur-bg), transparent); cursor: pointer;
   font-size: calc(var(--note-fs) * 0.71); line-height: 1.35;
   box-shadow: 0 -14px 0 var(--panel), 0 4px 10px rgba(0, 0, 0, 0.22);
 }
 html[data-theme="light"] .toc-now { box-shadow: 0 -14px 0 var(--panel), 0 2px 8px rgba(15, 23, 42, 0.08); }
-.toc-now:hover { border-color: var(--accent); }
-.toc-now-lbl { color: var(--accent); font-weight: 700; flex-shrink: 0; }
+.toc-now:hover { border-color: var(--toc-cur-bar); }
+.toc-now-lbl { color: var(--toc-cur-fg); font-weight: 700; flex-shrink: 0; }
 .toc-now-txt { color: var(--text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .toc-h2.cur {
   background: transparent !important;
-  box-shadow: inset 3px 0 0 var(--accent);
+  box-shadow: inset 3px 0 0 var(--toc-cur-bar);
   padding-left: 9px;
 }
 .toc-h3.cur {
-  background: var(--accent-soft) !important;
-  color: var(--accent) !important;
+  background: var(--toc-cur-bg) !important;
+  color: var(--toc-cur-fg) !important;
   font-weight: 700;
-  box-shadow: inset 3px 0 0 var(--accent);
+  box-shadow: inset 3px 0 0 var(--toc-cur-bar);
   padding-left: 8px;
 }
 .toc-grp.open:has(.toc-sub.cur) > .toc-h3-row .toc-h3.cur {
@@ -249,22 +258,22 @@ html[data-theme="light"] .toc-now { box-shadow: 0 -14px 0 var(--panel), 0 2px 8p
   padding-left: 5px;
 }
 .toc-h3.done.cur {
-  background: var(--green-bg) !important;
+  background: var(--toc-cur-bg) !important;
   color: var(--green) !important;
-  box-shadow: inset 3px 0 0 var(--green);
+  box-shadow: inset 3px 0 0 var(--toc-cur-bar);
 }
 .toc-sub.cur, .toc-ql-item.cur {
-  background: var(--accent-soft) !important;
+  background: var(--toc-cur-bg) !important;
   color: var(--text) !important;
   font-weight: 600;
-  box-shadow: inset 2.5px 0 0 var(--accent);
+  box-shadow: inset 2.5px 0 0 var(--toc-cur-bar);
   padding-left: 9px;
 }
 .toc-sub.cur .toc-dot, .toc-ql-item.cur .toc-dot {
-  background: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--toc-cur-bar);
+  box-shadow: 0 0 0 3px var(--toc-cur-bg);
 }
-.toc-grp.has-cur:not(.open) > .toc-h3-row .toc-arr { color: var(--accent); }
+.toc-grp.has-cur:not(.open) > .toc-h3-row .toc-arr { color: var(--toc-cur-bar); }
 
 /* Left Note Pane */
 .note-pane {
@@ -430,6 +439,95 @@ html[data-theme="light"] .note-inner li > strong:first-child { color: var(--cap-
 .ck-kw      { color: #38bdf8; font-weight: 600; }
 .ck-fn      { color: #fbbf24; }
 .ck-num     { color: #fda4af; }
+
+/* Interactive C Code Runner Cards (Side-by-Side Code | Input + Output) */
+.note-inner pre.code-pre, .cc-out, .cc-ed {
+  scrollbar-width: thin; scrollbar-color: rgba(148,163,184,0.35) transparent;
+}
+.note-inner pre.code-pre::-webkit-scrollbar, .cc-out::-webkit-scrollbar { height: 7px; width: 7px; }
+.note-inner pre.code-pre::-webkit-scrollbar-track, .cc-out::-webkit-scrollbar-track { background: transparent; }
+.note-inner pre.code-pre::-webkit-scrollbar-thumb, .cc-out::-webkit-scrollbar-thumb {
+  background: rgba(148,163,184,0.32); border-radius: 99px;
+}
+.code-card {
+  margin: 14px 0 20px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--code-bg); overflow: hidden; container-type: inline-size;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+.cc-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 12px; background: rgba(255, 255, 255, 0.035);
+  border-bottom: 1px solid var(--border); font-family: var(--font-head);
+}
+html[data-theme="light"] .cc-bar { background: #1e293b; border-bottom-color: #334155; }
+.cc-meta { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.cc-lang {
+  font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 5px;
+  background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.32);
+  font-family: 'Cascadia Code', Consolas, monospace;
+}
+.cc-hint {
+  font-size: 11.5px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cc-acts { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.cc-btn {
+  font-family: var(--font-head); font-size: 12px; font-weight: 700; padding: 3px 10px;
+  border-radius: 6px; cursor: pointer; border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(148, 163, 184, 0.12); color: #e2e8f0; transition: all .14s;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.cc-btn:hover { filter: brightness(1.15); border-color: #60a5fa; }
+.cc-btn.cc-run {
+  background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.48);
+}
+.cc-btn.cc-run:hover { background: #10b981; color: #051610; border-color: #34d399; }
+.cc-btn.cc-edit.active { background: rgba(96, 165, 250, 0.24); color: #93c5fd; border-color: #60a5fa; }
+.cc-split {
+  display: grid; grid-template-columns: minmax(0, 1.56fr) minmax(185px, 0.84fr); align-items: stretch;
+}
+@container (max-width: 540px) {
+  .cc-split { grid-template-columns: 1fr; }
+  .cc-io { border-left: 0 !important; border-top: 1px solid rgba(148, 163, 184, 0.20); }
+}
+.cc-left { min-width: 0; display: flex; flex-direction: column; }
+.code-card pre.code-pre {
+  margin: 0 !important; border: 0 !important; border-radius: 0 !important; flex: 1;
+}
+.cc-ed {
+  display: none; width: 100%; min-height: 150px; flex: 1; resize: vertical;
+  background: var(--code-bg); color: var(--code-text); border: 0; outline: none;
+  padding: 14px 16px; font-family: 'Cascadia Code', Consolas, monospace;
+  font-size: calc(var(--note-fs) * 0.80); line-height: 1.62; tab-size: 4;
+}
+.code-card.editing pre.code-pre { display: none; }
+.code-card.editing .cc-ed { display: block; }
+.cc-io {
+  min-width: 0; border-left: 1px solid rgba(148, 163, 184, 0.20);
+  background: rgba(2, 6, 23, 0.34); padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 8px; font-family: var(--font-head);
+}
+.cc-lbl {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.02em; color: #94a3b8;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.cc-in {
+  width: 100%; padding: 5px 8px; border-radius: 6px;
+  border: 1px solid rgba(148, 163, 184, 0.26); background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc; font-family: 'Cascadia Code', Consolas, monospace; font-size: 12.5px;
+  outline: none;
+}
+.cc-in:focus { border-color: #38bdf8; }
+.cc-out {
+  margin: 0; flex: 1; min-height: 64px; max-height: 240px; overflow: auto;
+  padding: 8px 10px; border-radius: 7px; border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(15, 23, 42, 0.65); color: #cbd5e1;
+  font-family: 'Cascadia Code', Consolas, monospace; font-size: 12.5px; line-height: 1.55;
+  white-space: pre-wrap; word-break: break-word;
+}
+.cc-out.is-idle { color: #64748b; font-family: var(--font-head); font-size: 12px; }
+.cc-out.is-ok { color: #86efac; border-color: rgba(52, 211, 153, 0.30); }
+.cc-out.is-err { color: #fca5a5; border-color: rgba(248, 113, 113, 0.38); }
+.cc-note { font-size: 11px; color: #64748b; line-height: 1.4; }
 
 /* Subtle Lecture Timestamp Chip */
 .ts-chip {
@@ -1548,24 +1646,48 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 </li>
 </ul>
 <hr/>
-<h3 data-tier="B" id="sub-6"><input class="sub-cb" data-sub="sub-6" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৩.৩ প্রোগ্রাম ডিজাইন মডেল (Structured, OOP ও Event-Driven) <button class="ref-pill m" data-ref="mold_415_ctrl_oop" onclick="openRef('mold_415_ctrl_oop')" type="button">📘 পৃ. ৪১৫–৪১৬</button></span><span class="h3-badges"><span class="tier-tag tier-b">মাঝারি (Tier B)</span><span class="qtype-tag">ক, খ, MCQ</span></span></div></h3>
+<h3 data-tier="B" id="sub-6"><input class="sub-cb" data-sub="sub-6" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৩.৩ প্রোগ্রাম ডিজাইন মডেল (Structured, OOP, Visual ও Event-Driven) <button class="ref-pill m" data-ref="mold_414_pseudo_model" onclick="openRef('mold_414_pseudo_model')" type="button">📘 পৃ. ৪১৪–৪১৬</button></span><span class="h3-badges"><span class="tier-tag tier-b">মাঝারি (Tier B)</span><span class="qtype-tag">ক, খ, MCQ</span></span></div></h3>
+<ul class="air-list">
+<li>
+<div class="pt-cap">প্রোগ্রাম ডিজাইন মডেল কী? (সংজ্ঞা) <span class="ref-group">(<button class="ref-pill m" data-ref="mold_414_pseudo_model" onclick="openRef('mold_414_pseudo_model')" type="button">📘 পৃ. ৪১৪</button>, <button class="ref-pill m" data-ref="mold_415_ctrl_oop" onclick="openRef('mold_415_ctrl_oop')" type="button">📘 পৃ. ৪১৫–৪১৬</button>)</span></div>
+<p class="pt-body"><mark class="hl-y">প্রোগ্রাম ডিজাইন বলতে প্রোগ্রামের গঠনরীতিকে বোঝায়।</mark> সহজ, সুশৃঙ্খল ও ত্রুটিমুক্ত প্রোগ্রাম রচনার জন্য কোড, ডেটা এবং নিয়ন্ত্রণ-প্রবাহকে (Control Flow) কীভাবে ভাগ ও বিন্যাস করা হবে—তার পদ্ধতি বা স্থাপত্যকৌশলই <b>প্রোগ্রাম ডিজাইন মডেল (Program Design Model)</b>। আধুনিক প্রধান ৪টি প্রোগ্রামিং মডেল হলো: <b>১. Structured</b>, <b>২. Object Oriented (OOP)</b>, <b>৩. Visual</b> ও <b>৪. Event-Driven</b>।</p>
+</li>
+</ul>
 <div class="gen-stack">
 <div class="gen-card">
-<div class="gen-head"><span class="gen-title">১. Structured / Procedural মডেল</span><span class="gen-meta"><span class="gen-era">Top-Down ডিজাইন</span><button class="ref-pill m" data-ref="mold_415_ctrl_oop" onclick="openRef('mold_415_ctrl_oop')" type="button">📘 পৃ. ৪১৫</button></span></div>
+<div class="gen-head"><span class="gen-title">১. স্ট্রাকচার্ড প্রোগ্রামিং (Structured Programming)</span><span class="gen-meta"><span class="gen-era">Top-Down ডিজাইন</span><button class="ref-pill m" data-ref="mold_414_pseudo_model" onclick="openRef('mold_414_pseudo_model')" type="button">📘 পৃ. ৪১৪</button> <button class="ref-pill m" data-ref="mold_415_ctrl_oop" onclick="openRef('mold_415_ctrl_oop')" type="button">📘 পৃ. ৪১৫</button></span></div>
 <div class="kv-list">
-<div class="kv-row"><span class="kv-k">প্রধান ভাষা</span><span class="kv-v">C, BASIC, FORTRAN</span></div>
-<div class="kv-row"><span class="kv-k">কন্ট্রোল কাঠামো</span><span class="kv-v">Sequential, Loop ও Decisional স্ট্রাকচার ব্যবহার করে সমস্যা সমাধান করে</span></div></div></div>
+<div class="kv-row"><span class="kv-k">হালকা ব্যাখ্যা</span><span class="kv-v">সমস্যাকে ছোট ছোট ফাংশন বা সাবসেকশনে ভাগ করে <b>Top-Down</b> পদ্ধতিতে সমাধান; এতে ৩টি কন্ট্রোল স্ট্রাকচার (<b>Sequential</b>, <b>Loop</b>, <b>Decisional</b>) ব্যবহৃত হয় ও একটি <code>Main Module</code> প্রয়োজনে অন্য মডিউল কল করে। (সহজে বোঝা, ডিবাগ ও রক্ষণাবেক্ষণযোগ্য)</span></div>
+<div class="kv-row"><span class="kv-k">উদাহরণ</span><span class="kv-v">ভাষা: <b>C</b>, <code>BASIC</code>, <code>FORTRAN</code>, <code>COBOL</code>, <code>Pascal</code>। যেমন— <code>C</code>-তে <code>main()</code> থেকে <code>add()</code> ও <code>avg()</code> ফাংশন কল করে ধাপে ধাপে হিসাব করা।</span></div>
+</div>
+<div style="margin-top:8px;padding-top:7px;border-top:1px dashed var(--border-soft);font-size:0.93em;color:var(--muted);line-height:1.6;"><b style="color:var(--accent);">কেন এই টাইপ?</b> কারণ এখানে বড় সমস্যাকে এলোমেলো লাফালাফি ছাড়াই <b>সুশৃঙ্খল কাঠামো (Structure)</b> — অর্থাৎ ধাপ, শর্ত, লুপ ও ছোট মডিউল/ফাংশনে ভেঙে ওপর থেকে নিচে সমাধান করা হয়।</div>
+</div>
 <div class="gen-card">
-<div class="gen-head"><span class="gen-title">২. Object Oriented Programming (OOP)</span><span class="gen-meta"><span class="gen-era">Bottom-Up ডিজাইন</span><button class="ref-pill m" data-ref="mold_416_oop_3_vis" onclick="openRef('mold_416_oop_3_vis')" type="button">📘 পৃ. ৪১৬</button></span></div>
+<div class="gen-head"><span class="gen-title">২. অবজেক্ট অরিয়েন্টেড প্রোগ্রামিং (OOP)</span><span class="gen-meta"><span class="gen-era">Bottom-Up ডিজাইন</span><button class="ref-pill m" data-ref="mold_415_ctrl_oop" onclick="openRef('mold_415_ctrl_oop')" type="button">📘 পৃ. ৪১৫</button> <button class="ref-pill m" data-ref="mold_416_oop_3_vis" onclick="openRef('mold_416_oop_3_vis')" type="button">📘 পৃ. ৪১৬</button> <button class="ref-pill m" data-ref="mold_494_ka_1_22" onclick="openRef('mold_494_ka_1_22')" type="button">📘 পৃ. ৪৯৪ ক#১৯</button></span></div>
 <div class="kv-list">
-<div class="kv-row"><span class="kv-k">মূল ভিত্তি</span><span class="kv-v">Object = Data + Function · প্রধান ভাষা: <code>C++</code>, Java, Python</span></div>
-<div class="kv-row"><span class="kv-k">Polymorphism</span><span class="kv-v">বহুরূপ — একই ফাংশন বা অপারেটর ভিন্ন অবস্থায় ভিন্ন কাজ করে</span></div>
-<div class="kv-row"><span class="kv-k">Inheritance <span class="ref-group">(<button class="ref-pill mcq" data-ref="tpmcq_386" onclick="openRef('tpmcq_386')" type="button">📒 #386</button>)</span></span><span class="kv-v">এক ক্লাস অন্য ক্লাস থেকে উত্তরাধিকার সূত্রে বৈশিষ্ট্য ও মেথড পায়</span></div>
-<div class="kv-row"><span class="kv-k">Encapsulation</span><span class="kv-v">ডেটা ও ফাংশনকে একত্রে মুড়িয়ে সুরক্ষিত রাখা</span></div><div class="kv-row"><span class="kv-k">পাঠ্য-সীমানা নোট</span><span class="kv-v"><code>Data</code> ও <code>Function</code>-এর প্রকৃত ব্যবহার ধাপ ৫ ও ১১.৩-এ শিখবেন। মনে রাখবেন: <b>C একটি Procedural ভাষা</b>; ক্লাস, Object, Inheritance সুবিধা রয়েছে <code>C++</code> ও Java-তে।</span></div></div></div>
+<div class="kv-row"><span class="kv-k">হালকা ব্যাখ্যা</span><span class="kv-v">সমস্যা সমাধানের যাবতীয় উপকরণ <code>Data + Function</code>-কে একত্রে একটি <b>Object</b> বানিয়ে <b>Bottom-Up</b> পদ্ধতিতে সমাধান। প্রধান ৩ স্তম্ভ: <b>Polymorphism</b> (বহুরূপতা — একই ফাংশনের ভিন্ন কাজ), <b>Inheritance</b> <span class="ref-group">(<button class="ref-pill mcq" data-ref="tpmcq_386" onclick="openRef('tpmcq_386')" type="button">📒 #386</button>)</span> (উত্তরাধিকার সূত্রে কমন বৈশিষ্ট্য পাওয়া), ও <b>Encapsulation</b> (ডেটা-ফাংশন একত্রে মুড়িয়ে সুরক্ষিত রাখা)।</span></div>
+<div class="kv-row"><span class="kv-k">উদাহরণ</span><span class="kv-v">ভাষা: <code>C++</code>, <code>Java</code>, <code>Python</code>। যেমন— <b>“গৃহপালিত পশু”</b> ক্লাস থেকে কমন বৈশিষ্ট্য (৪ পা, ১ লেজ) নিয়ে <b>“কুকুর”</b> (ঘেউ ঘেউ) ও <b>“বিড়াল”</b> (মিউ মিউ) অবজেক্ট তৈরি।</span></div>
+<div class="kv-row"><span class="kv-k">পাঠ্য-সীমানা নোট</span><span class="kv-v"><code>Data</code> ও <code>Function</code>-এর প্রকৃত ব্যবহার ধাপ ৫ ও ১১.৩-এ শিখবেন। মনে রাখবেন: <b>C একটি Procedural ভাষা</b>; ক্লাস, Object ও Inheritance সুবিধা রয়েছে <code>C++</code> ও Java-তে।</span></div>
+</div>
+<div style="margin-top:8px;padding-top:7px;border-top:1px dashed var(--border-soft);font-size:0.93em;color:var(--muted);line-height:1.6;"><b style="color:var(--accent);">কেন এই টাইপ?</b> কারণ এখানে শুধু আলাদা ফাংশনের বদলে প্রতিটি <b>বাস্তব বস্তুকে (Object)</b> কেন্দ্র করে তার বৈশিষ্ট্য (Data) ও কাজ (Function) একসাথে রাখা হয়—যাতে কোড পুনর্ব্যবহারযোগ্য ও নিরাপদ থাকে।</div>
+</div>
 <div class="gen-card">
-<div class="gen-head"><span class="gen-title">৩. Visual ও Event-Driven মডেল</span><span class="gen-meta"><span class="gen-era">Event-নির্ভর GUI</span></span></div>
+<div class="gen-head"><span class="gen-title">৩. ভিজুয়াল প্রোগ্রামিং (Visual Programming)</span><span class="gen-meta"><span class="gen-era">দৃশ্যমান GUI ডিজাইন</span><button class="ref-pill m" data-ref="mold_416_oop_3_vis" onclick="openRef('mold_416_oop_3_vis')" type="button">📘 পৃ. ৪১৬</button></span></div>
 <div class="kv-list">
-<div class="kv-row"><span class="kv-k">উদাহরণ ও নিয়ম</span><span class="kv-v">Visual Basic — মাউস ক্লিক বা কী-চাপের মতো Event-নির্ভর GUI প্রোগ্রামিং; সকল ভিজুয়াল প্রোগ্রামিংই ইভেন্ট-ড্রাইভেন।</span></div></div></div></div>
+<div class="kv-row"><span class="kv-k">হালকা ব্যাখ্যা</span><span class="kv-v">স্ট্রাকচার্ড প্রোগ্রামিংয়ের কাঠামোকে গ্রাফিক্যাল ইউজার ইন্টারফেস (<b>GUI</b> — যেমন Windows)-এ রূপান্তর; এখানে বাটন, আইকন বা অবজেক্ট চোখে দেখা যায় বলে ড্র্যাগ-ড্রপ ও সহজ কমান্ডে দ্রুত প্রোগ্রাম তৈরি করা যায়।</span></div>
+<div class="kv-row"><span class="kv-k">উদাহরণ</span><span class="kv-v"><code>Visual Basic (VB)</code>, <code>Visual C++</code>, <code>MS Access</code>। যেমন— ফর্মের ওপর চোখে দেখে টেক্সট-বক্স, ড্রপডাউন ও বাটন বসিয়ে অ্যাপের ইন্টারফেস ডিজাইন করা।</span></div>
+</div>
+<div style="margin-top:8px;padding-top:7px;border-top:1px dashed var(--border-soft);font-size:0.93em;color:var(--muted);line-height:1.6;"><b style="color:var(--accent);">কেন এই টাইপ?</b> কারণ কেবল টেক্সট-কোড লিখে নয়, বরং ব্যবহারকারীর <b>চোখে দেখা যায় এমন গ্রাফিক্যাল আইকন ও GUI উপাদান</b> সাজিয়ে প্রোগ্রাম তৈরি করা হয় বলে এটি ভিজুয়াল প্রোগ্রামিং।</div>
+</div>
+<div class="gen-card">
+<div class="gen-head"><span class="gen-title">৪. ইভেন্ট ড্রাইভেন প্রোগ্রামিং (Event-Driven Programming)</span><span class="gen-meta"><span class="gen-era">ঘটনা-নির্ভর (Event)</span><button class="ref-pill m" data-ref="mold_416_oop_3_vis" onclick="openRef('mold_416_oop_3_vis')" type="button">📘 পৃ. ৪১৬</button></span></div>
+<div class="kv-list">
+<div class="kv-row"><span class="kv-k">হালকা ব্যাখ্যা</span><span class="kv-v">ব্যবহারকারীর কোনো ঘটনা বা ক্রিয়া (<b>Event</b> — যেমন বাটনে <code>Mouse Click</code>, <code>Mouse Down</code>, <code>Mouse Move</code> বা কী-বোর্ডে কী চাপা)-র প্রতিক্রিয়ায় সাড়া দিয়ে নির্বাহিত প্রোগ্রাম। <b>(বিশেষ তথ্য: সকল ভিজুয়াল প্রোগ্রামিংই হচ্ছে ইভেন্ট-ড্রাইভেন প্রোগ্রামিং।)</b></span></div>
+<div class="kv-row"><span class="kv-k">উদাহরণ</span><span class="kv-v"><code>MS Access</code> ফর্ম বা <code>Visual Basic</code> অ্যাপের <code>Submit</code> / <code>Exit</code> বাটন; ক্যালকুলেটরে <code>=</code> বোতামে ক্লিক করলে যোগফল দেখানো।</span></div>
+</div>
+<div style="margin-top:8px;padding-top:7px;border-top:1px dashed var(--border-soft);font-size:0.93em;color:var(--muted);line-height:1.6;"><b style="color:var(--accent);">কেন এই টাইপ?</b> কারণ প্রোগ্রাম নিজ থেকে ওপর-নিচ চলেই শেষ হয় না—বরং ইউজার <b>মাউস ক্লিক বা কী-চাপ (Event)</b> দিলে তবেই ওই ঘটনার নির্দিষ্ট কোড (<code>Event Procedure</code>) রান হয়; অর্থাৎ <b>“ঘটনা (Event)”</b> প্রোগ্রামকে চালায় বলেই এটি ইভেন্ট-ড্রাইভেন।</div>
+</div>
+</div>
 <details class="q-drawer"><summary><span class="qd-arrow">▶</span><span class="qd-title">প্রশ্নভাণ্ডার ৩.২–৩.৩ — ক, খ, MCQ ও ফ্লোচার্ট-ডিজাইন CQ (ক্লিক করে খুলুন)</span><span class="qd-badge">৩ ক্যাটাগরি · ৯ প্রশ্ন · ১৯ CQ</span></summary><div class="q-drawer-body"><div class="cat-title"><span>১.</span> জ্ঞানমূলক ও অনুধাবনমূলক (ক ও খ)</div><div class="subcat-blk"><div class="subcat-head">অ্যালগরিদম, সুডোকোড ও স্ট্রাকচার্ড প্রোগ্রামিং</div><div class="qa-row"><div class="qa-top"><span class="qa-q">১. অ্যালগরিদমকে কোডিং-এর পূর্বশর্ত বলা হয় কেন?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link" data-ref="tpcq_61" onclick="openRef('tpcq_61')" type="button">#61 খ</button></div><div class="qa-ans"><p>কোড লেখার আগে যুক্তির ধারাবাহিকতা অ্যালগরিদমে সাজিয়ে না নিলে প্রোগ্রামে লজিক্যাল ভুল ও জটিলতা বেড়ে যায়।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">২. সুডোকোড কি কোনো প্রোগ্রামিং ভাষার ওপর নির্ভরশীল?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link" data-ref="tpcq_56" onclick="openRef('tpcq_56')" type="button">#56 খ</button><button class="r-link" data-ref="tpcq_130" onclick="openRef('tpcq_130')" type="button">#130 খ</button></div><div class="qa-ans"><p>না, সুডোকোড ভাষা-নিরপেক্ষ; এটি কোনো নির্দিষ্ট সিনট্যাক্স না মেনে কেবল সমাধানের খসড়া যুক্তি প্রকাশ করে।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">৩. C-কে স্ট্রাকচার্ড প্রোগ্রামিং ভাষা বলা হয় কেন?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link" data-ref="tpcq_81" onclick="openRef('tpcq_81')" type="button">#81 খ</button></div><div class="qa-ans"><p>বড় সমস্যাকে ছোট ছোট মডিউল বা ফাংশনে বিভক্ত করে পর্যায়ক্রম (Sequential), সিদ্ধান্ত (Branching) ও চক্র (Loop)-এর মাধ্যমে সমাধান করে বলে একে স্ট্রাকচার্ড ভাষা বলে।</p></div></div></div><div class="cat-title"><span>২.</span> বোর্ড MCQ অনুশীলন (১ প্রশ্ন · ১ উত্তর)</div><div class="subcat-blk"><div class="subcat-head">ফ্লোচার্ট প্রতীক ও প্রকারভেদ MCQ</div><div class="qa-row"><div class="qa-top"><span class="qa-q">১. ফ্লোচার্টে প্রক্রিয়াকরণ (Process) প্রতীক কোনটি?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_384" onclick="openRef('tpmcq_384')" type="button">#384</button></div><div class="qa-ans"><p>আয়তক্ষেত্র (<button class="r-link mcq" data-ref="tpmcq_384" onclick="openRef('tpmcq_384')" type="button">#384</button>)।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">২. ফ্লোচার্টে সিদ্ধান্ত (Decision) প্রতীক কোনটি?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_385" onclick="openRef('tpmcq_385')" type="button">#385</button></div><div class="qa-ans"><p>রম্বস / হীরক (<button class="r-link mcq" data-ref="tpmcq_385" onclick="openRef('tpmcq_385')" type="button">#385</button>)।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">৩. ফ্লোচার্টে ইনপুট ও আউটপুট প্রতীক কোনটি?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_417" onclick="openRef('tpmcq_417')" type="button">#417</button></div><div class="qa-ans"><p>সামান্তরিক (<button class="r-link mcq" data-ref="tpmcq_417" onclick="openRef('tpmcq_417')" type="button">#417</button>)।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">৪. ফ্লোচার্টের সংযোগ (Connector) প্রতীক কোনটি?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_379" onclick="openRef('tpmcq_379')" type="button">#379</button></div><div class="qa-ans"><p>বৃত্ত (<button class="r-link mcq" data-ref="tpmcq_379" onclick="openRef('tpmcq_379')" type="button">#379</button>)।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">৫. ফ্লোচার্টে অতিরিক্ত ব্যাখ্যা বা টীকা দেওয়ার প্রতীক কোনটি?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_393" onclick="openRef('tpmcq_393')" type="button">#393</button></div><div class="qa-ans"><p>Annotation প্রতীক (<button class="r-link mcq" data-ref="tpmcq_393" onclick="openRef('tpmcq_393')" type="button">#393</button>)।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">৬. প্রোগ্রাম ফ্লোচার্ট কত প্রকার ও OOP-এর উত্তরাধিকার পদ্ধতি কী?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_408" onclick="openRef('tpmcq_408')" type="button">#408</button><button class="r-link mcq" data-ref="tpmcq_386" onclick="openRef('tpmcq_386')" type="button">#386</button></div><div class="qa-ans"><p>ফ্লোচার্ট ২ প্রকার (<button class="r-link mcq" data-ref="tpmcq_408" onclick="openRef('tpmcq_408')" type="button">#408</button>); এবং এক ক্লাস থেকে অন্য ক্লাসে বৈশিষ্ট্য পাওয়ার পদ্ধতি হলো ইনহেরিটেন্স (<button class="r-link mcq" data-ref="tpmcq_386" onclick="openRef('tpmcq_386')" type="button">#386</button>)।</p></div></div></div><div class="cat-title"><span>৩.</span> অ্যালগরিদম ও ফ্লোচার্ট-ভিত্তিক পাঞ্জেরী CQ</div><div class="subcat-blk"><div class="subcat-head">বোর্ড CQ (উদ্দীপকের ফ্লোচার্ট/অ্যালগরিদম বিশ্লেষণ ও কোড)</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">ধারার ফ্লোচার্ট ও ধাপ বিশ্লেষণ</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_3" onclick="openRef('tpcq_3')" type="button">#3 ম. '২৫</button><button class="r-link" data-ref="tpcq_29" onclick="openRef('tpcq_29')" type="button">#29 চ. '২৪</button><button class="r-link" data-ref="tpcq_56" onclick="openRef('tpcq_56')" type="button">#56 ব. '১৯</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> উদ্দীপকের ধারাটির ফ্লোচার্ট অঙ্কন ও ধাপ বিশ্লেষণ করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> ফ্লোচার্ট অনুসারে সি প্রোগ্রাম ও লুপ রূপান্তর লেখো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">ফ্লোচার্ট থেকে C প্রোগ্রাম ও লুপ রূপান্তর</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_6" onclick="openRef('tpcq_6')" type="button">#6 রা. '২৫</button><button class="r-link" data-ref="tpcq_27" onclick="openRef('tpcq_27')" type="button">#27 কু. '২৪</button><button class="r-link" data-ref="tpcq_49" onclick="openRef('tpcq_49')" type="button">#49 ব. '২৩</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> দৃশ্যকল্প/অ্যালগরিদম থেকে ফ্লোচার্ট বা কোড লেখো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> <code>do...while</code> বা <code>while</code> লুপে রূপান্তর করো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">ত্রিভুজের পরিসীমা-ক্ষেত্রফল ও জোড়-বিজোড় ফ্লোচার্ট</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_12" onclick="openRef('tpcq_12')" type="button">#12 চ. '২৫</button><button class="r-link" data-ref="tpcq_43" onclick="openRef('tpcq_43')" type="button">#43 চ. '২৩</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> জ্যামিতি/জোড়-বিজোড়ের অ্যালগরিদম ও ফ্লোচার্ট লেখো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> হেরনের সূত্রে ক্ষেত্রফল বা ৩ দ্বারা বিভাজ্যতার সি প্রোগ্রাম লেখো।</div></div></div></div><div class="subcat-blk"><div class="subcat-head">ক্যাডেট ও কলেজ CQ (ফ্লোচার্ট, অ্যালগরিদম ও সুডোকোড)</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">লিপ-ইয়ার ও সুডোকোড থেকে কোড</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_65" onclick="openRef('tpcq_65')" type="button">#65 রা. ক্যা.</button><button class="r-link" data-ref="tpcq_77" onclick="openRef('tpcq_77')" type="button">#77 সি. ক্যা.</button><button class="r-link" data-ref="tpcq_135" onclick="openRef('tpcq_135')" type="button">#135 ইস্পা.</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> লিপ-ইয়ারের অ্যালগরিদম/ফ্লোচার্ট অথবা সর্বনিম্ন মানের সুডোকোড লেখো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> <code>if-else</code> ব্যবহার করে সি প্রোগ্রাম লেখো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">কন্ডিশনাল ও লুপ ফ্লোচার্ট থেকে C কোড ও তুলনা</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_74" onclick="openRef('tpcq_74')" type="button">#74 কু. ক্যা.</button><button class="r-link" data-ref="tpcq_90" onclick="openRef('tpcq_90')" type="button">#90 ঢা. ক.</button><button class="r-link" data-ref="tpcq_131" onclick="openRef('tpcq_131')" type="button">#131 রং. ক্যা.</button><button class="r-link" data-ref="tpcq_144" onclick="openRef('tpcq_144')" type="button">#144 চ. ক.</button><button class="r-link" data-ref="tpcq_146" onclick="openRef('tpcq_146')" type="button">#146 ক. চ.</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> উদ্দীপকের ফ্লোচার্ট বা অ্যালগরিদম অঙ্কন করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> প্রবাহচিত্র অনুসারে <code>while</code>/<code>do...while</code> সি প্রোগ্রাম লেখো।</div></div></div></div></div></details>
 <div class="dhap-sep"><span>ধাপ ৩ সমাপ্ত</span></div>
 <h2 id="sec-4">৪. ধাপ ৪ — C প্রোগ্রামের ভিত্তি: ইতিহাস, ৬ সেকশন, প্রথম প্রোগ্রাম ও কম্পাইলিং প্রবাহ</h2>
@@ -2023,7 +2145,7 @@ b = ++a;   <span class="ck-comment">// আগে a = 16 হয়, তারপর 
     <span class="ck-kw">float</span> avg;
     <span class="ck-fn">scanf</span>(<span class="ck-string">"%d %d %d"</span>, &amp;a, &amp;b, &amp;c);
     sum = a + b + c;
-    avg = (<span class="ck-kw">float</span>)sum / <span class="ck-num">3</span>;       <span class="ck-comment">// ধাপ ৭.৩-এর Type Casting: (float) না দিলে দশমিক কাটা পড়বে!</span>
+    avg = (<span class="ck-kw">float</span>)sum / <span class="ck-num">3</span>; <span class="ck-comment">// (float) না দিলে পূর্ণসংখ্যা ভাগ হবে!</span>
     <span class="ck-fn">printf</span>(<span class="ck-string">"Average = %.2f\n"</span>, avg);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
@@ -3582,6 +3704,811 @@ const TRAPS_DATA = {
   3: `<p><b>ঢাকা বোর্ড ’২৫ <button type="button" class="ref-pill tp" onclick="openRef('tpcq_2')">📕 #2 ঘ</button> <button type="button" class="ref-pill tp" onclick="openRef('tpcq_156')">📕 #156</button>:</b> 2² + 5² + 8² + ... ধারার প্রথম <b>৪০ পদ</b> <code>if</code> দিয়ে নির্ণয় — আলাদা কাউন্টার দিয়ে <code>if (count &gt;= 40) break;</code> অথবা <code>if...goto</code>:</p>
   <pre class="code-pre"><code><span class="ck-kw">int</span> a = <span class="ck-num">2</span>, count = <span class="ck-num">0</span>, sum = <span class="ck-num">0</span>;\n<span class="ck-kw">for</span> (a = <span class="ck-num">2</span>; ; a += <span class="ck-num">3</span>) {\n    sum += a * a;\n    count++;\n    <span class="ck-kw">if</span> (count &gt;= <span class="ck-num">40</span>) <span class="ck-kw">break</span>;\n}</code></pre>`
 };
+const MiniC = (() => {
+  const KWS = new Set(['const','int','long','float','double','char','void','if','else','switch','case','default','for','while','do','break','continue','return','goto']);
+  const TYPE_KWS = new Set(['int','long','float','double','char','void']);
+  const UNESCAPE = { n: '\n', t: '\t', r: '\r', '0': '\0', '\\': '\\', "'": "'", '"': '"' };
+
+  function decodeStr(raw) {
+    let out = '';
+    for (let i = 0; i < raw.length; i++) {
+      if (raw[i] === '\\' && i + 1 < raw.length) {
+        const ch = raw[++i];
+        out += UNESCAPE[ch] !== undefined ? UNESCAPE[ch] : ch;
+      } else out += raw[i];
+    }
+    return out;
+  }
+
+  function preprocess(src) {
+    const defines = {};
+    const kept = [];
+    for (const rawLine of src.split(/\r?\n/)) {
+      const noCmt = rawLine.replace(/\/\/.*$/, '');
+      const dm = noCmt.match(/^\s*#\s*define\s+([A-Za-z_]\w*)\s+(.+?)\s*$/);
+      if (dm) { defines[dm[1]] = dm[2]; continue; }
+      if (/^\s*#/.test(noCmt)) { kept.push(''); continue; }
+      kept.push(rawLine);
+    }
+    let clean = kept.join('\n');
+    const keys = Object.keys(defines);
+    if (keys.length) {
+      const pat = new RegExp('\\b(' + keys.join('|') + ')\\b', 'g');
+      // Only substitute outside strings/comments
+      let out = '', i = 0;
+      while (i < clean.length) {
+        if (clean[i] === '"' || clean[i] === "'") {
+          const q = clean[i]; let j = i + 1;
+          while (j < clean.length && clean[j] !== q) { if (clean[j] === '\\') j++; j++; }
+          out += clean.slice(i, j + 1); i = j + 1;
+        } else if (clean.startsWith('//', i)) {
+          const j = clean.indexOf('\n', i); const end = j < 0 ? clean.length : j;
+          out += clean.slice(i, end); i = end;
+        } else if (clean.startsWith('/*', i)) {
+          const j = clean.indexOf('*/', i + 2); const end = j < 0 ? clean.length : j + 2;
+          out += clean.slice(i, end); i = end;
+        } else {
+          let j = i;
+          while (j < clean.length && !'"\'/'.includes(clean[j])) j++;
+          if (j === i) { out += clean[i]; i++; }
+          else { out += clean.slice(i, j).replace(pat, m => defines[m]); i = j; }
+        }
+      }
+      clean = out;
+    }
+    return clean;
+  }
+
+  function tokenize(src) {
+    const toks = []; let i = 0;
+    const TWO = new Set(['++','--','<=','>=','==','!=','&&','||','<<','>>','+=','-=','*=','/=','%=']);
+    while (i < src.length) {
+      const c = src[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (src.startsWith('//', i)) { while (i < src.length && src[i] !== '\n') i++; continue; }
+      if (src.startsWith('/*', i)) { const e = src.indexOf('*/', i + 2); i = e < 0 ? src.length : e + 2; continue; }
+      if (c === '"') {
+        let j = i + 1;
+        while (j < src.length && src[j] !== '"') { if (src[j] === '\\') j++; j++; }
+        toks.push({ t: 'str', v: decodeStr(src.slice(i + 1, j)) });
+        i = j + 1; continue;
+      }
+      if (c === "'") {
+        let j = i + 1;
+        while (j < src.length && src[j] !== "'") { if (src[j] === '\\') j++; j++; }
+        const ch = decodeStr(src.slice(i + 1, j));
+        toks.push({ t: 'char', v: ch.length ? ch.charCodeAt(0) : 0 });
+        i = j + 1; continue;
+      }
+      if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(src[i + 1] || ''))) {
+        const m = src.slice(i).match(/^(?:\d+\.\d*|\.\d+|\d+)(?:[eE][+-]?\d+)?[fFlL]?/);
+        const raw = m[0]; const isF = raw.includes('.') || /[eEfF]/.test(raw);
+        toks.push({ t: isF ? 'float' : 'int', v: parseFloat(raw) });
+        i += raw.length; continue;
+      }
+      if (/[A-Za-z_]/.test(c)) {
+        const m = src.slice(i).match(/^[A-Za-z_]\w*/);
+        const w = m[0];
+        toks.push({ t: KWS.has(w) ? 'kw' : 'id', v: w });
+        i += w.length; continue;
+      }
+      const pair = src.slice(i, i + 2);
+      if (TWO.has(pair)) { toks.push({ t: 'op', v: pair }); i += 2; continue; }
+      if ('+-*/%<>=!&|^~?:'.includes(c)) { toks.push({ t: 'op', v: c }); i++; continue; }
+      if ('(){}[];,'.includes(c)) { toks.push({ t: 'punc', v: c }); i++; continue; }
+      throw new Error('অপরিচিত চিহ্ন: ' + c);
+    }
+    toks.push({ t: 'eof', v: '' });
+    return toks;
+  }
+
+  function parseProgram(toks) {
+    let pos = 0;
+    const pk = (k = 0) => toks[Math.min(pos + k, toks.length - 1)];
+    const nx = () => toks[pos++];
+    const is = (t, v) => pk().t === t && (v === undefined || pk().v === v);
+    const eat = (t, v) => {
+      if (!is(t, v)) throw new Error(`সিনট্যাক্স ত্রুটি: '${v || t}' প্রত্যাশিত ছিল, পাওয়া গেছে '${pk().v || pk().t}'`);
+      return nx();
+    };
+    const isTypeStart = () => pk().t === 'kw' && (pk().v === 'const' || TYPE_KWS.has(pk().v));
+
+    function readType() {
+      if (is('kw', 'const')) nx();
+      let base = nx().v;
+      while (pk().t === 'kw' && TYPE_KWS.has(pk().v)) base = nx().v;
+      return base;
+    }
+
+    function parseDecl(allowFunc) {
+      const tp = readType();
+      if (allowFunc && is('id') && pk(1).v === '(') {
+        const name = nx().v;
+        eat('punc', '(');
+        const params = [];
+        if (!is('punc', ')')) {
+          while (true) {
+            const pt = readType();
+            if (pt === 'void' && is('punc', ')')) break;
+            const pn = is('id') ? nx().v : null;
+            if (is('punc', '[')) { nx(); if (!is('punc', ']')) parseExpr(); eat('punc', ']'); }
+            params.push({ type: pt, name: pn });
+            if (is('punc', ',')) nx(); else break;
+          }
+        }
+        eat('punc', ')');
+        if (is('punc', ';')) { nx(); return { k: 'proto', name }; }
+        return { k: 'func', type: tp, name, params, body: parseBlock() };
+      }
+      const items = [];
+      while (true) {
+        const name = eat('id').v;
+        if (is('punc', '[')) {
+          nx();
+          const sz = is('punc', ']') ? 64 : parseExpr();
+          eat('punc', ']');
+          let initArr = null;
+          if (is('op', '=')) {
+            nx(); eat('punc', '{'); initArr = [];
+            while (!is('punc', '}')) { initArr.push(parseExpr()); if (is('punc', ',')) nx(); else break; }
+            eat('punc', '}');
+          }
+          items.push({ name, isArr: true, size: sz, initArr });
+        } else {
+          let init = null;
+          if (is('op', '=')) { nx(); init = parseAssign(); }
+          items.push({ name, isArr: false, init });
+        }
+        if (is('punc', ',')) nx(); else break;
+      }
+      eat('punc', ';');
+      return { k: 'decl', type: tp, items };
+    }
+
+    function parseBlock() {
+      eat('punc', '{');
+      const stmts = [];
+      while (!is('punc', '}') && !is('eof')) stmts.push(parseStmt());
+      eat('punc', '}');
+      return { k: 'block', stmts };
+    }
+
+    function parseStmt() {
+      if (is('punc', '{')) return parseBlock();
+      if (is('punc', ';')) { nx(); return { k: 'empty' }; }
+      if (is('id') && pk(1).op === undefined && pk(1).v === ':') {
+        const lbl = nx().v; nx();
+        return { k: 'label', name: lbl, stmt: is('punc', '}') ? { k: 'empty' } : parseStmt() };
+      }
+      if (isTypeStart()) return parseDecl(false);
+      if (is('kw', 'if')) {
+        nx(); eat('punc', '('); const cond = parseExpr(); eat('punc', ')');
+        const thenB = parseStmt();
+        const elseB = is('kw', 'else') ? (nx(), parseStmt()) : null;
+        return { k: 'if', cond, thenB, elseB };
+      }
+      if (is('kw', 'while')) {
+        nx(); eat('punc', '('); const cond = parseExpr(); eat('punc', ')');
+        return { k: 'while', cond, body: parseStmt() };
+      }
+      if (is('kw', 'do')) {
+        nx(); const body = parseStmt();
+        eat('kw', 'while'); eat('punc', '('); const cond = parseExpr(); eat('punc', ')'); eat('punc', ';');
+        return { k: 'do', body, cond };
+      }
+      if (is('kw', 'for')) {
+        nx(); eat('punc', '(');
+        let init = null;
+        if (isTypeStart()) init = parseDecl(false);
+        else { if (!is('punc', ';')) init = parseExpr(); eat('punc', ';'); }
+        const cond = is('punc', ';') ? null : parseExpr();
+        eat('punc', ';');
+        const incr = is('punc', ')') ? null : parseExpr();
+        eat('punc', ')');
+        return { k: 'for', init, cond, incr, body: parseStmt() };
+      }
+      if (is('kw', 'switch')) {
+        nx(); eat('punc', '('); const expr = parseExpr(); eat('punc', ')');
+        eat('punc', '{');
+        const cases = [];
+        while (!is('punc', '}') && !is('eof')) {
+          if (is('kw', 'case')) {
+            nx(); const val = parseExpr(); eat('op', ':');
+            const stmts = [];
+            while (!is('kw', 'case') && !is('kw', 'default') && !is('punc', '}')) stmts.push(parseStmt());
+            cases.push({ val, stmts });
+          } else if (is('kw', 'default')) {
+            nx(); eat('op', ':');
+            const stmts = [];
+            while (!is('kw', 'case') && !is('kw', 'default') && !is('punc', '}')) stmts.push(parseStmt());
+            cases.push({ val: null, stmts });
+          } else throw new Error('switch ব্লকে case বা default প্রত্যাশিত ছিল');
+        }
+        eat('punc', '}');
+        return { k: 'switch', expr, cases };
+      }
+      if (is('kw', 'break')) { nx(); eat('punc', ';'); return { k: 'break' }; }
+      if (is('kw', 'continue')) { nx(); eat('punc', ';'); return { k: 'continue' }; }
+      if (is('kw', 'goto')) { nx(); const lbl = eat('id').v; eat('punc', ';'); return { k: 'goto', name: lbl }; }
+      if (is('kw', 'return')) {
+        nx(); const expr = is('punc', ';') ? null : parseExpr(); eat('punc', ';');
+        return { k: 'return', expr };
+      }
+      const expr = parseExpr(); eat('punc', ';');
+      return { k: 'expr', expr };
+    }
+
+    function parseExpr() {
+      let left = parseAssign();
+      while (is('punc', ',')) { nx(); left = { k: 'comma', l: left, r: parseAssign() }; }
+      return left;
+    }
+    const ASSIGN_OPS = new Set(['=','+=','-=','*=','/=','%=']);
+    function parseAssign() {
+      const left = parseTernary();
+      if (pk().t === 'op' && ASSIGN_OPS.has(pk().v)) {
+        const op = nx().v;
+        return { k: 'assign', op, l: left, r: parseAssign() };
+      }
+      return left;
+    }
+    function parseTernary() {
+      const cond = parseOr();
+      if (is('op', '?')) {
+        nx(); const tExpr = parseExpr(); eat('op', ':');
+        return { k: 'tern', c: cond, t: tExpr, f: parseTernary() };
+      }
+      return cond;
+    }
+    function binParser(nextFn, ops) {
+      return function() {
+        let l = nextFn();
+        while (pk().t === 'op' && ops.includes(pk().v)) {
+          const op = nx().v; l = { k: 'bin', op, l, r: nextFn() };
+        }
+        return l;
+      };
+    }
+    const parseOr   = binParser(() => parseAnd(), ['||']);
+    const parseAnd  = binParser(() => parseBitOr(), ['&&']);
+    const parseBitOr  = binParser(() => parseBitXor(), ['|']);
+    const parseBitXor = binParser(() => parseBitAnd(), ['^']);
+    const parseBitAnd = binParser(() => parseEq(), ['&']);
+    const parseEq   = binParser(() => parseRel(), ['==','!=']);
+    const parseRel  = binParser(() => parseShift(), ['<','<=','>','>=']);
+    const parseShift = binParser(() => parseAdd(), ['<<','>>']);
+    const parseAdd  = binParser(() => parseMul(), ['+','-']);
+    const parseMul  = binParser(() => parseUnary(), ['*','/','%']);
+
+    function parseUnary() {
+      if (is('punc', '(') && pk(1).t === 'kw' && TYPE_KWS.has(pk(1).v) && pk(2).v === ')') {
+        nx(); const to = nx().v; nx();
+        return { k: 'cast', to, x: parseUnary() };
+      }
+      if (pk().t === 'op' && ['++','--','+','-','!','~','&'].includes(pk().v)) {
+        const op = nx().v;
+        return { k: 'unary', op, x: parseUnary() };
+      }
+      return parsePostfix();
+    }
+
+    function parsePostfix() {
+      let node = parsePrimary();
+      while (true) {
+        if (is('punc', '[')) {
+          nx(); const idx = parseExpr(); eat('punc', ']');
+          node = { k: 'index', arr: node, idx };
+        } else if (is('punc', '(')) {
+          nx(); const args = [];
+          if (!is('punc', ')')) {
+            while (true) { args.push(parseAssign()); if (is('punc', ',')) nx(); else break; }
+          }
+          eat('punc', ')');
+          node = { k: 'call', fn: node.name || node, args };
+        } else if (is('op', '++') || is('op', '--')) {
+          node = { k: 'post', op: nx().v, x: node };
+        } else break;
+      }
+      return node;
+    }
+
+    function parsePrimary() {
+      if (is('int') || is('float')) { const tk = nx(); return { k: 'lit', v: tk.v, tp: tk.t }; }
+      if (is('char')) { const tk = nx(); return { k: 'lit', v: tk.v, tp: 'char' }; }
+      if (is('str')) { const tk = nx(); return { k: 'lit', v: tk.v, tp: 'str' }; }
+      if (is('id')) return { k: 'id', name: nx().v };
+      if (is('punc', '(')) { nx(); const e = parseExpr(); eat('punc', ')'); return e; }
+      throw new Error(`অপ্রত্যাশিত টোকেন: '${pk().v || pk().t}'`);
+    }
+
+    const funcs = {}; const globals = [];
+    while (!is('eof')) {
+      const d = parseDecl(true);
+      if (d.k === 'func') funcs[d.name] = d;
+      else if (d.k === 'decl') globals.push(d);
+    }
+    return { funcs, globals };
+  }
+
+  function formatPrintf(fmt, args) {
+    let ai = 0, out = '';
+    for (let i = 0; i < fmt.length; i++) {
+      if (fmt[i] !== '%') { out += fmt[i]; continue; }
+      if (fmt[i + 1] === '%') { out += '%'; i++; continue; }
+      const m = fmt.slice(i).match(/^%(-?\d+)?(?:\.(\d+))?(ld|lf|[dfcsu])/);
+      if (!m) { out += fmt[i]; continue; }
+      i += m[0].length - 1;
+      const prec = m[2] !== undefined ? parseInt(m[2], 10) : null;
+      const spec = m[3];
+      const val = args[ai++];
+      const v = val ? val.v : 0;
+      if (spec === 'd' || spec === 'ld' || spec === 'u') out += String(Math.trunc(Number(v) || 0));
+      else if (spec === 'f' || spec === 'lf') out += (Number(v) || 0).toFixed(prec !== null ? prec : 6);
+      else if (spec === 'c') out += typeof v === 'string' ? v.charAt(0) : String.fromCharCode(Math.trunc(Number(v) || 0));
+      else if (spec === 's') out += String(v);
+    }
+    return out;
+  }
+
+  function run(source, inputStr) {
+    const clean = preprocess(source);
+    const toks = tokenize(clean);
+    const ast = parseProgram(toks);
+    const inputTokens = (inputStr || '').trim() ? (inputStr || '').trim().split(/\s+/) : [];
+    let inIdx = 0;
+    let stdout = '';
+    let steps = 0;
+    const MAX_STEPS = 120000;
+    const tick = () => { if (++steps > MAX_STEPS) throw new Error('অসীম লুপ থামানো হয়েছে (১,২০,০০০+ ধাপ অতিক্রম করেছে)'); };
+
+    const gEnv = new Map();
+    const isFType = t => t === 'float' || t === 'double';
+    const castVal = (val, targetType) => {
+      if (targetType === 'float' || targetType === 'double') return { v: Number(val.v) || 0, tp: 'float' };
+      if (targetType === 'char') return { v: Math.trunc(Number(val.v) || 0), tp: 'char' };
+      return { v: Math.trunc(Number(val.v) || 0), tp: 'int' };
+    };
+
+    function newScope(parent) { return { parent, vars: new Map() }; }
+    function findSlot(scope, name) {
+      for (let s = scope; s; s = s.parent) if (s.vars.has(name)) return s.vars.get(name);
+      return null;
+    }
+
+    function getLValue(node, scope) {
+      if (node.k === 'id') {
+        const s = findSlot(scope, node.name);
+        if (!s) throw new Error(`অঘোষিত চলক: '${node.name}'`);
+        return { get: () => s.val, set: val => { s.val = castVal(val, s.type); return s.val; }, type: s.type };
+      }
+      if (node.k === 'index') {
+        const s = findSlot(scope, node.arr.name);
+        if (!s || !s.isArr) throw new Error(`অ্যারে পাওয়া যায়নি: '${node.arr.name}'`);
+        const idx = Math.trunc(evalExpr(node.idx, scope).v);
+        if (idx < 0 || idx >= s.arr.length) throw new Error(`অ্যারে সীমা ছাড়িয়েছে: index ${idx}`);
+        return { get: () => s.arr[idx], set: val => { s.arr[idx] = castVal(val, s.type); return s.arr[idx]; }, type: s.type };
+      }
+      throw new Error('মান পরিবর্তনযোগ্য (L-value) নয়');
+    }
+
+    const MATH_1 = { sqrt: Math.sqrt, fabs: Math.abs, abs: Math.abs, floor: Math.floor, ceil: Math.ceil, sin: Math.sin, cos: Math.cos, tan: Math.tan, log: Math.log, log10: Math.log10, exp: Math.exp };
+
+    function evalExpr(node, scope) {
+      tick();
+      if (!node) return { v: 0, tp: 'int' };
+      switch (node.k) {
+        case 'lit': return { v: node.v, tp: node.tp };
+        case 'id': {
+          const s = findSlot(scope, node.name);
+          if (!s) throw new Error(`অঘোষিত চলক: '${node.name}'`);
+          return s.isArr ? { v: s.arr, tp: 'arr' } : s.val;
+        }
+        case 'index': {
+          const s = findSlot(scope, node.arr.name);
+          if (!s || !s.isArr) throw new Error(`অ্যারে পাওয়া যায়নি: '${node.arr.name}'`);
+          const idx = Math.trunc(evalExpr(node.idx, scope).v);
+          return s.arr[idx] || { v: 0, tp: s.type };
+        }
+        case 'comma': evalExpr(node.l, scope); return evalExpr(node.r, scope);
+        case 'cast': return castVal(evalExpr(node.x, scope), node.to);
+        case 'unary': {
+          if (node.op === '&') return { k: 'ptr', ref: getLValue(node.x, scope) };
+          if (node.op === '++' || node.op === '--') {
+            const lv = getLValue(node.x, scope);
+            const cur = lv.get();
+            return lv.set({ v: cur.v + (node.op === '++' ? 1 : -1), tp: cur.tp });
+          }
+          const x = evalExpr(node.x, scope);
+          if (node.op === '+') return x;
+          if (node.op === '-') return { v: -x.v, tp: x.tp };
+          if (node.op === '!') return { v: x.v ? 0 : 1, tp: 'int' };
+          if (node.op === '~') return { v: ~Math.trunc(x.v), tp: 'int' };
+          return x;
+        }
+        case 'post': {
+          const lv = getLValue(node.x, scope);
+          const old = { ...lv.get() };
+          lv.set({ v: old.v + (node.op === '++' ? 1 : -1), tp: old.tp });
+          return old;
+        }
+        case 'assign': {
+          const lv = getLValue(node.l, scope);
+          const rhs = evalExpr(node.r, scope);
+          if (node.op === '=') return lv.set(rhs);
+          const cur = lv.get();
+          const f = isFType(cur.tp) || rhs.tp === 'float';
+          let nv = cur.v;
+          if (node.op === '+=') nv = cur.v + rhs.v;
+          else if (node.op === '-=') nv = cur.v - rhs.v;
+          else if (node.op === '*=') nv = cur.v * rhs.v;
+          else if (node.op === '/=') { if (rhs.v === 0) throw new Error('শূন্য দিয়ে ভাগ (Division by Zero) সম্ভব নয়'); nv = f ? cur.v / rhs.v : Math.trunc(cur.v / rhs.v); }
+          else if (node.op === '%=') nv = Math.trunc(cur.v) % Math.trunc(rhs.v);
+          return lv.set({ v: nv, tp: f ? 'float' : 'int' });
+        }
+        case 'tern': return evalExpr(node.c, scope).v ? evalExpr(node.t, scope) : evalExpr(node.f, scope);
+        case 'bin': {
+          if (node.op === '&&') return { v: (evalExpr(node.l, scope).v && evalExpr(node.r, scope).v) ? 1 : 0, tp: 'int' };
+          if (node.op === '||') return { v: (evalExpr(node.l, scope).v || evalExpr(node.r, scope).v) ? 1 : 0, tp: 'int' };
+          const a = evalExpr(node.l, scope), b = evalExpr(node.r, scope);
+          const fl = a.tp === 'float' || b.tp === 'float';
+          switch (node.op) {
+            case '+': return { v: a.v + b.v, tp: fl ? 'float' : 'int' };
+            case '-': return { v: a.v - b.v, tp: fl ? 'float' : 'int' };
+            case '*': return { v: a.v * b.v, tp: fl ? 'float' : 'int' };
+            case '/': if (b.v === 0) throw new Error('শূন্য দিয়ে ভাগ (Division by Zero) সম্ভব নয়'); return { v: fl ? (a.v / b.v) : Math.trunc(a.v / b.v), tp: fl ? 'float' : 'int' };
+            case '%': if (Math.trunc(b.v) === 0) throw new Error('শূন্য দিয়ে মডুলাস সম্ভব নয়'); return { v: Math.trunc(a.v) % Math.trunc(b.v), tp: 'int' };
+            case '<': return { v: a.v < b.v ? 1 : 0, tp: 'int' };
+            case '<=': return { v: a.v <= b.v ? 1 : 0, tp: 'int' };
+            case '>': return { v: a.v > b.v ? 1 : 0, tp: 'int' };
+            case '>=': return { v: a.v >= b.v ? 1 : 0, tp: 'int' };
+            case '==': return { v: a.v === b.v ? 1 : 0, tp: 'int' };
+            case '!=': return { v: a.v !== b.v ? 1 : 0, tp: 'int' };
+            case '<<': return { v: Math.trunc(a.v) << Math.trunc(b.v), tp: 'int' };
+            case '>>': return { v: Math.trunc(a.v) >> Math.trunc(b.v), tp: 'int' };
+            case '&': return { v: Math.trunc(a.v) & Math.trunc(b.v), tp: 'int' };
+            case '|': return { v: Math.trunc(a.v) | Math.trunc(b.v), tp: 'int' };
+            case '^': return { v: Math.trunc(a.v) ^ Math.trunc(b.v), tp: 'int' };
+          }
+        }
+        case 'call': {
+          const fn = node.fn;
+          if (fn === 'printf') {
+            const vals = node.args.map(a => evalExpr(a, scope));
+            stdout += formatPrintf(String(vals[0] ? vals[0].v : ''), vals.slice(1));
+            return { v: 0, tp: 'int' };
+          }
+          if (fn === 'scanf') {
+            const fmtVal = evalExpr(node.args[0], scope);
+            const specs = [...String(fmtVal.v).matchAll(/%(ld|lf|[dfcs])/g)].map(m => m[1]);
+            let readCnt = 0;
+            for (let k = 0; k < specs.length && k + 1 < node.args.length; k++) {
+              const ptr = evalExpr(node.args[k + 1], scope);
+              const rawTok = inputTokens[inIdx++];
+              if (rawTok === undefined) throw new Error(`ইনপুট কম আছে (${specs.length}টি ইনপুট প্রয়োজন) — পাশের Input বক্সে মান দিন`);
+              const sp = specs[k];
+              let parsed;
+              if (sp === 'c') parsed = { v: rawTok.charCodeAt(0), tp: 'char' };
+              else if (sp === 'f' || sp === 'lf') parsed = { v: parseFloat(rawTok) || 0, tp: 'float' };
+              else if (sp === 's') parsed = { v: rawTok, tp: 'str' };
+              else parsed = { v: parseInt(rawTok, 10) || 0, tp: 'int' };
+              ptr.ref.set(parsed);
+              readCnt++;
+            }
+            return { v: readCnt, tp: 'int' };
+          }
+          if (fn === 'pow') {
+            const a = evalExpr(node.args[0], scope), b = evalExpr(node.args[1], scope);
+            return { v: Math.pow(a.v, b.v), tp: 'float' };
+          }
+          if (MATH_1[fn]) return { v: MATH_1[fn](evalExpr(node.args[0], scope).v), tp: fn === 'abs' ? 'int' : 'float' };
+          const def = ast.funcs[fn];
+          if (!def) throw new Error(`অচেনা ফাংশন: ${fn}()`);
+          const argVals = node.args.map(a => evalExpr(a, scope));
+          return execFunc(def, argVals);
+        }
+      }
+      return { v: 0, tp: 'int' };
+    }
+
+    function execDecl(d, scope) {
+      for (const it of d.items) {
+        if (it.isArr) {
+          const n = Math.min(Math.max(Math.trunc(evalExpr(it.size, scope).v) || 64, 1), 500);
+          const arr = Array.from({ length: n }, () => ({ v: 0, tp: isFType(d.type) ? 'float' : (d.type === 'char' ? 'char' : 'int') }));
+          if (it.initArr) it.initArr.forEach((e, idx) => { if (idx < n) arr[idx] = castVal(evalExpr(e, scope), d.type); });
+          scope.vars.set(it.name, { isArr: true, type: d.type, arr });
+        } else {
+          const val = it.init ? castVal(evalExpr(it.init, scope), d.type) : { v: 0, tp: isFType(d.type) ? 'float' : (d.type === 'char' ? 'char' : 'int') };
+          scope.vars.set(it.name, { isArr: false, type: d.type, val });
+        }
+      }
+    }
+
+    function execStmt(st, scope) {
+      tick();
+      if (!st || st.k === 'empty') return null;
+      switch (st.k) {
+        case 'decl': execDecl(st, scope); return null;
+        case 'expr': evalExpr(st.expr, scope); return null;
+        case 'break': return { ctrl: 'break' };
+        case 'continue': return { ctrl: 'continue' };
+        case 'goto': return { ctrl: 'goto', name: st.name };
+        case 'return': return { ctrl: 'return', val: st.expr ? evalExpr(st.expr, scope) : { v: 0, tp: 'int' } };
+        case 'label': return execStmt(st.stmt, scope);
+        case 'block': {
+          const bs = newScope(scope);
+          for (let i = 0; i < st.stmts.length; i++) {
+            const sig = execStmt(st.stmts[i], bs);
+            if (sig) {
+              if (sig.ctrl === 'goto') {
+                const target = st.stmts.findIndex(x => x.k === 'label' && x.name === sig.name);
+                if (target >= 0) { i = target - 1; continue; }
+              }
+              return sig;
+            }
+          }
+          return null;
+        }
+        case 'if': {
+          const cond = evalExpr(st.cond, scope).v;
+          if (cond) return execStmt(st.thenB, scope);
+          if (st.elseB) return execStmt(st.elseB, scope);
+          return null;
+        }
+        case 'while': {
+          while (evalExpr(st.cond, scope).v) {
+            const sig = execStmt(st.body, scope);
+            if (sig) {
+              if (sig.ctrl === 'break') break;
+              if (sig.ctrl === 'continue') continue;
+              return sig;
+            }
+          }
+          return null;
+        }
+        case 'do': {
+          do {
+            const sig = execStmt(st.body, scope);
+            if (sig) {
+              if (sig.ctrl === 'break') break;
+              if (sig.ctrl === 'continue') continue;
+              return sig;
+            }
+          } while (evalExpr(st.cond, scope).v);
+          return null;
+        }
+        case 'for': {
+          const fs = newScope(scope);
+          if (st.init) { if (st.init.k === 'decl') execDecl(st.init, fs); else evalExpr(st.init, fs); }
+          while (!st.cond || evalExpr(st.cond, fs).v) {
+            const sig = execStmt(st.body, fs);
+            if (sig) {
+              if (sig.ctrl === 'break') break;
+              if (sig.ctrl === 'continue') { if (st.incr) evalExpr(st.incr, fs); continue; }
+              return sig;
+            }
+            if (st.incr) evalExpr(st.incr, fs);
+          }
+          return null;
+        }
+        case 'switch': {
+          const sv = evalExpr(st.expr, scope).v;
+          let matchedIdx = st.cases.findIndex(c => c.val !== null && evalExpr(c.val, scope).v === sv);
+          if (matchedIdx < 0) matchedIdx = st.cases.findIndex(c => c.val === null);
+          if (matchedIdx < 0) return null;
+          for (let ci = matchedIdx; ci < st.cases.length; ci++) {
+            for (const sub of st.cases[ci].stmts) {
+              const sig = execStmt(sub, scope);
+              if (sig) {
+                if (sig.ctrl === 'break') return null;
+                return sig;
+              }
+            }
+          }
+          return null;
+        }
+      }
+      return null;
+    }
+
+    const globalScope = { parent: null, vars: new Map() };
+    for (const gd of ast.globals) execDecl(gd, globalScope);
+
+    let lastMainVars = {};
+    function execFunc(fnDef, argVals) {
+      const fs = newScope(globalScope);
+      fnDef.params.forEach((p, idx) => {
+        if (p.name) fs.vars.set(p.name, { isArr: false, type: p.type, val: castVal(argVals[idx] || { v: 0 }, p.type) });
+      });
+      const bs = newScope(fs);
+      for (let i = 0; i < fnDef.body.stmts.length; i++) {
+        const sig = execStmt(fnDef.body.stmts[i], bs);
+        if (sig) {
+          if (sig.ctrl === 'goto') {
+            const target = fnDef.body.stmts.findIndex(x => x.k === 'label' && x.name === sig.name);
+            if (target >= 0) { i = target - 1; continue; }
+            throw new Error(`লেবেল '${sig.name}' পাওয়া যায়নি`);
+          }
+          if (sig.ctrl === 'return') {
+            if (fnDef.name === 'main') lastMainVars = snapshotVars(bs);
+            return castVal(sig.val, fnDef.type);
+          }
+        }
+      }
+      if (fnDef.name === 'main') lastMainVars = snapshotVars(bs);
+      return { v: 0, tp: fnDef.type };
+    }
+
+    function snapshotVars(scope) {
+      const res = {};
+      for (const [k, slot] of scope.vars.entries()) {
+        if (!slot.isArr) {
+          res[k] = slot.val.tp === 'float' ? Number(slot.val.v).toFixed(4).replace(/\.?0+$/, m => m.includes('.') ? '.0' : '') : String(slot.val.v);
+          if (slot.val.tp === 'char') res[k] = `'${String.fromCharCode(slot.val.v)}' (${slot.val.v})`;
+        }
+      }
+      return res;
+    }
+
+    if (!ast.funcs.main) throw new Error('main() ফাংশন পাওয়া যায়নি');
+    execFunc(ast.funcs.main, []);
+    if (!stdout.trim() && Object.keys(lastMainVars).length) {
+      const pairs = Object.entries(lastMainVars).map(([k, v]) => `${k} = ${v}`).join(', ');
+      stdout = `(printf ছাড়াই চলকের চূড়ান্ত মান)\n${pairs}`;
+    }
+    return { stdout };
+  }
+
+  return { run };
+})();
+
+function classifyCodeBlock(raw) {
+  if (/fact\s*\(\s*int\s+n\s*\)/.test(raw) && !/main\s*\(/.test(raw)) {
+    return {
+      mode: 'ফাংশন ডায়াগনস্টিক (স্বয়ংক্রিয় Driver সহ)', hasInput: true, defInput: '5',
+      wrap: code => code + '\nint main() {\n    int n;\n    scanf("%d", &n);\n    printf("fact(%d) = %ld\\n", n, fact(n));\n    return 0;\n}'
+    };
+  }
+  if (/main\s*\(/.test(raw)) {
+    const hasScan = /\bscanf\s*\(/.test(raw);
+    let defInput = '';
+    if (hasScan) {
+      if (/Average\s*=|Avg\s*=/.test(raw)) defInput = '10 20 31';
+      else if (/Leap Year/.test(raw)) defInput = '2024';
+      else if (/Largest/.test(raw)) defInput = '12 45 27';
+      else if (/Sum = %d/.test(raw)) defInput = '15 25';
+    }
+    return { mode: 'পূর্ণ প্রোগ্রাম', hasInput: hasScan, defInput, wrap: c => c };
+  }
+  if (/temp\s*=\s*a;/.test(raw)) {
+    return {
+      mode: 'স্নিপেট মোড — স্বয়ংক্রিয় main()', hasInput: true, defInput: '10 25',
+      wrap: c => 'int main() {\n    int a, b, temp;\n    scanf("%d %d", &a, &b);\n    printf("শুরুতে: a = %d, b = %d\\n", a, b);\n' +
+        c.replace('b = temp;', 'b = temp;\n    printf("ধাপ ১ (temp দিয়ে): a = %d, b = %d\\n", a, b);') +
+        '\n    printf("ধাপ ২ (temp ছাড়া): a = %d, b = %d\\n", a, b);\n    return 0;\n}'
+    };
+  }
+  if (/n % 2 == 0/.test(raw)) {
+    return { mode: 'স্নিপেট মোড — স্বয়ংক্রিয় main()', hasInput: true, defInput: '15', wrap: c => 'int main() {\n    int n;\n    scanf("%d", &n);\n' + c + '\n    return 0;\n}' };
+  }
+  if (/Invalid Number/.test(raw)) {
+    return { mode: 'স্নিপেট মোড — স্বয়ংক্রিয় main()', hasInput: true, defInput: '85', wrap: c => 'int main() {\n    int m;\n    scanf("%d", &m);\n' + c + '\n    return 0;\n}' };
+  }
+  if (/Imaginary Roots/.test(raw)) {
+    return {
+      mode: 'স্নিপেট মোড — স্বয়ংক্রিয় main()', hasInput: true, defInput: '1 -5 6',
+      wrap: c => 'int main() {\n    double a, b, c, d, r1, r2;\n    scanf("%lf %lf %lf", &a, &b, &c);\n' + c +
+        '\n    if (d > 0) printf("মূল: r1 = %.2f, r2 = %.2f\\n", r1, r2);\n    else if (d == 0) printf("সমান মূল: r1 = r2 = %.2f\\n", r1);\n    return 0;\n}'
+    };
+  }
+  if (/switch\s*\(\s*ch\s*\)/.test(raw)) {
+    return { mode: 'স্নিপেট মোড — স্বয়ংক্রিয় main()', hasInput: true, defInput: 'e', wrap: c => 'int main() {\n    char ch;\n    scanf(" %c", &ch);\n' + c + '\n    return 0;\n}' };
+  }
+  if (/if\s*\(\s*i\s*<=\s*n\s*\)/.test(raw)) {
+    return { mode: 'ফাঁদ স্নিপেট — স্বয়ংক্রিয় main()', hasInput: true, defInput: '3', wrap: c => 'int main() {\n    int n;\n    scanf("%d", &n);\n' + c + '\n    return 0;\n}' };
+  }
+  let defInput = '';
+  const hasScan = /\bscanf\s*\(/.test(raw);
+  if (hasScan) {
+    if (/GCD/.test(raw)) defInput = '12 18';
+    else if (/Prime/.test(raw)) defInput = '17';
+    else if (/next = t1 \+ t2/.test(raw)) defInput = '7';
+    else if (/rev = rev \* 10/.test(raw)) defInput = '1234';
+    else if (/a\[100\]/.test(raw)) defInput = '5 10 25 8 40 17';
+  }
+  return { mode: 'স্নিপেট মোড — স্বয়ংক্রিয় main()', hasInput: hasScan, defInput, wrap: c => 'int main() {\n' + c + '\n    return 0;\n}' };
+}
+
+function initCodeRunners(root) {
+  if (!root) return;
+  root.querySelectorAll('pre.code-pre').forEach(pre => {
+    if (pre.closest('.code-card')) return;
+    const origHtml = pre.innerHTML;
+    const origCode = pre.textContent.replace(/\r\n/g, '\n').trimEnd();
+    const spec = classifyCodeBlock(origCode);
+
+    const card = document.createElement('div');
+    card.className = 'code-card';
+    card.innerHTML = `<div class="cc-bar">
+      <div class="cc-meta"><span class="cc-lang">C</span><span class="cc-hint">${spec.mode}</span></div>
+      <div class="cc-acts">
+        <button type="button" class="cc-btn cc-edit">✎ এডিট</button>
+        <button type="button" class="cc-btn cc-reset" style="display:none">↺ রিসেট</button>
+        <button type="button" class="cc-btn cc-run">▶ Run</button>
+      </div>
+    </div>
+    <div class="cc-split">
+      <div class="cc-left"></div>
+      <div class="cc-io">
+        ${spec.hasInput ? `<div class="cc-lbl"><span>Input (scanf)</span></div><input type="text" class="cc-in" value="${spec.defInput}" placeholder="ফাঁকা রেখে মান দিন (যেমন 10 20)"/>` : ''}
+        <div class="cc-lbl"><span>Output (পাশে ফলাফল)</span></div>
+        <pre class="cc-out is-idle">▶ Run চাপলে ফলাফল দেখাবে</pre>
+      </div>
+    </div>`;
+
+    pre.parentNode.insertBefore(card, pre);
+    const left = card.querySelector('.cc-left');
+    left.appendChild(pre);
+
+    const ed = document.createElement('textarea');
+    ed.className = 'cc-ed';
+    ed.spellcheck = false;
+    ed.value = origCode;
+    left.appendChild(ed);
+
+    const btnRun = card.querySelector('.cc-run');
+    const btnEdit = card.querySelector('.cc-edit');
+    const btnReset = card.querySelector('.cc-reset');
+    const inEl = card.querySelector('.cc-in');
+    const outEl = card.querySelector('.cc-out');
+
+    const doRun = () => {
+      const activeCode = card.classList.contains('editing') || ed.dataset.dirty === '1' ? ed.value : origCode;
+      const wrapped = /main\s*\(/.test(activeCode) ? activeCode : spec.wrap(activeCode);
+      const inp = inEl ? inEl.value : '';
+      try {
+        const res = MiniC.run(wrapped, inp);
+        outEl.className = 'cc-out is-ok';
+        outEl.textContent = res.stdout.length ? res.stdout : '(আউটপুট ফাঁকা)';
+      } catch (err) {
+        outEl.className = 'cc-out is-err';
+        outEl.textContent = '⚠️ ত্রুটি: ' + err.message;
+      }
+    };
+
+    btnRun.addEventListener('click', doRun);
+    if (inEl) inEl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doRun(); } });
+
+    btnEdit.addEventListener('click', () => {
+      const on = card.classList.toggle('editing');
+      btnEdit.classList.toggle('active', on);
+      btnEdit.textContent = on ? '👁 প্রিভিউ' : '✎ এডিট';
+      if (on) {
+        ed.style.height = Math.max(150, Math.min(420, ed.value.split('\n').length * 24 + 28)) + 'px';
+        ed.focus();
+      }
+    });
+
+    ed.addEventListener('input', () => {
+      ed.dataset.dirty = '1';
+      btnReset.style.display = 'inline-flex';
+    });
+
+    btnReset.addEventListener('click', () => {
+      ed.value = origCode;
+      ed.dataset.dirty = '';
+      if (inEl) inEl.value = spec.defInput;
+      pre.innerHTML = origHtml;
+      card.classList.remove('editing');
+      btnEdit.classList.remove('active');
+      btnEdit.textContent = '✎ এডিট';
+      btnReset.style.display = 'none';
+      outEl.className = 'cc-out is-idle';
+      outEl.textContent = '▶ Run চাপলে ফলাফল দেখাবে';
+    });
+  });
+}
+
 function switchTrap(n, btn) {
   if (btn) {
     btn.closest('.wc-tabs').querySelectorAll('.wc-tab').forEach(b => b.classList.remove('active'));
@@ -3589,6 +4516,7 @@ function switchTrap(n, btn) {
   }
   const tb = document.getElementById('trapsLabBody');
   tb.innerHTML = TRAPS_DATA[n];
+  initCodeRunners(tb);
   if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([tb]).catch(()=>{});
 }
 
@@ -3666,6 +4594,7 @@ function initPortionHeaders() {
   applyFont(isNaN(fs) ? 19 : fs, false);
   applyClean(localStorage.getItem('ch5_clean') === '1', false);
   renderToc();
+  initCodeRunners(document.getElementById('noteInner'));
   switchFcLab('seq', document.querySelector('#fcLabWidget .wc-tab'));
   bindFcSync(document.getElementById('algoFcPairsDrawer'));
   switchTrap(1, document.querySelector('#trapsLabWidget .wc-tab'));
