@@ -481,12 +481,22 @@ html[data-theme="light"] .cc-bar { background: #1e293b; border-bottom-color: #33
   background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.48);
 }
 .cc-btn.cc-run:hover { background: #10b981; color: #051610; border-color: #34d399; }
-.cc-btn.cc-edit.active { background: rgba(96, 165, 250, 0.24); color: #93c5fd; border-color: #60a5fa; }
+.cc-btn.cc-edit.active, .cc-btn.cc-io-tog.active { background: rgba(96, 165, 250, 0.24); color: #93c5fd; border-color: #60a5fa; }
+.cc-fold {
+  font-family: var(--font-head); font-size: 11px; font-weight: 700;
+  padding: 1px 7px; border-radius: 5px; cursor: pointer;
+  border: 1px solid rgba(148, 163, 184, 0.26); background: rgba(148, 163, 184, 0.10);
+  color: #94a3b8; transition: all .14s;
+}
+.cc-fold:hover { color: #f8fafc; border-color: #60a5fa; }
 .cc-split {
-  display: grid; grid-template-columns: minmax(0, 1.56fr) minmax(185px, 0.84fr); align-items: stretch;
+  display: grid; grid-template-columns: 1fr; align-items: stretch;
+}
+.code-card.io-open .cc-split {
+  grid-template-columns: minmax(0, 1.56fr) minmax(185px, 0.84fr);
 }
 @container (max-width: 540px) {
-  .cc-split { grid-template-columns: 1fr; }
+  .code-card.io-open .cc-split { grid-template-columns: 1fr; }
   .cc-io { border-left: 0 !important; border-top: 1px solid rgba(148, 163, 184, 0.20); }
 }
 .cc-left { min-width: 0; display: flex; flex-direction: column; }
@@ -502,10 +512,11 @@ html[data-theme="light"] .cc-bar { background: #1e293b; border-bottom-color: #33
 .code-card.editing pre.code-pre { display: none; }
 .code-card.editing .cc-ed { display: block; }
 .cc-io {
-  min-width: 0; border-left: 1px solid rgba(148, 163, 184, 0.20);
+  display: none; min-width: 0; border-left: 1px solid rgba(148, 163, 184, 0.20);
   background: rgba(2, 6, 23, 0.34); padding: 10px 12px;
-  display: flex; flex-direction: column; gap: 8px; font-family: var(--font-head);
+  flex-direction: column; gap: 8px; font-family: var(--font-head);
 }
+.code-card.io-open .cc-io { display: flex; }
 .cc-lbl {
   font-size: 11px; font-weight: 700; letter-spacing: 0.02em; color: #94a3b8;
   display: flex; justify-content: space-between; align-items: center;
@@ -797,8 +808,12 @@ html[data-theme="light"] .tag-4 { color: #be185d; }
 .tbl-wrap.compact td { color: var(--note-text); padding: 8px 12px; }
 .tbl-wrap.compact td.col-key { color: var(--cap-fg); min-width: 110px; font-weight: 600; }
 
-/* Code block crisp White/Neutral anchor */
-.note-inner pre { border-left: 3px solid var(--text) !important; }
+/* Code block crisp White/Neutral anchor (skip runner internal pre boxes) */
+.note-inner pre:not(.cc-out):not(.code-pre) { border-left: 3px solid var(--text) !important; }
+.note-inner .code-card pre.code-pre { border-left: 0 !important; }
+.note-inner .code-card pre.cc-out { border-left: 1px solid rgba(148, 163, 184, 0.16) !important; }
+.note-inner .code-card pre.cc-out.is-ok { border-left-color: rgba(52, 211, 153, 0.30) !important; }
+.note-inner .code-card pre.cc-out.is-err { border-left-color: rgba(248, 113, 113, 0.38) !important; }
 
 .mcq-extra-box { margin: 14px 0 18px; padding: 11px 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; }
 .mcq-extra-title { color: var(--green); font-weight: 600; font-size: 0.94em; margin-bottom: 8px; }
@@ -4434,14 +4449,15 @@ function initCodeRunners(root) {
       <div class="cc-acts">
         <button type="button" class="cc-btn cc-edit">✎ এডিট</button>
         <button type="button" class="cc-btn cc-reset" style="display:none">↺ রিসেট</button>
+        <button type="button" class="cc-btn cc-io-tog" title="ইনপুট/আউটপুট প্যানেল খুলুন বা ভাঁজ করুন">📤 Output ▸</button>
         <button type="button" class="cc-btn cc-run">▶ Run</button>
       </div>
     </div>
     <div class="cc-split">
       <div class="cc-left"></div>
       <div class="cc-io">
-        ${spec.hasInput ? `<div class="cc-lbl"><span>Input (scanf)</span></div><input type="text" class="cc-in" value="${spec.defInput}" placeholder="ফাঁকা রেখে মান দিন (যেমন 10 20)"/>` : ''}
-        <div class="cc-lbl"><span>Output (পাশে ফলাফল)</span></div>
+        ${spec.hasInput ? `<div class="cc-lbl"><span>Input (scanf)</span><button type="button" class="cc-fold" title="আউটপুট প্যানেল ভাঁজ করুন">✕ ভাঁজ</button></div><input type="text" class="cc-in" value="${spec.defInput}" placeholder="ফাঁকা রেখে মান দিন (যেমন 10 20)"/>` : ''}
+        <div class="cc-lbl"><span>Output (পাশে ফলাফল)</span>${spec.hasInput ? '' : '<button type="button" class="cc-fold" title="আউটপুট প্যানেল ভাঁজ করুন">✕ ভাঁজ</button>'}</div>
         <pre class="cc-out is-idle">▶ Run চাপলে ফলাফল দেখাবে</pre>
       </div>
     </div>`;
@@ -4459,10 +4475,19 @@ function initCodeRunners(root) {
     const btnRun = card.querySelector('.cc-run');
     const btnEdit = card.querySelector('.cc-edit');
     const btnReset = card.querySelector('.cc-reset');
+    const btnIoTog = card.querySelector('.cc-io-tog');
+    const btnFold = card.querySelector('.cc-fold');
     const inEl = card.querySelector('.cc-in');
     const outEl = card.querySelector('.cc-out');
 
+    const setIoOpen = open => {
+      card.classList.toggle('io-open', open);
+      btnIoTog.classList.toggle('active', open);
+      btnIoTog.textContent = open ? '📤 Output ▾' : '📤 Output ▸';
+    };
+
     const doRun = () => {
+      setIoOpen(true);
       const activeCode = card.classList.contains('editing') || ed.dataset.dirty === '1' ? ed.value : origCode;
       const wrapped = /main\s*\(/.test(activeCode) ? activeCode : spec.wrap(activeCode);
       const inp = inEl ? inEl.value : '';
@@ -4477,6 +4502,8 @@ function initCodeRunners(root) {
     };
 
     btnRun.addEventListener('click', doRun);
+    btnIoTog.addEventListener('click', () => setIoOpen(!card.classList.contains('io-open')));
+    if (btnFold) btnFold.addEventListener('click', () => setIoOpen(false));
     if (inEl) inEl.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); doRun(); } });
 
     btnEdit.addEventListener('click', () => {
