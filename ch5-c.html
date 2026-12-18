@@ -581,15 +581,15 @@ details.predict-box {
   background: var(--accent-soft); overflow: hidden;
 }
 details.predict-box > summary {
-  padding: 8px 14px; cursor: pointer; font-family: var(--font-head); font-weight: 700;
+  padding: 9px 112px 9px 14px; cursor: pointer; font-family: var(--font-head); font-weight: 700;
   font-size: 0.92em; color: var(--cap-fg); list-style: none;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  user-select: none;
+  display: block; position: relative; line-height: 1.55; user-select: none;
 }
 details.predict-box > summary::-webkit-details-marker { display: none; }
 details.predict-box > summary::after {
-  content: '▾ উত্তর দেখুন'; font-size: 0.82em; padding: 2px 9px; border-radius: 999px;
+  content: '▾ উত্তর দেখুন'; font-size: 0.80em; padding: 2px 10px; border-radius: 999px;
   border: 1px solid var(--blue-line); background: var(--panel); color: var(--accent);
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%); white-space: nowrap;
 }
 details.predict-box[open] > summary::after { content: '▴ লুকান'; }
 details.predict-box[open] > summary { border-bottom: 1px dashed var(--blue-line); }
@@ -1990,7 +1990,7 @@ int c = a / b;    // ❌ 0 দিয়ে ভাগ!</pre><p style="font-size:0.88
 <li><span class="sub-k">১. Primary / Built-in:</span> <code>char</code>, <code>int</code>, <code>float</code>, <code>double</code>, <code>void</code></li>
 <li><span class="sub-k">২. Derived:</span> Array, Function, Pointer <span style="color:var(--muted);font-size:0.9em;">(ধাপ ১১-এ বিস্তারিত)</span></li>
 <li><span class="sub-k">৩. User-defined:</span> <code>struct</code>, <code>union</code>, <code>enum</code></li>
-<li><span class="sub-k">৪টি Type Modifier:</span> <code>signed</code>, <code>unsigned</code>, <code>short</code>, <code>long</code> — <code>float</code> ছাড়া বাকিগুলোর রেঞ্জ বদলায়।</li>
+<li><span class="sub-k">৪টি Type Modifier:</span> <code>signed</code>, <code>unsigned</code>, <code>short</code>, <code>long</code> — <code>float</code> ও <code>void</code> বাদে বাকিগুলোর রেঞ্জ বদলায় (<code>signed/unsigned/short</code> পূর্ণসংখ্যায়, আর <code>long</code> ব্যবহৃত হয় <code>int</code> ও <code>double</code>-এ)।</li>
 </ul>
 </li>
 </ul>
@@ -2223,20 +2223,27 @@ Pass:   33</pre></div></details>
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 
-<div class="sub-label">গ. আনফরম্যাটেড I/O হাতে-কলমে: <code>getchar()</code>/<code>putchar()</code> ও <code>fgets()</code>/<code>puts()</code></div>
-<pre class="code-pre" data-def-input="K Abid Hasan"><code class="language-c"><span class="ck-comment">/* একক অক্ষর (getchar/putchar) ও পুরো লাইন (fgets/puts) */</span>
+<div class="sub-label">গ. আনফরম্যাটেড I/O হাতে-কলমে: <code>getchar()</code>/<code>putchar()</code> ও <code>gets()</code>/<code>puts()</code></div>
+<ul class="air-list">
+<li>
+<div class="pt-cap">Unformatted I/O কাকে বলে?</div>
+<p class="pt-body">যে ইনপুট-আউটপুট ফাংশনে কোনো ফরম্যাট স্পেসিফায়ার (<code>%d</code>, <code>%f</code>, <code>%c</code>) লাগে না — সরাসরি অক্ষর বা পুরো লাইন নেয় ও দেখায়, তাকে <b>Unformatted I/O</b> বলে।</p>
+</li>
+</ul>
+<pre class="code-pre" data-def-input="K Abid Hasan"><code class="language-c"><span class="ck-comment">/* একক অক্ষর (getchar/putchar) ও পুরো লাইন (gets/puts) */</span>
 <span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">char</span> ch;
     <span class="ck-kw">char</span> name[<span class="ck-num">40</span>];
 
-    ch = <span class="ck-fn">getchar</span>();                  <span class="ck-comment">// ১টি অক্ষর নেয় (K)</span>
+    ch = <span class="ck-fn">getchar</span>();          <span class="ck-comment">// ১টি অক্ষর নেয় (K)</span>
     <span class="ck-fn">printf</span>(<span class="ck-string">"Char: "</span>);
-    <span class="ck-fn">putchar</span>(ch);                      <span class="ck-comment">// ১টি অক্ষর দেখায়</span>
+    <span class="ck-fn">putchar</span>(ch);              <span class="ck-comment">// ১টি অক্ষর দেখায়</span>
     <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
 
-    <span class="ck-fn">fgets</span>(name, <span class="ck-kw">sizeof</span>(name), stdin); <span class="ck-comment">// স্পেসসহ পুরো নাম নেয় (Abid Hasan)</span>
-    <span class="ck-fn">puts</span>(name);                       <span class="ck-comment">// শেষে অটো \n দিয়ে দেখায়</span>
+    <span class="ck-fn">gets</span>(name);               <span class="ck-comment">// HSC সিলেবাস: স্পেসসহ লাইন নেয়</span>
+                              <span class="ck-comment">// (আধুনিক C11-এ: fgets(name, sizeof(name), stdin);)</span>
+    <span class="ck-fn">puts</span>(name);               <span class="ck-comment">// শেষে অটো \n দিয়ে দেখায়</span>
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 <ul class="air-list">
@@ -2317,7 +2324,11 @@ Pass:   33</pre></div></details>
 <div class="gen-card">
 <div class="gen-head"><span class="gen-title">৩. লজিক্যাল অপারেটর (Logical)</span><span class="gen-meta"><span class="gen-era">৩টি</span> <button class="ref-pill m" data-ref="mold_435_op_logic" onclick="openRef('mold_435_op_logic')" type="button">📘 পৃ. ৪৩৫</button></span></div>
 <div class="kv-list">
-<div class="kv-row"><span class="kv-k">প্রতীক</span><span class="kv-v"><code>&amp;&amp;</code> (AND) · <code>||</code> (OR) · <code>!</code> (NOT)</span></div>
+<div class="kv-row"><span class="kv-k">প্রতীক</span><span class="kv-v"><ul class="air-sub">
+<li><code>&amp;&amp;</code> (Logical AND)</li>
+<li><code>||</code> (Logical OR)</li>
+<li><code>!</code> (Logical NOT)</li>
+</ul></span></div>
 <div class="kv-row"><span class="kv-k">নিয়ম ও বোর্ড ট্রিক</span><span class="kv-v"><code>&amp;&amp;</code> ও <code>||</code> বাইনারি; কিন্তু <code>!</code> ইউনারি (১ অপারেন্ড)। রা. বো. '২৫ #৮ অনুযায়ী লজিক্যাল অপারেটর <code>!</code> (<code>&amp;</code> নয়) <span class="ref-group">(<button class="ref-pill mcq" data-ref="bmcq_raj25_q8" onclick="openRef('bmcq_raj25_q8')" type="button">📒 রা. বো. '২৫ #৮</button>)</span>।</span></div></div></div>
 <div class="gen-card">
 <div class="gen-head"><span class="gen-title">৪. টার্নারি / কন্ডিশনাল অপারেটর</span><span class="gen-meta"><span class="gen-era">৩ অপারেন্ড</span> <button class="ref-pill m" data-ref="mold_435_op_ternary" onclick="openRef('mold_435_op_ternary')" type="button">📘 পৃ. ৪৩৫</button></span></div>
@@ -2328,7 +2339,10 @@ Pass:   33</pre></div></details>
 <div class="gen-head"><span class="gen-title">৫. অ্যাসাইনমেন্ট অপারেটর</span><span class="gen-meta"><span class="gen-era">সংক্ষিপ্ত রূপ</span><button class="ref-pill m" data-ref="mold_438_assign_expr" onclick="openRef('mold_438_assign_expr')" type="button">📘 পৃ. ৪৩৮</button></span></div>
 <div class="kv-list">
 <div class="kv-row"><span class="kv-k">প্রতীক</span><span class="kv-v"><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code></span></div>
-<div class="kv-row"><span class="kv-k">উদাহরণ</span><span class="kv-v"><code>a += 5</code> অর্থ <code>a = a + 5</code>; এবং <code>X = 20; X += 10; Y = X % 5;</code> → <code>Y = 0</code> <span class="ref-group">(<button class="ref-pill mcq" data-ref="bmcq_raj25_q9" onclick="openRef('bmcq_raj25_q9')" type="button">📒 রা. বো. '২৫ #৯</button>)</span>।</span></div></div></div>
+<div class="kv-row"><span class="kv-k">উদাহরণ</span><span class="kv-v"><ul class="air-sub">
+<li><code>a += 5</code> অর্থ <code>a = a + 5;</code></li>
+<li><code>X = 20; X += 10; Y = X % 5;</code> → <code>Y = 0</code> <span class="ref-group">(<button class="ref-pill mcq" data-ref="bmcq_raj25_q9" onclick="openRef('bmcq_raj25_q9')" type="button">📒 রা. বো. '২৫ #৯</button>)</span></li>
+</ul></span></div></div></div>
 <div class="gen-card">
 <div class="gen-head"><span class="gen-title">৬. ইনক্রিমেন্ট / ডিক্রিমেন্ট (Unary)</span><span class="gen-meta"><span class="gen-era">১ অপারেন্ড</span></span></div>
 <div class="kv-list">
@@ -2392,19 +2406,33 @@ Prefix:  a=16, b=16</pre></div></details>
 </ul>
 </li>
 </ul>
-<h4>২. বিটওয়াইজ অপারেটর ও Shift শর্টকাট <button class="ref-pill m" data-ref="mold_437_bitwise" onclick="openRef('mold_437_bitwise')" type="button">📘 পৃ. ৪৩৭–৪৩৮</button> </h4>
+<h4>২. বিটওয়াইজ অপারেটর ও Shift শর্টকাট <button class="ref-pill m" data-ref="mold_437_bitwise" onclick="openRef('mold_437_bitwise')" type="button">📘 পৃ. ৪৩৭–৪৩৮</button></h4>
 <ul class="air-list">
 <li>
 <div class="pt-cap">Bitwise Logic (<code>a = 5 = 0101₂</code>, <code>b = 3 = 0011₂</code>)</div>
-<p class="pt-body"><code>5 &amp; 3 = 0001₂ (1)</code> · <code>5 | 3 = 0111₂ (7)</code> · <code>5 ^ 3 = 0110₂ (6)</code>।</p>
+<ul class="air-sub">
+<li><span class="sub-k">AND (<code>&amp;</code>):</span> <code>5 &amp; 3 = 0001₂ (1)</code> — দুটিই <code>1</code> হলে তবেই <code>1</code></li>
+<li><span class="sub-k">OR (<code>|</code>):</span> <code>5 | 3 = 0111₂ (7)</code> — যেকোনো একটি <code>1</code> হলেই <code>1</code></li>
+<li><span class="sub-k">XOR (<code>^</code>):</span> <code>5 ^ 3 = 0110₂ (6)</code> — দুটি ভিন্ন বিট হলে তবেই <code>1</code></li>
+</ul>
 </li>
 <li>
 <div class="pt-cap">Left Shift (<code>x &lt;&lt; n</code>) <button class="ref-pill m" data-ref="mold_438_bit_shift" onclick="openRef('mold_438_bit_shift')" type="button">📘 পৃ. ৪৩৮</button></div>
-<p class="pt-body">ডানে <code>n</code>টি <code>0</code> ঢোকে → শর্টকাট সূত্র: $x \times 2^n$ (যেমন <code>5 &lt;&lt; 1 = 10</code>, <code>5 &lt;&lt; 2 = 20</code>)।</p>
+<ul class="air-sub">
+<li><span class="sub-k">নিয়ম:</span> বিটগুলো <b>বামে</b> <code>n</code> ঘর সরে যায় এবং <b>ডানে</b> <code>n</code>টি <code>0</code> ঢোকে</li>
+<li><span class="sub-k">শর্টকাট সূত্র:</span> $x \times 2^n$</li>
+<li><span class="sub-k">উদাহরণ ১:</span> <code>5 &lt;&lt; 1 = 10</code> &nbsp;($5 \times 2^1 = 10$)</li>
+<li><span class="sub-k">উদাহরণ ২:</span> <code>5 &lt;&lt; 2 = 20</code> &nbsp;($5 \times 2^2 = 20$)</li>
+</ul>
 </li>
 <li>
 <div class="pt-cap">Right Shift (<code>x &gt;&gt; n</code>) <button class="ref-pill m" data-ref="mold_437_bitwise" onclick="openRef('mold_437_bitwise')" type="button">📘 পৃ. ৪৩৭</button></div>
-<p class="pt-body">বামে <code>n</code> বিট সরে যায় → শর্টকাট সূত্র: $\lfloor x / 2^n \rfloor$ (যেমন <code>10 &gt;&gt; 1 = 5</code>)। (বিটওয়াইজ <code>~</code> ও <code>&gt;&gt;</code> চিহ্নিত ও অচিহ্নিত <code>unsigned</code> বিটের ওপর নির্ভরশীল)।</p>
+<ul class="air-sub">
+<li><span class="sub-k">নিয়ম:</span> বিটগুলো <b>ডানে</b> <code>n</code> ঘর সরে যায় এবং সর্বডানের <code>n</code>টি বিট পড়ে যায়</li>
+<li><span class="sub-k">শর্টকাট সূত্র:</span> $\lfloor x / 2^n \rfloor$</li>
+<li><span class="sub-k">উদাহরণ:</span> <code>10 &gt;&gt; 1 = 5</code> &nbsp;(<code>1010₂</code> → <code>0101₂</code>)</li>
+<li><span class="sub-k">সতর্কতা:</span> বিটওয়াইজ <code>~</code> ও <code>&gt;&gt;</code>-এর ফলাফল <code>signed</code> বনাম <code>unsigned</code> টাইপের ওপর নির্ভর করে</li>
+</ul>
 </li>
 </ul>
 <div class="sub-label">মাইক্রো-ল্যাব ২: বিটওয়াইজ অপারেটর ও Shift লাইভ যাচাই</div>
@@ -2446,12 +2474,22 @@ Prefix:  a=16, b=16</pre></div></details>
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 <h4>৩. গাণিতিক রাশি → C এক্সপ্রেশন রূপান্তর <button class="ref-pill m" data-ref="mold_439_math_to_c" onclick="openRef('mold_439_math_to_c')" type="button">📘 মাহবুব পৃ. ৪৩৯–৪৪০</button></h4>
-<ul class="air-list">
-<li>
-<div class="pt-cap">অপারেটরের অগ্রাধিকার ক্রম (Precedence)</div>
-<p class="pt-body"><code>()</code> &gt; <code>++, --, !</code> &gt; <code>*, /, %</code> &gt; <code>+, -</code> &gt; <code>&lt;, &lt;=, &gt;, &gt;=</code> &gt; <code>==, !=</code> &gt; <code>&amp;&amp;</code> &gt; <code>||</code> &gt; <code>?:</code> &gt; <code>=</code></p>
-</li>
-</ul>
+<div class="sub-label">অপারেটরের অগ্রাধিকার ক্রম (Precedence — উপর থেকে নিচে)</div>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th>ক্রম</th><th>ধরন</th><th>অপারেটরসমূহ</th></tr></thead>
+<tbody>
+<tr><td class="col-key">১ (সর্বোচ্চ)</td><td>বন্ধনী</td><td><code>( )</code></td></tr>
+<tr><td class="col-key">২</td><td>ইউনারি (Unary)</td><td><code>++</code>, <code>--</code>, <code>!</code>, <code>~</code></td></tr>
+<tr><td class="col-key">৩</td><td>গুণ / ভাগ / ভাগশেষ</td><td><code>*</code>, <code>/</code>, <code>%</code></td></tr>
+<tr><td class="col-key">৪</td><td>যোগ / বিয়োগ</td><td><code>+</code>, <code>-</code></td></tr>
+<tr><td class="col-key">৫</td><td>বিটওয়াইজ শিফট</td><td><code>&lt;&lt;</code>, <code>&gt;&gt;</code></td></tr>
+<tr><td class="col-key">৬</td><td>রিলেশনাল তুলনা</td><td><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></td></tr>
+<tr><td class="col-key">৭</td><td>সমান / অসমান</td><td><code>==</code>, <code>!=</code></td></tr>
+<tr><td class="col-key">৮</td><td>বিটওয়াইজ লজিক</td><td><code>&amp;</code> &rarr; <code>^</code> &rarr; <code>|</code></td></tr>
+<tr><td class="col-key">৯</td><td>লজিক্যাল AND / OR</td><td><code>&amp;&amp;</code> &rarr; <code>||</code></td></tr>
+<tr><td class="col-key">১০</td><td>টার্নারি ও অ্যাসাইনমেন্ট</td><td><code>?:</code> &rarr; <code>=</code>, <code>+=</code>, <code>-=</code></td></tr>
+</tbody>
+</table></div>
 <div class="tbl-wrap compact"><table>
 <thead><tr><th>গাণিতিক রাশি</th><th>বিশুদ্ধ C এক্সপ্রেশন (<code>&lt;math.h&gt;</code>)</th><th>সাধারণ ভুল ও বোর্ডের ফাঁদ</th></tr></thead>
 <tbody>
@@ -2477,7 +2515,10 @@ Prefix:  a=16, b=16</pre></div></details>
 <div class="gen-head"><span class="gen-title">১. বৃত্তের ক্ষেত্রফল ও পরিধি</span><span class="gen-meta"><span class="gen-era">#64 · #102</span></span></div>
 <div class="kv-list">
 <div class="kv-row"><span class="kv-k">গাণিতিক সূত্র</span><span class="kv-v">$A = \pi r^2$, $C = 2\pi r$</span></div>
-<div class="kv-row"><span class="kv-k">বিশুদ্ধ C কোড</span><span class="kv-v"><code>area = 3.1416 * r * r;</code> · <code>c = 2 * 3.1416 * r;</code></span></div>
+<div class="kv-row"><span class="kv-k">বিশুদ্ধ C কোড</span><span class="kv-v"><ul class="air-sub">
+<li>ক্ষেত্রফল: <code>area = 3.1416 * r * r;</code></li>
+<li>পরিধি: <code>c = 2 * 3.1416 * r;</code></li>
+</ul></span></div>
 <div class="kv-row"><span class="kv-k">জরুরি সতর্কতা</span><span class="kv-v"><mark class="hl-r"><code>(22/7)</code> লিখবেন না — পূর্ণসংখ্যা ভাগে <code>22/7 = 3</code> হয়ে উত্তর ভুল আসবে!</mark></span></div></div></div>
 <div class="gen-card">
 <div class="gen-head"><span class="gen-title">২. ত্রিভুজের ক্ষেত্রফল (ভূমি-উচ্চতা ও ৩ বাহু)</span><span class="gen-meta"><span class="gen-era">#8 · #12</span></span></div>
@@ -3460,7 +3501,12 @@ Inside show(), Global g = 100</pre></div></details>
 <ul class="air-list">
 <li>
 <div class="pt-cap"><code>&lt;math.h&gt;</code> ফাংশনের প্রকৃত অর্থ</div>
-<p class="pt-body"><code>cos()</code> = cosine (<code>acos()</code> হলো arc cosine), আর <code>exp(x)</code> = $e^x$ (<code>log()</code> হলো প্রাকৃতিক লগারিদম)।</p>
+<ul class="air-sub">
+<li><code>cos(x)</code> → cosine</li>
+<li><code>acos(x)</code> → arc cosine (বিপরীত কোসাইন)</li>
+<li><code>exp(x)</code> → $e^x$</li>
+<li><code>log(x)</code> → প্রাকৃতিক লগারিদম ($\ln x$)</li>
+</ul>
 </li>
 <li>
 <div class="pt-cap">রিকার্সন (Recursion) <button class="ref-pill m" data-ref="mold_472_proto_rec" onclick="openRef('mold_472_proto_rec')" type="button">📘 পৃ. ৪৭২</button></div>
