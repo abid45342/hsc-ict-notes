@@ -1959,6 +1959,29 @@ int c = a / b;    // ❌ 0 দিয়ে ভাগ!</pre><p style="font-size:0.88
 <p class="pt-body">একই বাটি <code>a</code>-এর মান বদলাতে লিখুন <code>a = 10;</code> — ভুলেও আবার <code>int a = 10;</code> লিখবেন না (তাহলে Redeclaration Error হবে)!</p>
 </li>
 </ul>
+<div class="sub-label">চলক ঘোষণা ও মান বসানোর ৫টি বেসিক ধরন (সামনের সব কোডের ভিত্তি)</div>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ভ্যারিয়েবল ঘোষণা ও মান দেওয়ার সবগুলো পদ্ধতি */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> a;                     <span class="ck-comment">// ১. শুধু ১টি চলক ঘোষণা</span>
+    a = <span class="ck-num">5</span>;                     <span class="ck-comment">//    পরে মান বসানো</span>
+
+    <span class="ck-kw">int</span> b = <span class="ck-num">10</span>;                <span class="ck-comment">// ২. ঘোষণার সাথেই মান দেওয়া</span>
+
+    <span class="ck-kw">int</span> x, y, sum;             <span class="ck-comment">// ৩. একসাথে একাধিক (একই টাইপ)</span>
+    x = <span class="ck-num">3</span>;
+    y = <span class="ck-num">7</span>;
+    sum = x + y;
+
+    <span class="ck-kw">int</span> p = <span class="ck-num">2</span>, q = <span class="ck-num">4</span>;          <span class="ck-comment">// ৪. একসাথে একাধিক ঘোষণা ও মান</span>
+
+    <span class="ck-kw">float</span> gpa = <span class="ck-num">5.0</span>;           <span class="ck-comment">// ৫. ভিন্ন টাইপের জন্য আলাদা লাইন</span>
+    <span class="ck-kw">char</span> grade = <span class="ck-string">'A'</span>;
+
+    <span class="ck-fn">printf</span>(<span class="ck-string">"a=%d, b=%d, sum=%d\n"</span>, a, b, sum);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"p=%d, q=%d, gpa=%.1f, grade=%c\n"</span>, p, q, gpa, grade);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
 <h4>২. ডেটা টাইপ শ্রেণিবিভাগ ও মেমোরি সাইজ-রেঞ্জ <button class="ref-pill m" data-ref="mold_427_datatypes" onclick="openRef('mold_427_datatypes')" type="button">📘 মাহবুব পৃ. ৪২৬–৪২৮</button></h4>
 <ul class="air-list">
 <li>
@@ -2122,7 +2145,7 @@ Pass:   33</pre></div></details>
 <div class="dhap-sep"><span>ধাপ ৫ সমাপ্ত</span></div>
 <h2 id="sec-6">৬. ধাপ ৬ — ইনপুট-আউটপুট স্টেটমেন্ট (<code>printf</code>, <code>scanf</code>, <code>&amp;</code>) ও ফরম্যাট স্পেসিফায়ার</h2>
 <h3 data-tier="S" id="sub-11"><input class="sub-cb" data-sub="sub-11" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৬.১ ফরম্যাটেড (printf, scanf) ও আনফরম্যাটেড (getchar, putchar) ইনপুট-আউটপুট</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">ক, খ, MCQ, CQ</span></span></div></h3>
-<h4>১. ফরম্যাটেড (printf, scanf) ও আনফরম্যাটেড ইনপুট-আউটপুট</h4>
+<h4>১. ফরম্যাটেড I/O (<code>printf</code> ও <code>scanf</code>-এর সকল ধরন — উদাহরণসহ)</h4>
 <div class="gen-stack">
 <div class="gen-card">
 <div class="gen-head"><span class="gen-title">১. ফরম্যাটেড I/O (সব ধরনের ডেটায়)</span><span class="gen-meta"><span class="gen-era">Formatting সহ</span></span></div>
@@ -2140,13 +2163,89 @@ Pass:   33</pre></div></details>
 <div class="kv-list">
 <div class="kv-row"><span class="kv-k">ইনপুট ফাংশন</span><span class="kv-v"><code>gets(str);</code> — স্পেসসহ পুরো বাক্য নেয় <span style="color:var(--muted);font-size:0.90em;">(পাঠ্যবই/বোর্ডের জন্য; আধুনিক C11-এ নিরাপত্তার কারণে এর বদলে <code>fgets()</code> ব্যবহৃত হয়)</span></span></div>
 <div class="kv-row"><span class="kv-k">আউটপুট ফাংশন</span><span class="kv-v"><code>puts(str);</code></span></div></div></div></div>
+
+<div class="sub-label">ক. <code>printf()</code> ব্যবহারের সবগুলো বেসিক ধরন (একসাথে দেখুন ও Run করুন)</div>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th>ধরন</th><th>কোড প্যাটার্ন</th><th>কীভাবে কাজ করে?</th></tr></thead>
+<tbody>
+<tr><td class="col-key">১. শুধু লেখা</td><td><code>printf("Hello");</code></td><td>কোনো ভ্যারিয়েবল ছাড়াই হুবহু লেখা দেখায়</td></tr>
+<tr><td class="col-key">২. ১টি চলক</td><td><code>printf("%d", a);</code></td><td>কেবল <code>a</code>-এর মানটি দেখায়</td></tr>
+<tr><td class="col-key">৩. লেখা + ১টি চলক</td><td><code>printf("Roll = %d\n", r);</code></td><td><code>%d</code>-এর জায়গায় <code>r</code>-এর মান বসে</td></tr>
+<tr><td class="col-key">৪. একসাথে একাধিক (একই টাইপ)</td><td><code>printf("%d %d", a, b);</code></td><td>বাম থেকে ডান ক্রম মেনে ১ম <code>%d</code>-এ <code>a</code>, ২য়টিতে <code>b</code> বসে</td></tr>
+<tr><td class="col-key">৫. একসাথে ভিন্ন ভিন্ন টাইপ</td><td><code>printf("%d %.2f %c", r, g, c);</code></td><td>প্রতিটি চলকের টাইপের সাথে স্পেসিফায়ার মিলতে হবে</td></tr>
+<tr><td class="col-key">৬. সরাসরি হিসাব প্রিন্ট</td><td><code>printf("Sum = %d\n", a + b);</code></td><td>আলাদা <code>sum</code> চলক ছাড়াই যোগফল দেখানো যায়</td></tr>
+<tr><td class="col-key">৭. দশমিক ঘর নিয়ন্ত্রণ</td><td><code>printf("%.2f", 3.14159);</code></td><td><code>%f</code> সাধারণত ৬ ঘর দেয়; <code>%.2f</code> দিলে ২ ঘর (<code>3.14</code>) দেয়</td></tr>
+</tbody>
+</table></div>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* printf()-এর সবগুলো ধরন এক প্রোগ্রামে */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> a = <span class="ck-num">10</span>, b = <span class="ck-num">20</span>;
+    <span class="ck-kw">float</span> gpa = <span class="ck-num">4.856</span>;
+    <span class="ck-kw">char</span> grade = <span class="ck-string">'A'</span>;
+
+    <span class="ck-fn">printf</span>(<span class="ck-string">"1. Only text: Hello ICT\n"</span>);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"2. Single int: %d\n"</span>, a);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"3. Two ints: a=%d, b=%d\n"</span>, a, b);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"4. Expression: a+b = %d\n"</span>, a + b);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"5. Float: %f | 2 digits: %.2f\n"</span>, gpa, gpa);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"6. Mixed: Roll=%d, GPA=%.2f, Grade=%c\n"</span>, a, gpa, grade);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+
+<div class="sub-label">খ. <code>scanf()</code> ব্যবহারের সবগুলো বেসিক ধরন (১টি, একাধিক, ভিন্ন টাইপ ও কমা ফাঁদ)</div>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th>ধরন</th><th>কোড প্যাটার্ন</th><th>Input ঘরে কীভাবে মান দেবেন?</th></tr></thead>
+<tbody>
+<tr><td class="col-key">১. ১টি পূর্ণসংখ্যা</td><td><code>scanf("%d", &amp;a);</code></td><td><code>15</code></td></tr>
+<tr><td class="col-key">২. একসাথে একাধিক (একই টাইপ)</td><td><code>scanf("%d %d %d", &amp;a, &amp;b, &amp;c);</code></td><td><code>10 20 30</code> (স্পেস বা Enter দিয়ে)</td></tr>
+<tr><td class="col-key">৩. একসাথে ভিন্ন টাইপ</td><td><code>scanf("%d %f %c", &amp;r, &amp;g, &amp;ch);</code></td><td><code>12 4.75 A</code> (ক্রম হুবহু মিলবে)</td></tr>
+<tr><td class="col-key">৪. <code>double</code> মান নেওয়া</td><td><code>scanf("%lf", &amp;d);</code></td><td><code>3.14159</code> (<code>%f</code> নয়, <code>%lf</code>!)</td></tr>
+<tr><td class="col-key">৫. কমা (<code>,</code>) দিয়ে নেওয়া</td><td><code>scanf("%d,%d", &amp;a, &amp;b);</code></td><td><mark class="hl-r"><code>10,20</code> — মাঝখানে কমা দেওয়া বাধ্যতামূলক!</mark></td></tr>
+</tbody>
+</table></div>
+<pre class="code-pre" data-def-input="15 10 20 3.75 B 5,7"><code class="language-c"><span class="ck-comment">/* scanf()-এর সবগুলো ধরন এক প্রোগ্রামে */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> x, a, b, p, q;
+    <span class="ck-kw">float</span> f;
+    <span class="ck-kw">char</span> ch;
+
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;x);                  <span class="ck-comment">// ১টি মান (15)</span>
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d %d"</span>, &amp;a, &amp;b);           <span class="ck-comment">// একসাথে ২টি int (10 20)</span>
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%f %c"</span>, &amp;f, &amp;ch);          <span class="ck-comment">// ভিন্ন টাইপ (3.75 B)</span>
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d,%d"</span>, &amp;p, &amp;q);           <span class="ck-comment">// কমা দিয়ে (5,7)</span>
+
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Single: %d\n"</span>, x);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Pair: %d and %d\n"</span>, a, b);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Mixed: %.2f, %c\n"</span>, f, ch);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Comma pair: %d and %d\n"</span>, p, q);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+
+<div class="sub-label">গ. আনফরম্যাটেড I/O হাতে-কলমে: <code>getchar()</code>/<code>putchar()</code> ও <code>fgets()</code>/<code>puts()</code></div>
+<pre class="code-pre" data-def-input="K Abid Hasan"><code class="language-c"><span class="ck-comment">/* একক অক্ষর (getchar/putchar) ও পুরো লাইন (fgets/puts) */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">char</span> ch;
+    <span class="ck-kw">char</span> name[<span class="ck-num">40</span>];
+
+    ch = <span class="ck-fn">getchar</span>();                  <span class="ck-comment">// ১টি অক্ষর নেয় (K)</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Char: "</span>);
+    <span class="ck-fn">putchar</span>(ch);                      <span class="ck-comment">// ১টি অক্ষর দেখায়</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
+
+    <span class="ck-fn">fgets</span>(name, <span class="ck-kw">sizeof</span>(name), stdin); <span class="ck-comment">// স্পেসসহ পুরো নাম নেয় (Abid Hasan)</span>
+    <span class="ck-fn">puts</span>(name);                       <span class="ck-comment">// শেষে অটো \n দিয়ে দেখায়</span>
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
 <ul class="air-list">
 <li>
 <div class="pt-cap">গুরুত্বপূর্ণ নিয়ম — ইনপুট বনাম আউটপুট ফাংশন <button class="ref-pill m" data-ref="mold_499_mcq107" onclick="openRef('mold_499_mcq107')" type="button">📘 পৃ. ৪৯৯ #১০৭</button></div>
 <p class="pt-body"><code>gets()</code> একটি ইনপুট ফাংশন; আউটপুট ফাংশন হলো কেবল <code>printf()</code>, <code>putchar()</code> ও <code>puts()</code>।</p>
 </li>
 </ul>
-<div class="sub-label">পূর্ণাঙ্গ scanf() + printf() উদাহরণ: দুটি পূর্ণসংখ্যার যোগফল</div>
+<div class="sub-label">পূর্ণাঙ্গ ব্যবহারিক উদাহরণ: দুটি পূর্ণসংখ্যার যোগফল (এখন সব লাইন চেনা!)</div>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* দুটি পূর্ণসংখ্যার যোগফল নির্ণয়ের আদর্শ ANSI-C প্রোগ্রাম */</span>
 <span class="ck-preproc">#include &lt;stdio.h&gt;              // ১. লিংক সেকশন (হেডার ফাইল)</span>
 
@@ -2491,6 +2590,49 @@ a = a - b;</code></pre>
 <p class="pt-body">দ্বিতীয় শর্তের আগে অবশ্যই <code>else if</code> দিতে হবে — নতুবা একাধিক শর্ত মিলে দুটি উত্তর প্রিন্ট হতে পারে।</p>
 </li>
 <li><div class="pt-cap">টার্নারি / কন্ডিশনাল অপারেটর (<code>?:</code>) — <code>if...else</code>-এর এক লাইনের বিকল্প <button class="ref-pill m" data-ref="mold_435_op_ternary" onclick="openRef('mold_435_op_ternary')" type="button">📘 পৃ. ৪৩৫</button></div><p class="pt-body">সিনট্যাক্স: <mark class="hl-y"><code>(Condition) ? Exp1 : Exp2;</code></mark> — শর্ত সত্য হলে <code>Exp1</code>, মিথ্যা হলে <code>Exp2</code> দেয়। যেমন <code>max = (a &gt; b) ? a : b;</code> <span class="ref-group">(<button class="ref-pill mcq" data-ref="bmcq_dha25_q9" onclick="openRef('bmcq_dha25_q9')" type="button">📒 ঢা. বো. '২৫ #৯</button>)</span> — যা একটি পূর্ণ <code>if...else</code> ব্লকের কাজ এক লাইনেই করে দেয়।</p></li></ul>
+<div class="sub-label">হাতে-কলমে <code>if</code>-এর ৪টি ধরন (শুধু <code>if</code>, <code>if-else</code>, <code>else if</code> বনাম আলাদা <code>if</code> ও Nested <code>if</code>)</div>
+<pre class="code-pre" data-def-input="85"><code class="language-c"><span class="ck-comment">/* কন্ডিশনাল স্টেটমেন্টের সবগুলো মূল ধরন এক প্রোগ্রামে */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> m;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;m);
+
+    <span class="ck-comment">// ১. শুধু if</span>
+    <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">33</span>) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"1. Simple if: Passed\n"</span>);
+    }
+
+    <span class="ck-comment">// ২. if ... else</span>
+    <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"2. if-else: A+\n"</span>);
+    } <span class="ck-kw">else</span> {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"2. if-else: Not A+\n"</span>);
+    }
+
+    <span class="ck-comment">// ৩. else if ল্যাডার (প্রথম সত্য শর্তটিই শুধু চলে)</span>
+    <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"3. Ladder: A+\n"</span>);
+    } <span class="ck-kw">else if</span> (m &gt;= <span class="ck-num">50</span>) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"3. Ladder: B\n"</span>);
+    }
+
+    <span class="ck-comment">// ৪. আলাদা একাধিক if (প্রতিটিই যাচাই হয়!)</span>
+    <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"4. Separate if #1: >=80\n"</span>);
+    }
+    <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">50</span>) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"4. Separate if #2: >=50\n"</span>);
+    }
+
+    <span class="ck-comment">// ৫. Nested if (if-এর ভেতর if)</span>
+    <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">33</span>) {
+        <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>) {
+            <span class="ck-fn">printf</span>(<span class="ck-string">"5. Nested if: Passed with A+\n"</span>);
+        }
+    }
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+<details class="predict-box"><summary>🧠 আগে আউটপুট ভাবো (Predict First): Input <code>85</code> দিলে অংশ ৩ (Ladder) আর অংশ ৪ (আলাদা if)-এর মধ্যে কী পার্থক্য?</summary><div class="predict-body"><p>অংশ ৩-এ প্রথম শর্ত (<code>85 &gt;= 80</code>) সত্য হওয়ায় নিচের <code>else if</code> বাদ পড়ে (১ লাইন)। কিন্তু অংশ ৪-এ দুটিই আলাদা <code>if</code> হওয়ায় দুটি শর্তই সত্য হয়ে ২ লাইন ছাপা হয়!</p></div></details>
 <h4>২. বোর্ড পরীক্ষার সর্বাধিক কমন ৫টি কন্ডিশনাল প্রোগ্রাম (gcc-যাচাইকৃত)</h4>
 <div class="sub-label">ক. অধিবর্ষ (Leap Year) নির্ণয় — বোর্ড ও কলেজ রানিং টপিক (#1, #13, #36, #46, #79, #135)</div>
 <ul class="air-list">
@@ -2762,6 +2904,29 @@ do {
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 <details class="predict-box"><summary>🧠 আগে আউটপুট ভাবো (Predict First): <code>i = 10</code> অথচ শর্ত <code>i &lt;= 5</code> — কয় বার প্রিন্ট হবে?</summary><div class="predict-body"><p><code>do...while</code> লুপ আগে একবার বডি চালিয়ে তারপর শেষে শর্ত দেখে। তাই ঠিক ১ বার প্রিন্ট হয়ে থামবে:</p><pre class="predict-out">Run once! i = 10</pre></div></details>
+<div class="sub-label">(গ) লুপের ধাপ (Step) পরিবর্তনের ৩টি ধরন: <code>+1</code>, <code>+2</code> (বিজোড়) ও <code>-1</code> (উল্টো গণনা)</div>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* লুপে শুধু শুরু, শর্ত ও ধাপ বদলালেই আলাদা প্যাটার্ন তৈরি হয় */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> i;
+
+    <span class="ck-fn">printf</span>(<span class="ck-string">"1. Step +1 (1..5):   "</span>);
+    <span class="ck-kw">for</span> (i = <span class="ck-num">1</span>; i &lt;= <span class="ck-num">5</span>; i++) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
+    }
+
+    <span class="ck-fn">printf</span>(<span class="ck-string">"\n2. Step +2 (Odd):    "</span>);
+    <span class="ck-kw">for</span> (i = <span class="ck-num">1</span>; i &lt;= <span class="ck-num">9</span>; i += <span class="ck-num">2</span>) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
+    }
+
+    <span class="ck-fn">printf</span>(<span class="ck-string">"\n3. Step -1 (Reverse): "</span>);
+    <span class="ck-kw">for</span> (i = <span class="ck-num">5</span>; i &gt;= <span class="ck-num">1</span>; i--) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
+    }
+    <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
 <hr/>
 <h3 data-tier="A" id="sub-21"><input class="sub-cb" data-sub="sub-21" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">১০.২ জাম্প স্টেটমেন্ট (<code>goto</code>, <code>break</code>, <code>continue</code>) ও আউটপুট ট্রেস</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">ক, খ, গ, ঘ, MCQ</span></span></div></h3>
 <ul class="air-list">
@@ -3097,14 +3262,26 @@ y = b;
 </ul>
 </li>
 </ul>
-<div class="sub-label">প্রথম সহজ 1D অ্যারে উদাহরণ (লুপ দিয়ে 0-based ইনডেক্স প্রিন্ট)</div>
+<div class="sub-label">প্রথম সহজ 1D অ্যারে: ঘোষণা, মান বসানো ও উল্টো (Reverse) প্রিন্টের সব ধরন</div>
 <pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-comment">// ধরন ১: ঘোষণার সাথেই মান দেওয়া</span>
     <span class="ck-kw">int</span> marks[<span class="ck-num">5</span>] = {<span class="ck-num">78</span>, <span class="ck-num">85</span>, <span class="ck-num">92</span>, <span class="ck-num">64</span>, <span class="ck-num">88</span>};
     <span class="ck-kw">int</span> i;
+
+    <span class="ck-comment">// ধরন ২: নির্দিষ্ট ঘরে আলাদাভাবে মান পরিবর্তন</span>
+    marks[<span class="ck-num">3</span>] = <span class="ck-num">75</span>;
+
+    <span class="ck-fn">printf</span>(<span class="ck-string">"সোজা ক্রম (0 -> 4):\n"</span>);
     <span class="ck-kw">for</span> (i = <span class="ck-num">0</span>; i &lt; <span class="ck-num">5</span>; i++) {
         <span class="ck-fn">printf</span>(<span class="ck-string">"marks[%d] = %d\n"</span>, i, marks[i]);
     }
+
+    <span class="ck-fn">printf</span>(<span class="ck-string">"উল্টো ক্রম (4 -> 0): "</span>);
+    <span class="ck-kw">for</span> (i = <span class="ck-num">4</span>; i &gt;= <span class="ck-num">0</span>; i--) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, marks[i]);
+    }
+    <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 <div class="sub-label">বোর্ড পরীক্ষার পূর্ণাঙ্গ 1D ও 2D অ্যারে টেমপ্লেট (Run করে দেখুন)</div>
@@ -3160,6 +3337,18 @@ max = a[<span class="ck-num">0</span>];
 </ul>
 </li>
 </ul>
+<div class="sub-label">স্ট্রিং ঘোষণা ও ইনপুট নেওয়ার সবগুলো বেসিক ধরন (Run করে পার্থক্য দেখুন)</div>
+<pre class="code-pre" data-def-input="Rahim"><code class="language-c"><span class="ck-comment">/* স্ট্রিং ঘোষণা করার ৩টি ধরন ও scanf("%s", ...) ব্যবহার */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">char</span> s1[] = <span class="ck-string">"ICT"</span>;                         <span class="ck-comment">// ১. অটো সাইজ (৪ বাইট)</span>
+    <span class="ck-kw">char</span> s2[<span class="ck-num">4</span>] = {<span class="ck-string">'H'</span>, <span class="ck-string">'S'</span>, <span class="ck-string">'C'</span>, <span class="ck-string">'\0'</span>};        <span class="ck-comment">// ২. অক্ষর ধরে ধরে (\0 আবশ্যক!)</span>
+    <span class="ck-kw">char</span> name[<span class="ck-num">20</span>];                             <span class="ck-comment">// ৩. কী-বোর্ড থেকে নেওয়ার ঘর</span>
+
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%s"</span>, name);                         <span class="ck-comment">// স্ট্রিংয়ে &amp; বসে না!</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"s1 = %s, s2 = %s, name = %s\n"</span>, s1, s2, name);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
 <div class="sub-label"><code>&lt;string.h&gt;</code>-এর ৪টি প্রধান ফাংশন <button class="ref-pill m" data-ref="mold_471_lib_table" onclick="openRef('mold_471_lib_table')" type="button">📘 পৃ. ৪৭১</button></div>
 <div class="tbl-wrap compact"><table>
 <thead><tr><th>ফাংশন</th><th>কাজ ও উদাহরণ</th></tr></thead>
@@ -3195,6 +3384,37 @@ max = a[<span class="ck-num">0</span>];
 </ul>
 </li>
 </ul>
+<div class="sub-label">ইউজার-ডিফাইন্ড ফাংশনের ৪টি ধরন (Argument ও Return অনুযায়ী)</div>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* Argument (ইনপুট) ও Return (ফেরত মান)-এর ভিত্তিতে ফাংশনের ৪ শ্রেণি */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+
+<span class="ck-comment">// ১. ইনপুট নেই, ফেরত নেই</span>
+<span class="ck-kw">void</span> <span class="ck-fn">greet</span>() {
+    <span class="ck-fn">printf</span>(<span class="ck-string">"1. Hello ICT!\n"</span>);
+}
+
+<span class="ck-comment">// ২. ইনপুট আছে, ফেরত নেই</span>
+<span class="ck-kw">void</span> <span class="ck-fn">printDouble</span>(<span class="ck-kw">int</span> n) {
+    <span class="ck-fn">printf</span>(<span class="ck-string">"2. Double = %d\n"</span>, n * <span class="ck-num">2</span>);
+}
+
+<span class="ck-comment">// ৩. ইনপুট নেই, ফেরত আছে</span>
+<span class="ck-kw">int</span> <span class="ck-fn">getPassMark</span>() {
+    <span class="ck-kw">return</span> <span class="ck-num">33</span>;
+}
+
+<span class="ck-comment">// ৪. ইনপুট আছে, ফেরতও আছে (বোর্ডে সবচেয়ে বেশি ব্যবহৃত!)</span>
+<span class="ck-kw">int</span> <span class="ck-fn">add</span>(<span class="ck-kw">int</span> a, <span class="ck-kw">int</span> b) {
+    <span class="ck-kw">return</span> a + b;
+}
+
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-fn">greet</span>();
+    <span class="ck-fn">printDouble</span>(<span class="ck-num">6</span>);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"3. Pass mark = %d\n"</span>, <span class="ck-fn">getPassMark</span>());
+    <span class="ck-fn">printf</span>(<span class="ck-string">"4. Sum = %d\n"</span>, <span class="ck-fn">add</span>(<span class="ck-num">5</span>, <span class="ck-num">7</span>));
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
 <div class="sub-label">ইউজার-ডিফাইন্ড ফাংশনের ৩টি অংশ <button class="ref-pill m" data-ref="mold_472_proto_rec" onclick="openRef('mold_472_proto_rec')" type="button">📘 পৃ. ৪৭২</button></div>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ইউজার-ডিফাইন্ড ফাংশনের ৩টি অংশ */</span>
 <span class="ck-kw">int</span> <span class="ck-fn">add</span>(<span class="ck-kw">int</span>, <span class="ck-kw">int</span>);                  <span class="ck-comment">// ১. Function Prototype</span>
@@ -4881,7 +5101,12 @@ const MiniC = (() => {
           }
           if (fn === 'scanf') {
             const fmtVal = evalExpr(node.args[0], scope);
-            const specs = [...String(fmtVal.v).matchAll(/%(ld|lf|[dfcs])/g)].map(m => m[1]);
+            const fmtStr = String(fmtVal.v);
+            const specs = [...fmtStr.matchAll(/%(ld|lf|[dfcs])/g)].map(m => m[1]);
+            if (specs.length > 1 && fmtStr.includes(',') && inputTokens[inIdx] && inputTokens[inIdx].includes(',')) {
+              const parts = inputTokens[inIdx].split(',').map(x => x.trim()).filter(Boolean);
+              if (parts.length > 1) inputTokens.splice(inIdx, 1, ...parts);
+            }
             let readCnt = 0;
             for (let k = 0; k < specs.length && k + 1 < node.args.length; k++) {
               const argNode = node.args[k + 1];
@@ -4904,6 +5129,21 @@ const MiniC = (() => {
               readCnt++;
             }
             return { v: readCnt, tp: 'int' };
+          }
+          if (fn === 'getchar') {
+            const rawTok = inputTokens[inIdx++];
+            if (rawTok === undefined) throw new Error('ইনপুট কম আছে — পাশের Input বক্সে ১টি অক্ষর দিন');
+            return { v: rawTok.charCodeAt(0), tp: 'char' };
+          }
+          if (fn === 'putchar') {
+            const cv = evalExpr(node.args[0], scope);
+            const ch = typeof cv.v === 'string' ? cv.v.charAt(0) : String.fromCharCode(Math.trunc(Number(cv.v) || 0));
+            stdout += ch;
+            return { v: ch.charCodeAt(0), tp: 'int' };
+          }
+          if (fn === 'puts') {
+            stdout += getCStr(node.args[0], scope) + '\n';
+            return { v: 0, tp: 'int' };
           }
           if (fn === 'strlen') return { v: getCStr(node.args[0], scope).length, tp: 'int' };
           if (fn === 'strcpy') {
@@ -5135,7 +5375,7 @@ function classifyCodeBlock(raw, pre) {
     };
   }
   if (/main\s*\(/.test(raw)) {
-    const hasScan = /\b(scanf|gets|fgets)\s*\(/.test(raw);
+    const hasScan = /\b(scanf|gets|fgets|getchar)\s*\(/.test(raw);
     let defInput = '';
     if (attrIn !== null) defInput = attrIn;
     else if (hasScan) {
@@ -5174,7 +5414,7 @@ function classifyCodeBlock(raw, pre) {
     return { mode: 'ফাঁদ স্নিপেট — স্বয়ংক্রিয় main()', hasInput: true, defInput: attrIn !== null ? attrIn : '3', wrap: c => 'int main() {\n    int n;\n    scanf("%d", &n);\n' + c + '\n    return 0;\n}' };
   }
   let defInput = '';
-  const hasScan = /\b(scanf|gets|fgets)\s*\(/.test(raw);
+  const hasScan = /\b(scanf|gets|fgets|getchar)\s*\(/.test(raw);
   if (attrIn !== null) defInput = attrIn;
   else if (hasScan) {
     if (/GCD/.test(raw)) defInput = '12 18';
