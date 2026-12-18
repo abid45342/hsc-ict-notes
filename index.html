@@ -71,6 +71,13 @@
   .type-badge.note {
     background: var(--amber-soft); color: var(--amber); border-color: rgba(251,191,36,0.28);
   }
+  .card.upcoming {
+    opacity: 0.72; border-style: dashed; cursor: default;
+  }
+  .card.upcoming:hover {
+    transform: none; border-color: var(--border); box-shadow: none;
+  }
+  .card.upcoming .card-foot { color: var(--muted); }
   .card h2 { margin: 0 0 8px; font-size: 19px; line-height: 1.4; color: var(--text); }
   .card p { margin: 0 0 16px; font-size: 14.5px; color: var(--muted); }
   .card-foot {
@@ -131,17 +138,17 @@
     </section>
 
     <div class="grid">
-      <a class="card" href="./ch2.html">
+      <div class="card upcoming" aria-disabled="true">
         <div>
           <div class="card-top">
             <span class="ch-pill">অধ্যায় ২</span>
-            <span class="type-badge note">মাস্টার নোট (HTML)</span>
+            <span class="type-badge note">Upcoming</span>
           </div>
           <h2>কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং</h2>
           <p>ব্যান্ডউইডথ, ডেটা ট্রান্সমিশন মোড ও মাধ্যম (টুইস্টেড পেয়ার, কো-অ্যাক্সিয়াল, অপটিক্যাল ফাইবার), ওয়্যারলেস প্রজন্ম এবং নেটওয়ার্ক টপোলজি।</p>
         </div>
-        <div class="card-foot"><span>নোট খুলুন</span><span>→</span></div>
-      </a>
+        <div class="card-foot"><span>শীঘ্রই আসছে...</span><span>⏳</span></div>
+      </div>
 
       <a class="card" href="./ch3.html">
         <div>
