@@ -893,11 +893,11 @@ html[data-theme="light"] .tag-4 { color: #be185d; }
 .gen-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .gen-era { font-size: 0.78em; padding: 2px 9px; border-radius: 99px; background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); }
 .kv-list { display: flex; flex-direction: column; gap: 6px; margin-top: 9px; }
-.kv-row { display: grid; grid-template-columns: minmax(150px, 10.5em) 1fr; gap: 12px; align-items: baseline; padding: 3px 0; }
+.kv-row { display: grid; grid-template-columns: minmax(150px, 10.5em) minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 3px 0; }
 .kv-row + .kv-row { border-top: 1px dashed rgba(128, 128, 128, 0.16); padding-top: 6px; }
 .kv-k { color: var(--cap-fg); font-weight: 600; font-size: 0.94em; line-height: 1.5; }
-.kv-v { color: var(--note-text); line-height: 1.68; }
-@media (max-width: 1180px) { .kv-row { grid-template-columns: 126px 1fr; } }
+.kv-v { color: var(--note-text); line-height: 1.68; min-width: 0; }
+@media (max-width: 1180px) { .kv-row { grid-template-columns: 126px minmax(0, 1fr); } }
 
 .sub-label {
   display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
@@ -1799,8 +1799,14 @@ int c = a / b;    // ❌ 0 দিয়ে ভাগ!</pre><p style="font-size:0.88
 <div class="gen-head"><span class="gen-title">১. স্ট্রাকচার্ড প্রোগ্রামিং (Structured)</span><span class="gen-meta"><span class="gen-era">C, BASIC, Pascal · Top-Down</span><button class="ref-pill m" data-ref="mold_414_pseudo_model" onclick="openRef('mold_414_pseudo_model')" type="button">📘 পৃ. ৪১৪–৪১৫</button></span></div>
 <div class="kv-list">
 <div class="kv-row"><span class="kv-k">মূল কথা</span><span class="kv-v">সমস্যাকে ছোট ফাংশন ও ৩ কাঠামোয় (<b>Sequential</b>, <b>Loop</b>, <b>Decisional</b>) ভাগ করে সমাধান।</span></div>
-<div class="kv-row"><span class="kv-k">উদাহরণ</span><span class="kv-v"><pre class="mini-code"><code><span class="ck-kw">int</span> <span class="ck-fn">add</span>(<span class="ck-kw">int</span> a, <span class="ck-kw">int</span> b) { <span class="ck-kw">return</span> a + b; }
-<span class="ck-kw">int</span> <span class="ck-fn">main</span>() { <span class="ck-kw">int</span> s = <span class="ck-fn">add</span>(<span class="ck-num">5</span>, <span class="ck-num">3</span>); <span class="ck-fn">printf</span>(<span class="ck-string">"%d"</span>, s); }</code></pre></span></div>
+<div class="kv-row"><span class="kv-k">উদাহরণ</span><span class="kv-v"><pre class="mini-code"><code><span class="ck-kw">int</span> <span class="ck-fn">add</span>(<span class="ck-kw">int</span> a, <span class="ck-kw">int</span> b) {
+    <span class="ck-kw">return</span> a + b;
+}
+
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> s = <span class="ck-fn">add</span>(<span class="ck-num">5</span>, <span class="ck-num">3</span>);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"%d"</span>, s);
+}</code></pre></span></div>
 </div>
 <div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border-soft);font-size:0.92em;color:var(--muted);"><b style="color:var(--accent);">কেন Structured?</b> <code>main()</code> থেকে ধাপে ধাপে ফাংশন (<code>add</code>) কল করে সুশৃঙ্খল কাঠামোয় সমাধান হয়েছে বলে।</div>
 </div>
@@ -1809,8 +1815,11 @@ int c = a / b;    // ❌ 0 দিয়ে ভাগ!</pre><p style="font-size:0.88
 <div class="kv-list">
 <div class="kv-row"><span class="kv-k">মূল কথা</span><span class="kv-v"><code>Data + Function</code> একত্রে <b>Object</b> বানিয়ে কাজ করা। এর ৩টি স্তম্ভ:<ul class="air-sub" style="margin-top:5px;"><li><span class="sub-k">১. Encapsulation:</span> Data ও Function-কে একত্রে মোড়ানো</li><li><span class="sub-k">২. Inheritance <span class="ref-group">(<button class="ref-pill mcq" data-ref="tpmcq_386" onclick="openRef('tpmcq_386')" type="button">📒 #386</button>)</span>:</span> এক ক্লাস থেকে অন্য ক্লাসে বৈশিষ্ট্য উত্তরাধিকার</li><li><span class="sub-k">৩. Polymorphism:</span> একই ফাংশন ভিন্ন অবস্থায় বহুরূপ কাজ করা</li></ul></span></div>
 <div class="kv-row"><span class="kv-k">উদাহরণ (C++)</span><span class="kv-v"><pre class="mini-code"><code><span class="ck-kw">class</span> Dog {                 <span class="ck-comment">// Data + Function এক ব্লকে</span>
-  <span class="ck-kw">public</span>: <span class="ck-kw">int</span> legs = <span class="ck-num">4</span>;     <span class="ck-comment">// Data</span>
-          <span class="ck-kw">void</span> <span class="ck-fn">bark</span>() { <span class="ck-fn">printf</span>(<span class="ck-string">"ঘেউ"</span>); } <span class="ck-comment">// Function</span>
+  <span class="ck-kw">public</span>:
+    <span class="ck-kw">int</span> legs = <span class="ck-num">4</span>;           <span class="ck-comment">// Data</span>
+    <span class="ck-kw">void</span> <span class="ck-fn">bark</span>() {           <span class="ck-comment">// Function</span>
+        <span class="ck-fn">printf</span>(<span class="ck-string">"ঘেউ"</span>);
+    }
 };</code></pre></span></div>
 </div>
 <div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border-soft);font-size:0.92em;color:var(--muted);"><b style="color:var(--accent);">কেন OOP?</b> আলাদা ফাংশনের বদলে বস্তুর (<code>Dog</code>) বৈশিষ্ট্য ও কাজ একত্রে <b>Object</b> হিসেবে রাখা হয়েছে বলে। <span style="opacity:0.85;">(<code>C</code> হলো Procedural; <code>class/Object</code> আছে <code>C++</code> ও Java-তে।)</span></div>
@@ -1819,7 +1828,9 @@ int c = a / b;    // ❌ 0 দিয়ে ভাগ!</pre><p style="font-size:0.88
 <div class="gen-head"><span class="gen-title">৩. ভিজুয়াল প্রোগ্রামিং (Visual)</span><span class="gen-meta"><span class="gen-era">Visual Basic, Visual C++, MS Access</span><button class="ref-pill m" data-ref="mold_416_oop_3_vis" onclick="openRef('mold_416_oop_3_vis')" type="button">📘 পৃ. ৪১৬</button></span></div>
 <div class="kv-list">
 <div class="kv-row"><span class="kv-k">মূল কথা</span><span class="kv-v">স্ট্রাকচার্ড কাঠামোকে চোখে দেখা যায় এমন <b>GUI</b> (বাটন, টেক্সটবক্স, আইকন) ইন্টারফেসে রূপান্তর।</span></div>
-<div class="kv-row"><span class="kv-k">উদাহরণ</span><span class="kv-v"><pre class="mini-code"><code>Form Design ──► ড্র্যাগ করে বসান: [ TextBox: Name ]  [ Button: Save ]</code></pre></span></div>
+<div class="kv-row"><span class="kv-k">উদাহরণ</span><span class="kv-v"><pre class="mini-code"><code>Form Design ──► ড্র্যাগ করে বসান:
+  • [ TextBox: Name ]
+  • [ Button:  Save ]</code></pre></span></div>
 </div>
 <div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border-soft);font-size:0.92em;color:var(--muted);"><b style="color:var(--accent);">কেন Visual?</b> শুধু টেক্সট কোড না লিখে <b>দৃশ্যমান গ্রাফিক্যাল (GUI) আইকন</b> সাজিয়ে প্রোগ্রাম তৈরি হয় বলে।</div>
 </div>
@@ -2593,9 +2604,14 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 <div class="syntax-box">
 <div class="sx-head"><span><code>switch...case...default</code> মূল সিনট্যাক্স</span><span>ধাপ ৯.২</span></div>
 <pre class="sx-code">switch (int_বা_char_চলক) {
-    case মান১:  কাজ-১;  break;
-    case মান২:  কাজ-২;  break;
-    default:    কোনোটি না মিললে এ কাজ হবে;
+    case মান১:
+        কাজ-১;
+        break;
+    case মান২:
+        কাজ-২;
+        break;
+    default:
+        কোনোটি না মিললে এ কাজ হবে;
 }</pre>
 </div>
 <div class="sub-label">উদাহরণ ১ (আদর্শ ব্যবহার): সংখ্যা অনুযায়ী সপ্তাহের দিন প্রিন্ট (প্রতি কেসে <code>break;</code>)</div>
@@ -2604,10 +2620,17 @@ d = b*b - <span class="ck-num">4</span>*a*c;
     <span class="ck-kw">int</span> day;
     <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;day);
     <span class="ck-kw">switch</span> (day) {
-        <span class="ck-kw">case</span> <span class="ck-num">1</span>: <span class="ck-fn">printf</span>(<span class="ck-string">"Saturday\n"</span>); <span class="ck-kw">break</span>;
-        <span class="ck-kw">case</span> <span class="ck-num">2</span>: <span class="ck-fn">printf</span>(<span class="ck-string">"Sunday\n"</span>);   <span class="ck-kw">break</span>;
-        <span class="ck-kw">case</span> <span class="ck-num">3</span>: <span class="ck-fn">printf</span>(<span class="ck-string">"Monday\n"</span>);   <span class="ck-kw">break</span>;
-        <span class="ck-kw">default</span>: <span class="ck-fn">printf</span>(<span class="ck-string">"Other Day\n"</span>);
+        <span class="ck-kw">case</span> <span class="ck-num">1</span>:
+            <span class="ck-fn">printf</span>(<span class="ck-string">"Saturday\n"</span>);
+            <span class="ck-kw">break</span>;
+        <span class="ck-kw">case</span> <span class="ck-num">2</span>:
+            <span class="ck-fn">printf</span>(<span class="ck-string">"Sunday\n"</span>);
+            <span class="ck-kw">break</span>;
+        <span class="ck-kw">case</span> <span class="ck-num">3</span>:
+            <span class="ck-fn">printf</span>(<span class="ck-string">"Monday\n"</span>);
+            <span class="ck-kw">break</span>;
+        <span class="ck-kw">default</span>:
+            <span class="ck-fn">printf</span>(<span class="ck-string">"Other Day\n"</span>);
     }
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
@@ -2679,16 +2702,33 @@ Monday</pre></div></details>
 <h4>৩. হাতে-কলমে প্রথম প্রোগ্রাম: <code>1</code> থেকে <code>5</code> প্রিন্ট (Baby Loop Trio) ও Dry-Run ট্রেস</h4>
 <div class="syntax-box">
 <div class="sx-head"><span>তিনটি লুপের মূল সিনট্যাক্স পাশাপাশি (① শুরু · ② শর্ত · ③ আপডেট · ④ কাজ)</span><span>ধাপ ১০.১</span></div>
-<pre class="sx-code">// ১. for লুপ:     for (① শুরু; ② শর্ত; ③ আপডেট) { ④ কাজ }
-// ২. while লুপ:   ① শুরু; while (② শর্ত) { ④ কাজ; ③ আপডেট; }
-// ৩. do..while:   ① শুরু; do { ④ কাজ; ③ আপডেট; } while (② শর্ত);</pre>
+<pre class="sx-code">/* ১. for লুপ */
+for (① শুরু; ② শর্ত; ③ আপডেট) {
+    ④ কাজ;
+}
+
+/* ২. while লুপ */
+① শুরু;
+while (② শর্ত) {
+    ④ কাজ;
+    ③ আপডেট;
+}
+
+/* ৩. do...while লুপ */
+① শুরু;
+do {
+    ④ কাজ;
+    ③ আপডেট;
+} while (② শর্ত);</pre>
 </div>
 <div class="sub-label">(ক) <code>for</code> ও <code>while</code> লুপ দিয়ে ১ থেকে ৫ প্রিন্ট (Run করে দেখুন)</div>
 <pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">int</span> i;
     <span class="ck-fn">printf</span>(<span class="ck-string">"for লুপ:   "</span>);
-    <span class="ck-kw">for</span> (i = <span class="ck-num">1</span>; i &lt;= <span class="ck-num">5</span>; i++) <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
+    <span class="ck-kw">for</span> (i = <span class="ck-num">1</span>; i &lt;= <span class="ck-num">5</span>; i++) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
+    }
 
     <span class="ck-fn">printf</span>(<span class="ck-string">"\nwhile লুপ: "</span>);
     i = <span class="ck-num">1</span>;
@@ -2750,12 +2790,16 @@ Monday</pre></div></details>
     <span class="ck-kw">int</span> i;
     <span class="ck-fn">printf</span>(<span class="ck-string">"break (i==3):    "</span>);
     <span class="ck-kw">for</span> (i = <span class="ck-num">1</span>; i &lt;= <span class="ck-num">5</span>; i++) {
-        <span class="ck-kw">if</span> (i == <span class="ck-num">3</span>) <span class="ck-kw">break</span>;
+        <span class="ck-kw">if</span> (i == <span class="ck-num">3</span>) {
+            <span class="ck-kw">break</span>;
+        }
         <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
     }
     <span class="ck-fn">printf</span>(<span class="ck-string">"\ncontinue (i==3): "</span>);
     <span class="ck-kw">for</span> (i = <span class="ck-num">1</span>; i &lt;= <span class="ck-num">5</span>; i++) {
-        <span class="ck-kw">if</span> (i == <span class="ck-num">3</span>) <span class="ck-kw">continue</span>;
+        <span class="ck-kw">if</span> (i == <span class="ck-num">3</span>) {
+            <span class="ck-kw">continue</span>;
+        }
         <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
     }
     <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
