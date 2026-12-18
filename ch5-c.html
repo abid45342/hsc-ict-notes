@@ -604,6 +604,25 @@ details.predict-box[open] > summary { border-bottom: 1px dashed var(--blue-line)
   display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 10px; margin: 12px 0;
 }
+.cmp-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px; margin: 10px 0 14px;
+}
+.cmp-card {
+  border: 1px solid var(--blue-line); background: var(--panel);
+  border-radius: 9px; overflow: hidden; min-width: 0;
+}
+.cmp-head {
+  padding: 6px 12px; background: var(--blue-bg); border-bottom: 1px solid var(--blue-line);
+  font-family: var(--font-head); font-weight: 700; font-size: 0.86em; color: var(--cap-fg);
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.cmp-card pre.cmp-pre {
+  margin: 0 !important; padding: 10px 14px; background: var(--code-bg); color: var(--code-text);
+  border: 0 !important; border-radius: 0 !important;
+  font-family: 'Cascadia Code', Consolas, monospace; font-size: calc(var(--note-fs) * 0.82);
+  line-height: 1.62; overflow-x: auto; white-space: pre;
+}
 .err-item {
   border: 1px solid var(--red-line); background: var(--red-bg);
   border-radius: 9px; padding: 10px 12px;
@@ -2750,7 +2769,24 @@ a = a - b;</code></pre>
 <ul class="air-list">
 <li><div class="pt-cap">সিনট্যাক্স ও বোর্ড রেফারেন্স</div><p class="pt-body"><mark class="hl-y"><code>(Condition) ? Exp1 : Exp2;</code></mark> — শর্ত সত্য হলে <code>Exp1</code>, মিথ্যা হলে <code>Exp2</code> দেয় <span class="ref-group">(<button class="ref-pill mcq" data-ref="bmcq_dha25_q9" onclick="openRef('bmcq_dha25_q9')" type="button">📒 ঢা. বো. '২৫ #৯</button>)</span>।</p></li>
 </ul>
-<pre class="code-pre" data-def-input="12 25"><code class="language-c"><span class="ck-comment">/* টার্নারি অপারেটর দিয়ে ২ সংখ্যার বড়টি নির্ণয় */</span>
+<div class="cmp-grid">
+<div class="cmp-card">
+<div class="cmp-head"><span>সাধারণ <code>if...else</code></span><span>৫ লাইন</span></div>
+<pre class="cmp-pre"><span class="ck-kw">if</span> (a &gt; b) {
+    max = a;
+} <span class="ck-kw">else</span> {
+    max = b;
+}</pre>
+</div>
+<div class="cmp-card">
+<div class="cmp-head"><span>একই কাজ টার্নারি (<code>?:</code>) দিয়ে</span><span>মাত্র ১ লাইন</span></div>
+<pre class="cmp-pre">max = (a &gt; b) ? a : b;
+
+<span class="ck-comment">// সত্য হলে a, মিথ্যা হলে b</span>
+<span class="ck-comment">// সরাসরি max-এ জমা হয়</span></pre>
+</div>
+</div>
+<pre class="code-pre" data-def-input="12 25"><code class="language-c"><span class="ck-comment">/* পূর্ণ প্রোগ্রাম: টার্নারি অপারেটর দিয়ে ২ সংখ্যার বড়টি নির্ণয় */</span>
 <span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">int</span> a, b, max;
