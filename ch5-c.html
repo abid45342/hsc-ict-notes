@@ -2585,11 +2585,97 @@ b = a - b;
 a = a - b;</code></pre>
 <details class="q-drawer"><summary><span class="qd-arrow">▶</span><span class="qd-title">প্রশ্নভাণ্ডার ৮ — সরল অনুক্রম C প্রোগ্রাম (গড়, Swap, জ্যামিতি ও তাপমাত্রা CQ)</span><span class="qd-badge">২ ক্যাটাগরি · ১ প্রশ্ন · ২৭ CQ</span></summary><div class="q-drawer-body"><div class="cat-title"><span>১.</span> অনুক্রম প্রোগ্রামের সাধারণ ফাঁদ (খ প্রশ্ন)</div><div class="subcat-blk"><div class="subcat-head">পূর্ণসংখ্যা ভাগ (22/7, 5/9) ও Swapping ধারণা</div><div class="qa-row"><div class="qa-top"><span class="qa-q">১. বৃত্ত বা তাপমাত্রা প্রোগ্রামে 22/7 বা 5/9 লিখলে ভুল উত্তর আসে কেন?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-ans"><p>C ভাষায় দুটি পূর্ণসংখ্যা ভাগ করলে দশমিক অংশ বাদ পড়ে যায় (<code>22/7 = 3</code> এবং <code>5/9 = 0</code> হয়ে যায়)। তাই সঠিক দশমিক ফলের জন্য <code>3.1416</code> এবং <code>5.0/9.0</code> বা <code>(float)</code> টাইপ-কাস্টিং ব্যবহার করতে হয়।</p></div></div></div><div class="cat-title"><span>২.</span> মৌলিক গাণিতিক সমস্যা ও সরল অনুক্রম (গ ও ঘ)</div><div class="subcat-blk"><div class="subcat-head">তিন/চারটি সংখ্যার গড়, মোট হিসাব ও মান অদলবদল</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">৩টি আপেলের গড় (১৫০, ১৭৫, ২১০ গ্রাম) ও ২০টি আপেলের মোট ওজন</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_51" onclick="openRef('tpcq_51')" type="button">#51 ঢা. ’১৯</button><button class="r-link" data-ref="tpcq_143" onclick="openRef('tpcq_143')" type="button">#143 চট্টগ্রাম</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> উদ্দীপকের ৩টি আপেলের গড় ওজন নির্ণয়ের ফ্লোচার্ট অঙ্কন করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> গড় ওজনের ভিত্তিতে ২০টি আপেলের মোট ওজন নির্ণয়ের সি প্রোগ্রাম লেখো।</div></div><div class="sim-line">↳ অনুরূপ: <button class="r-link" data-ref="tpcq_107" onclick="openRef('tpcq_107')" type="button">#107 বীরশ্রেষ্ঠ</button> (৩য় আপেল ২০০ গ্রাম ধরে)</div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">৩ সংখ্যার গড়, রান/নম্বর গড় ও স্থির বনাম ডাইনামিক ইনপুট তুলনা</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_42" onclick="openRef('tpcq_42')" type="button">#42 কু. ’২৩</button><button class="r-link" data-ref="tpcq_113" onclick="openRef('tpcq_113')" type="button">#113 মাদারীপুর</button><button class="r-link" data-ref="tpcq_161" onclick="openRef('tpcq_161')" type="button">#161 হাতেম আলী</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> ৩ সংখ্যার গড় নির্ণয়ের অ্যালগরিদম বা <code>sqrt()</code> বর্গমূলের সি প্রোগ্রাম লেখো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> গড়/<code>avg=(num1+num2+num3)/3</code> ফ্লোচার্ট আঁকো অথবা স্থির বনাম <code>scanf</code> প্রোগ্রাম বিশ্লেষণ করো।</div></div><div class="sim-line">↳ অনুরূপ: <button class="r-link" data-ref="tpcq_76" onclick="openRef('tpcq_76')" type="button">#76 ফৌজদারহাট</button> (৩ ক্যাডেটের গড়) <button class="r-link" data-ref="tpcq_92" onclick="openRef('tpcq_92')" type="button">#92 আদমজী</button> (৪ জনের গড় রান)</div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">৪টি পণ্যের মোট মূল্য, গড় মূল্য, সর্বোচ্চ মূল্য ও ৩ পণ্যের LCM</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_152" onclick="openRef('tpcq_152')" type="button">#152 শাহীন, যশোর</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> একটি মাত্র ফ্লোচার্টে ৪টি পণ্যের মোট মূল্য, গড় মূল্য ও সর্বোচ্চ মূল্য নির্ণয়ের প্রক্রিয়া দেখাও।</div><div class="cq-line"><span class="p-tag">ঘ.</span> প্রথম তিনটি পণ্যের মূল্যের ল.সা.গু (LCM) নির্ণয়ের একটি সি প্রোগ্রাম লেখো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">তৃতীয় চলক T দিয়ে দুটি সংখ্যার মান অদলবদল (Swapping)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_3" onclick="openRef('tpcq_3')" type="button">#3 ম. ’২৫</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> <code>P=5, Q=6</code> হলে তৃতীয় চলক <code>T</code> দিয়ে মান অদলবদল করে আউটপুট (<code>6 5</code>) দেখাও।</div></div></div></div><div class="subcat-blk"><div class="subcat-head">বৃত্ত, আয়তক্ষেত্র ও ত্রিভুজের ক্ষেত্রফল-পরিসীমা</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">বৃত্ত ও আয়তক্ষেত্রের ক্ষেত্রফল নির্ণয়</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_53" onclick="openRef('tpcq_53')" type="button">#53 দি. ’১৯</button><button class="r-link" data-ref="tpcq_64" onclick="openRef('tpcq_64')" type="button">#64 রা. ক্যা.</button><button class="r-link" data-ref="tpcq_146" onclick="openRef('tpcq_146')" type="button">#146 ক. চ.</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> বৃত্ত বা আয়তক্ষেত্রের ক্ষেত্রফল নির্ণয়ের অ্যালগরিদম/ফ্লোচার্ট অঙ্কন করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> বৃত্তের ক্ষেত্রফল (<code>πr²</code>) নির্ণয়ের সি প্রোগ্রাম লেখো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">ত্রিভুজের পরিসীমা ও ৩ বাহু (X, Y, Z) হেরনের সূত্রে ক্ষেত্রফল</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_12" onclick="openRef('tpcq_12')" type="button">#12 চ. ’২৫</button><button class="r-link" data-ref="tpcq_30" onclick="openRef('tpcq_30')" type="button">#30 সি. ’২৪</button><button class="r-link" data-ref="tpcq_148" onclick="openRef('tpcq_148')" type="button">#148 হালিশহর</button><button class="r-link" data-ref="tpcq_151" onclick="openRef('tpcq_151')" type="button">#151 জালালাবাদ</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> ত্রিভুজের পরিসীমা (<code>X+Y+Z</code>), সমবাহু বা সাধারণ ক্ষেত্রফলের অ্যালগরিদম/ফ্লোচার্ট লেখো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> বিষমবাহু ত্রিভুজের ক্ষেত্রফল <code>sqrt(s*(s-x)*(s-y)*(s-z))</code> অথবা বৃত্ত-ত্রিভুজ পার্থক্যের সি প্রোগ্রাম লেখো।</div></div><div class="sim-line">↳ অনুরূপ: <button class="r-link" data-ref="tpcq_86" onclick="openRef('tpcq_86')" type="button">#86 রাজউক</button> (ক্ষেত্রফল অ্যালগরিদম) <button class="r-link" data-ref="tpcq_101" onclick="openRef('tpcq_101')" type="button">#101 ঢা. কমার্স</button> (ক্ষেত্রফল সি প্রোগ্রাম)</div></div></div><div class="subcat-blk"><div class="subcat-head">তাপমাত্রা রূপান্তর (C ↔ F), বয়স, বাজার ও সমীকরণ</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">সেলসিয়াস ও ফারেনহাইট তাপমাত্রা রূপান্তর (C ↔ F)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_23" onclick="openRef('tpcq_23')" type="button">#23 রা. ’২৪</button><button class="r-link" data-ref="tpcq_46" onclick="openRef('tpcq_46')" type="button">#46 সি. ’২৩</button><button class="r-link" data-ref="tpcq_61" onclick="openRef('tpcq_61')" type="button">#61 ঢা. ’১৬</button><button class="r-link" data-ref="tpcq_87" onclick="openRef('tpcq_87')" type="button">#87 রাজউক</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> ফ্লোচার্ট থেকে অ্যালগরিদম বা ৪ দিনের গড় তাপমাত্রা <code>C → F</code> ফ্লোচার্ট লেখো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> ঋণাত্মক ইনপুট বাতিল শর্তসহ অথবা অপশন ১/২ ব্যবহার করে <code>C ↔ F</code> সি প্রোগ্রাম লেখো।</div></div><div class="sim-line">↳ অনুরূপ: <button class="r-link" data-ref="tpcq_134" onclick="openRef('tpcq_134')" type="button">#134 ভিক্টোরিয়া</button> (ফাংশনসহ তাপমাত্রা রূপান্তর)</div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">বাজার হিসাব (১০০০ টাকা), বয়স ও (A+B)*A সমীকরণ</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_36" onclick="openRef('tpcq_36')" type="button">#36 ম. ’২৩</button><button class="r-link" data-ref="tpcq_58" onclick="openRef('tpcq_58')" type="button">#58 রা. ’১৭</button><button class="r-link" data-ref="tpcq_68" onclick="openRef('tpcq_68')" type="button">#68 পাবনা ক্যা.</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> অবশিষ্ট টাকা, পিতা-মাতার বয়স অথবা <code>(A+B)*A</code> সমীকরণের অ্যালগরিদম/ফ্লোচার্ট আঁকো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> ১০০০ টাকা থেকে কেনাকাটা শেষে অবশিষ্ট টাকা বা ৩ জনের মোট বয়সের সি প্রোগ্রাম লেখো।</div></div></div></div></div></details>
 <div class="dhap-sep"><span>ধাপ ৮ সমাপ্ত</span></div>
-<h2 id="sec-9">৯. ধাপ ৯ — কন্ডিশনাল স্টেটমেন্ট (<code>if</code>, <code>if-else</code>, <code>else if</code>, <code>?:</code>, <code>switch</code>)</h2>
-<h3 data-tier="S" id="sub-18"><input class="sub-cb" data-sub="sub-18" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৯.১ <code>if</code>, <code>if...else</code>, <code>else if</code> বনাম একাধিক <code>if</code>, <code>;</code> ফাঁদ, টার্নারি (<code>?:</code>) ও ৫টি মাস্টার টেমপ্লেট</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">গ, ঘ, MCQ</span></span></div></h3>
-<h4>১. সহজ ধারণা, সিনট্যাক্স ও <code>if-if-if</code> বনাম <code>if-else if-else</code> পার্থক্য</h4>
+<h2 id="sec-9">৯. ধাপ ৯ — কন্ট্রোল স্টেটমেন্ট ও কন্ডিশনাল স্টেটমেন্ট (<code>if</code>, <code>if-else</code>, <code>else if</code>, <code>?:</code>, <code>switch</code>)</h2>
+<h3 data-tier="S" id="sub-18"><input class="sub-cb" data-sub="sub-18" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৯.১ কন্ট্রোল স্টেটমেন্ট ও কন্ডিশনাল স্টেটমেন্ট (<code>if</code> → <code>if-else</code> → <code>else if</code> → Nested <code>if</code> → <code>?:</code>)</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">গ, ঘ, MCQ</span></span></div></h3>
+
+<h4>১. কন্ট্রোল স্টেটমেন্ট (Control Statement) কী ও প্রকারভেদ <button class="ref-pill m" data-ref="mold_444_ctrl_if" onclick="openRef('mold_444_ctrl_if')" type="button">📘 পৃ. ৪৪৪</button></h4>
+<ul class="air-list">
+<li>
+<div class="pt-cap">সংজ্ঞা</div>
+<p class="pt-body">প্রোগ্রামের স্টেটমেন্টগুলো কী ক্রমে বা কোন শর্তে নির্বাহ হবে তা যে বিবৃতি নিয়ন্ত্রণ করে, তাকে <mark class="hl-y">কন্ট্রোল স্টেটমেন্ট (Control Statement)</mark> বলে।</p>
+</li>
+<li>
+<div class="pt-cap">কন্ট্রোল স্টেটমেন্টের ২টি প্রধান ধরন</div>
+<ul class="air-sub">
+<li><span class="sub-k">১. Conditional Control Statement (শর্তসাপেক্ষ):</span> শর্ত যাচাই করে সিদ্ধান্ত নেয় — <code>if</code>, <code>if...else</code>, <code>else if</code>, <code>switch</code>, <code>?:</code> <i>(এই ধাপ ৯-এ শিখবেন)</i>।</li>
+<li><span class="sub-k">২. Loop Control Statement (পুনরাবৃত্তি):</span> একই কাজ বারবার করে — <code>for</code>, <code>while</code>, <code>do...while</code> <i>(ধাপ ১০-এ শিখবেন)</i>।</li>
+</ul>
+<p class="pt-body" style="margin-top:6px;color:var(--muted);font-size:0.92em;">(কোনো শর্ত বা লুপ ছাড়া সাধারণভাবে উপর থেকে নিচে চলাকে <b>Sequential</b> বা পর্যায়ক্রমিক প্রবাহ বলে — যেমন ধাপ ৮-এর প্রোগ্রামগুলো।)</p>
+</li>
+</ul>
+
+<h4>২. কন্ডিশনাল স্টেটমেন্ট (Conditional Statement) — একটি একটি করে শিখুন</h4>
+<ul class="air-list">
+<li>
+<div class="pt-cap">কন্ডিশনাল স্টেটমেন্ট কী?</div>
+<p class="pt-body">প্রদত্ত শর্তটি <b>সত্য (True / 1)</b> না <b>মিথ্যা (False / 0)</b> তা যাচাই করে কোন অংশের কোড চলবে — তা ঠিক করে যে স্টেটমেন্ট, তাকে কন্ডিশনাল স্টেটমেন্ট বলে।</p>
+</li>
+</ul>
+
+<div class="sub-label">ক. শুধু <code>if</code> স্টেটমেন্ট (১টি শর্ত যাচাই)</div>
+<ul class="air-list">
+<li>
+<div class="pt-cap">কাজের নিয়ম ও <code>;</code> ফাঁদ</div>
+<ul class="air-sub">
+<li>শর্ত সত্য হলে <code>{ ... }</code>-এর ভেতরের কোড চলে; মিথ্যা হলে কিছু না করে পরের লাইনে চলে যায়।</li>
+<li><mark class="hl-r"><code>if(...)</code>, <code>else if(...)</code> ও <code>else</code>-এর শেষে কখনোই সেমিকোলন (<code>;</code>) বসে না</mark> — বসালে শর্ত অকার্যকর হয়ে পরের ব্লক এমনিই চলে যায় (পৃ. ৪৪৫ প্রোগ্রাম-১৫ ভুল)!</li>
+</ul>
+</li>
+</ul>
 <div class="syntax-box">
-<div class="sx-head"><span>শর্তসাপেক্ষ স্টেটমেন্টের মূল সিনট্যাক্স (<code>if ... else if ... else</code>)</span><span>ধাপ ৯.১</span></div>
+<div class="sx-head"><span>সিনট্যাক্স — শুধু <code>if</code></span><span>ধাপ ৯.১ (ক)</span></div>
+<pre class="sx-code">if (শর্ত) {
+    // শর্ত সত্য হলে এই কাজ হবে
+}</pre>
+</div>
+<pre class="code-pre" data-def-input="50"><code class="language-c"><span class="ck-comment">/* শুধু if: পাস করেছে কি না চেক */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> m;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;m);
+    <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">33</span>) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Passed!\n"</span>);
+    }
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+
+<div class="sub-label">খ. <code>if ... else</code> স্টেটমেন্ট (২টি পথ) <button class="ref-pill m" data-ref="mold_446_ifelse" onclick="openRef('mold_446_ifelse')" type="button">📘 পৃ. ৪৪৬</button></div>
+<ul class="air-list">
+<li><div class="pt-cap">কাজের নিয়ম</div><p class="pt-body">শর্ত সত্য হলে <code>if</code> ব্লক চলে, আর মিথ্যা হলে <code>else</code> ব্লক চলে — অর্থাৎ যেকোনো একটি পথ চলবেই।</p></li>
+</ul>
+<div class="syntax-box">
+<div class="sx-head"><span>সিনট্যাক্স — <code>if ... else</code></span><span>ধাপ ৯.১ (খ)</span></div>
+<pre class="sx-code">if (শর্ত) {
+    // শর্ত সত্য হলে এটি চলবে
+} else {
+    // শর্ত মিথ্যা হলে এটি চলবে
+}</pre>
+</div>
+<pre class="code-pre" data-def-input="28"><code class="language-c"><span class="ck-comment">/* if...else: পাস নাকি ফেল যাচাই */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> m;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;m);
+    <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">33</span>) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Passed!\n"</span>);
+    } <span class="ck-kw">else</span> {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Failed!\n"</span>);
+    }
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+
+<div class="sub-label">গ. <code>if ... else if ... else</code> ল্যাডার (একাধিক শর্ত) <button class="ref-pill m" data-ref="mold_448_3col_switch" onclick="openRef('mold_448_3col_switch')" type="button">📘 পৃ. ৪৪৮</button></div>
+<ul class="air-list">
+<li>
+<div class="pt-cap">কাজের নিয়ম ও গুরুত্বপূর্ণ সতর্কতা</div>
+<ul class="air-sub">
+<li>উপর থেকে নিচে একে একে শর্ত যাচাই করে; <b>প্রথম যে শর্ত সত্য হবে, কেবল সেটিই চলবে</b> (নিচেরগুলো আর চেক হয় না)।</li>
+<li>৩টি সংখ্যার বড়টি বা গ্রেড নির্ণয়ে দ্বিতীয় শর্তের আগে অবশ্যই <code>else if</code> দেবেন — নতুবা একাধিক উত্তর প্রিন্ট হতে পারে!</li>
+</ul>
+</li>
+</ul>
+<div class="syntax-box">
+<div class="sx-head"><span>সিনট্যাক্স — <code>if ... else if ... else</code></span><span>ধাপ ৯.১ (গ)</span></div>
 <pre class="sx-code">if (শর্ত-১) {
     // শর্ত-১ সত্য হলে এটি চলবে
 } else if (শর্ত-২) {
@@ -2597,84 +2683,84 @@ a = a - b;</code></pre>
 } else {
     // উপরের সব শর্ত মিথ্যা হলে এটি চলবে
 }</pre>
-<div class="sx-notes">
-<ul class="air-sub">
-<li><span class="sub-k">নিয়ম:</span> একবারে কেবল একটি মাত্র ব্লক চলে; শর্ত-১ সত্য হলেই নিচের বাকিগুলো আর যাচাই হয় না।</li>
-<li><span class="sub-k">জরুরি:</span> <code>if(...)</code> বা <code>else if(...)</code>-এর শেষে কখনোই সেমিকোলন (<code>;</code>) দেবেন না!</li>
-</ul>
 </div>
-</div>
-<ul class="air-list">
-<li>
-<div class="pt-cap">কন্ট্রোল স্টেটমেন্টের ৩ শ্রেণি <span class="ref-group">(<button class="ref-pill m" data-ref="mold_444_ctrl_if" onclick="openRef('mold_444_ctrl_if')" type="button">📘 পৃ. ৪৪৪</button>)</span></div>
-<p class="pt-body">প্রোগ্রামের স্টেটমেন্টগুলো কী ক্রমে নির্বাহ হবে তা কন্ট্রোল স্টেটমেন্ট ঠিক করে:</p>
-<ul class="air-sub">
-<li><span class="sub-k">১.</span> Sequential (পর্যায়ক্রমিক)</li>
-<li><span class="sub-k">২.</span> Conditional / Branching (শর্তসাপেক্ষ)</li>
-<li><span class="sub-k">৩.</span> Looping (পুনরাবৃত্তি)</li>
-</ul>
-</li>
-<li>
-<div class="pt-cap"><code>if (cond)</code></div>
-<p class="pt-body">শর্ত সত্য হলেই কাজ করে। <mark class="hl-r"><code>if(...)</code>, <code>else if(...)</code> এবং <code>else</code>-এর হেডারের পর কখনোই সেমিকোলন (<code>;</code>) বসে না — বসালে শর্ত অকার্যকর হয়ে পরের ব্লক এমনিই চলে যায়</mark> (পৃ. ৪৪৫ প্রোগ্রাম-১৫ ভুল)!</p>
-</li>
-<li>
-<div class="pt-cap"><code>if ... else</code> <button class="ref-pill m" data-ref="mold_446_ifelse" onclick="openRef('mold_446_ifelse')" type="button">📘 পৃ. ৪৪৬</button></div>
-<p class="pt-body">শর্ত সত্য হলে <code>if</code> ব্লক এবং মিথ্যা হলে <code>else</code> ব্লক নির্বাহ হয়।</p>
-</li>
-<li>
-<div class="pt-cap"><code>else if</code> ল্যাডার বনাম একাধিক <code>if</code></div>
-<p class="pt-body"><code>else if</code> ল্যাডারে প্রথম শর্ত সত্য হলে নিচের বাকি শর্ত আর চেক করে না! কিন্তু পাশাপাশি আলাদা একাধিক <code>if</code> লিখলে প্রতিটি শর্তই স্বাধীনভাবে যাচাই হয়।</p>
-</li>
-<li>
-<div class="pt-cap">৩টি সংখ্যার বড়টি নির্ণয়ে নিয়ম <button class="ref-pill m" data-ref="mold_448_3col_switch" onclick="openRef('mold_448_3col_switch')" type="button">📘 পৃ. ৪৪৮</button></div>
-<p class="pt-body">দ্বিতীয় শর্তের আগে অবশ্যই <code>else if</code> দিতে হবে — নতুবা একাধিক শর্ত মিলে দুটি উত্তর প্রিন্ট হতে পারে।</p>
-</li>
-<li><div class="pt-cap">টার্নারি / কন্ডিশনাল অপারেটর (<code>?:</code>) — <code>if...else</code>-এর এক লাইনের বিকল্প <button class="ref-pill m" data-ref="mold_435_op_ternary" onclick="openRef('mold_435_op_ternary')" type="button">📘 পৃ. ৪৩৫</button></div><p class="pt-body">সিনট্যাক্স: <mark class="hl-y"><code>(Condition) ? Exp1 : Exp2;</code></mark> — শর্ত সত্য হলে <code>Exp1</code>, মিথ্যা হলে <code>Exp2</code> দেয়। যেমন <code>max = (a &gt; b) ? a : b;</code> <span class="ref-group">(<button class="ref-pill mcq" data-ref="bmcq_dha25_q9" onclick="openRef('bmcq_dha25_q9')" type="button">📒 ঢা. বো. '২৫ #৯</button>)</span> — যা একটি পূর্ণ <code>if...else</code> ব্লকের কাজ এক লাইনেই করে দেয়।</p></li></ul>
-<div class="sub-label">হাতে-কলমে <code>if</code>-এর ৪টি ধরন (শুধু <code>if</code>, <code>if-else</code>, <code>else if</code> বনাম আলাদা <code>if</code> ও Nested <code>if</code>)</div>
-<pre class="code-pre" data-def-input="85"><code class="language-c"><span class="ck-comment">/* কন্ডিশনাল স্টেটমেন্টের সবগুলো মূল ধরন এক প্রোগ্রামে */</span>
+<pre class="code-pre" data-def-input="65"><code class="language-c"><span class="ck-comment">/* else if ল্যাডার: নম্বরের ভিত্তিতে গ্রেড গ্রুপ */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> m;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;m);
+    <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Grade: A+\n"</span>);
+    } <span class="ck-kw">else if</span> (m &gt;= <span class="ck-num">50</span>) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Grade: B or better\n"</span>);
+    } <span class="ck-kw">else</span> {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Grade: Below B\n"</span>);
+    }
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+<div class="sub-label">তুলনা: <code>else if</code> বনাম আলাদা একাধিক <code>if</code></div>
+<pre class="code-pre" data-def-input="85"><code class="language-c"><span class="ck-comment">/* Input 85 দিলে Ladder বনাম আলাদা if-এর পার্থক্য */</span>
 <span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">int</span> m;
     <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;m);
 
-    <span class="ck-comment">// ১. শুধু if</span>
-    <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">33</span>) {
-        <span class="ck-fn">printf</span>(<span class="ck-string">"1. Simple if: Passed\n"</span>);
-    }
-
-    <span class="ck-comment">// ২. if ... else</span>
+    <span class="ck-comment">// ১. else if ল্যাডার: ১টি শর্ত সত্য হলেই থামে</span>
     <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>) {
-        <span class="ck-fn">printf</span>(<span class="ck-string">"2. if-else: A+\n"</span>);
-    } <span class="ck-kw">else</span> {
-        <span class="ck-fn">printf</span>(<span class="ck-string">"2. if-else: Not A+\n"</span>);
-    }
-
-    <span class="ck-comment">// ৩. else if ল্যাডার (প্রথম সত্য শর্তটিই শুধু চলে)</span>
-    <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>) {
-        <span class="ck-fn">printf</span>(<span class="ck-string">"3. Ladder: A+\n"</span>);
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Ladder: A+\n"</span>);
     } <span class="ck-kw">else if</span> (m &gt;= <span class="ck-num">50</span>) {
-        <span class="ck-fn">printf</span>(<span class="ck-string">"3. Ladder: B\n"</span>);
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Ladder: >=50\n"</span>);
     }
 
-    <span class="ck-comment">// ৪. আলাদা একাধিক if (প্রতিটিই যাচাই হয়!)</span>
+    <span class="ck-comment">// ২. আলাদা দুটি if: প্রতিটিই স্বাধীনভাবে যাচাই হয়!</span>
     <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>) {
-        <span class="ck-fn">printf</span>(<span class="ck-string">"4. Separate if #1: >=80\n"</span>);
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Separate if #1: A+\n"</span>);
     }
     <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">50</span>) {
-        <span class="ck-fn">printf</span>(<span class="ck-string">"4. Separate if #2: >=50\n"</span>);
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Separate if #2: >=50\n"</span>);
     }
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+<details class="predict-box"><summary>🧠 আগে আউটপুট ভাবো (Predict First): Input <code>85</code> দিলে Ladder আর Separate if কয় লাইন ছাপবে?</summary><div class="predict-body"><p>Ladder-এ প্রথম শর্ত (<code>85 &gt;= 80</code>) সত্য হওয়ায় নিচের <code>else if</code> বাদ পড়ে (১ লাইন)। কিন্তু আলাদা দুটি <code>if</code> হওয়ায় দুটি শর্তই সত্য হয়ে ২ লাইন ছাপা হয়!</p></div></details>
 
-    <span class="ck-comment">// ৫. Nested if (if-এর ভেতর if)</span>
+<div class="sub-label">ঘ. Nested <code>if</code> (এক <code>if</code>-এর ভেতর আরেক <code>if</code>)</div>
+<div class="syntax-box">
+<div class="sx-head"><span>সিনট্যাক্স — Nested <code>if</code></span><span>ধাপ ৯.১ (ঘ)</span></div>
+<pre class="sx-code">if (বাইরের শর্ত) {
+    if (ভেতরের শর্ত) {
+        // দুটি শর্তই সত্য হলে এটি চলবে
+    }
+}</pre>
+</div>
+<pre class="code-pre" data-def-input="85"><code class="language-c"><span class="ck-comment">/* Nested if: আগে পাস যাচাই, তারপর A+ যাচাই */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> m;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;m);
     <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">33</span>) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Passed\n"</span>);
         <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>) {
-            <span class="ck-fn">printf</span>(<span class="ck-string">"5. Nested if: Passed with A+\n"</span>);
+            <span class="ck-fn">printf</span>(<span class="ck-string">"Got A+!\n"</span>);
         }
     }
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
-<details class="predict-box"><summary>🧠 আগে আউটপুট ভাবো (Predict First): Input <code>85</code> দিলে অংশ ৩ (Ladder) আর অংশ ৪ (আলাদা if)-এর মধ্যে কী পার্থক্য?</summary><div class="predict-body"><p>অংশ ৩-এ প্রথম শর্ত (<code>85 &gt;= 80</code>) সত্য হওয়ায় নিচের <code>else if</code> বাদ পড়ে (১ লাইন)। কিন্তু অংশ ৪-এ দুটিই আলাদা <code>if</code> হওয়ায় দুটি শর্তই সত্য হয়ে ২ লাইন ছাপা হয়!</p></div></details>
-<h4>২. বোর্ড পরীক্ষার সর্বাধিক কমন ৫টি কন্ডিশনাল প্রোগ্রাম (gcc-যাচাইকৃত)</h4>
+
+<div class="sub-label">ঙ. টার্নারি / কন্ডিশনাল অপারেটর (<code>?:</code>) — <code>if...else</code>-এর এক লাইনের বিকল্প <button class="ref-pill m" data-ref="mold_435_op_ternary" onclick="openRef('mold_435_op_ternary')" type="button">📘 পৃ. ৪৩৫</button></div>
+<ul class="air-list">
+<li><div class="pt-cap">সিনট্যাক্স ও বোর্ড রেফারেন্স</div><p class="pt-body"><mark class="hl-y"><code>(Condition) ? Exp1 : Exp2;</code></mark> — শর্ত সত্য হলে <code>Exp1</code>, মিথ্যা হলে <code>Exp2</code> দেয় <span class="ref-group">(<button class="ref-pill mcq" data-ref="bmcq_dha25_q9" onclick="openRef('bmcq_dha25_q9')" type="button">📒 ঢা. বো. '২৫ #৯</button>)</span>।</p></li>
+</ul>
+<pre class="code-pre" data-def-input="12 25"><code class="language-c"><span class="ck-comment">/* টার্নারি অপারেটর দিয়ে ২ সংখ্যার বড়টি নির্ণয় */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> a, b, max;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d %d"</span>, &amp;a, &amp;b);
+    max = (a &gt; b) ? a : b;
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Max = %d\n"</span>, max);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+
+<h4>৩. বোর্ড পরীক্ষার সর্বাধিক কমন ৫টি কন্ডিশনাল প্রোগ্রাম (gcc-যাচাইকৃত)</h4>
 <div class="sub-label">ক. অধিবর্ষ (Leap Year) নির্ণয় — বোর্ড ও কলেজ রানিং টপিক (#1, #13, #36, #46, #79, #135)</div>
 <ul class="air-list">
 <li class="is-trap">
@@ -2882,42 +2968,19 @@ Monday</pre></div></details>
 </li>
 </ul>
 <ul class="air-list"><li class="is-trap"><div class="pt-cap">লুপের সেমিকোলন (<code>;</code>) স্বর্ণসূত্র <span class="ref-group">(<span class="ts-chip">▶ Emon 02:32:07</span>)</span></div><ul class="air-sub"><li><span class="sub-k">হেডার ফাঁদ:</span> <code>for(...)</code> ও <code>while(...)</code>-এর হেডারের পর কখনোই <code>;</code> বসে না (বসালে ফাঁকা বডি হয়ে লুপের ভেতরের কাজ বাদ পড়ে বা ভুল হয়)।</li><li><span class="sub-k">একমাত্র ব্যতিক্রম:</span> <mark class="hl-r"><code>do { ... } while (condition);</code> লুপের শেষে <code>;</code> বসানো বাধ্যতামূলক!</mark></li></ul></li></ul>
-<h4>৩. হাতে-কলমে প্রথম প্রোগ্রাম: <code>1</code> থেকে <code>5</code> প্রিন্ট (Baby Loop Trio) ও Dry-Run ট্রেস</h4>
+<h4>৩. প্রতিটি লুপ আলাদা আলাদা: সিনট্যাক্স → ছোট কোড (<code>1..5</code>) → ট্রেস</h4>
+<div class="sub-label">ক. <code>for</code> লুপ — নিজস্ব সিনট্যাক্স ও ১ থেকে ৫ প্রিন্ট</div>
 <div class="syntax-box">
-<div class="sx-head"><span>তিনটি লুপের মূল সিনট্যাক্স পাশাপাশি (① শুরু · ② শর্ত · ③ আপডেট · ④ কাজ)</span><span>ধাপ ১০.১</span></div>
-<pre class="sx-code">/* ১. for লুপ */
-for (① শুরু; ② শর্ত; ③ আপডেট) {
+<div class="sx-head"><span>সিনট্যাক্স — <code>for</code> লুপ (Entry-Controlled)</span><span>ধাপ ১০.১ (ক)</span></div>
+<pre class="sx-code">for (① শুরু; ② শর্ত; ③ আপডেট) {
     ④ কাজ;
-}
-
-/* ২. while লুপ */
-① শুরু;
-while (② শর্ত) {
-    ④ কাজ;
-    ③ আপডেট;
-}
-
-/* ৩. do...while লুপ */
-① শুরু;
-do {
-    ④ কাজ;
-    ③ আপডেট;
-} while (② শর্ত);</pre>
+}</pre>
 </div>
-<div class="sub-label">(ক) <code>for</code> ও <code>while</code> লুপ দিয়ে ১ থেকে ৫ প্রিন্ট (Run করে দেখুন)</div>
 <pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">int</span> i;
-    <span class="ck-fn">printf</span>(<span class="ck-string">"for লুপ:   "</span>);
     <span class="ck-kw">for</span> (i = <span class="ck-num">1</span>; i &lt;= <span class="ck-num">5</span>; i++) {
         <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
-    }
-
-    <span class="ck-fn">printf</span>(<span class="ck-string">"\nwhile লুপ: "</span>);
-    i = <span class="ck-num">1</span>;
-    <span class="ck-kw">while</span> (i &lt;= <span class="ck-num">5</span>) {
-        <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
-        i++;
     }
     <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
@@ -2934,8 +2997,48 @@ do {
 <tr><td class="col-key">সমাপ্তি</td><td><code>6</code></td><td><code>6 &lt;= 5</code> <mark class="hl-r">মিথ্যা</mark></td><td>বডি আর চলে না — লুপ শেষ!</td><td>চূড়ান্ত <code>i = 6</code></td></tr>
 </tbody>
 </table></div>
-<div class="sub-label">(খ) <code>do...while</code>-এর মিথ্যা শর্তের ফাঁদ (শর্ত মিথ্যা হলেও কমপক্ষে ১ বার চলে)</div>
+
+<div class="sub-label">খ. <code>while</code> লুপ — নিজস্ব সিনট্যাক্স ও ১ থেকে ৫ প্রিন্ট</div>
+<div class="syntax-box">
+<div class="sx-head"><span>সিনট্যাক্স — <code>while</code> লুপ (Entry-Controlled)</span><span>ধাপ ১০.১ (খ)</span></div>
+<pre class="sx-code">① শুরু;
+while (② শর্ত) {
+    ④ কাজ;
+    ③ আপডেট;
+}</pre>
+</div>
 <pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> i = <span class="ck-num">1</span>;
+    <span class="ck-kw">while</span> (i &lt;= <span class="ck-num">5</span>) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
+        i++;
+    }
+    <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+
+<div class="sub-label">গ. <code>do...while</code> লুপ — নিজস্ব সিনট্যাক্স, ১ থেকে ৫ ও মিথ্যা শর্তের ফাঁদ</div>
+<div class="syntax-box">
+<div class="sx-head"><span>সিনট্যাক্স — <code>do...while</code> লুপ (Exit-Controlled · শেষে <code>;</code> আবশ্যক!)</span><span>ধাপ ১০.১ (গ)</span></div>
+<pre class="sx-code">① শুরু;
+do {
+    ④ কাজ;
+    ③ আপডেট;
+} while (② শর্ত);</pre>
+</div>
+<pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> i = <span class="ck-num">1</span>;
+    <span class="ck-kw">do</span> {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
+        i++;
+    } <span class="ck-kw">while</span> (i &lt;= <span class="ck-num">5</span>);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* মিথ্যা শর্তের ফাঁদ: শর্ত মিথ্যা হলেও do...while কমপক্ষে ১ বার চলে */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">int</span> i = <span class="ck-num">10</span>;
     <span class="ck-kw">do</span> {
@@ -2945,7 +3048,7 @@ do {
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 <details class="predict-box"><summary>🧠 আগে আউটপুট ভাবো (Predict First): <code>i = 10</code> অথচ শর্ত <code>i &lt;= 5</code> — কয় বার প্রিন্ট হবে?</summary><div class="predict-body"><p><code>do...while</code> লুপ আগে একবার বডি চালিয়ে তারপর শেষে শর্ত দেখে। তাই ঠিক ১ বার প্রিন্ট হয়ে থামবে:</p><pre class="predict-out">Run once! i = 10</pre></div></details>
-<div class="sub-label">(গ) লুপের ধাপ (Step) পরিবর্তনের ৩টি ধরন: <code>+1</code>, <code>+2</code> (বিজোড়) ও <code>-1</code> (উল্টো গণনা)</div>
+<div class="sub-label">ঘ. লুপের ধাপ (Step) পরিবর্তনের ৩টি ধরন: <code>+1</code>, <code>+2</code> (বিজোড়) ও <code>-1</code> (উল্টো গণনা)</div>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* লুপে শুধু শুরু, শর্ত ও ধাপ বদলালেই আলাদা প্যাটার্ন তৈরি হয় */</span>
 <span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
