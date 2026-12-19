@@ -584,6 +584,10 @@ html[data-theme="light"] .cc-bar { background: #1e293b; border-bottom-color: #33
 }
 .sx-notes { padding: 10px 16px 12px; font-size: 0.94em; }
 .sx-notes ul.air-sub { margin-top: 2px; margin-bottom: 2px; }
+/* Option 2: Minimal Calm syntax box highlighting */
+.sx-kw { color: #60a5fa; font-weight: 700; }
+.sx-ph { color: #fde68a; font-style: italic; }
+.sx-st { color: #cbd5e1; }
 
 details.predict-box {
   margin: 10px 0 16px; border: 1px dashed var(--accent); border-radius: 9px;
@@ -2741,8 +2745,8 @@ a = a - b;</code></pre>
 </ul>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — শুধু <code>if</code></span><span>ধাপ ৯.১ (ক)</span></div>
-<pre class="sx-code">if (condition) {
-    statement;
+<pre class="sx-code"><span class="sx-kw">if</span> (<span class="sx-ph">condition</span>) {
+    <span class="sx-st">statement</span>;
 }</pre>
 </div>
 <pre class="code-pre" data-def-input="50"><code class="language-c"><span class="ck-comment">/* শুধু if: পাস করেছে কি না চেক */</span>
@@ -2762,10 +2766,10 @@ a = a - b;</code></pre>
 </ul>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — <code>if ... else</code></span><span>ধাপ ৯.১ (খ)</span></div>
-<pre class="sx-code">if (condition) {
-    statement1;
-} else {
-    statement2;
+<pre class="sx-code"><span class="sx-kw">if</span> (<span class="sx-ph">condition</span>) {
+    <span class="sx-st">statement1</span>;
+} <span class="sx-kw">else</span> {
+    <span class="sx-st">statement2</span>;
 }</pre>
 </div>
 <pre class="code-pre" data-def-input="28"><code class="language-c"><span class="ck-comment">/* if...else: পাস নাকি ফেল যাচাই */</span>
@@ -2793,12 +2797,12 @@ a = a - b;</code></pre>
 </ul>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — <code>if ... else if ... else</code></span><span>ধাপ ৯.১ (গ)</span></div>
-<pre class="sx-code">if (condition1) {
-    statement1;
-} else if (condition2) {
-    statement2;
-} else {
-    statement3;
+<pre class="sx-code"><span class="sx-kw">if</span> (<span class="sx-ph">condition1</span>) {
+    <span class="sx-st">statement1</span>;
+} <span class="sx-kw">else if</span> (<span class="sx-ph">condition2</span>) {
+    <span class="sx-st">statement2</span>;
+} <span class="sx-kw">else</span> {
+    <span class="sx-st">statement3</span>;
 }</pre>
 </div>
 <pre class="code-pre" data-def-input="65"><code class="language-c"><span class="ck-comment">/* else if ল্যাডার: নম্বরের ভিত্তিতে গ্রেড গ্রুপ */</span>
@@ -2843,9 +2847,9 @@ a = a - b;</code></pre>
 <div class="sub-label">ঘ. Nested <code>if</code> (এক <code>if</code>-এর ভেতর আরেক <code>if</code>)</div>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — Nested <code>if</code></span><span>ধাপ ৯.১ (ঘ)</span></div>
-<pre class="sx-code">if (outer_condition) {
-    if (inner_condition) {
-        statement;
+<pre class="sx-code"><span class="sx-kw">if</span> (<span class="sx-ph">outer_condition</span>) {
+    <span class="sx-kw">if</span> (<span class="sx-ph">inner_condition</span>) {
+        <span class="sx-st">statement</span>;
     }
 }</pre>
 </div>
@@ -3022,7 +3026,7 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 </ul>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — <code>break;</code></span><span>ধাপ ৯.১ (৪-ক)</span></div>
-<pre class="sx-code">break;</pre>
+<pre class="sx-code"><span class="sx-kw">break</span>;</pre>
 </div>
 <div class="cmp-card" style="margin:6px 0 10px;">
 <div class="cmp-head"><span>ছোট উদাহরণ — <code>break;</code></span><span><code>switch</code>-এ (বিস্তারিত ৯.২)</span></div>
@@ -3055,7 +3059,7 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 </ul>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — <code>continue;</code></span><span>ধাপ ৯.১ (৪-খ)</span></div>
-<pre class="sx-code">continue;</pre>
+<pre class="sx-code"><span class="sx-kw">continue</span>;</pre>
 </div>
 <ul class="air-list" style="margin-bottom:14px;">
 <li>
@@ -3106,15 +3110,15 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 </ul>
 <div class="syntax-box">
 <div class="sx-head"><span><code>switch...case...default</code> মূল সিনট্যাক্স</span><span>ধাপ ৯.২</span></div>
-<pre class="sx-code">switch (expression) {
-    case value1:
-        statement1;
-        break;
-    case value2:
-        statement2;
-        break;
-    default:
-        default_statement;
+<pre class="sx-code"><span class="sx-kw">switch</span> (<span class="sx-ph">expression</span>) {
+    <span class="sx-kw">case</span> <span class="sx-ph">value1</span>:
+        <span class="sx-st">statement1</span>;
+        <span class="sx-kw">break</span>;
+    <span class="sx-kw">case</span> <span class="sx-ph">value2</span>:
+        <span class="sx-st">statement2</span>;
+        <span class="sx-kw">break</span>;
+    <span class="sx-kw">default</span>:
+        <span class="sx-st">default_statement</span>;
 }</pre>
 </div>
 <div class="sub-label">উদাহরণ ১ (আদর্শ ব্যবহার): সংখ্যা অনুযায়ী সপ্তাহের দিন প্রিন্ট (প্রতি কেসে <code>break;</code>)</div>
@@ -3206,8 +3210,8 @@ Monday</pre></div></details>
 <div class="sub-label">ক. <code>for</code> লুপ — নিজস্ব সিনট্যাক্স ও ১ থেকে ৫ প্রিন্ট</div>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — <code>for</code> লুপ (Entry-Controlled)</span><span>ধাপ ১০.১ (ক)</span></div>
-<pre class="sx-code">for (① initialization; ② condition; ③ update) {
-    ④ statement;
+<pre class="sx-code"><span class="sx-kw">for</span> (① <span class="sx-ph">initialization</span>; ② <span class="sx-ph">condition</span>; ③ <span class="sx-ph">update</span>) {
+    ④ <span class="sx-st">statement</span>;
 }</pre>
 </div>
 <pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
@@ -3235,10 +3239,10 @@ Monday</pre></div></details>
 <div class="sub-label">খ. <code>while</code> লুপ — নিজস্ব সিনট্যাক্স ও ১ থেকে ৫ প্রিন্ট</div>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — <code>while</code> লুপ (Entry-Controlled)</span><span>ধাপ ১০.১ (খ)</span></div>
-<pre class="sx-code">① initialization;
-while (② condition) {
-    ④ statement;
-    ③ update;
+<pre class="sx-code">① <span class="sx-ph">initialization</span>;
+<span class="sx-kw">while</span> (② <span class="sx-ph">condition</span>) {
+    ④ <span class="sx-st">statement</span>;
+    ③ <span class="sx-ph">update</span>;
 }</pre>
 </div>
 <pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
@@ -3255,11 +3259,11 @@ while (② condition) {
 <div class="sub-label">গ. <code>do...while</code> লুপ — নিজস্ব সিনট্যাক্স, ১ থেকে ৫ ও মিথ্যা শর্তের উদাহরণ</div>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — <code>do...while</code> লুপ (Exit-Controlled · শেষে <code>;</code> আবশ্যক!)</span><span>ধাপ ১০.১ (গ)</span></div>
-<pre class="sx-code">① initialization;
-do {
-    ④ statement;
-    ③ update;
-} while (② condition);</pre>
+<pre class="sx-code">① <span class="sx-ph">initialization</span>;
+<span class="sx-kw">do</span> {
+    ④ <span class="sx-st">statement</span>;
+    ③ <span class="sx-ph">update</span>;
+} <span class="sx-kw">while</span> (② <span class="sx-ph">condition</span>);</pre>
 </div>
 <pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
@@ -3667,8 +3671,8 @@ y = b;
 <div class="pt-cap">সিনট্যাক্স ও 0-based ইনডেক্সিং নিয়ম</div>
 <div class="syntax-box">
 <div class="sx-head"><span>অ্যারে ঘোষণার মূল সিনট্যাক্স ও 0-based ইনডেক্সিং</span><span>ধাপ ১১.১</span></div>
-<pre class="sx-code">data_type array_name[size];
-// Example: int marks[5] = {78, 85, 92, 64, 88};</pre>
+<pre class="sx-code"><span class="sx-ph">data_type</span> <span class="sx-st">array_name</span>[<span class="sx-ph">size</span>];
+<span class="ck-comment">// Example: int marks[5] = {78, 85, 92, 64, 88};</span></pre>
 <div class="sx-notes">
 <div class="mem-cells">
 <div class="mem-cell"><div class="mem-val">78</div><div class="mem-idx">marks[0]</div></div>
