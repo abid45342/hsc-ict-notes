@@ -134,65 +134,67 @@ html, body {
 
 /* TOC Drawer — Clean Borderless Open Hierarchy + Foldable Sub-sections (Ch04 + Demo A/C Style) */
 .toc-drawer {
-  width: 315px; min-width: 260px; max-width: 400px; background: var(--panel);
+  width: 300px; min-width: 245px; max-width: 380px; background: var(--panel);
   border-right: 1px solid var(--border); overflow: hidden; padding: 0; display: none; flex-shrink: 0;
   font-family: var(--font-head);
 }
 .toc-drawer.open { display: flex; flex-direction: column; }
 .toc-top {
-  flex-shrink: 0; padding: 12px 12px 8px;
+  flex-shrink: 0; padding: 6px 8px 6px;
   background: var(--panel); border-bottom: 1px solid var(--border);
   z-index: 6;
 }
 #tocList {
   flex: 1; min-height: 0; overflow-y: auto;
-  padding: 8px 12px 28px;
+  padding: 5px 8px 20px;
 }
 .toc-head {
-  font-size: calc(var(--note-fs) * 0.74); font-weight: 600; color: var(--muted);
-  margin-bottom: 6px; padding: 0 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; color: var(--muted);
+  margin-bottom: 3px; padding: 0 3px; display: flex; justify-content: space-between; align-items: center; gap: 5px;
+  line-height: 1.25;
 }
-.toc-head-right { display: inline-flex; align-items: center; gap: 7px; }
+.toc-head-right { display: inline-flex; align-items: center; gap: 6px; }
 .toc-all-btn {
-  font-family: var(--font-head); font-size: 11.5px; font-weight: 600;
-  padding: 2px 8px; border-radius: 5px; border: 1px solid var(--border);
+  font-family: var(--font-head); font-size: 10.5px; font-weight: 600;
+  padding: 1px 6px; border-radius: 4px; border: 1px solid var(--border);
   background: var(--panel-2); color: var(--text); cursor: pointer; transition: all .15s;
 }
 .toc-all-btn:hover, .toc-all-btn.active { border-color: var(--accent); color: var(--accent); }
-.toc-prog { height: 4px; background: var(--panel-2); border-radius: 99px; overflow: hidden; margin: 0 6px 10px; }
+.toc-prog { height: 3px; background: var(--panel-2); border-radius: 99px; overflow: hidden; margin: 0 3px 5px; }
 .toc-prog-bar { height: 100%; width: 0%; background: #34d399; transition: width .2s; }
 
 .toc-seg-tabs {
-  display: flex; gap: 3px; background: var(--bg); padding: 3px; border-radius: 7px;
-  border: 1px solid var(--border); margin: 0 4px 10px;
+  display: flex; gap: 2px; background: var(--bg); padding: 2px; border-radius: 6px;
+  border: 1px solid var(--border); margin: 0 2px 5px;
 }
 .toc-seg-tab {
-  flex: 1; font-family: var(--font-head); font-size: 11.8px; font-weight: 600;
-  padding: 4px 2px; border: 0; border-radius: 5px; background: transparent;
+  flex: 1; font-family: var(--font-head); font-size: 10.8px; font-weight: 600;
+  padding: 2px 2px; border: 0; border-radius: 4px; background: transparent;
   color: var(--muted); cursor: pointer; text-align: center; transition: all .15s; white-space: nowrap;
+  line-height: 1.3;
 }
 .toc-seg-tab:hover { color: var(--text); }
 .toc-seg-tab.active { background: var(--accent); color: #0b1118; }
 html[data-theme="light"] .toc-seg-tab.active { color: #ffffff; }
 
 .toc-link {
-  display: block; text-decoration: none; border-radius: 6px; transition: background .12s, color .12s;
+  display: block; text-decoration: none; border-radius: 5px; transition: background .12s, color .12s;
 }
 .toc-link:hover { background: var(--panel-2); }
 .toc-h2 {
   color: var(--accent); font-weight: 700;
-  font-size: calc(var(--note-fs) * 0.82); line-height: 1.44;
-  padding: 6px 6px 3px; margin-top: 12px;
+  font-size: 12.2px; line-height: 1.3;
+  padding: 3px 5px 2px; margin-top: 7px;
 }
-.toc-h2:first-child { margin-top: 2px; }
+.toc-h2:first-child { margin-top: 1px; }
 
 .toc-h3-row {
-  display: flex; align-items: flex-start; gap: 3px; margin: 2px 0; padding: 1px 2px;
+  display: flex; align-items: flex-start; gap: 2px; margin: 1px 0; padding: 0 1px;
 }
-.toc-h3-row.no-sub { padding-left: 19px; }
+.toc-h3-row.no-sub { padding-left: 15px; }
 .toc-arr {
-  width: 17px; height: 21px; padding: 0; border: 0; background: transparent;
-  color: var(--muted); cursor: pointer; font-size: 12px; flex-shrink: 0;
+  width: 14px; height: 17px; padding: 0; border: 0; background: transparent;
+  color: var(--muted); cursor: pointer; font-size: 10px; flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center; transition: transform .15s, color .15s;
 }
 .toc-arr:hover { color: var(--accent); }
@@ -200,47 +202,47 @@ html[data-theme="light"] .toc-seg-tab.active { color: #ffffff; }
 
 .toc-h3 {
   color: var(--note-text); font-weight: 500; flex: 1;
-  font-size: calc(var(--note-fs) * 0.77); line-height: 1.46;
-  padding: 2px 5px;
+  font-size: 11.4px; line-height: 1.3;
+  padding: 1.5px 4px;
 }
-.toc-h3.solo { padding: 4px 8px 4px 16px; margin-bottom: 2px; }
+.toc-h3.solo { padding: 2.5px 6px 2.5px 14px; margin-bottom: 1px; }
 .toc-h3:hover { color: var(--accent); background: var(--panel-2); }
 .toc-h3.done { color: var(--green) !important; }
 
 .toc-subs {
-  display: none; margin: 2px 0 8px 10px; padding-left: 9px;
+  display: none; margin: 1px 0 4px 8px; padding-left: 7px;
   border-left: 1.5px solid var(--border);
 }
 .toc-grp.open > .toc-subs { display: block; }
 
 .toc-sub, .toc-ql-item {
-  display: flex; align-items: flex-start; gap: 6px;
-  padding: 3px 5px; border-radius: 5px; text-decoration: none;
-  font-size: calc(var(--note-fs) * 0.70); color: var(--muted); line-height: 1.42;
+  display: flex; align-items: flex-start; gap: 5px;
+  padding: 1.5px 4px; border-radius: 4px; text-decoration: none;
+  font-size: 10.6px; color: var(--muted); line-height: 1.28;
   transition: background .12s, color .12s;
 }
 .toc-sub:hover, .toc-ql-item:hover { background: var(--panel-2); color: var(--text); }
 .toc-sub.kind-q, .toc-sub.kind-lab, .toc-ql-item { color: var(--note-text); }
 .toc-sub-txt { flex: 1; }
-.toc-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+.toc-dot { width: 4.5px; height: 4.5px; border-radius: 50%; flex-shrink: 0; margin-top: 4.5px; }
 .toc-dot.h4 { background: var(--border); }
 .toc-dot.lab { background: var(--accent); }
 .toc-dot.q { background: var(--green); }
 .toc-cnt {
-  font-size: 11.2px; font-weight: 600; color: var(--green);
-  white-space: nowrap; margin-left: 4px; flex-shrink: 0; margin-top: 1px;
+  font-size: 9.8px; font-weight: 600; color: var(--green);
+  white-space: nowrap; margin-left: 3px; flex-shrink: 0; margin-top: 1px;
 }
 .toc-tag-lab {
-  font-size: 10.5px; font-weight: 700; padding: 0 5px; border-radius: 4px;
-  background: var(--accent-soft); color: var(--accent); white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+  font-size: 9.5px; font-weight: 700; padding: 0 4px; border-radius: 3px;
+  background: var(--accent-soft); color: var(--accent); white-space: nowrap; flex-shrink: 0; margin-top: 1px;
 }
 .toc-now {
-  display: flex; align-items: center; gap: 6px;
-  padding: 6px 8px; margin: 0 4px 0;
-  border-radius: 7px; border: 1px solid var(--toc-cur-bd);
+  display: flex; align-items: center; gap: 5px;
+  padding: 3px 7px; margin: 0 2px 0;
+  border-radius: 5px; border: 1px solid var(--toc-cur-bd);
   background-color: var(--panel-2);
   background-image: linear-gradient(90deg, var(--toc-cur-bg), transparent); cursor: pointer;
-  font-size: calc(var(--note-fs) * 0.71); line-height: 1.35;
+  font-size: 11px; line-height: 1.25;
 }
 html[data-theme="light"] .toc-now { box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06); }
 .toc-now:hover { border-color: var(--toc-cur-bar); }
@@ -2739,8 +2741,8 @@ a = a - b;</code></pre>
 </ul>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — শুধু <code>if</code></span><span>ধাপ ৯.১ (ক)</span></div>
-<pre class="sx-code">if (শর্ত) {
-    // শর্ত সত্য হলে এই কাজ হবে
+<pre class="sx-code">if (condition) {
+    statement;
 }</pre>
 </div>
 <pre class="code-pre" data-def-input="50"><code class="language-c"><span class="ck-comment">/* শুধু if: পাস করেছে কি না চেক */</span>
@@ -2760,10 +2762,10 @@ a = a - b;</code></pre>
 </ul>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — <code>if ... else</code></span><span>ধাপ ৯.১ (খ)</span></div>
-<pre class="sx-code">if (শর্ত) {
-    // শর্ত সত্য হলে এটি চলবে
+<pre class="sx-code">if (condition) {
+    statement1;
 } else {
-    // শর্ত মিথ্যা হলে এটি চলবে
+    statement2;
 }</pre>
 </div>
 <pre class="code-pre" data-def-input="28"><code class="language-c"><span class="ck-comment">/* if...else: পাস নাকি ফেল যাচাই */</span>
@@ -2791,12 +2793,12 @@ a = a - b;</code></pre>
 </ul>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — <code>if ... else if ... else</code></span><span>ধাপ ৯.১ (গ)</span></div>
-<pre class="sx-code">if (শর্ত-১) {
-    // শর্ত-১ সত্য হলে এটি চলবে
-} else if (শর্ত-২) {
-    // শর্ত-১ মিথ্যা কিন্তু শর্ত-২ সত্য হলে চলবে
+<pre class="sx-code">if (condition1) {
+    statement1;
+} else if (condition2) {
+    statement2;
 } else {
-    // উপরের সব শর্ত মিথ্যা হলে এটি চলবে
+    statement3;
 }</pre>
 </div>
 <pre class="code-pre" data-def-input="65"><code class="language-c"><span class="ck-comment">/* else if ল্যাডার: নম্বরের ভিত্তিতে গ্রেড গ্রুপ */</span>
@@ -2841,9 +2843,9 @@ a = a - b;</code></pre>
 <div class="sub-label">ঘ. Nested <code>if</code> (এক <code>if</code>-এর ভেতর আরেক <code>if</code>)</div>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — Nested <code>if</code></span><span>ধাপ ৯.১ (ঘ)</span></div>
-<pre class="sx-code">if (বাইরের শর্ত) {
-    if (ভেতরের শর্ত) {
-        // দুটি শর্তই সত্য হলে এটি চলবে
+<pre class="sx-code">if (outer_condition) {
+    if (inner_condition) {
+        statement;
     }
 }</pre>
 </div>
@@ -3005,17 +3007,17 @@ d = b*b - <span class="ck-num">4</span>*a*c;
     <span class="ck-fn">printf</span>(<span class="ck-string">"Imaginary Roots\n"</span>);
 }</code></pre>
 
-<h4>৪. <code>break;</code> ও <code>continue;</code> — ধাপে ধাপে ধারণা <span class="ref-group">(<button class="ref-pill m" data-ref="mold_464_break" onclick="openRef('mold_464_break')" type="button">📘 পৃ. ৪৬৪</button>, <button class="ref-pill m" data-ref="mold_465_continue" onclick="openRef('mold_465_continue')" type="button">📘 পৃ. ৪৬৫</button>)</span></h4>
+<h4>৪. <code>break;</code> ও <code>continue;</code> সহজভাবে বুঝে নিই <span class="ref-group">(<button class="ref-pill m" data-ref="mold_464_break" onclick="openRef('mold_464_break')" type="button">📘 পৃ. ৪৬৪</button>, <button class="ref-pill m" data-ref="mold_465_continue" onclick="openRef('mold_465_continue')" type="button">📘 পৃ. ৪৬৫</button>)</span></h4>
 
-<div class="sub-label">ক. <code>break;</code> স্টেটমেন্ট (থামিয়ে বের হওয়া)</div>
+<div class="sub-label">ক. <code>break;</code> (মাঝপথে থামিয়ে বের হয়ে যাওয়া)</div>
 <ul class="air-list">
 <li>
-<div class="pt-cap">সংজ্ঞা ও উপমা</div>
-<p class="pt-body"><code>break;</code> হলো একটি জাম্প স্টেটমেন্ট, যা চলমান <code>switch</code> বা লুপকে মাঝপথেই পুরোপুরি বন্ধ করে ব্লকের বাইরে বের করে নেয় (গাড়ির জরুরি ব্রেক কষে থামিয়ে দেওয়ার মতো)।</p>
+<div class="pt-cap">এটা আসলে কী করে?</div>
+<p class="pt-body">ধরো একটা <code>switch</code> বা লুপ চলছে — হঠাৎ <code>break;</code> পেলে প্রোগ্রাম আর পরের লাইন বা ধাপ না দেখে সাথে সাথে ওখান থেকেই বেরিয়ে আসে। অনেকটা গাড়ির জরুরি ব্রেক কষে থামিয়ে দেওয়ার মতো।</p>
 </li>
 <li>
-<div class="pt-cap">কোথায় কাজ করে?</div>
-<p class="pt-body">কেবল <b><code>switch</code></b> অথবা <b>লুপ (<code>for</code>, <code>while</code>, <code>do...while</code>)</b>-এর ভেতরে বৈধ। একক <code>if</code>-এর ভেতরে লিখলে Compilation Error হয়।</p>
+<div class="pt-cap">মনে রাখো</div>
+<p class="pt-body"><code>break;</code> কেবল <code>switch</code> বা লুপের (<code>for</code>, <code>while</code>, <code>do...while</code>) ভেতরেই লেখা যায়; শুধু একক <code>if</code>-এ লিখলে এরর আসবে।</p>
 </li>
 </ul>
 <div class="syntax-box">
@@ -3023,11 +3025,11 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 <pre class="sx-code">break;</pre>
 </div>
 <div class="cmp-card" style="margin:6px 0 10px;">
-<div class="cmp-head"><span>উদাহরণ — <code>break;</code> কীভাবে কাজ করে</span><span><code>switch</code>-এ (বিস্তারিত ৯.২)</span></div>
+<div class="cmp-head"><span>ছোট উদাহরণ — <code>break;</code></span><span><code>switch</code>-এ (বিস্তারিত ৯.২)</span></div>
 <pre class="cmp-pre"><span class="ck-kw">switch</span> (day) {
     <span class="ck-kw">case</span> <span class="ck-num">1</span>:
         <span class="ck-fn">printf</span>(<span class="ck-string">"Sat"</span>);
-        <span class="ck-kw">break</span>;      <span class="ck-comment">// এখানেই switch বন্ধ হয়ে বাইরে যাবে!</span>
+        <span class="ck-kw">break</span>;      <span class="ck-comment">// এখানেই থেমে switch থেকে বেরিয়ে যাবে</span>
     <span class="ck-kw">case</span> <span class="ck-num">2</span>:
         <span class="ck-fn">printf</span>(<span class="ck-string">"Sun"</span>);
         <span class="ck-kw">break</span>;
@@ -3035,20 +3037,20 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 </div>
 <ul class="air-list" style="margin-bottom:14px;">
 <li>
-<div class="pt-cap">কার্যপ্রণালি</div>
-<p class="pt-body"><code>day = 1</code> হলে <code>"Sat"</code> প্রিন্ট হওয়ার পর <code>break;</code> দেখে কম্পিউটার সাথে সাথে <code>switch</code> ব্লকের বাইরে চলে যায় — তাই নিচের <code>case 2:</code> আর যাচাই বা প্রিন্ট হয় না।</p>
+<div class="pt-cap">এখানে কী হলো?</div>
+<p class="pt-body"><code>day = 1</code> দিলে পর্দায় <code>Sat</code> ছাপা হয়েই <code>break;</code>-এ পড়ে — তাই প্রোগ্রাম আর নিচের <code>case 2:</code>-এ না গিয়ে সরাসরি <code>switch</code> থেকে বের হয়ে যায়।</p>
 </li>
 </ul>
 
-<div class="sub-label">খ. <code>continue;</code> স্টেটমেন্ট (শুধু বর্তমান ধাপ বাদ দেওয়া)</div>
+<div class="sub-label">খ. <code>continue;</code> (শুধু এই ধাপটা এড়িয়ে পরের ধাপে যাওয়া)</div>
 <ul class="air-list">
 <li>
-<div class="pt-cap">সংজ্ঞা ও উপমা</div>
-<p class="pt-body"><code>continue;</code> লুপকে বন্ধ করে না — কেবল <b>বর্তমান ধাপের নিচের লাইনগুলো বাদ দিয়ে</b> পরের ধাপে চলে যায় (রাস্তার স্পিডব্রেকার টপকে সামনে এগিয়ে যাওয়ার মতো)।</p>
+<div class="pt-cap">এটা আসলে কী করে?</div>
+<p class="pt-body"><code>continue;</code> লুপটাকে পুরো বন্ধ করে না — শুধু <b>এখনকার ধাপের নিচের লাইনগুলো বাদ দিয়ে</b> পরের ধাপে চলে যায়। রাস্তায় স্পিডব্রেকার টপকে সামনে এগিয়ে যাওয়ার মতো।</p>
 </li>
 <li>
-<div class="pt-cap">কোথায় কাজ করে?</div>
-<p class="pt-body"><b>কেবল লুপের (<code>for</code>, <code>while</code>, <code>do...while</code>)</b> ভেতরে বৈধ। একক <code>if</code>-এ কিংবা শুধু <code>switch</code>-এর ভেতরে (বাইরে লুপ না থাকলে) লিখলে Compilation Error হয়।</p>
+<div class="pt-cap">মনে রাখো</div>
+<p class="pt-body">এটা শুধু লুপের (<code>for</code>, <code>while</code>, <code>do...while</code>) ভেতরেই কাজ করে। শুধু <code>if</code> বা শুধু <code>switch</code>-এ (বাইরে লুপ না থাকলে) লিখলে এরর দেয়।</p>
 </li>
 </ul>
 <div class="syntax-box">
@@ -3057,15 +3059,15 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 </div>
 <ul class="air-list" style="margin-bottom:14px;">
 <li>
-<div class="pt-cap">কীভাবে কাজ করে? (সহজ ধারণা ও উদাহরণ সংযোগ)</div>
-<p class="pt-body">ধরুন ১ থেকে ৫ পর্যন্ত সংখ্যা প্রিন্ট করার একটি লুপ চলছে; সেখানে <code>if (i == 3) continue;</code> দিলে শুধু <code>3</code> ছাপা বাদ পড়বে, আর বাকি <code>1 2 4 5</code> ঠিকই ছাপা হবে। (লুপ এখনও শেখানো হয়নি — তাই <b>ধাপ ১০.১</b>-এ লুপ শেখার পর <b>ধাপ ১০.২</b>-এ <code>for + if</code>-সহ <code>break;</code> ও <code>continue;</code> দুটিরই পূর্ণ রানযোগ্য কোড পাবেন।)</p>
+<div class="pt-cap">একটা সহজ ছবি কল্পনা করো</div>
+<p class="pt-body">ধরো ১ থেকে ৫ পর্যন্ত সংখ্যা ছাপানোর একটা লুপ চলছে; ওখানে <code>if (i == 3) continue;</code> দিলে শুধু <code>3</code> ছাপা বাদ পড়বে, আর বাকি <code>1 2 4 5</code> ঠিকই ছাপা হবে। (লুপটা যেহেতু সামনে <b>ধাপ ১০.১</b>-এ শিখবে, তাই <code>for + if</code>-সহ পূর্ণ রানযোগ্য কোডটা <b>ধাপ ১০.২</b>-এ রেখেছি।)</p>
 </li>
 </ul>
 
-<div class="sub-label">গ. সতর্কতা — একক <code>if</code>-এ <code>break;</code> বা <code>continue;</code> লেখা যায় না</div>
+<div class="sub-label">গ. ছোট সতর্কতা — একক <code>if</code>-এ লিখলে ভুল হবে</div>
 <div class="cmp-grid">
 <div class="cmp-card">
-<div class="cmp-head"><span>❌ অবৈধ</span><span>একক <code>if</code>-এ</span></div>
+<div class="cmp-head"><span>❌ ভুল (এরর দেয়)</span><span>একক <code>if</code>-এ</span></div>
 <pre class="cmp-pre"><span class="ck-kw">int</span> m = <span class="ck-num">85</span>;
 <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>) {
     <span class="ck-fn">printf</span>(<span class="ck-string">"A+\n"</span>);
@@ -3074,13 +3076,13 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 }</pre>
 </div>
 <div class="cmp-card">
-<div class="cmp-head"><span>✅ বৈধ</span><span><code>switch</code> ও লুপে</span></div>
+<div class="cmp-head"><span>✅ সঠিক জায়গা</span><span><code>switch</code> ও লুপে</span></div>
 <pre class="cmp-pre"><span class="ck-comment">// ১. switch-এ (ধাপ ৯.২):</span>
-<span class="ck-comment">//    শুধু break; ✅ বৈধ</span>
+<span class="ck-comment">//    শুধু break; ✅ চলে</span>
 
 <span class="ck-comment">// ২. লুপ + if-এ (ধাপ ১০.২):</span>
-<span class="ck-comment">//    break;    ✅ বৈধ</span>
-<span class="ck-comment">//    continue; ✅ বৈধ</span></pre>
+<span class="ck-comment">//    break;    ✅ চলে</span>
+<span class="ck-comment">//    continue; ✅ চলে</span></pre>
 </div>
 </div>
 <hr/>
@@ -3104,15 +3106,15 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 </ul>
 <div class="syntax-box">
 <div class="sx-head"><span><code>switch...case...default</code> মূল সিনট্যাক্স</span><span>ধাপ ৯.২</span></div>
-<pre class="sx-code">switch (int_বা_char_চলক) {
-    case মান১:
-        কাজ-১;
+<pre class="sx-code">switch (expression) {
+    case value1:
+        statement1;
         break;
-    case মান২:
-        কাজ-২;
+    case value2:
+        statement2;
         break;
     default:
-        কোনোটি না মিললে এ কাজ হবে;
+        default_statement;
 }</pre>
 </div>
 <div class="sub-label">উদাহরণ ১ (আদর্শ ব্যবহার): সংখ্যা অনুযায়ী সপ্তাহের দিন প্রিন্ট (প্রতি কেসে <code>break;</code>)</div>
@@ -3204,8 +3206,8 @@ Monday</pre></div></details>
 <div class="sub-label">ক. <code>for</code> লুপ — নিজস্ব সিনট্যাক্স ও ১ থেকে ৫ প্রিন্ট</div>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — <code>for</code> লুপ (Entry-Controlled)</span><span>ধাপ ১০.১ (ক)</span></div>
-<pre class="sx-code">for (① শুরু; ② শর্ত; ③ আপডেট) {
-    ④ কাজ;
+<pre class="sx-code">for (① initialization; ② condition; ③ update) {
+    ④ statement;
 }</pre>
 </div>
 <pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
@@ -3233,10 +3235,10 @@ Monday</pre></div></details>
 <div class="sub-label">খ. <code>while</code> লুপ — নিজস্ব সিনট্যাক্স ও ১ থেকে ৫ প্রিন্ট</div>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — <code>while</code> লুপ (Entry-Controlled)</span><span>ধাপ ১০.১ (খ)</span></div>
-<pre class="sx-code">① শুরু;
-while (② শর্ত) {
-    ④ কাজ;
-    ③ আপডেট;
+<pre class="sx-code">① initialization;
+while (② condition) {
+    ④ statement;
+    ③ update;
 }</pre>
 </div>
 <pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
@@ -3253,11 +3255,11 @@ while (② শর্ত) {
 <div class="sub-label">গ. <code>do...while</code> লুপ — নিজস্ব সিনট্যাক্স, ১ থেকে ৫ ও মিথ্যা শর্তের উদাহরণ</div>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — <code>do...while</code> লুপ (Exit-Controlled · শেষে <code>;</code> আবশ্যক!)</span><span>ধাপ ১০.১ (গ)</span></div>
-<pre class="sx-code">① শুরু;
+<pre class="sx-code">① initialization;
 do {
-    ④ কাজ;
-    ③ আপডেট;
-} while (② শর্ত);</pre>
+    ④ statement;
+    ③ update;
+} while (② condition);</pre>
 </div>
 <pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
@@ -3666,7 +3668,7 @@ y = b;
 <div class="syntax-box">
 <div class="sx-head"><span>অ্যারে ঘোষণার মূল সিনট্যাক্স ও 0-based ইনডেক্সিং</span><span>ধাপ ১১.১</span></div>
 <pre class="sx-code">data_type array_name[size];
-// উদাহরণ: int marks[5] = {78, 85, 92, 64, 88};</pre>
+// Example: int marks[5] = {78, 85, 92, 64, 88};</pre>
 <div class="sx-notes">
 <div class="mem-cells">
 <div class="mem-cell"><div class="mem-val">78</div><div class="mem-idx">marks[0]</div></div>
