@@ -3005,23 +3005,64 @@ d = b*b - <span class="ck-num">4</span>*a*c;
     <span class="ck-fn">printf</span>(<span class="ck-string">"Imaginary Roots\n"</span>);
 }</code></pre>
 
-<h4>৪. <code>break;</code> ও <code>continue;</code> — ধারণা ও কোথায় বৈধ <span class="ref-group">(<button class="ref-pill m" data-ref="mold_464_break" onclick="openRef('mold_464_break')" type="button">📘 পৃ. ৪৬৪</button>, <button class="ref-pill m" data-ref="mold_465_continue" onclick="openRef('mold_465_continue')" type="button">📘 পৃ. ৪৬৫</button>)</span></h4>
+<h4>৪. <code>break;</code> ও <code>continue;</code> — ধাপে ধাপে ধারণা <span class="ref-group">(<button class="ref-pill m" data-ref="mold_464_break" onclick="openRef('mold_464_break')" type="button">📘 পৃ. ৪৬৪</button>, <button class="ref-pill m" data-ref="mold_465_continue" onclick="openRef('mold_465_continue')" type="button">📘 পৃ. ৪৬৫</button>)</span></h4>
+
+<div class="sub-label">ক. <code>break;</code> স্টেটমেন্ট (থামিয়ে বের হওয়া)</div>
 <ul class="air-list">
 <li>
-<div class="pt-cap">সহজ সংজ্ঞা ও পার্থক্য</div>
-<p class="pt-body"><code>break;</code> এবং <code>continue;</code> হলো C ভাষার দুটি জাম্প স্টেটমেন্ট — এরা চলমান <code>switch</code> বা লুপের স্বাভাবিক প্রবাহ মাঝপথে পরিবর্তন করে।</p>
+<div class="pt-cap">সংজ্ঞা ও উপমা</div>
+<p class="pt-body"><code>break;</code> হলো একটি জাম্প স্টেটমেন্ট, যা চলমান <code>switch</code> বা লুপকে মাঝপথেই পুরোপুরি বন্ধ করে ব্লকের বাইরে বের করে নেয় (গাড়ির জরুরি ব্রেক কষে থামিয়ে দেওয়ার মতো)।</p>
+</li>
+<li>
+<div class="pt-cap">কোথায় কাজ করে?</div>
+<p class="pt-body">কেবল <b><code>switch</code></b> অথবা <b>লুপ (<code>for</code>, <code>while</code>, <code>do...while</code>)</b>-এর ভেতরে বৈধ। একক <code>if</code>-এর ভেতরে লিখলে Compilation Error হয়।</p>
 </li>
 </ul>
-<div class="tbl-wrap compact"><table>
-<thead><tr><th>তুলনার বিষয়</th><th><code>break;</code> (থামিয়ে বের হওয়া)</th><th><code>continue;</code> (বর্তমান ধাপ বাদ দেওয়া)</th></tr></thead>
-<tbody>
-<tr><td class="col-key">মূল কাজ</td><td>চলমান <code>switch</code> বা লুপ তৎক্ষণাৎ পুরোপুরি বন্ধ করে বাইরে চলে যায়</td><td>লুপের শুধু বর্তমান ধাপের নিচের লাইনগুলো বাদ দিয়ে পরের ধাপে যায়</td></tr>
-<tr><td class="col-key">গাড়ির উপমা</td><td>জরুরি ব্রেক কষে গাড়ি পুরো থামিয়ে দেওয়া</td><td>স্পিডব্রেকার টপকে পরের রাস্তায় এগিয়ে যাওয়া</td></tr>
-<tr><td class="col-key">শুধু <code>if</code>-এর ভেতর (বাইরে লুপ/<code>switch</code> না থাকলে)</td><td><b>❌ অবৈধ</b> — Compilation Error!</td><td><b>❌ অবৈধ</b> — Compilation Error!</td></tr>
-<tr><td class="col-key"><code>switch</code>-এর ভেতর</td><td><b>✅ বৈধ</b> — ঠিক পরের ধাপ <b>৯.২</b>-এ ব্যবহৃত</td><td><b>❌ অবৈধ</b> (বাইরে লুপ না থাকলে)</td></tr>
-<tr><td class="col-key">লুপে (<code>for</code>, <code>while</code>, <code>do...while</code>)</td><td><b>✅ বৈধ</b> — ধাপ <b>১০.২</b>-এ পূর্ণ কোড</td><td><b>✅ বৈধ</b> — ধাপ <b>১০.২</b>-এ পূর্ণ কোড</td></tr>
-</tbody>
-</table></div>
+<div class="syntax-box">
+<div class="sx-head"><span>সিনট্যাক্স — <code>break;</code></span><span>ধাপ ৯.১ (৪-ক)</span></div>
+<pre class="sx-code">break;</pre>
+</div>
+<div class="cmp-card" style="margin:6px 0 10px;">
+<div class="cmp-head"><span>উদাহরণ — <code>break;</code> কীভাবে কাজ করে</span><span><code>switch</code>-এ (বিস্তারিত ৯.২)</span></div>
+<pre class="cmp-pre"><span class="ck-kw">switch</span> (day) {
+    <span class="ck-kw">case</span> <span class="ck-num">1</span>:
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Sat"</span>);
+        <span class="ck-kw">break</span>;      <span class="ck-comment">// এখানেই switch বন্ধ হয়ে বাইরে যাবে!</span>
+    <span class="ck-kw">case</span> <span class="ck-num">2</span>:
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Sun"</span>);
+        <span class="ck-kw">break</span>;
+}</pre>
+</div>
+<ul class="air-list" style="margin-bottom:14px;">
+<li>
+<div class="pt-cap">কার্যপ্রণালি</div>
+<p class="pt-body"><code>day = 1</code> হলে <code>"Sat"</code> প্রিন্ট হওয়ার পর <code>break;</code> দেখে কম্পিউটার সাথে সাথে <code>switch</code> ব্লকের বাইরে চলে যায় — তাই নিচের <code>case 2:</code> আর যাচাই বা প্রিন্ট হয় না।</p>
+</li>
+</ul>
+
+<div class="sub-label">খ. <code>continue;</code> স্টেটমেন্ট (শুধু বর্তমান ধাপ বাদ দেওয়া)</div>
+<ul class="air-list">
+<li>
+<div class="pt-cap">সংজ্ঞা ও উপমা</div>
+<p class="pt-body"><code>continue;</code> লুপকে বন্ধ করে না — কেবল <b>বর্তমান ধাপের নিচের লাইনগুলো বাদ দিয়ে</b> পরের ধাপে চলে যায় (রাস্তার স্পিডব্রেকার টপকে সামনে এগিয়ে যাওয়ার মতো)।</p>
+</li>
+<li>
+<div class="pt-cap">কোথায় কাজ করে?</div>
+<p class="pt-body"><b>কেবল লুপের (<code>for</code>, <code>while</code>, <code>do...while</code>)</b> ভেতরে বৈধ। একক <code>if</code>-এ কিংবা শুধু <code>switch</code>-এর ভেতরে (বাইরে লুপ না থাকলে) লিখলে Compilation Error হয়।</p>
+</li>
+</ul>
+<div class="syntax-box">
+<div class="sx-head"><span>সিনট্যাক্স — <code>continue;</code></span><span>ধাপ ৯.১ (৪-খ)</span></div>
+<pre class="sx-code">continue;</pre>
+</div>
+<ul class="air-list" style="margin-bottom:14px;">
+<li>
+<div class="pt-cap">কীভাবে কাজ করে? (সহজ ধারণা ও উদাহরণ সংযোগ)</div>
+<p class="pt-body">ধরুন ১ থেকে ৫ পর্যন্ত সংখ্যা প্রিন্ট করার একটি লুপ চলছে; সেখানে <code>if (i == 3) continue;</code> দিলে শুধু <code>3</code> ছাপা বাদ পড়বে, আর বাকি <code>1 2 4 5</code> ঠিকই ছাপা হবে। (লুপ এখনও শেখানো হয়নি — তাই <b>ধাপ ১০.১</b>-এ লুপ শেখার পর <b>ধাপ ১০.২</b>-এ <code>for + if</code>-সহ <code>break;</code> ও <code>continue;</code> দুটিরই পূর্ণ রানযোগ্য কোড পাবেন।)</p>
+</li>
+</ul>
+
+<div class="sub-label">গ. সতর্কতা — একক <code>if</code>-এ <code>break;</code> বা <code>continue;</code> লেখা যায় না</div>
 <div class="cmp-grid">
 <div class="cmp-card">
 <div class="cmp-head"><span>❌ অবৈধ</span><span>একক <code>if</code>-এ</span></div>
@@ -3035,21 +3076,13 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 <div class="cmp-card">
 <div class="cmp-head"><span>✅ বৈধ</span><span><code>switch</code> ও লুপে</span></div>
 <pre class="cmp-pre"><span class="ck-comment">// ১. switch-এ (ধাপ ৯.২):</span>
-<span class="ck-kw">switch</span> (day) {
-    <span class="ck-kw">case</span> <span class="ck-num">1</span>:
-        <span class="ck-fn">printf</span>(<span class="ck-string">"Sat"</span>);
-        <span class="ck-kw">break</span>;  <span class="ck-comment">// ✅</span>
-}
-<span class="ck-comment">// ২. লুপ + if (ধাপ ১০.২):</span>
-<span class="ck-comment">//    break ও continue ✅</span></pre>
+<span class="ck-comment">//    শুধু break; ✅ বৈধ</span>
+
+<span class="ck-comment">// ২. লুপ + if-এ (ধাপ ১০.২):</span>
+<span class="ck-comment">//    break;    ✅ বৈধ</span>
+<span class="ck-comment">//    continue; ✅ বৈধ</span></pre>
 </div>
 </div>
-<ul class="air-list">
-<li class="is-trap">
-<div class="pt-cap">গুরুত্বপূর্ণ নোট — এখন <code>switch</code>, পরে লুপসহ পূর্ণ উদাহরণ</div>
-<p class="pt-body"><code>break;</code> ও <code>continue;</code> কখনোই একক <code>if</code>-এর সাথে কাজ করে না — তাই এখানে শুধু <code>if</code> দিয়ে কোনো রানযোগ্য উদাহরণ হয় না। এখন পরের ধাপ <b>৯.২ (<code>switch</code>)</b>-এ আমরা স্বাভাবিকভাবে <code>break;</code> ব্যবহার করব; আর <b>ধাপ ১০.১</b>-এ লুপ শেখার পর <b>ধাপ ১০.২</b>-এ <code>for</code> + <code>if</code> সহ <code>break;</code> ও <code>continue;</code> দুটিরই পূর্ণ রানযোগ্য কোড ও আউটপুট ট্রেস পাবেন।</p>
-</li>
-</ul>
 <hr/>
 <h3 data-tier="B" id="sub-19"><input class="sub-cb" data-sub="sub-19" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৯.২ <code>switch-case-default</code> ও <code>if-else</code> তুলনা</span><span class="h3-badges"><span class="tier-tag tier-b">মাঝারি (Tier B)</span><span class="qtype-tag">ক, খ, গ, MCQ</span></span></div></h3>
 <ul class="air-list">
