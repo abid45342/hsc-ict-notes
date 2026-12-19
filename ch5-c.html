@@ -135,10 +135,19 @@ html, body {
 /* TOC Drawer — Clean Borderless Open Hierarchy + Foldable Sub-sections (Ch04 + Demo A/C Style) */
 .toc-drawer {
   width: 315px; min-width: 260px; max-width: 400px; background: var(--panel);
-  border-right: 1px solid var(--border); overflow-y: auto; padding: 12px 12px 28px; display: none; flex-shrink: 0;
+  border-right: 1px solid var(--border); overflow: hidden; padding: 0; display: none; flex-shrink: 0;
   font-family: var(--font-head);
 }
-.toc-drawer.open { display: block; }
+.toc-drawer.open { display: flex; flex-direction: column; }
+.toc-top {
+  flex-shrink: 0; padding: 12px 12px 8px;
+  background: var(--panel); border-bottom: 1px solid var(--border);
+  z-index: 6;
+}
+#tocList {
+  flex: 1; min-height: 0; overflow-y: auto;
+  padding: 8px 12px 28px;
+}
 .toc-head {
   font-size: calc(var(--note-fs) * 0.74); font-weight: 600; color: var(--muted);
   margin-bottom: 6px; padding: 0 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px;
@@ -226,16 +235,14 @@ html[data-theme="light"] .toc-seg-tab.active { color: #ffffff; }
   background: var(--accent-soft); color: var(--accent); white-space: nowrap; flex-shrink: 0; margin-top: 2px;
 }
 .toc-now {
-  position: sticky; top: 0; z-index: 6;
   display: flex; align-items: center; gap: 6px;
-  padding: 6px 8px; margin: 0 2px 8px;
+  padding: 6px 8px; margin: 0 4px 0;
   border-radius: 7px; border: 1px solid var(--toc-cur-bd);
   background-color: var(--panel-2);
   background-image: linear-gradient(90deg, var(--toc-cur-bg), transparent); cursor: pointer;
   font-size: calc(var(--note-fs) * 0.71); line-height: 1.35;
-  box-shadow: 0 -14px 0 var(--panel), 0 4px 10px rgba(0, 0, 0, 0.22);
 }
-html[data-theme="light"] .toc-now { box-shadow: 0 -14px 0 var(--panel), 0 2px 8px rgba(15, 23, 42, 0.08); }
+html[data-theme="light"] .toc-now { box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06); }
 .toc-now:hover { border-color: var(--toc-cur-bar); }
 .toc-now-lbl { color: var(--toc-cur-fg); font-weight: 700; flex-shrink: 0; }
 .toc-now-txt { color: var(--text); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1073,6 +1080,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 </header>
 <div class="workspace">
 <aside class="toc-drawer" id="tocDrawer">
+<div class="toc-top">
 <div class="toc-head">
 <span>অধ্যায় ৫ · <span id="tocSecTotal">৯০</span> অংশ</span>
 <span class="toc-head-right">
@@ -1089,6 +1097,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <div class="toc-now" id="tocNow" onclick="focusCurInToc()" style="display:none;" title="সূচিপত্রে বর্তমান অবস্থানে যান">
 <span class="toc-now-lbl">এখন:</span>
 <span class="toc-now-txt" id="tocNowTxt">—</span>
+</div>
 </div>
 <div id="tocList"></div>
 </aside>
@@ -4505,16 +4514,14 @@ function scrollTocCurIntoView(forceCenter) {
   if (!forceCenter && Date.now() < tocState.manualUntil) return;
   const curEl = list.querySelector('.toc-sub.cur, .toc-ql-item.cur') || list.querySelector('.toc-h3.cur') || list.querySelector('.toc-h2.cur');
   if (!curEl || curEl.offsetParent === null) return;
-  const nowEl = document.getElementById('tocNow');
-  const stickyH = (nowEl && nowEl.style.display !== 'none') ? nowEl.offsetHeight + 10 : 8;
-  const dRect = drawer.getBoundingClientRect();
+  const lRect = list.getBoundingClientRect();
   const cRect = curEl.getBoundingClientRect();
-  const relTop = cRect.top - dRect.top;
-  const relBot = cRect.bottom - dRect.top;
-  if (!forceCenter && relTop >= stickyH && relBot <= drawer.clientHeight - 14) return;
-  const curScrollTop = drawer.scrollTop + relTop - (forceCenter ? drawer.clientHeight * 0.42 : stickyH + 14);
+  const relTop = cRect.top - lRect.top;
+  const relBot = cRect.bottom - lRect.top;
+  if (!forceCenter && relTop >= 10 && relBot <= list.clientHeight - 14) return;
+  const curScrollTop = list.scrollTop + relTop - (forceCenter ? list.clientHeight * 0.42 : 16);
   tocState.progScroll = true;
-  drawer.scrollTo({ top: Math.max(0, curScrollTop), behavior: forceCenter ? 'smooth' : 'auto' });
+  list.scrollTo({ top: Math.max(0, curScrollTop), behavior: forceCenter ? 'smooth' : 'auto' });
   setTimeout(() => { tocState.progScroll = false; }, 350);
 }
 function updateActiveToc(opts = {}) {
@@ -4600,8 +4607,9 @@ function initTocScrollSpy() {
       });
     }, { passive: true });
   }
-  if (drawer) {
-    drawer.addEventListener('scroll', () => {
+  const tocScrollEl = document.getElementById('tocList') || drawer;
+  if (tocScrollEl) {
+    tocScrollEl.addEventListener('scroll', () => {
       if (!tocState.progScroll) tocState.manualUntil = Date.now() + 2000;
     }, { passive: true });
   }
