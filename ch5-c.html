@@ -2164,7 +2164,7 @@ Pass:   33</pre></div></details>
 </li>
 </ul>
 <div class="sub-label">C ভাষায় স্টেটমেন্টের শ্রেণিবিভাগ (প্রামাণ্য C ও পাঠ্যবই মিলিয়ে)</div>
-<div class="tbl-wrap compact"><table><thead><tr><th>শ্রেণি (কাজ অনুযায়ী)</th><th>পরিচয় ও উদাহরণ (ধাপ অনুযায়ী কোথায় পড়বেন)</th></tr></thead><tbody><tr><td class="col-key">১. Declaration Statement</td><td>চলক বা ধ্রুবক ঘোষণা — যেমন <code>int a = 5;</code> (ইতিমধ্যে <code>৫.১</code>-এ শিখেছেন)</td></tr><tr><td class="col-key">২. Expression Statement (Input / Output / Assignment)</td><td>মান বসানো বা ফাংশন কল — যেমন <code>a = b + 5;</code>, <code>scanf()</code>, <code>printf()</code> (<code>ধাপ ৬</code>)</td></tr><tr><td class="col-key">৩. Compound / Block Statement</td><td><code>{ ... }</code> দ্বিতীয় বন্ধনীর ভেতরে একাধিক স্টেটমেন্টের সমষ্টি</td></tr><tr><td class="col-key">৪. Selection / Conditional</td><td>শর্ত যাচাই — <code>if</code>, <code>if...else</code>, <code>switch</code> (সামনে <code>ধাপ ৯</code>)</td></tr><tr><td class="col-key">৫. Iteration / Loop</td><td>পুনরাবৃত্তি — <code>for</code>, <code>while</code>, <code>do...while</code> (সামনে <code>ধাপ ১০</code>)</td></tr><tr><td class="col-key">৬. Jump Statement</td><td>প্রবাহ স্থানান্তর — <code>break</code>, <code>continue</code>, <code>goto</code>, <code>return</code> (<code>ধাপ ১০–১১</code>)</td></tr><tr><td class="col-key">৭. Label Statement</td><td>জাম্প বা সুইচের গন্তব্য চিহ্ন — যেমন <code>case 1:</code>, <code>start:</code> (<code>ধাপ ৯–১০</code>)</td></tr></tbody></table></div>
+<div class="tbl-wrap compact"><table><thead><tr><th>শ্রেণি (কাজ অনুযায়ী)</th><th>পরিচয় ও উদাহরণ (ধাপ অনুযায়ী কোথায় পড়বেন)</th></tr></thead><tbody><tr><td class="col-key">১. Declaration Statement</td><td>চলক বা ধ্রুবক ঘোষণা — যেমন <code>int a = 5;</code> (ইতিমধ্যে <code>৫.১</code>-এ শিখেছেন)</td></tr><tr><td class="col-key">২. Expression Statement (Input / Output / Assignment)</td><td>মান বসানো বা ফাংশন কল — যেমন <code>a = b + 5;</code>, <code>scanf()</code>, <code>printf()</code> (<code>ধাপ ৬</code>)</td></tr><tr><td class="col-key">৩. Compound / Block Statement</td><td><code>{ ... }</code> দ্বিতীয় বন্ধনীর ভেতরে একাধিক স্টেটমেন্টের সমষ্টি</td></tr><tr><td class="col-key">৪. Selection / Conditional</td><td>শর্ত যাচাই — <code>if</code>, <code>if...else</code>, <code>switch</code> (সামনে <code>ধাপ ৯</code>)</td></tr><tr><td class="col-key">৫. Iteration / Loop</td><td>পুনরাবৃত্তি — <code>for</code>, <code>while</code>, <code>do...while</code> (সামনে <code>ধাপ ১০</code>)</td></tr><tr><td class="col-key">৬. Jump Statement</td><td>প্রবাহ স্থানান্তর — <code>break</code>, <code>continue</code>, <code>goto</code>, <code>return</code> (<code>ধাপ ৯.১</code> শেষে পরিচিতি, <code>১০.২</code>-এ পূর্ণ কোড)</td></tr><tr><td class="col-key">৭. Label Statement</td><td>জাম্প বা সুইচের গন্তব্য চিহ্ন — যেমন <code>case 1:</code>, <code>start:</code> (<code>ধাপ ৯–১০</code>)</td></tr></tbody></table></div>
 <ul class="air-list"><li><div class="pt-cap">সেমিকোলন (<code>;</code>) মৌলিক নিয়ম</div><ul class="air-sub"><li><span class="sub-k">সাধারণ নিয়ম:</span> প্রতিটি <mark class="hl-y">সাধারণ একক স্টেটমেন্টের</mark> (Declaration বা Expression) শেষে <code>;</code> বসে — যেমন <code>int a = 5;</code>, <code>printf("Hi");</code>।</li><li><span class="sub-k">কখন বসে না:</span> প্রিপ্রসেসর লাইন (<code>#include &lt;stdio.h&gt;</code>, <code>#define PI 3.14</code>) ও কম্পাউন্ড ব্লক <code>{ ... }</code>-এর শেষে <mark class="hl-y"><code>;</code> বসে না</mark>।</li><li><span class="sub-k">বিশেষ নোট (সামনে শিখবেন):</span> কন্ডিশনাল <code>if(...)</code> ও লুপ <code>for(...)</code>/<code>while(...)</code> বনাম <code>do {...} while(...);</code>-এর <code>;</code> নিয়ম যথাক্রমে <b>ধাপ ৯.১</b> ও <b>ধাপ ১০.১</b>-এ উদাহরণসহ শিখবেন।</li></ul></li></ul>
 <details class="q-drawer"><summary><span class="qd-arrow">▶</span><span class="qd-title">প্রশ্নভাণ্ডার ৫.২ — ক, খ ও টোকেন-কীওয়ার্ড MCQ (ক্লিক করে খুলুন)</span><span class="qd-badge">২ ক্যাটাগরি · ৪ প্রশ্ন · ১৬ CQ</span></summary><div class="q-drawer-body"><div class="cat-title"><span>১.</span> জ্ঞানমূলক ও অনুধাবনমূলক (ক ও খ)</div><div class="subcat-blk"><div class="subcat-head">টোকেন (Token) ও কী-ওয়ার্ড (Keyword)</div><div class="qa-row"><div class="qa-top"><span class="qa-q">১. টোকেন (Token) কাকে বলে?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link" data-ref="tpcq_5" onclick="openRef('tpcq_5')" type="button">#5 ক</button><button class="r-link" data-ref="tpcq_71" onclick="openRef('tpcq_71')" type="button">#71 ক</button><button class="r-link" data-ref="tpcq_146" onclick="openRef('tpcq_146')" type="button">#146 ক</button><button class="r-link" data-ref="tpcq_158" onclick="openRef('tpcq_158')" type="button">#158 ক</button></div><div class="qa-ans"><p>C প্রোগ্রামের ক্ষুদ্রতম অর্থবোধক একককে টোকেন বলে — যেমন কীওয়ার্ড, আইডেন্টিফায়ার, ধ্রুবক ও অপারেটর।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">২. কীওয়ার্ড (Keyword) কী এবং কেন চলক হিসেবে ব্যবহার করা যায় না?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link" data-ref="tpcq_7" onclick="openRef('tpcq_7')" type="button">#7 ক</button><button class="r-link" data-ref="tpcq_15" onclick="openRef('tpcq_15')" type="button">#15 ক</button><button class="r-link" data-ref="tpcq_18" onclick="openRef('tpcq_18')" type="button">#18 ক</button><button class="r-link" data-ref="tpcq_21" onclick="openRef('tpcq_21')" type="button">#21 ক</button><button class="r-link" data-ref="tpcq_23" onclick="openRef('tpcq_23')" type="button">#23 ক</button><button class="r-link" data-ref="tpcq_33" onclick="openRef('tpcq_33')" type="button">#33 ক</button><button class="r-link" data-ref="tpcq_40" onclick="openRef('tpcq_40')" type="button">#40 ক</button><button class="r-link" data-ref="tpcq_52" onclick="openRef('tpcq_52')" type="button">#52 ক</button><button class="r-link" data-ref="tpcq_63" onclick="openRef('tpcq_63')" type="button">#63 ক</button><button class="r-link" data-ref="tpcq_84" onclick="openRef('tpcq_84')" type="button">#84 ক</button><button class="r-link" data-ref="tpcq_106" onclick="openRef('tpcq_106')" type="button">#106 ক</button><button class="r-link" data-ref="tpcq_145" onclick="openRef('tpcq_145')" type="button">#145 ক</button></div><div class="qa-ans"><p>কম্পাইলার কর্তৃক পূর্বনির্ধারিত অর্থবহ সংরক্ষিত শব্দই কীওয়ার্ড (মোট ৩২টি)। প্রতিটি কীওয়ার্ডের জন্য যন্ত্রকোড আগে থেকেই নির্দিষ্ট থাকায় চলক বানালে ব্যাকরণগত দ্বন্দ্ব (Syntax Error) ঘটে। (বোর্ড/কলেজে #7, #15, #18, #21, #23, #26, #33, #36, #40, #47, #52, #63, #70, #72, #75, #81, #84, #93, #99, #106, #111, #145 ক-তে সর্বাধিক এসেছে!)</p></div></div></div><div class="cat-title"><span>২.</span> বোর্ড MCQ অনুশীলন (১ প্রশ্ন · ১ উত্তর)</div><div class="subcat-blk"><div class="subcat-head">টোকেন ও সংরক্ষিত শব্দ MCQ</div><div class="qa-row"><div class="qa-top"><span class="qa-q">১. switch এবং for C ভাষায় কী ধরনের শব্দ?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_388" onclick="openRef('tpmcq_388')" type="button">#388</button><button class="r-link mcq" data-ref="tpmcq_413" onclick="openRef('tpmcq_413')" type="button">#413</button></div><div class="qa-ans"><p>উভয়ই সংরক্ষিত সি-কীওয়ার্ড (<button class="r-link mcq" data-ref="tpmcq_388" onclick="openRef('tpmcq_388')" type="button">#388</button>, <button class="r-link mcq" data-ref="tpmcq_413" onclick="openRef('tpmcq_413')" type="button">#413</button> — <code>img</code>, <code>select</code>, <code>href</code> হলো HTML ট্যাগ)।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">২. C ভাষার সঠিক কীওয়ার্ড কোনগুলো? (i. scan · ii. double · iii. float)</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_361" onclick="openRef('tpmcq_361')" type="button">#361</button></div><div class="qa-ans"><p>ii ও iii সঠিক (<button class="r-link mcq" data-ref="tpmcq_361" onclick="openRef('tpmcq_361')" type="button">#361</button>, য. বো. '২৫ — <code>scan</code> বলে কোনো কীওয়ার্ড নেই)।</p></div></div></div></div></details>
 <div class="dhap-sep"><span>ধাপ ৫ সমাপ্ত</span></div>
@@ -2985,7 +2985,7 @@ a = a - b;</code></pre>
 </ul>
 </li>
 </ul>
-<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* দ্বিঘাত সমীকরণ: ax^2 + bx + c = 0 (পূর্ণ কোডে #include &lt;math.h&gt; আবশ্যক — ধাপ ৭.৩) */</span>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* দ্বিঘাত: ax^2+bx+c=0 (#include &lt;math.h&gt; আবশ্যক) */</span>
 d = b*b - <span class="ck-num">4</span>*a*c;
 <span class="ck-kw">if</span> (d &gt; <span class="ck-num">0</span>) {
     r1 = (-b + <span class="ck-fn">sqrt</span>(d)) / (<span class="ck-num">2.0</span>*a);
@@ -2995,8 +2995,54 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 } <span class="ck-kw">else</span> {
     <span class="ck-fn">printf</span>(<span class="ck-string">"Imaginary Roots\n"</span>);
 }</code></pre>
+
+<h4>৪. <code>break;</code> ও <code>continue;</code> — ধারণা ও কোথায় বৈধ <span class="ref-group">(<button class="ref-pill m" data-ref="mold_464_break" onclick="openRef('mold_464_break')" type="button">📘 পৃ. ৪৬৪</button>, <button class="ref-pill m" data-ref="mold_465_continue" onclick="openRef('mold_465_continue')" type="button">📘 পৃ. ৪৬৫</button>)</span></h4>
+<ul class="air-list">
+<li>
+<div class="pt-cap">সহজ সংজ্ঞা ও পার্থক্য</div>
+<p class="pt-body"><code>break;</code> এবং <code>continue;</code> হলো C ভাষার দুটি জাম্প স্টেটমেন্ট — এরা চলমান <code>switch</code> বা লুপের স্বাভাবিক প্রবাহ মাঝপথে পরিবর্তন করে।</p>
+</li>
+</ul>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th>তুলনার বিষয়</th><th><code>break;</code> (থামিয়ে বের হওয়া)</th><th><code>continue;</code> (বর্তমান ধাপ বাদ দেওয়া)</th></tr></thead>
+<tbody>
+<tr><td class="col-key">মূল কাজ</td><td>চলমান <code>switch</code> বা লুপ তৎক্ষণাৎ পুরোপুরি বন্ধ করে বাইরে চলে যায়</td><td>লুপের শুধু বর্তমান ধাপের নিচের লাইনগুলো বাদ দিয়ে পরের ধাপে যায়</td></tr>
+<tr><td class="col-key">গাড়ির উপমা</td><td>জরুরি ব্রেক কষে গাড়ি পুরো থামিয়ে দেওয়া</td><td>স্পিডব্রেকার টপকে পরের রাস্তায় এগিয়ে যাওয়া</td></tr>
+<tr><td class="col-key">শুধু <code>if</code>-এর ভেতর (বাইরে লুপ/<code>switch</code> না থাকলে)</td><td><b>❌ অবৈধ</b> — Compilation Error!</td><td><b>❌ অবৈধ</b> — Compilation Error!</td></tr>
+<tr><td class="col-key"><code>switch</code>-এর ভেতর</td><td><b>✅ বৈধ</b> — ঠিক পরের ধাপ <b>৯.২</b>-এ ব্যবহৃত</td><td><b>❌ অবৈধ</b> (বাইরে লুপ না থাকলে)</td></tr>
+<tr><td class="col-key">লুপে (<code>for</code>, <code>while</code>, <code>do...while</code>)</td><td><b>✅ বৈধ</b> — ধাপ <b>১০.২</b>-এ পূর্ণ কোড</td><td><b>✅ বৈধ</b> — ধাপ <b>১০.২</b>-এ পূর্ণ কোড</td></tr>
+</tbody>
+</table></div>
+<div class="cmp-grid">
+<div class="cmp-card">
+<div class="cmp-head"><span>❌ অবৈধ</span><span>একক <code>if</code>-এ</span></div>
+<pre class="cmp-pre"><span class="ck-kw">int</span> m = <span class="ck-num">85</span>;
+<span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>) {
+    <span class="ck-fn">printf</span>(<span class="ck-string">"A+\n"</span>);
+    <span class="ck-kw">break</span>;    <span class="ck-comment">// ❌ Error!</span>
+    <span class="ck-kw">continue</span>; <span class="ck-comment">// ❌ Error!</span>
+}</pre>
+</div>
+<div class="cmp-card">
+<div class="cmp-head"><span>✅ বৈধ</span><span><code>switch</code> ও লুপে</span></div>
+<pre class="cmp-pre"><span class="ck-comment">// ১. switch-এ (ধাপ ৯.২):</span>
+<span class="ck-kw">switch</span> (day) {
+    <span class="ck-kw">case</span> <span class="ck-num">1</span>:
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Sat"</span>);
+        <span class="ck-kw">break</span>;  <span class="ck-comment">// ✅</span>
+}
+<span class="ck-comment">// ২. লুপ + if (ধাপ ১০.২):</span>
+<span class="ck-comment">//    break ও continue ✅</span></pre>
+</div>
+</div>
+<ul class="air-list">
+<li class="is-trap">
+<div class="pt-cap">গুরুত্বপূর্ণ নোট — এখন <code>switch</code>, পরে লুপসহ পূর্ণ উদাহরণ</div>
+<p class="pt-body"><code>break;</code> ও <code>continue;</code> কখনোই একক <code>if</code>-এর সাথে কাজ করে না — তাই এখানে শুধু <code>if</code> দিয়ে কোনো রানযোগ্য উদাহরণ হয় না। এখন পরের ধাপ <b>৯.২ (<code>switch</code>)</b>-এ আমরা স্বাভাবিকভাবে <code>break;</code> ব্যবহার করব; আর <b>ধাপ ১০.১</b>-এ লুপ শেখার পর <b>ধাপ ১০.২</b>-এ <code>for</code> + <code>if</code> সহ <code>break;</code> ও <code>continue;</code> দুটিরই পূর্ণ রানযোগ্য কোড ও আউটপুট ট্রেস পাবেন।</p>
+</li>
+</ul>
 <hr/>
-<h3 data-tier="B" id="sub-19"><input class="sub-cb" data-sub="sub-19" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৯.২ <code>switch-case-default</code>, <code>break;</code> পূর্ব-পরিচয় ও <code>if-else</code> তুলনা</span><span class="h3-badges"><span class="tier-tag tier-b">মাঝারি (Tier B)</span><span class="qtype-tag">ক, খ, গ, MCQ</span></span></div></h3>
+<h3 data-tier="B" id="sub-19"><input class="sub-cb" data-sub="sub-19" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৯.২ <code>switch-case-default</code> ও <code>if-else</code> তুলনা</span><span class="h3-badges"><span class="tier-tag tier-b">মাঝারি (Tier B)</span><span class="qtype-tag">ক, খ, গ, MCQ</span></span></div></h3>
 <ul class="air-list">
 <li>
 <div class="pt-cap">switch-এর শর্ত ও ডেটা টাইপ নিয়ম <button class="ref-pill m" data-ref="mold_448_3col_switch" onclick="openRef('mold_448_3col_switch')" type="button">📘 পৃ. ৪৪৮</button></div>
@@ -3008,9 +3054,9 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 <li>
 <div class="pt-cap"><code>break;</code> ও Fall-through নোট <span class="ref-group">(<button class="ref-pill mcq" data-ref="tpmcq_414" onclick="openRef('tpmcq_414')" type="button">📒 #414</button>)</span></div>
 <ul class="air-sub">
-<li><span class="sub-k"><code>break;</code>-এর কাজ:</span> মিলে যাওয়া <code>case</code>-এর কাজ শেষে <code>switch</code> ব্লক থেকে তৎক্ষণাৎ বের করে দেয়।</li>
+<li><span class="sub-k"><code>break;</code>-এর কাজ:</span> ধাপ <b>৯.১ (অংশ ৪)</b>-এ শেখা <code>break;</code> মিলে যাওয়া <code>case</code>-এর কাজ শেষে <code>switch</code> ব্লক থেকে তৎক্ষণাৎ বের করে দেয়।</li>
 <li><span class="sub-k">Fall-through সতর্কতা:</span> <mark class="hl-r"><code>break;</code> না দিলে মিলে যাওয়া কেসের নিচের সব কেস একসাথে প্রিন্ট হয়ে যাবে!</mark></li>
-<li><span class="sub-k"><code>default:</code>:</span> কোনো <code>case</code> না মিললে সবার শেষের <code>default:</code> অংশ চলে <span style="color:var(--muted);font-size:0.9em;">(লুপে <code>break/continue</code> ধাপ ১০.২-এ দেখুন)</span>।</li>
+<li><span class="sub-k"><code>default:</code>:</span> কোনো <code>case</code> না মিললে সবার শেষের <code>default:</code> অংশ চলে <span style="color:var(--muted);font-size:0.9em;">(<code>for + if</code> সহ <code>break/continue</code>-এর রানযোগ্য উদাহরণ ধাপ ১০.২-এ)</span>।</li>
 </ul>
 </li>
 </ul>
@@ -3228,7 +3274,8 @@ do {
 </ul>
 </li>
 </ul>
-<div class="sub-label"><code>break;</code> বনাম <code>continue;</code> তুলনা</div>
+<div class="sub-label"><code>break;</code> বনাম <code>continue;</code> তুলনা (ধাপ ৯.১ অংশ ৪-এর লুপ প্রয়োগ)</div>
+<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">ধাপ <b>৯.১ (অংশ ৪)</b>-এ নিয়ম ও সীমা শিখেছেন — এবার লুপ (ধাপ ১০.১) শেখা শেষ হওয়ায় <code>for</code> + <code>if</code>-সহ <code>break;</code> ও <code>continue;</code> দুটিরই হাতে-কলমে পার্থক্য দেখুন:</p>
 <div class="tbl-wrap compact"><table>
 <thead><tr><th>বৈশিষ্ট্য</th><th><code>break;</code> <button class="ref-pill m" data-ref="mold_464_break" onclick="openRef('mold_464_break')" type="button">📘 পৃ. ৪৬৪</button></th><th><code>continue;</code> <button class="ref-pill m" data-ref="mold_465_continue" onclick="openRef('mold_465_continue')" type="button">📘 পৃ. ৪৬৫</button></th></tr></thead>
 <tbody>
