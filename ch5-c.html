@@ -2898,7 +2898,7 @@ a = a - b;</code></pre>
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 
-<h4>৩. বোর্ড পরীক্ষার সর্বাধিক কমন ৫টি কন্ডিশনাল প্রোগ্রাম (gcc-যাচাইকৃত)</h4>
+<h4>৩. বোর্ড পরীক্ষার সকল কমন কন্ডিশনাল প্যাটার্ন (gcc-যাচাইকৃত)</h4>
 <ul class="air-list" style="margin-bottom:8px;">
 <li>
 <div class="pt-cap">প্রোগ্রামগুলো পড়ার আগে ২টি ছোট নিয়ম</div>
@@ -2908,7 +2908,7 @@ a = a - b;</code></pre>
 </ul>
 </li>
 </ul>
-<div class="sub-label">ক. অধিবর্ষ (Leap Year) নির্ণয় — বোর্ড ও কলেজ রানিং টপিক (#1, #13, #36, #46, #79, #135)</div>
+<div class="sub-label">ক. অধিবর্ষ (Leap Year) নির্ণয় — <b>৭টি CQ</b> (#1, #10, #26, #65, #79, #135, #162)</div>
 <ul class="air-list">
 <li class="is-trap">
 <div class="pt-cap">নোট — ১৯০০ সালের ব্যতিক্রম <span class="ref-group">(<span class="ts-chip">▶ Emon 02:13:02</span>)</span></div>
@@ -2934,7 +2934,7 @@ a = a - b;</code></pre>
         <span class="ck-fn">printf</span>(<span class="ck-string">"%d is Not Leap Year\n"</span>, y);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
-<div class="sub-label">খ. তিনটি সংখ্যার মধ্যে বৃহত্তম/ক্ষুদ্রতম (#10, #11, #37, #70, #77, #97, #109, #128)</div>
+<div class="sub-label">খ. তিনটি সংখ্যার বৃহত্তম/ক্ষুদ্রতম ও বড়টি জোড়-বিজোড় — <b>১৩টি CQ</b> (#7, #32, #37, #42, #76, #77, #92, #96, #97, #115, #126, #152, #160)</div>
 <p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">যেমন <code>12, 45, 27</code> দিলে: ১ম শর্ত <code>12 &gt;= 45 &amp;&amp; 12 &gt;= 27</code> → <code>0 &amp;&amp; 0 = 0</code> (বাদ); ২য় শর্ত <code>45 &gt;= 12 &amp;&amp; 45 &gt;= 27</code> → <code>1 &amp;&amp; 1 = 1</code> → <code>45 is Largest</code>।</p>
 <pre class="code-pre" data-def-input="12 45 27"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
@@ -2954,18 +2954,45 @@ a = a - b;</code></pre>
 <p class="pt-body">ক্ষুদ্রতম নির্ণয় চাইলে কেবল <code>&gt;=</code>-এর জায়গায় <code>&lt;=</code> দেবেন; ২য় শর্তটি হবে <code>(b &lt;= a &amp;&amp; b &lt;= c)</code>।</p>
 </li>
 </ul>
-<div class="sub-label">গ. জোড়-বেজোড়, ধনাত্মক-ঋণাত্মক ও বিভাজ্যতা (#4, #26, #42, #65, #89, #115, #141, #143)</div>
+<div class="sub-label">বড়টি বের করে আবার জোড় নাকি বিজোড় যাচাই — <b>৫টি CQ</b> (#77, #96, #97, #152, #160)</div>
+<pre class="code-pre" data-def-input="12 45 27"><code class="language-c"><span class="ck-comment">/* ধাপ ১: বড়টি max-এ রাখো, ধাপ ২: max জোড় না বিজোড় দেখো */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> a, b, c, max;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d %d %d"</span>, &amp;a, &amp;b, &amp;c);
+    <span class="ck-kw">if</span> (a &gt;= b &amp;&amp; a &gt;= c)
+        max = a;
+    <span class="ck-kw">else</span> <span class="ck-kw">if</span> (b &gt;= a &amp;&amp; b &gt;= c)
+        max = b;
+    <span class="ck-kw">else</span>
+        max = c;
+
+    <span class="ck-kw">if</span> (max % <span class="ck-num">2</span> == <span class="ck-num">0</span>)
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Largest %d is Even\n"</span>, max);
+    <span class="ck-kw">else</span>
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Largest %d is Odd\n"</span>, max);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+<div class="sub-label">গ. জোড়-বেজোড়, বিভাজ্যতা ও ধনাত্মক-ঋণাত্মক-শূন্য — <b>১৩টি CQ</b> (#4, #17, #24, #28, #43, #94, #105, #109, #110, #122, #124, #128, #148)</div>
 <p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">শর্ত যাচাই উদাহরণ: <code>n = 15</code> হলে <code>15%3==0 &amp;&amp; 15%5==0</code> → <code>1 &amp;&amp; 1 = 1</code> (সত্য); কিন্তু <code>n = 10</code> হলে <code>0 &amp;&amp; 1 = 0</code> (মিথ্যা)।</p>
-<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ১. জোড়-বেজোড় যাচাই */</span>
+<pre class="code-pre" data-def-input="15"><code class="language-c"><span class="ck-comment">/* ১. জোড়-বেজোড় যাচাই (#17, #24, #43, #148) */</span>
 <span class="ck-kw">if</span> (n % <span class="ck-num">2</span> == <span class="ck-num">0</span>)
     <span class="ck-fn">printf</span>(<span class="ck-string">"Even\n"</span>);
 <span class="ck-kw">else</span>
     <span class="ck-fn">printf</span>(<span class="ck-string">"Odd\n"</span>);
 
-<span class="ck-comment">/* ২. ৩ ও ৫ উভয় দ্বারা বিভাজ্য যাচাই (#42, #141) */</span>
+<span class="ck-comment">/* ২. ৩ ও ৫ উভয় দ্বারা বিভাজ্য যাচাই (#4, #28, #94, #105, #110, #122) */</span>
 <span class="ck-kw">if</span> (n % <span class="ck-num">3</span> == <span class="ck-num">0</span> &amp;&amp; n % <span class="ck-num">5</span> == <span class="ck-num">0</span>)
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Divisible by 3 and 5\n"</span>);</code></pre>
-<div class="sub-label">ঘ. গ্রেড নির্ণয় ও রেঞ্জ যাচাই (#28, #43, #96, #113, #114, #122)</div>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Divisible by 3 and 5\n"</span>);
+
+<span class="ck-comment">/* ৩. ধনাত্মক, ঋণাত্মক ও শূন্য যাচাই (#17, #24, #43, #109, #124, #128) */</span>
+<span class="ck-kw">if</span> (n &gt; <span class="ck-num">0</span>)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Positive\n"</span>);
+<span class="ck-kw">else</span> <span class="ck-kw">if</span> (n &lt; <span class="ck-num">0</span>)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Negative\n"</span>);
+<span class="ck-kw">else</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Zero\n"</span>);</code></pre>
+<div class="sub-label">ঘ. গ্রেড নির্ণয় ও দুই প্রান্তের রেঞ্জ — <b>১০টি CQ</b> (#11, #13, #34, #70, #89, #90, #114, #121, #127, #141)</div>
 <p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">শুরুতে রেঞ্জ যাচাই: <code>m = 120</code> হলে <code>0 || 1 = 1</code> (Invalid); আর <code>m = 85</code> হলে <code>0 || 0 = 0</code> হওয়ায় নিচের <code>else if</code> ধাপে যায়।</p>
 <pre class="code-pre"><code class="language-c"><span class="ck-kw">if</span> (m &lt; <span class="ck-num">0</span> || m &gt; <span class="ck-num">100</span>)
     <span class="ck-fn">printf</span>(<span class="ck-string">"Invalid Number\n"</span>);
@@ -2989,7 +3016,20 @@ a = a - b;</code></pre>
 <p class="pt-body">পূর্ণাঙ্গ গ্রেডিং প্রোগ্রামে <code>m &lt; 0 || m &gt; 100</code> হলে Invalid Number দেখাবেন; আর তাপমাত্রার ক্ষেত্রে <code>0°C</code> অন্তর্ভুক্ত করতে <code>celsius &gt;= 0</code> শর্ত লিখবেন।</p>
 </li>
 </ul>
-<div class="sub-label">ঙ. দ্বিঘাত সমীকরণের মূল ($ax^2 + bx + c = 0$) <button class="ref-pill m" data-ref="mold_448_3col_switch" onclick="openRef('mold_448_3col_switch')" type="button">📘 পৃ. ৪৪৮</button></div>
+<div class="sub-label">দুই প্রান্তের রেঞ্জ শর্ত (<code>&amp;&amp;</code> দিয়ে: বয়স ১৮–৩২, সময়, রোল ও প্রজন্ম) — <b>১০টি CQ + #1 ঘ</b></div>
+<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">যেমন <code>age = 24</code> হলে <code>24 &gt;= 18 &amp;&amp; 24 &lt;= 32</code> → <code>1 &amp;&amp; 1 = 1</code> (Eligible); আর <code>age = 35</code> হলে <code>1 &amp;&amp; 0 = 0</code> (Not Eligible)।</p>
+<pre class="code-pre" data-def-input="24"><code class="language-c"><span class="ck-comment">/* দুই প্রান্তের রেঞ্জ: বয়স ১৮ থেকে ৩২ হলে উপযুক্ত (#1 ঘ) */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> age;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;age);
+    <span class="ck-kw">if</span> (age &gt;= <span class="ck-num">18</span> &amp;&amp; age &lt;= <span class="ck-num">32</span>)
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Eligible for Job\n"</span>);
+    <span class="ck-kw">else</span>
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Not Eligible\n"</span>);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+<div class="sub-label">ঙ. দ্বিঘাত সমীকরণের মূল ($ax^2 + bx + c = 0$) — <b>০টি CQ (পাঠ্যবই উদাহরণ)</b> <button class="ref-pill m" data-ref="mold_448_3col_switch" onclick="openRef('mold_448_3col_switch')" type="button">📘 পৃ. ৪৪৮</button></div>
 <ul class="air-list">
 <li>
 <div class="pt-cap">নিশ্চায়ক $D = b^2 - 4ac$ অনুযায়ী ৩ অবস্থা</div>
@@ -3009,6 +3049,30 @@ d = b*b - <span class="ck-num">4</span>*a*c;
     r1 = -b / (<span class="ck-num">2.0</span>*a);   <span class="ck-comment">// সমান বাস্তব মূল</span>
 } <span class="ck-kw">else</span> {
     <span class="ck-fn">printf</span>(<span class="ck-string">"Imaginary Roots\n"</span>);
+}</code></pre>
+<div class="sub-label">চ. ধনাত্মক বিয়োগফল (#80) ও ঋণাত্মক ইনপুট বাতিল (#23) — <b>২টি CQ (অতিরিক্ত)</b></div>
+<pre class="code-pre" data-def-input="8 15"><code class="language-c"><span class="ck-comment">/* ১. দুটি সংখ্যার ধনাত্মক পার্থক্য (#80) */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> a, b, diff;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d %d"</span>, &amp;a, &amp;b);
+    <span class="ck-kw">if</span> (a &gt; b)
+        diff = a - b;
+    <span class="ck-kw">else</span>
+        diff = b - a;
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Positive Diff = %d\n"</span>, diff);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+<pre class="code-pre" data-def-input="-5"><code class="language-c"><span class="ck-comment">/* ২. ঋণাত্মক তাপমাত্রা/ইনপুট বাতিল (#23) */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">float</span> c;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%f"</span>, &amp;c);
+    <span class="ck-kw">if</span> (c &lt; <span class="ck-num">0</span>)
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Invalid negative input!\n"</span>);
+    <span class="ck-kw">else</span>
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Fahrenheit = %.2f\n"</span>, (<span class="ck-num">9.0</span> * c) / <span class="ck-num">5.0</span> + <span class="ck-num">32</span>);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 
 <h4>৪. <code>break;</code> ও <code>continue;</code> সহজভাবে বুঝে নিই <span class="ref-group">(<button class="ref-pill m" data-ref="mold_464_break" onclick="openRef('mold_464_break')" type="button">📘 পৃ. ৪৬৪</button>, <button class="ref-pill m" data-ref="mold_465_continue" onclick="openRef('mold_465_continue')" type="button">📘 পৃ. ৪৬৫</button>)</span></h4>
