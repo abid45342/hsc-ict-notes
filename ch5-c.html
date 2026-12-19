@@ -1946,7 +1946,7 @@ int c = a / b;    // ❌ 0 দিয়ে ভাগ!</pre><p style="font-size:0.88
 <span class="ck-preproc">#include &lt;stdio.h&gt;              // ১. লিংক সেকশন (&lt;stdio.h&gt; হেডার ফাইল)</span>
 
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {                    <span class="ck-comment">// ২. মেইন ফাংশন (নির্বাহ শুরু এখান থেকে)</span>
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Hello HSC ICT!\n"</span>);  <span class="ck-comment">// ৩. মনিটরে লেখা প্রদর্শন (শেষে ; আবশ্যক)</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Hello HSC ICT!\n"</span>); <span class="ck-comment">// ৩. পর্দায় লেখা প্রদর্শন</span>
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;                   <span class="ck-comment">// ৪. সফল সমাপ্তির সংকেত</span>
 }</code></pre>
 <div class="sub-label">উপরের ৪ লাইনের শব্দ-বাই-শব্দ বিশ্লেষণ</div>
@@ -2233,7 +2233,8 @@ Pass:   33</pre></div></details>
     <span class="ck-kw">int</span> roll;
     <span class="ck-kw">float</span> gpa;
     <span class="ck-kw">char</span> sec;
-    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d %f %c"</span>, &amp;roll, &amp;gpa, &amp;sec); <span class="ck-comment">// %c-এর আগে স্পেস দিলে আগের স্পেস/Enter এড়ায়</span>
+    <span class="ck-comment">// %c-এর আগে স্পেস দিলে আগের স্পেস/Enter এড়ায়</span>
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d %f %c"</span>, &amp;roll, &amp;gpa, &amp;sec);
     <span class="ck-fn">printf</span>(<span class="ck-string">"Roll: %d | GPA: %.2f | Section: %c\n"</span>, roll, gpa, sec);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
@@ -2353,7 +2354,7 @@ Pass:   33</pre></div></details>
     <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
 
     <span class="ck-fn">gets</span>(name);               <span class="ck-comment">// HSC সিলেবাস: স্পেসসহ লাইন নেয়</span>
-                              <span class="ck-comment">// (আধুনিক C11-এ: fgets(name, sizeof(name), stdin);)</span>
+    <span class="ck-comment">// আধুনিক C11: fgets(name, sizeof(name), stdin);</span>
     <span class="ck-fn">puts</span>(name);               <span class="ck-comment">// শেষে অটো \n দিয়ে দেখায়</span>
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
@@ -2451,7 +2452,8 @@ Pass:   33</pre></div></details>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">int</span> a = <span class="ck-num">5</span>, b = <span class="ck-num">2</span>;
     <span class="ck-fn">printf</span>(<span class="ck-string">"5 / 2 = %d (পূর্ণসংখ্যা ভাগ)\n"</span>, a / b);
-    <span class="ck-fn">printf</span>(<span class="ck-string">"(float)5 / 2 = %.1f\n"</span>, (<span class="ck-kw">float</span>)a / b); <span class="ck-comment">// Explicit Type Casting</span>
+    <span class="ck-comment">// Explicit Type Casting</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"(float)5 / 2 = %.1f\n"</span>, (<span class="ck-kw">float</span>)a / b);
     <span class="ck-fn">printf</span>(<span class="ck-string">"17 %% 5 = %d (ভাগশেষ)\n"</span>, <span class="ck-num">17</span> % <span class="ck-num">5</span>);
     <span class="ck-fn">printf</span>(<span class="ck-string">"(5 &gt; 3) = %d, (5 == 2) = %d\n"</span>, (<span class="ck-num">5</span> &gt; <span class="ck-num">3</span>), (<span class="ck-num">5</span> == <span class="ck-num">2</span>));
     <span class="ck-fn">printf</span>(<span class="ck-string">"!(5 &gt; 3) = %d\n"</span>, !(<span class="ck-num">5</span> &gt; <span class="ck-num">3</span>));
@@ -2535,12 +2537,16 @@ Pass:   33</pre></div></details>
     <span class="ck-kw">int</span> a = <span class="ck-num">12</span>, b = <span class="ck-num">45</span>, c = <span class="ck-num">27</span>;
     <span class="ck-kw">int</span> n = <span class="ck-num">15</span>, m = <span class="ck-num">120</span>;
 
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Leap(2024) = %d\n"</span>, (y1 % <span class="ck-num">400</span> == <span class="ck-num">0</span>) || (y1 % <span class="ck-num">4</span> == <span class="ck-num">0</span> &amp;&amp; y1 % <span class="ck-num">100</span> != <span class="ck-num">0</span>));
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Leap(1900) = %d\n"</span>, (y2 % <span class="ck-num">400</span> == <span class="ck-num">0</span>) || (y2 % <span class="ck-num">4</span> == <span class="ck-num">0</span> &amp;&amp; y2 % <span class="ck-num">100</span> != <span class="ck-num">0</span>));
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Leap(2000) = %d\n"</span>, (y3 % <span class="ck-num">400</span> == <span class="ck-num">0</span>) || (y3 % <span class="ck-num">4</span> == <span class="ck-num">0</span> &amp;&amp; y3 % <span class="ck-num">100</span> != <span class="ck-num">0</span>));
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Leap(2024) = %d\n"</span>,
+        (y1 % <span class="ck-num">400</span> == <span class="ck-num">0</span>) || (y1 % <span class="ck-num">4</span> == <span class="ck-num">0</span> &amp;&amp; y1 % <span class="ck-num">100</span> != <span class="ck-num">0</span>));
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Leap(1900) = %d\n"</span>,
+        (y2 % <span class="ck-num">400</span> == <span class="ck-num">0</span>) || (y2 % <span class="ck-num">4</span> == <span class="ck-num">0</span> &amp;&amp; y2 % <span class="ck-num">100</span> != <span class="ck-num">0</span>));
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Leap(2000) = %d\n"</span>,
+        (y3 % <span class="ck-num">400</span> == <span class="ck-num">0</span>) || (y3 % <span class="ck-num">4</span> == <span class="ck-num">0</span> &amp;&amp; y3 % <span class="ck-num">100</span> != <span class="ck-num">0</span>));
 
     <span class="ck-fn">printf</span>(<span class="ck-string">"a&gt;=b &amp;&amp; a&gt;=c (12,45,27) = %d\n"</span>, (a &gt;= b &amp;&amp; a &gt;= c));
-    <span class="ck-fn">printf</span>(<span class="ck-string">"n%%3==0 &amp;&amp; n%%5==0 (15)   = %d\n"</span>, (n % <span class="ck-num">3</span> == <span class="ck-num">0</span> &amp;&amp; n % <span class="ck-num">5</span> == <span class="ck-num">0</span>));
+    <span class="ck-fn">printf</span>(<span class="ck-string">"n%%3==0 &amp;&amp; n%%5==0 (15) = %d\n"</span>,
+        (n % <span class="ck-num">3</span> == <span class="ck-num">0</span> &amp;&amp; n % <span class="ck-num">5</span> == <span class="ck-num">0</span>));
     <span class="ck-fn">printf</span>(<span class="ck-string">"m&lt;0 || m&gt;100 (120)        = %d\n"</span>, (m &lt; <span class="ck-num">0</span> || m &gt; <span class="ck-num">100</span>));
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
@@ -2696,7 +2702,7 @@ Prefix:  a=16, b=16</pre></div></details>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">float</span> c, f;
     <span class="ck-fn">scanf</span>(<span class="ck-string">"%f"</span>, &amp;c);
-    f = (<span class="ck-num">9.0</span> * c) / <span class="ck-num">5.0</span> + <span class="ck-num">32</span>;  <span class="ck-comment">// ফ্লোটিং ভাগ নিশ্চিত করতে 9.0 ও 5.0 আবশ্যক!</span>
+    f = (<span class="ck-num">9.0</span> * c) / <span class="ck-num">5.0</span> + <span class="ck-num">32</span>; <span class="ck-comment">// ফ্লোটিং ভাগ নিশ্চিত করতে 9.0/5.0</span>
     <span class="ck-fn">printf</span>(<span class="ck-string">"%.1f C = %.2f F\n"</span>, c, f);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
@@ -3898,8 +3904,8 @@ max = a[<span class="ck-num">0</span>];
 <span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">char</span> s1[] = <span class="ck-string">"ICT"</span>;                         <span class="ck-comment">// ১. অটো সাইজ (৪ বাইট)</span>
-    <span class="ck-kw">char</span> s2[<span class="ck-num">4</span>] = {<span class="ck-string">'H'</span>, <span class="ck-string">'S'</span>, <span class="ck-string">'C'</span>, <span class="ck-string">'\0'</span>};        <span class="ck-comment">// ২. অক্ষর ধরে ধরে (\0 আবশ্যক!)</span>
-    <span class="ck-kw">char</span> name[<span class="ck-num">20</span>];                             <span class="ck-comment">// ৩. কী-বোর্ড থেকে নেওয়ার ঘর</span>
+    <span class="ck-kw">char</span> s2[<span class="ck-num">4</span>] = {<span class="ck-string">'H'</span>, <span class="ck-string">'S'</span>, <span class="ck-string">'C'</span>, <span class="ck-string">'\0'</span>}; <span class="ck-comment">// ২. অক্ষর ধরে (\0 আবশ্যক)</span>
+    <span class="ck-kw">char</span> name[<span class="ck-num">20</span>];                     <span class="ck-comment">// ৩. কী-বোর্ড ইনপুটের ঘর</span>
 
     <span class="ck-fn">scanf</span>(<span class="ck-string">"%s"</span>, name);                         <span class="ck-comment">// স্ট্রিংয়ে &amp; বসে না!</span>
     <span class="ck-fn">printf</span>(<span class="ck-string">"s1 = %s, s2 = %s, name = %s\n"</span>, s1, s2, name);
@@ -3920,7 +3926,8 @@ max = a[<span class="ck-num">0</span>];
 <span class="ck-preproc">#include &lt;string.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">char</span> s[<span class="ck-num">20</span>] = <span class="ck-string">"ICT"</span>, copy[<span class="ck-num">20</span>], tag[] = <span class="ck-string">" Book"</span>;
-    <span class="ck-fn">printf</span>(<span class="ck-string">"strlen(\"ICT\") = %d, sizeof(tag) = %d\n"</span>, <span class="ck-fn">strlen</span>(s), <span class="ck-kw">sizeof</span>(tag));
+    <span class="ck-fn">printf</span>(<span class="ck-string">"strlen(\"ICT\") = %d, sizeof(tag) = %d\n"</span>,
+        <span class="ck-fn">strlen</span>(s), <span class="ck-kw">sizeof</span>(tag));
     <span class="ck-fn">strcpy</span>(copy, s);
     <span class="ck-fn">printf</span>(<span class="ck-string">"Copy: %s | strcmp(copy, s) = %d\n"</span>, copy, <span class="ck-fn">strcmp</span>(copy, s));
     <span class="ck-fn">strcat</span>(s, tag);
@@ -4004,7 +4011,7 @@ max = a[<span class="ck-num">0</span>];
     <span class="ck-fn">printf</span>(<span class="ck-string">"Inside show(), Global g = %d\n"</span>, g);
 }
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
-    <span class="ck-kw">int</span> g = <span class="ck-num">50</span>; <span class="ck-comment">// Local Variable: কেবল main()-এর ভেতর গ্লোবালকে ঢেকে (Shadow) দেয়!</span>
+    <span class="ck-kw">int</span> g = <span class="ck-num">50</span>; <span class="ck-comment">// Local: main()-এ গ্লোবালকে ঢেকে দেয় (Shadow)</span>
     <span class="ck-fn">printf</span>(<span class="ck-string">"Inside main(), Local g  = %d\n"</span>, g);
     <span class="ck-fn">show</span>();
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
@@ -4040,10 +4047,15 @@ Inside show(), Global g = 100</pre></div></details>
 </li>
 </ul>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* রিকার্সনের মাধ্যমে ফ্যাক্টোরিয়াল নির্ণয় */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">long</span> <span class="ck-fn">fact</span>(<span class="ck-kw">int</span> n) {
     <span class="ck-kw">if</span> (n &lt;= <span class="ck-num">1</span>)
-        <span class="ck-kw">return</span> <span class="ck-num">1</span>;           <span class="ck-comment">// Base Case: না থাকলে অসীম কল হবে</span>
+        <span class="ck-kw">return</span> <span class="ck-num">1</span>;           <span class="ck-comment">// Base Case</span>
     <span class="ck-kw">return</span> n * <span class="ck-fn">fact</span>(n - <span class="ck-num">1</span>); <span class="ck-comment">// Recursive Call</span>
+}
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-fn">printf</span>(<span class="ck-string">"4! = %ld\n"</span>, <span class="ck-fn">fact</span>(<span class="ck-num">4</span>));
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 <div class="sub-label">রিকার্সন কীভাবে কাজ করে? — <code>fact(4)</code> Call Stack ও ফেরত হিসাব (Unwind)</div>
 <div class="call-stack">
