@@ -1819,7 +1819,7 @@ int c = a / b;    // ❌ 0 দিয়ে ভাগ!</pre><p style="font-size:0.88
 <ul class="air-list">
 <li>
 <div class="pt-cap">প্রোগ্রাম ডিজাইন মডেল কী? <span class="ref-group">(<button class="ref-pill m" data-ref="mold_414_pseudo_model" onclick="openRef('mold_414_pseudo_model')" type="button">📘 পৃ. ৪১৪</button>, <button class="ref-pill m" data-ref="mold_415_ctrl_oop" onclick="openRef('mold_415_ctrl_oop')" type="button">📘 পৃ. ৪১৫–৪১৬</button>)</span></div>
-<p class="pt-body"><mark class="hl-y">প্রোগ্রাম ডিজাইন বলতে প্রোগ্রামের গঠনরীতিকে বোঝায়।</mark> কোড ও কাজের প্রবাহকে কীভাবে সাজানো হবে তার পদ্ধতিই <b>প্রোগ্রাম ডিজাইন মডেল</b>। আধুনিক প্রধান ৪টি মডেল:</p>
+<p class="pt-body"><mark class="hl-y">প্রোগ্রাম ডিজাইন বলতে প্রোগ্রামের গঠনরীতিকে বোঝায়।</mark> কোড ও কাজের প্রবাহকে কীভাবে সাজানো হবে তার পদ্ধতিই <b>প্রোগ্রাম ডিজাইন মডেল</b>। আধুনিক প্রধান ৪টি মডেল <span style="color:var(--muted);font-size:0.9em;">(নিচের কোড নমুনাগুলো শুধু প্রিভিউ — C কোড ধাপ ৪.২ ও ফাংশন ধাপ ১১.৩-এ বিস্তারিত শিখবেন)</span>:</p>
 <ul class="air-sub">
 <li><span class="sub-k">১.</span> Structured Programming</li>
 <li><span class="sub-k">২.</span> Object Oriented Programming (OOP)</li>
@@ -2605,7 +2605,6 @@ Prefix:  a=16, b=16</pre></div></details>
 <li><span class="sub-k">AND (<code>&amp;</code>):</span> <code>5 &amp; 3 = 0001₂ (1)</code> — দুটিই <code>1</code> হলে তবেই <code>1</code></li>
 <li><span class="sub-k">OR (<code>|</code>):</span> <code>5 | 3 = 0111₂ (7)</code> — যেকোনো একটি <code>1</code> হলেই <code>1</code></li>
 <li><span class="sub-k">XOR (<code>^</code>):</span> <code>5 ^ 3 = 0110₂ (6)</code> — দুটি ভিন্ন বিট হলে তবেই <code>1</code></li>
-<li><span class="sub-k">NOT / One's Complement (<code>~</code>):</span> ইউনারি অপারেটর; প্রতিটি বিট উল্টে দেয় (<code>0 → 1</code> ও <code>1 → 0</code>)। <code>signed int</code> (Two's Complement)-এর ক্ষেত্রে সংক্ষিপ্ত সূত্র হলো <code>~x = -(x + 1)</code> — যেমন <code>~5 = -(5 + 1) = -6</code>।</li>
 </ul>
 </li>
 <li>
@@ -2625,6 +2624,10 @@ Prefix:  a=16, b=16</pre></div></details>
 <li><span class="sub-k">উদাহরণ:</span> <code>10 &gt;&gt; 1 = 5</code> &nbsp;(<code>1010₂</code> → <code>0101₂</code>)</li>
 <li><span class="sub-k">সতর্কতা:</span> বিটওয়াইজ <code>~</code> ও <code>&gt;&gt;</code>-এর ফলাফল <code>signed</code> বনাম <code>unsigned</code> টাইপের ওপর নির্ভর করে</li>
 </ul>
+</li>
+<li>
+<div class="pt-cap">NOT / One's Complement (<code>~</code>) — আলাদাভাবে মনে রাখুন</div>
+<p class="pt-body">ইউনারি অপারেটর; প্রতিটি বিট উল্টে দেয় (<code>0 → 1</code> ও <code>1 → 0</code>)। <code>signed int</code> (Two's Complement)-এর ক্ষেত্রে সংক্ষিপ্ত সূত্র হলো <code>~x = -(x + 1)</code> — যেমন <code>~5 = -(5 + 1) = -6</code>।</p>
 </li>
 </ul>
 <div class="sub-label">অনুশীলন ল্যাব ২: বিটওয়াইজ অপারেটর, <code>~</code> ও Shift লাইভ যাচাই</div>
@@ -3904,7 +3907,7 @@ max = a[<span class="ck-num">0</span>];
 }</code></pre>
 <details class="predict-box"><summary>🧠 আগে ভাবুন (Predict First): <code>strcmp(copy, s)</code>-এর মান <code>0</code> না <code>1</code> হবে এবং কেন <code>sizeof(" Book")</code> অক্ষরের চেয়ে ১ বেশি?</summary><div class="predict-body"><p>দুটি স্ট্রিং হুবহু সমান হলে <code>strcmp()</code> শূন্য (<code>0</code>) ফেরত দেয় (সত্যি বলতে পার্থক্য = ০)। আর <code>" Book"</code>-এ ৫টি অক্ষরের সাথে শেষের <code>'\0'</code> থাকায় <code>sizeof</code> হয় <code>6</code>।</p></div></details>
 <hr/>
-<h3 data-tier="A" id="sub-26"><input class="sub-cb" data-sub="sub-26" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">১১.৩ ফাংশন (Library, User-Defined, Local vs Global, ৭ হেডার ও Recursion)</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">ক, খ, গ, ঘ, MCQ</span></span></div></h3>
+<h3 data-tier="A" id="sub-26"><input class="sub-cb" data-sub="sub-26" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">১১.৩ ফাংশন (Library, ৭ হেডার, ৩ অংশ, ৪ ধরন, Local vs Global ও Recursion)</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">ক, খ, গ, ঘ, MCQ</span></span></div></h3>
 <ul class="air-list">
 <li>
 <div class="pt-cap">ফাংশন কী ও প্রকারভেদ <button class="ref-pill m" data-ref="mold_470_func_def" onclick="openRef('mold_470_func_def')" type="button">📘 পৃ. ৪৬৯–৪৭২</button></div>
@@ -3912,6 +3915,55 @@ max = a[<span class="ck-num">0</span>];
 <ul class="air-sub">
 <li><span class="sub-k">Library Function:</span> আগে থেকেই হেডার ফাইলে তৈরি থাকা ফাংশন (<code>printf</code>, <code>sqrt</code>) — #352, #363।</li>
 <li><span class="sub-k">User-Defined Function:</span> প্রোগ্রামারের নিজের তৈরি ফাংশন (#134, #137)।</li>
+</ul>
+</li>
+</ul>
+<div class="sub-label">৭টি প্রধান হেডার ফাইল ও লাইব্রেরি ফাংশন <button class="ref-pill m" data-ref="mold_471_lib_table" onclick="openRef('mold_471_lib_table')" type="button">📘 পৃ. ৪৭১</button></div>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th>হেডার ফাইল</th><th>গুরুত্বপূর্ণ লাইব্রেরি ফাংশনসমূহ</th></tr></thead>
+<tbody>
+<tr><td class="col-key"><code>&lt;stdio.h&gt;</code></td><td><code>printf()</code>, <code>scanf()</code>, <code>getchar()</code>, <code>puts()</code></td></tr>
+<tr><td class="col-key"><code>&lt;math.h&gt;</code></td><td><code>sqrt()</code>, <code>pow()</code>, <code>fabs()</code>, <code>sin()</code>, <code>cos()</code>, <code>exp()</code></td></tr>
+<tr><td class="col-key"><code>&lt;string.h&gt;</code></td><td><code>strlen()</code>, <code>strcpy()</code>, <code>strcat()</code>, <code>strcmp()</code></td></tr>
+<tr><td class="col-key"><code>&lt;ctype.h&gt;</code></td><td><code>toupper()</code>, <code>tolower()</code>, <code>isdigit()</code>, <code>isalpha()</code></td></tr>
+<tr><td class="col-key"><code>&lt;stdlib.h&gt;</code></td><td><code>abs()</code>, <code>exit()</code>, <code>malloc()</code></td></tr>
+<tr><td class="col-key"><code>&lt;conio.h&gt;</code></td><td><code>getch()</code>, <code>clrscr()</code> <span style="color:var(--muted);font-size:0.88em;">(DOS/Turbo C নন-স্ট্যান্ডার্ড — আধুনিক GCC-তে থাকে না)</span></td></tr>
+<tr><td class="col-key"><code>&lt;time.h&gt;</code></td><td><code>time()</code></td></tr>
+</tbody>
+</table></div>
+<ul class="air-list">
+<li>
+<div class="pt-cap"><code>&lt;math.h&gt;</code> ফাংশনের প্রকৃত অর্থ</div>
+<ul class="air-sub">
+<li><code>cos(x)</code> → cosine</li>
+<li><code>acos(x)</code> → arc cosine (বিপরীত কোসাইন)</li>
+<li><code>exp(x)</code> → $e^x$</li>
+<li><code>log(x)</code> → প্রাকৃতিক লগারিদম ($\ln x$)</li>
+</ul>
+</li>
+</ul>
+<div class="sub-label">ইউজার-ডিফাইন্ড ফাংশনের ৩টি অংশ <button class="ref-pill m" data-ref="mold_472_proto_rec" onclick="openRef('mold_472_proto_rec')" type="button">📘 পৃ. ৪৭২</button></div>
+<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">নোট: <b>Function Prototype</b> লাইনে প্যারামিটারের নাম লেখা ঐচ্ছিক — <code>int add(int, int);</code> ও <code>int add(int x, int y);</code> কম্পাইলারের কাছে একই অর্থ বহন করে।</p>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ইউজার-ডিফাইন্ড ফাংশনের ৩টি অংশ */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">add</span>(<span class="ck-kw">int</span>, <span class="ck-kw">int</span>);                  <span class="ck-comment">// ১. Function Prototype</span>
+
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> res = <span class="ck-fn">add</span>(<span class="ck-num">5</span>, <span class="ck-num">7</span>);            <span class="ck-comment">// ২. Function Call</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"5 + 7 = %d\n"</span>, res);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}
+
+<span class="ck-kw">int</span> <span class="ck-fn">add</span>(<span class="ck-kw">int</span> x, <span class="ck-kw">int</span> y) {             <span class="ck-comment">// ৩. Function Definition</span>
+    <span class="ck-kw">return</span> x + y;
+}</code></pre>
+<ul class="air-list" style="margin:10px 0;">
+<li>
+<div class="pt-cap">প্যারামিটার, আর্গুমেন্ট ও Call by Value</div>
+<ul class="air-sub">
+<li><span class="sub-k">Formal Parameter (আনুষ্ঠানিক প্যারামিটার):</span> ফাংশন ডেফিনিশনের বন্ধনীতে যে চলকগুলো মান গ্রহণের জন্য ঘোষণা করা হয় — উপরের উদাহরণে <code>add(int x, int y)</code>-এর <code>x, y</code>।</li>
+<li><span class="sub-k">Actual Parameter / Argument (প্রকৃত আর্গুমেন্ট):</span> ফাংশন কল করার সময় যে প্রকৃত মান বা চলক পাঠানো হয় — যেমন <code>add(5, 7)</code>-এর <code>5, 7</code>।</li>
+<li><span class="sub-k">Call by Value:</span> ফাংশনে আর্গুমেন্টের মূল চলকটি নয়, বরং তার <b>মানের একটি কপি</b> পাঠানো হয়। তাই ফাংশনের ভেতরে প্যারামিটারের মান পরিবর্তন করলে বাইরের মূল চলকের মান পরিবর্তিত হয় না।</li>
 </ul>
 </li>
 </ul>
@@ -3946,31 +3998,6 @@ max = a[<span class="ck-num">0</span>];
     <span class="ck-fn">printf</span>(<span class="ck-string">"4. Sum = %d\n"</span>, <span class="ck-fn">add</span>(<span class="ck-num">5</span>, <span class="ck-num">7</span>));
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
-<div class="sub-label">ইউজার-ডিফাইন্ড ফাংশনের ৩টি অংশ <button class="ref-pill m" data-ref="mold_472_proto_rec" onclick="openRef('mold_472_proto_rec')" type="button">📘 পৃ. ৪৭২</button></div>
-<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">নোট: <b>Function Prototype</b> লাইনে প্যারামিটারের নাম লেখা ঐচ্ছিক — <code>int add(int, int);</code> ও <code>int add(int x, int y);</code> কম্পাইলারের কাছে একই অর্থ বহন করে।</p>
-<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ইউজার-ডিফাইন্ড ফাংশনের ৩টি অংশ */</span>
-<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
-<span class="ck-kw">int</span> <span class="ck-fn">add</span>(<span class="ck-kw">int</span>, <span class="ck-kw">int</span>);                  <span class="ck-comment">// ১. Function Prototype</span>
-
-<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
-    <span class="ck-kw">int</span> res = <span class="ck-fn">add</span>(<span class="ck-num">5</span>, <span class="ck-num">7</span>);            <span class="ck-comment">// ২. Function Call</span>
-    <span class="ck-fn">printf</span>(<span class="ck-string">"5 + 7 = %d\n"</span>, res);
-    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
-}
-
-<span class="ck-kw">int</span> <span class="ck-fn">add</span>(<span class="ck-kw">int</span> x, <span class="ck-kw">int</span> y) {             <span class="ck-comment">// ৩. Function Definition</span>
-    <span class="ck-kw">return</span> x + y;
-}</code></pre>
-<ul class="air-list" style="margin:10px 0;">
-<li>
-<div class="pt-cap">প্যারামিটার, আর্গুমেন্ট ও Call by Value</div>
-<ul class="air-sub">
-<li><span class="sub-k">Formal Parameter (আনুষ্ঠানিক প্যারামিটার):</span> ফাংশন ডেফিনিশনের বন্ধনীতে যে চলকগুলো মান গ্রহণের জন্য ঘোষণা করা হয় — উপরের উদাহরণে <code>add(int x, int y)</code>-এর <code>x, y</code>।</li>
-<li><span class="sub-k">Actual Parameter / Argument (প্রকৃত আর্গুমেন্ট):</span> ফাংশন কল করার সময় যে প্রকৃত মান বা চলক পাঠানো হয় — যেমন <code>add(5, 7)</code>-এর <code>5, 7</code>।</li>
-<li><span class="sub-k">Call by Value:</span> ফাংশনে আর্গুমেন্টের মূল চলকটি নয়, বরং তার <b>মানের একটি কপি</b> পাঠানো হয়। তাই ফাংশনের ভেতরে প্যারামিটারের মান পরিবর্তন করলে বাইরের মূল চলকের মান পরিবর্তিত হয় না।</li>
-</ul>
-</li>
-</ul>
 <div class="sub-label">চলকের স্কোপ: Local বনাম Global Variable (লাইভ ডেমো) <button class="ref-pill m" data-ref="mold_433_local_global" onclick="openRef('mold_433_local_global')" type="button">📘 পৃ. ৪৩৩</button></div>
 <ul class="air-list"><li><div class="pt-cap">ফাংশন-ভিত্তিক চলকের সীমা (Scope)</div><ul class="air-sub"><li><span class="sub-k">Local Variable:</span> নির্দিষ্ট কোনো ফাংশনের <code>{ ... }</code> ব্লকের ভেতরে ঘোষিত হয় এবং <mark class="hl-y">কেবল ওই ফাংশনের ভেতরেই</mark> কাজ করে।</li><li><span class="sub-k">Global Variable:</span> সকল ফাংশনের বাইরে (<code>#include</code>-এর নিচে) ঘোষিত হয় এবং <mark class="hl-y">প্রোগ্রামের যেকোনো ফাংশন (<code>main()</code> বা ইউজার-ডিফাইন্ড) থেকেই</mark> ব্যবহার করা যায়।</li></ul></li></ul>
 <pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
@@ -3987,30 +4014,6 @@ max = a[<span class="ck-num">0</span>];
 }</code></pre>
 <details class="predict-box"><summary>🧠 আগে আউটপুট ভাবুন (Predict First): <code>main()</code> ও <code>show()</code> ফাংশনে <code>g</code>-এর মান কি এক প্রিন্ট হবে?</summary><div class="predict-body"><p>না! <code>main()</code> নিজের Local <code>g = 50</code> দেখে, কিন্তু <code>show()</code>-তে কোনো Local না থাকায় সে Global <code>g = 100</code> প্রিন্ট করে:</p><pre class="predict-out">Inside main(), Local g  = 50
 Inside show(), Global g = 100</pre></div></details>
-<div class="sub-label">৭টি প্রধান হেডার ফাইল ও লাইব্রেরি ফাংশন <button class="ref-pill m" data-ref="mold_471_lib_table" onclick="openRef('mold_471_lib_table')" type="button">📘 পৃ. ৪৭১</button></div>
-<div class="tbl-wrap compact"><table>
-<thead><tr><th>হেডার ফাইল</th><th>গুরুত্বপূর্ণ লাইব্রেরি ফাংশনসমূহ</th></tr></thead>
-<tbody>
-<tr><td class="col-key"><code>&lt;stdio.h&gt;</code></td><td><code>printf()</code>, <code>scanf()</code>, <code>getchar()</code>, <code>puts()</code></td></tr>
-<tr><td class="col-key"><code>&lt;math.h&gt;</code></td><td><code>sqrt()</code>, <code>pow()</code>, <code>fabs()</code>, <code>sin()</code>, <code>cos()</code>, <code>exp()</code></td></tr>
-<tr><td class="col-key"><code>&lt;string.h&gt;</code></td><td><code>strlen()</code>, <code>strcpy()</code>, <code>strcat()</code>, <code>strcmp()</code></td></tr>
-<tr><td class="col-key"><code>&lt;ctype.h&gt;</code></td><td><code>toupper()</code>, <code>tolower()</code>, <code>isdigit()</code>, <code>isalpha()</code></td></tr>
-<tr><td class="col-key"><code>&lt;stdlib.h&gt;</code></td><td><code>abs()</code>, <code>exit()</code>, <code>malloc()</code></td></tr>
-<tr><td class="col-key"><code>&lt;conio.h&gt;</code></td><td><code>getch()</code>, <code>clrscr()</code> <span style="color:var(--muted);font-size:0.88em;">(DOS/Turbo C নন-স্ট্যান্ডার্ড — আধুনিক GCC-তে থাকে না)</span></td></tr>
-<tr><td class="col-key"><code>&lt;time.h&gt;</code></td><td><code>time()</code></td></tr>
-</tbody>
-</table></div>
-<ul class="air-list">
-<li>
-<div class="pt-cap"><code>&lt;math.h&gt;</code> ফাংশনের প্রকৃত অর্থ</div>
-<ul class="air-sub">
-<li><code>cos(x)</code> → cosine</li>
-<li><code>acos(x)</code> → arc cosine (বিপরীত কোসাইন)</li>
-<li><code>exp(x)</code> → $e^x$</li>
-<li><code>log(x)</code> → প্রাকৃতিক লগারিদম ($\ln x$)</li>
-</ul>
-</li>
-</ul>
 <h4>রিকার্সন (Recursion) <button class="ref-pill m" data-ref="mold_472_proto_rec" onclick="openRef('mold_472_proto_rec')" type="button">📘 পৃ. ৪৭২</button></h4>
 <ul class="air-list">
 <li>
