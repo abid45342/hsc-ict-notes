@@ -2830,7 +2830,39 @@ a = a - b;</code></pre>
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 
-<div class="sub-label">গ. <code>if ... else if ... else</code> ল্যাডার (একাধিক শর্ত) <button class="ref-pill m" data-ref="mold_448_3col_switch" onclick="openRef('mold_448_3col_switch')" type="button">📘 পৃ. ৪৪৮</button></div>
+<div class="sub-label">গ. টার্নারি / কন্ডিশনাল অপারেটর (<code>?:</code>) — <code>if...else</code>-এর এক লাইনের বিকল্প <button class="ref-pill m" data-ref="mold_435_op_ternary" onclick="openRef('mold_435_op_ternary')" type="button">📘 পৃ. ৪৩৫</button></div>
+<ul class="air-list">
+<li><div class="pt-cap">সিনট্যাক্স ও বোর্ড রেফারেন্স</div><p class="pt-body"><mark class="hl-y"><code>(Condition) ? Exp1 : Exp2;</code></mark> — শর্ত সত্য হলে <code>Exp1</code>, মিথ্যা হলে <code>Exp2</code> দেয় <span class="ref-group">(<button class="ref-pill mcq" data-ref="bmcq_dha25_q9" onclick="openRef('bmcq_dha25_q9')" type="button">📒 ঢা. বো. '২৫ #৯</button>)</span>।</p></li>
+</ul>
+<div class="cmp-grid">
+<div class="cmp-card">
+<div class="cmp-head"><span>সাধারণ <code>if...else</code></span><span>৫ লাইন</span></div>
+<pre class="cmp-pre"><span class="ck-kw">if</span> (a &gt; b) {
+    max = a;
+} <span class="ck-kw">else</span> {
+    max = b;
+}</pre>
+</div>
+<div class="cmp-card">
+<div class="cmp-head"><span>একই কাজ টার্নারি (<code>?:</code>) দিয়ে</span><span>মাত্র ১ লাইন</span></div>
+<pre class="cmp-pre">max = (a &gt; b) ? a : b;
+
+<span class="ck-comment">// সত্য হলে a, মিথ্যা হলে b</span>
+<span class="ck-comment">// সরাসরি max-এ জমা হয়</span></pre>
+</div>
+</div>
+<pre class="code-pre" data-def-input="12 25"><code class="language-c"><span class="ck-comment">/* পূর্ণ প্রোগ্রাম: টার্নারি অপারেটর দিয়ে ২ সংখ্যার বড়টি নির্ণয় */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> a, b, max;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d %d"</span>, &amp;a, &amp;b);
+    max = (a &gt; b) ? a : b;
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Max = %d\n"</span>, max);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+
+
+<div class="sub-label">ঘ. <code>if ... else if ... else</code> ল্যাডার (একাধিক শর্ত) <button class="ref-pill m" data-ref="mold_448_3col_switch" onclick="openRef('mold_448_3col_switch')" type="button">📘 পৃ. ৪৪৮</button></div>
 <ul class="air-list">
 <li>
 <div class="pt-cap">কাজের নিয়ম ও গুরুত্বপূর্ণ সতর্কতা</div>
@@ -2841,7 +2873,7 @@ a = a - b;</code></pre>
 </li>
 </ul>
 <div class="syntax-box">
-<div class="sx-head"><span>সিনট্যাক্স — <code>if ... else if ... else</code></span><span>ধাপ ৯.১ (গ)</span></div>
+<div class="sx-head"><span>সিনট্যাক্স — <code>if ... else if ... else</code></span><span>ধাপ ৯.১ (ঘ)</span></div>
 <pre class="sx-code"><span class="sx-kw">if</span> (<span class="sx-ph">condition1</span>) {
     <span class="sx-st">statement1</span>;
 } <span class="sx-kw">else if</span> (<span class="sx-ph">condition2</span>) {
@@ -2890,9 +2922,9 @@ a = a - b;</code></pre>
 }</code></pre>
 <details class="predict-box"><summary>🧠 আগে আউটপুট ভাবুন (Predict First): Input <code>85</code> দিলে Ladder আর Separate if কয় লাইন ছাপবে?</summary><div class="predict-body"><p>Ladder-এ প্রথম শর্ত (<code>85 &gt;= 80</code>) সত্য হওয়ায় নিচের <code>else if</code> বাদ পড়ে (১ লাইন)। কিন্তু আলাদা দুটি <code>if</code> হওয়ায় দুটি শর্তই সত্য হয়ে ২ লাইন ছাপা হয়।</p></div></details>
 
-<div class="sub-label">ঘ. Nested <code>if</code> (এক <code>if</code>-এর ভেতর আরেক <code>if</code>)</div>
+<div class="sub-label">ঙ. Nested <code>if</code> (এক <code>if</code>-এর ভেতর আরেক <code>if</code>)</div>
 <div class="syntax-box">
-<div class="sx-head"><span>সিনট্যাক্স — Nested <code>if</code></span><span>ধাপ ৯.১ (ঘ)</span></div>
+<div class="sx-head"><span>সিনট্যাক্স — Nested <code>if</code></span><span>ধাপ ৯.১ (ঙ)</span></div>
 <pre class="sx-code"><span class="sx-kw">if</span> (<span class="sx-ph">outer_condition</span>) {
     <span class="sx-kw">if</span> (<span class="sx-ph">inner_condition</span>) {
         <span class="sx-st">statement</span>;
@@ -2914,37 +2946,6 @@ a = a - b;</code></pre>
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 
-<div class="sub-label">ঙ. টার্নারি / কন্ডিশনাল অপারেটর (<code>?:</code>) — <code>if...else</code>-এর এক লাইনের বিকল্প <button class="ref-pill m" data-ref="mold_435_op_ternary" onclick="openRef('mold_435_op_ternary')" type="button">📘 পৃ. ৪৩৫</button></div>
-<ul class="air-list">
-<li><div class="pt-cap">সিনট্যাক্স ও বোর্ড রেফারেন্স</div><p class="pt-body"><mark class="hl-y"><code>(Condition) ? Exp1 : Exp2;</code></mark> — শর্ত সত্য হলে <code>Exp1</code>, মিথ্যা হলে <code>Exp2</code> দেয় <span class="ref-group">(<button class="ref-pill mcq" data-ref="bmcq_dha25_q9" onclick="openRef('bmcq_dha25_q9')" type="button">📒 ঢা. বো. '২৫ #৯</button>)</span>।</p></li>
-</ul>
-<div class="cmp-grid">
-<div class="cmp-card">
-<div class="cmp-head"><span>সাধারণ <code>if...else</code></span><span>৫ লাইন</span></div>
-<pre class="cmp-pre"><span class="ck-kw">if</span> (a &gt; b) {
-    max = a;
-} <span class="ck-kw">else</span> {
-    max = b;
-}</pre>
-</div>
-<div class="cmp-card">
-<div class="cmp-head"><span>একই কাজ টার্নারি (<code>?:</code>) দিয়ে</span><span>মাত্র ১ লাইন</span></div>
-<pre class="cmp-pre">max = (a &gt; b) ? a : b;
-
-<span class="ck-comment">// সত্য হলে a, মিথ্যা হলে b</span>
-<span class="ck-comment">// সরাসরি max-এ জমা হয়</span></pre>
-</div>
-</div>
-<pre class="code-pre" data-def-input="12 25"><code class="language-c"><span class="ck-comment">/* পূর্ণ প্রোগ্রাম: টার্নারি অপারেটর দিয়ে ২ সংখ্যার বড়টি নির্ণয় */</span>
-<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
-<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
-    <span class="ck-kw">int</span> a, b, max;
-    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d %d"</span>, &amp;a, &amp;b);
-    max = (a &gt; b) ? a : b;
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Max = %d\n"</span>, max);
-    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
-}</code></pre>
-
 <hr/>
 <h3 data-tier="S" id="sub-18b"><input class="sub-cb" data-sub="sub-18b" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৯.২ বোর্ড পরীক্ষার সকল কমন কন্ডিশনাল প্যাটার্ন (gcc-যাচাইকৃত)</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">গ, ঘ, MCQ</span></span></div></h3>
 <ul class="air-list" style="margin-bottom:8px;">
@@ -2956,33 +2957,88 @@ a = a - b;</code></pre>
 </ul>
 </li>
 </ul>
-<div class="sub-label">ক. অধিবর্ষ (Leap Year) নির্ণয় — <b>৭টি CQ</b> (#1, #10, #26, #65, #79, #135, #162)</div>
-<ul class="air-list">
-<li class="is-trap">
-<div class="pt-cap">নোট — ১৯০০ সালের ব্যতিক্রম <span class="ref-group">(<span class="ts-chip">▶ Emon 02:13:02</span>)</span></div>
-<p class="pt-body"><mark class="hl-r">শুধু <code>y % 4 == 0</code> দিলে 1900 ভুলভাবে Leap Year হয়। শতাব্দী সাল হলে <code>400</code> দিয়েও ভাগ যেতে হবে, তাই পূর্ণাঙ্গ ৩-অংশ শর্ত ব্যবহার করুন।</mark></p>
-</li>
-</ul>
-<div class="sub-label">ধাপে ধাপে শর্ত যাচাই: <code>if ((y % 400 == 0) || (y % 4 == 0 &amp;&amp; y % 100 != 0))</code></div>
-<div class="tbl-wrap compact"><table>
-<thead><tr><th>ইনপুট <code>y</code></th><th>ধাপ ৭.১ অনুযায়ী মান হিসাব</th><th><code>if (...)</code>-এর ভেতরের ফলাফল</th><th>কোন ব্লক চলবে?</th></tr></thead>
-<tbody>
-<tr><td class="col-key"><code>2024</code></td><td><code>0 || (1 &amp;&amp; 1)</code> → <code>0 || 1</code></td><td><code>if (1)</code> → <b>সত্য</b></td><td><code>if</code> ব্লক → <code>2024 is Leap Year</code></td></tr>
-<tr><td class="col-key"><code>1900</code></td><td><code>0 || (1 &amp;&amp; 0)</code> → <code>0 || 0</code></td><td><code>if (0)</code> → <b>মিথ্যা</b></td><td><code>else</code> ব্লক → <code>1900 is Not Leap Year</code></td></tr>
-<tr><td class="col-key"><code>2000</code></td><td><code>1 || (1 &amp;&amp; 0)</code> → <code>1 || 0</code></td><td><code>if (1)</code> → <b>সত্য</b></td><td><code>if</code> ব্লক → <code>2000 is Leap Year</code></td></tr>
-</tbody>
-</table></div>
-<pre class="code-pre" data-def-input="2024"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<div class="sub-label">ক. জোড়-বেজোড়, বিভাজ্যতা ও ধনাত্মক-ঋণাত্মক-শূন্য — <b>১৩টি CQ</b> (#4, #17, #24, #28, #43, #94, #105, #109, #110, #122, #124, #128, #148)</div>
+<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">শর্ত যাচাই উদাহরণ: <code>n = 15</code> হলে <code>15%3==0 &amp;&amp; 15%5==0</code> → <code>1 &amp;&amp; 1 = 1</code> (সত্য); কিন্তু <code>n = 10</code> হলে <code>0 &amp;&amp; 1 = 0</code> (মিথ্যা)।</p>
+<pre class="code-pre" data-def-input="15"><code class="language-c"><span class="ck-comment">/* ১. জোড়-বেজোড় যাচাই (#17, #24, #43, #148) */</span>
+<span class="ck-kw">if</span> (n % <span class="ck-num">2</span> == <span class="ck-num">0</span>)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Even\n"</span>);
+<span class="ck-kw">else</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Odd\n"</span>);
+
+<span class="ck-comment">/* ২. ৩ ও ৫ উভয় দ্বারা বিভাজ্য যাচাই (#4, #28, #94, #105, #110, #122) */</span>
+<span class="ck-kw">if</span> (n % <span class="ck-num">3</span> == <span class="ck-num">0</span> &amp;&amp; n % <span class="ck-num">5</span> == <span class="ck-num">0</span>)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Divisible by 3 and 5\n"</span>);
+
+<span class="ck-comment">/* ৩. ধনাত্মক, ঋণাত্মক ও শূন্য যাচাই (#17, #24, #43, #109, #124, #128) */</span>
+<span class="ck-kw">if</span> (n &gt; <span class="ck-num">0</span>)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Positive\n"</span>);
+<span class="ck-kw">else</span> <span class="ck-kw">if</span> (n &lt; <span class="ck-num">0</span>)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Negative\n"</span>);
+<span class="ck-kw">else</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Zero\n"</span>);</code></pre>
+<div class="sub-label">খ. ধনাত্মক বিয়োগফল (#80) ও ঋণাত্মক ইনপুট বাতিল (#23) — <b>২টি CQ (অতিরিক্ত)</b></div>
+<pre class="code-pre" data-def-input="8 15"><code class="language-c"><span class="ck-comment">/* ১. দুটি সংখ্যার ধনাত্মক পার্থক্য (#80) */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
-    <span class="ck-kw">int</span> y;
-    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;y);
-    <span class="ck-kw">if</span> ((y % <span class="ck-num">400</span> == <span class="ck-num">0</span>) || (y % <span class="ck-num">4</span> == <span class="ck-num">0</span> &amp;&amp; y % <span class="ck-num">100</span> != <span class="ck-num">0</span>))
-        <span class="ck-fn">printf</span>(<span class="ck-string">"%d is Leap Year\n"</span>, y);
+    <span class="ck-kw">int</span> a, b, diff;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d %d"</span>, &amp;a, &amp;b);
+    <span class="ck-kw">if</span> (a &gt; b)
+        diff = a - b;
     <span class="ck-kw">else</span>
-        <span class="ck-fn">printf</span>(<span class="ck-string">"%d is Not Leap Year\n"</span>, y);
+        diff = b - a;
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Positive Diff = %d\n"</span>, diff);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
-<div class="sub-label">খ. তিনটি সংখ্যার বৃহত্তম/ক্ষুদ্রতম ও বড়টি জোড়-বিজোড় — <b>১৩টি CQ</b> (#7, #32, #37, #42, #76, #77, #92, #96, #97, #115, #126, #152, #160)</div>
+<pre class="code-pre" data-def-input="-5"><code class="language-c"><span class="ck-comment">/* ২. ঋণাত্মক তাপমাত্রা/ইনপুট বাতিল (#23) */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">float</span> c;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%f"</span>, &amp;c);
+    <span class="ck-kw">if</span> (c &lt; <span class="ck-num">0</span>)
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Invalid negative input!\n"</span>);
+    <span class="ck-kw">else</span>
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Fahrenheit = %.2f\n"</span>, (<span class="ck-num">9.0</span> * c) / <span class="ck-num">5.0</span> + <span class="ck-num">32</span>);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+
+<div class="sub-label">গ. গ্রেড নির্ণয় ও দুই প্রান্তের রেঞ্জ — <b>১০টি CQ</b> (#11, #13, #34, #70, #89, #90, #114, #121, #127, #141)</div>
+<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">শুরুতে রেঞ্জ যাচাই: <code>m = 120</code> হলে <code>0 || 1 = 1</code> (Invalid); আর <code>m = 85</code> হলে <code>0 || 0 = 0</code> হওয়ায় নিচের <code>else if</code> ধাপে যায়।</p>
+<pre class="code-pre"><code class="language-c"><span class="ck-kw">if</span> (m &lt; <span class="ck-num">0</span> || m &gt; <span class="ck-num">100</span>)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Invalid Number\n"</span>);
+<span class="ck-kw">else</span> <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"A+\n"</span>);
+<span class="ck-kw">else</span> <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">70</span>)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"A\n"</span>);
+<span class="ck-kw">else</span> <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">60</span>)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"A-\n"</span>);
+<span class="ck-kw">else</span> <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">50</span>)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"B\n"</span>);
+<span class="ck-kw">else</span> <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">40</span>)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"C\n"</span>);
+<span class="ck-kw">else</span> <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">33</span>)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"D\n"</span>);
+<span class="ck-kw">else</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"F (Fail)\n"</span>);</code></pre>
+<ul class="air-list">
+<li class="is-trap">
+<div class="pt-cap">সীমানা সতর্কতা</div>
+<p class="pt-body">পূর্ণাঙ্গ গ্রেডিং প্রোগ্রামে <code>m &lt; 0 || m &gt; 100</code> হলে Invalid Number দেখাবেন; আর তাপমাত্রার ক্ষেত্রে <code>0°C</code> অন্তর্ভুক্ত করতে <code>celsius &gt;= 0</code> শর্ত লিখবেন।</p>
+</li>
+</ul>
+<div class="sub-label">দুই প্রান্তের রেঞ্জ শর্ত (<code>&amp;&amp;</code> দিয়ে: বয়স ১৮–৩২, সময়, রোল ও প্রজন্ম) — <b>১০টি CQ + #1 ঘ</b></div>
+<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">যেমন <code>age = 24</code> হলে <code>24 &gt;= 18 &amp;&amp; 24 &lt;= 32</code> → <code>1 &amp;&amp; 1 = 1</code> (Eligible); আর <code>age = 35</code> হলে <code>1 &amp;&amp; 0 = 0</code> (Not Eligible)।</p>
+<pre class="code-pre" data-def-input="24"><code class="language-c"><span class="ck-comment">/* দুই প্রান্তের রেঞ্জ: বয়স ১৮ থেকে ৩২ হলে উপযুক্ত (#1 ঘ) */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> age;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;age);
+    <span class="ck-kw">if</span> (age &gt;= <span class="ck-num">18</span> &amp;&amp; age &lt;= <span class="ck-num">32</span>)
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Eligible for Job\n"</span>);
+    <span class="ck-kw">else</span>
+        <span class="ck-fn">printf</span>(<span class="ck-string">"Not Eligible\n"</span>);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+<div class="sub-label">ঘ. তিনটি সংখ্যার বৃহত্তম/ক্ষুদ্রতম ও বড়টি জোড়-বিজোড় — <b>১৩টি CQ</b> (#7, #32, #37, #42, #76, #77, #92, #96, #97, #115, #126, #152, #160)</div>
 <p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">যেমন <code>12, 45, 27</code> দিলে: ১ম শর্ত <code>12 &gt;= 45 &amp;&amp; 12 &gt;= 27</code> → <code>0 &amp;&amp; 0 = 0</code> (বাদ); ২য় শর্ত <code>45 &gt;= 12 &amp;&amp; 45 &gt;= 27</code> → <code>1 &amp;&amp; 1 = 1</code> → <code>45 is Largest</code>।</p>
 <pre class="code-pre" data-def-input="12 45 27"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
@@ -3021,63 +3077,33 @@ a = a - b;</code></pre>
         <span class="ck-fn">printf</span>(<span class="ck-string">"Largest %d is Odd\n"</span>, max);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
-<div class="sub-label">গ. জোড়-বেজোড়, বিভাজ্যতা ও ধনাত্মক-ঋণাত্মক-শূন্য — <b>১৩টি CQ</b> (#4, #17, #24, #28, #43, #94, #105, #109, #110, #122, #124, #128, #148)</div>
-<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">শর্ত যাচাই উদাহরণ: <code>n = 15</code> হলে <code>15%3==0 &amp;&amp; 15%5==0</code> → <code>1 &amp;&amp; 1 = 1</code> (সত্য); কিন্তু <code>n = 10</code> হলে <code>0 &amp;&amp; 1 = 0</code> (মিথ্যা)।</p>
-<pre class="code-pre" data-def-input="15"><code class="language-c"><span class="ck-comment">/* ১. জোড়-বেজোড় যাচাই (#17, #24, #43, #148) */</span>
-<span class="ck-kw">if</span> (n % <span class="ck-num">2</span> == <span class="ck-num">0</span>)
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Even\n"</span>);
-<span class="ck-kw">else</span>
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Odd\n"</span>);
-
-<span class="ck-comment">/* ২. ৩ ও ৫ উভয় দ্বারা বিভাজ্য যাচাই (#4, #28, #94, #105, #110, #122) */</span>
-<span class="ck-kw">if</span> (n % <span class="ck-num">3</span> == <span class="ck-num">0</span> &amp;&amp; n % <span class="ck-num">5</span> == <span class="ck-num">0</span>)
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Divisible by 3 and 5\n"</span>);
-
-<span class="ck-comment">/* ৩. ধনাত্মক, ঋণাত্মক ও শূন্য যাচাই (#17, #24, #43, #109, #124, #128) */</span>
-<span class="ck-kw">if</span> (n &gt; <span class="ck-num">0</span>)
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Positive\n"</span>);
-<span class="ck-kw">else</span> <span class="ck-kw">if</span> (n &lt; <span class="ck-num">0</span>)
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Negative\n"</span>);
-<span class="ck-kw">else</span>
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Zero\n"</span>);</code></pre>
-<div class="sub-label">ঘ. গ্রেড নির্ণয় ও দুই প্রান্তের রেঞ্জ — <b>১০টি CQ</b> (#11, #13, #34, #70, #89, #90, #114, #121, #127, #141)</div>
-<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">শুরুতে রেঞ্জ যাচাই: <code>m = 120</code> হলে <code>0 || 1 = 1</code> (Invalid); আর <code>m = 85</code> হলে <code>0 || 0 = 0</code> হওয়ায় নিচের <code>else if</code> ধাপে যায়।</p>
-<pre class="code-pre"><code class="language-c"><span class="ck-kw">if</span> (m &lt; <span class="ck-num">0</span> || m &gt; <span class="ck-num">100</span>)
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Invalid Number\n"</span>);
-<span class="ck-kw">else</span> <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>)
-    <span class="ck-fn">printf</span>(<span class="ck-string">"A+\n"</span>);
-<span class="ck-kw">else</span> <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">70</span>)
-    <span class="ck-fn">printf</span>(<span class="ck-string">"A\n"</span>);
-<span class="ck-kw">else</span> <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">60</span>)
-    <span class="ck-fn">printf</span>(<span class="ck-string">"A-\n"</span>);
-<span class="ck-kw">else</span> <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">50</span>)
-    <span class="ck-fn">printf</span>(<span class="ck-string">"B\n"</span>);
-<span class="ck-kw">else</span> <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">40</span>)
-    <span class="ck-fn">printf</span>(<span class="ck-string">"C\n"</span>);
-<span class="ck-kw">else</span> <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">33</span>)
-    <span class="ck-fn">printf</span>(<span class="ck-string">"D\n"</span>);
-<span class="ck-kw">else</span>
-    <span class="ck-fn">printf</span>(<span class="ck-string">"F (Fail)\n"</span>);</code></pre>
+<div class="sub-label">ঙ. অধিবর্ষ (Leap Year) নির্ণয় — <b>৭টি CQ</b> (#1, #10, #26, #65, #79, #135, #162)</div>
 <ul class="air-list">
 <li class="is-trap">
-<div class="pt-cap">সীমানা সতর্কতা</div>
-<p class="pt-body">পূর্ণাঙ্গ গ্রেডিং প্রোগ্রামে <code>m &lt; 0 || m &gt; 100</code> হলে Invalid Number দেখাবেন; আর তাপমাত্রার ক্ষেত্রে <code>0°C</code> অন্তর্ভুক্ত করতে <code>celsius &gt;= 0</code> শর্ত লিখবেন।</p>
+<div class="pt-cap">নোট — ১৯০০ সালের ব্যতিক্রম <span class="ref-group">(<span class="ts-chip">▶ Emon 02:13:02</span>)</span></div>
+<p class="pt-body"><mark class="hl-r">শুধু <code>y % 4 == 0</code> দিলে 1900 ভুলভাবে Leap Year হয়। শতাব্দী সাল হলে <code>400</code> দিয়েও ভাগ যেতে হবে, তাই পূর্ণাঙ্গ ৩-অংশ শর্ত ব্যবহার করুন।</mark></p>
 </li>
 </ul>
-<div class="sub-label">দুই প্রান্তের রেঞ্জ শর্ত (<code>&amp;&amp;</code> দিয়ে: বয়স ১৮–৩২, সময়, রোল ও প্রজন্ম) — <b>১০টি CQ + #1 ঘ</b></div>
-<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">যেমন <code>age = 24</code> হলে <code>24 &gt;= 18 &amp;&amp; 24 &lt;= 32</code> → <code>1 &amp;&amp; 1 = 1</code> (Eligible); আর <code>age = 35</code> হলে <code>1 &amp;&amp; 0 = 0</code> (Not Eligible)।</p>
-<pre class="code-pre" data-def-input="24"><code class="language-c"><span class="ck-comment">/* দুই প্রান্তের রেঞ্জ: বয়স ১৮ থেকে ৩২ হলে উপযুক্ত (#1 ঘ) */</span>
-<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<div class="sub-label">ধাপে ধাপে শর্ত যাচাই: <code>if ((y % 400 == 0) || (y % 4 == 0 &amp;&amp; y % 100 != 0))</code></div>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th>ইনপুট <code>y</code></th><th>ধাপ ৭.১ অনুযায়ী মান হিসাব</th><th><code>if (...)</code>-এর ভেতরের ফলাফল</th><th>কোন ব্লক চলবে?</th></tr></thead>
+<tbody>
+<tr><td class="col-key"><code>2024</code></td><td><code>0 || (1 &amp;&amp; 1)</code> → <code>0 || 1</code></td><td><code>if (1)</code> → <b>সত্য</b></td><td><code>if</code> ব্লক → <code>2024 is Leap Year</code></td></tr>
+<tr><td class="col-key"><code>1900</code></td><td><code>0 || (1 &amp;&amp; 0)</code> → <code>0 || 0</code></td><td><code>if (0)</code> → <b>মিথ্যা</b></td><td><code>else</code> ব্লক → <code>1900 is Not Leap Year</code></td></tr>
+<tr><td class="col-key"><code>2000</code></td><td><code>1 || (1 &amp;&amp; 0)</code> → <code>1 || 0</code></td><td><code>if (1)</code> → <b>সত্য</b></td><td><code>if</code> ব্লক → <code>2000 is Leap Year</code></td></tr>
+</tbody>
+</table></div>
+<pre class="code-pre" data-def-input="2024"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
-    <span class="ck-kw">int</span> age;
-    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;age);
-    <span class="ck-kw">if</span> (age &gt;= <span class="ck-num">18</span> &amp;&amp; age &lt;= <span class="ck-num">32</span>)
-        <span class="ck-fn">printf</span>(<span class="ck-string">"Eligible for Job\n"</span>);
+    <span class="ck-kw">int</span> y;
+    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;y);
+    <span class="ck-kw">if</span> ((y % <span class="ck-num">400</span> == <span class="ck-num">0</span>) || (y % <span class="ck-num">4</span> == <span class="ck-num">0</span> &amp;&amp; y % <span class="ck-num">100</span> != <span class="ck-num">0</span>))
+        <span class="ck-fn">printf</span>(<span class="ck-string">"%d is Leap Year\n"</span>, y);
     <span class="ck-kw">else</span>
-        <span class="ck-fn">printf</span>(<span class="ck-string">"Not Eligible\n"</span>);
+        <span class="ck-fn">printf</span>(<span class="ck-string">"%d is Not Leap Year\n"</span>, y);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
-<div class="sub-label">ঙ. দ্বিঘাত সমীকরণের মূল ($ax^2 + bx + c = 0$) — <b>০টি CQ (পাঠ্যবই উদাহরণ)</b> <button class="ref-pill m" data-ref="mold_448_3col_switch" onclick="openRef('mold_448_3col_switch')" type="button">📘 পৃ. ৪৪৮</button></div>
+<div class="sub-label">চ. দ্বিঘাত সমীকরণের মূল ($ax^2 + bx + c = 0$) — <b>০টি CQ (পাঠ্যবই উদাহরণ)</b> <button class="ref-pill m" data-ref="mold_448_3col_switch" onclick="openRef('mold_448_3col_switch')" type="button">📘 পৃ. ৪৪৮</button></div>
 <ul class="air-list">
 <li>
 <div class="pt-cap">নিশ্চায়ক $D = b^2 - 4ac$ অনুযায়ী ৩ অবস্থা</div>
@@ -3098,112 +3124,9 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 } <span class="ck-kw">else</span> {
     <span class="ck-fn">printf</span>(<span class="ck-string">"Imaginary Roots\n"</span>);
 }</code></pre>
-<div class="sub-label">চ. ধনাত্মক বিয়োগফল (#80) ও ঋণাত্মক ইনপুট বাতিল (#23) — <b>২টি CQ (অতিরিক্ত)</b></div>
-<pre class="code-pre" data-def-input="8 15"><code class="language-c"><span class="ck-comment">/* ১. দুটি সংখ্যার ধনাত্মক পার্থক্য (#80) */</span>
-<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
-<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
-    <span class="ck-kw">int</span> a, b, diff;
-    <span class="ck-fn">scanf</span>(<span class="ck-string">"%d %d"</span>, &amp;a, &amp;b);
-    <span class="ck-kw">if</span> (a &gt; b)
-        diff = a - b;
-    <span class="ck-kw">else</span>
-        diff = b - a;
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Positive Diff = %d\n"</span>, diff);
-    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
-}</code></pre>
-<pre class="code-pre" data-def-input="-5"><code class="language-c"><span class="ck-comment">/* ২. ঋণাত্মক তাপমাত্রা/ইনপুট বাতিল (#23) */</span>
-<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
-<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
-    <span class="ck-kw">float</span> c;
-    <span class="ck-fn">scanf</span>(<span class="ck-string">"%f"</span>, &amp;c);
-    <span class="ck-kw">if</span> (c &lt; <span class="ck-num">0</span>)
-        <span class="ck-fn">printf</span>(<span class="ck-string">"Invalid negative input!\n"</span>);
-    <span class="ck-kw">else</span>
-        <span class="ck-fn">printf</span>(<span class="ck-string">"Fahrenheit = %.2f\n"</span>, (<span class="ck-num">9.0</span> * c) / <span class="ck-num">5.0</span> + <span class="ck-num">32</span>);
-    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
-}</code></pre>
-
 <hr/>
-<h3 data-tier="B" id="sub-19"><input class="sub-cb" data-sub="sub-19" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৯.৩ <code>break;</code>, <code>continue;</code>, <code>switch-case-default</code> ও <code>if-else</code> তুলনা</span><span class="h3-badges"><span class="tier-tag tier-b">মাঝারি (Tier B)</span><span class="qtype-tag">ক, খ, গ, MCQ</span></span></div></h3>
-<h4>১. <code>break;</code> ও <code>continue;</code> — সংজ্ঞা, সিনট্যাক্স ও প্রয়োগ <span class="ref-group">(<button class="ref-pill m" data-ref="mold_464_break" onclick="openRef('mold_464_break')" type="button">📘 পৃ. ৪৬৪</button>, <button class="ref-pill m" data-ref="mold_465_continue" onclick="openRef('mold_465_continue')" type="button">📘 পৃ. ৪৬৫</button>)</span></h4>
-
-<div class="sub-label">ক. <code>break;</code> (মাঝপথে থামিয়ে বের হয়ে যাওয়া)</div>
-<ul class="air-list">
-<li>
-<div class="pt-cap">সংজ্ঞা ও কাজ</div>
-<p class="pt-body">একটি <code>switch</code> বা লুপ চলার সময় <code>break;</code> পেলে প্রোগ্রাম পরবর্তী লাইন বা আবর্তন আর না চালিয়ে তাৎক্ষণিকভাবে ওই ব্লক থেকে বেরিয়ে আসে — অনেকটা গাড়ির জরুরি ব্রেক কষে থামিয়ে দেওয়ার মতো।</p>
-</li>
-<li>
-<div class="pt-cap">মনে রাখুন</div>
-<p class="pt-body"><code>break;</code> কেবল <code>switch</code> বা লুপের (<code>for</code>, <code>while</code>, <code>do...while</code>) ভেতরেই লেখা যায়; শুধু একক <code>if</code>-এ লিখলে কম্পাইলেশন এরর আসবে।</p>
-</li>
-</ul>
-<div class="syntax-box">
-<div class="sx-head"><span>সিনট্যাক্স — <code>break;</code></span><span>ধাপ ৯.৩ (১-ক)</span></div>
-<pre class="sx-code"><span class="sx-kw">break</span>;</pre>
-</div>
-<div class="cmp-card" style="margin:6px 0 10px;">
-<div class="cmp-head"><span>ছোট উদাহরণ — <code>break;</code></span><span><code>switch</code>-এ (নিচে ২)</span></div>
-<pre class="cmp-pre"><span class="ck-kw">switch</span> (day) {
-    <span class="ck-kw">case</span> <span class="ck-num">1</span>:
-        <span class="ck-fn">printf</span>(<span class="ck-string">"Sat"</span>);
-        <span class="ck-kw">break</span>;      <span class="ck-comment">// এখানেই থেমে switch থেকে বেরিয়ে যাবে</span>
-    <span class="ck-kw">case</span> <span class="ck-num">2</span>:
-        <span class="ck-fn">printf</span>(<span class="ck-string">"Sun"</span>);
-        <span class="ck-kw">break</span>;
-}</pre>
-</div>
-<ul class="air-list" style="margin-bottom:14px;">
-<li>
-<div class="pt-cap">কার্যপ্রণালী</div>
-<p class="pt-body"><code>day = 1</code> হলে পর্দায় <code>Sat</code> ছাপার পরই <code>break;</code> কার্যকর হয় — ফলে প্রোগ্রাম নিচের <code>case 2:</code>-এ না গিয়ে সরাসরি <code>switch</code> ব্লক থেকে বের হয়ে যায়।</p>
-</li>
-</ul>
-
-<div class="sub-label">খ. <code>continue;</code> (বর্তমান ধাপ এড়িয়ে পরবর্তী ধাপে যাওয়া)</div>
-<ul class="air-list">
-<li>
-<div class="pt-cap">সংজ্ঞা ও কাজ</div>
-<p class="pt-body"><code>continue;</code> সম্পূর্ণ লুপ বন্ধ করে না — কেবল <b>বর্তমান আবর্তনের নিচের লাইনগুলো বাদ দিয়ে</b> পরবর্তী আবর্তনে চলে যায় (রাস্তায় স্পিডব্রেকার টপকে সামনে এগোনোর মতো)।</p>
-</li>
-<li>
-<div class="pt-cap">মনে রাখুন</div>
-<p class="pt-body">এটি শুধু লুপের (<code>for</code>, <code>while</code>, <code>do...while</code>) ভেতরেই কাজ করে। শুধু <code>if</code> বা শুধু <code>switch</code>-এ (বাইরে লুপ না থাকলে) লিখলে কম্পাইলেশন এরর দেয়।</p>
-</li>
-</ul>
-<div class="syntax-box">
-<div class="sx-head"><span>সিনট্যাক্স — <code>continue;</code></span><span>ধাপ ৯.৩ (১-খ)</span></div>
-<pre class="sx-code"><span class="sx-kw">continue</span>;</pre>
-</div>
-<ul class="air-list" style="margin-bottom:14px;">
-<li>
-<div class="pt-cap">সহজ উদাহরণ (ধারণাগত)</div>
-<p class="pt-body">ধরুন ১ থেকে ৫ পর্যন্ত সংখ্যা ছাপানোর একটি লুপ চলছে; সেখানে <code>if (i == 3) continue;</code> দিলে শুধু <code>3</code> ছাপা বাদ পড়বে এবং বাকি <code>1 2 4 5</code> স্বাভাবিকভাবে ছাপা হবে। (লুপ সামনে <b>ধাপ ১০.১</b>-এ শিখবেন; তাই <code>for + if</code>-সহ পূর্ণ রানযোগ্য কোড <b>ধাপ ১০.২</b>-এ দেওয়া হয়েছে।)</p>
-</li>
-</ul>
-
-<div class="sub-label">গ. ছোট সতর্কতা — একক <code>if</code>-এ লিখলে ভুল হবে</div>
-<div class="cmp-grid">
-<div class="cmp-card">
-<div class="cmp-head"><span>❌ ভুল (এরর দেয়)</span><span>একক <code>if</code>-এ</span></div>
-<pre class="cmp-pre"><span class="ck-kw">int</span> m = <span class="ck-num">85</span>;
-<span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>) {
-    <span class="ck-fn">printf</span>(<span class="ck-string">"A+\n"</span>);
-    <span class="ck-kw">break</span>;    <span class="ck-comment">// ❌ Error!</span>
-    <span class="ck-kw">continue</span>; <span class="ck-comment">// ❌ Error!</span>
-}</pre>
-</div>
-<div class="cmp-card">
-<div class="cmp-head"><span>✅ সঠিক জায়গা</span><span><code>switch</code> ও লুপে</span></div>
-<pre class="cmp-pre"><span class="ck-comment">// ১. switch-এ (নিচে অংশ ২):</span>
-<span class="ck-comment">//    শুধু break; ✅ চলে</span>
-
-<span class="ck-comment">// ২. লুপ + if-এ (ধাপ ১০.২):</span>
-<span class="ck-comment">//    break;    ✅ চলে</span>
-<span class="ck-comment">//    continue; ✅ চলে</span></pre>
-</div>
-</div>
-<h4>২. <code>switch-case-default</code> ও <code>if-else</code> তুলনা</h4>
+<h3 data-tier="B" id="sub-19"><input class="sub-cb" data-sub="sub-19" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৯.৩ <code>switch-case-default</code>, <code>break;</code> ও <code>if-else</code> তুলনা</span><span class="h3-badges"><span class="tier-tag tier-b">মাঝারি (Tier B)</span><span class="qtype-tag">ক, খ, গ, MCQ</span></span></div></h3>
+<ul class="air-list" style="margin-bottom:8px;"><li><div class="pt-cap"><code>break;</code> সংজ্ঞা <button class="ref-pill m" data-ref="mold_464_break" onclick="openRef('mold_464_break')" type="button">📘 পৃ. ৪৬৪</button></div><p class="pt-body"><code>switch</code> বা লুপ চলার সময় <code>break;</code> পেলে প্রোগ্রাম তাৎক্ষণিকভাবে ওই ব্লক থেকে বেরিয়ে আসে (<code>continue;</code> শুধু লুপের জন্য — ধাপ <b>১০.২</b>-এ দেখবেন)।</p></li></ul>
 <ul class="air-list">
 <li>
 <div class="pt-cap">switch-এর শর্ত ও ডেটা টাইপ নিয়ম <button class="ref-pill m" data-ref="mold_448_3col_switch" onclick="openRef('mold_448_3col_switch')" type="button">📘 পৃ. ৪৪৮</button></div>
@@ -3215,14 +3138,14 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 <li>
 <div class="pt-cap"><code>break;</code> ও Fall-through নোট <span class="ref-group">(<button class="ref-pill mcq" data-ref="tpmcq_414" onclick="openRef('tpmcq_414')" type="button">📒 #414</button>)</span></div>
 <ul class="air-sub">
-<li><span class="sub-k"><code>break;</code>-এর কাজ:</span> উপরে <b>অংশ ১</b>-এ শেখা <code>break;</code> মিলে যাওয়া <code>case</code>-এর কাজ শেষে <code>switch</code> ব্লক থেকে তৎক্ষণাৎ বের করে দেয়।</li>
+<li><span class="sub-k"><code>break;</code>-এর কাজ:</span> <code>break;</code> মিলে যাওয়া <code>case</code>-এর কাজ শেষে <code>switch</code> ব্লক থেকে তৎক্ষণাৎ বের করে দেয়।</li>
 <li><span class="sub-k">Fall-through সতর্কতা:</span> <mark class="hl-r"><code>break;</code> না দিলে মিলে যাওয়া কেসের নিচের সব কেস একসাথে প্রিন্ট হয়ে যাবে।</mark></li>
 <li><span class="sub-k"><code>default:</code>:</span> কোনো <code>case</code> না মিললে সবার শেষের <code>default:</code> অংশ চলে <span style="color:var(--muted);font-size:0.9em;">(<code>for + if</code> সহ <code>break/continue</code>-এর রানযোগ্য উদাহরণ ধাপ ১০.২-এ)</span>।</li>
 </ul>
 </li>
 </ul>
 <div class="syntax-box">
-<div class="sx-head"><span><code>switch...case...default</code> মূল সিনট্যাক্স</span><span>ধাপ ৯.৩ (২)</span></div>
+<div class="sx-head"><span><code>switch...case...default</code> মূল সিনট্যাক্স</span><span>ধাপ ৯.৩</span></div>
 <pre class="sx-code"><span class="sx-kw">switch</span> (<span class="sx-ph">expression</span>) {
     <span class="sx-kw">case</span> <span class="sx-ph">value1</span>:
         <span class="sx-st">statement1</span>;
@@ -3274,6 +3197,27 @@ Monday</pre></div></details>
 <tr><td class="col-key">নিয়ন্ত্রণ ও গতি</td><td>উপরে-নিচে ধারাবাহিক শর্ত যাচাই করে</td><td>সরাসরি <code>case</code> মান মিলিয়ে লাফ দেয় (বড় মেনুতে দ্রুত)</td></tr>
 </tbody>
 </table></div>
+<div class="sub-label">সতর্কতা — লুপ বা <code>switch</code>-এর বাইরে শুধু একক <code>if</code>-এ <code>break;</code>/<code>continue;</code> অবৈধ</div>
+<div class="cmp-grid">
+<div class="cmp-card">
+<div class="cmp-head"><span>❌ ভুল (এরর দেয়)</span><span>একক <code>if</code>-এ</span></div>
+<pre class="cmp-pre"><span class="ck-kw">int</span> m = <span class="ck-num">85</span>;
+<span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>) {
+    <span class="ck-fn">printf</span>(<span class="ck-string">"A+\n"</span>);
+    <span class="ck-kw">break</span>;    <span class="ck-comment">// ❌ Error!</span>
+    <span class="ck-comment">// (continue লুপে ব্যবহৃত — ধাপ ১০.২)</span>
+}</pre>
+</div>
+<div class="cmp-card">
+<div class="cmp-head"><span>✅ সঠিক জায়গা</span><span><code>switch</code> ও লুপে</span></div>
+<pre class="cmp-pre"><span class="ck-comment">// ১. switch-এ (উপরে দেখুন):</span>
+<span class="ck-comment">//    শুধু break; ✅ চলে</span>
+
+<span class="ck-comment">// ২. লুপ + if-এ (ধাপ ১০.২):</span>
+<span class="ck-comment">//    break;    ✅ চলে</span>
+<span class="ck-comment">//    continue; ✅ চলে</span></pre>
+</div>
+</div>
 <details class="q-drawer"><summary><span class="qd-arrow">▶</span><span class="qd-title">প্রশ্নভাণ্ডার ৯ — ক, খ, MCQ (টার্নারিসহ) ও কন্ডিশনাল CQ সম্পূর্ণ তালিকা (ক্লিক করে খুলুন)</span><span class="qd-badge">২ ক্যাটাগরি · ৩ প্রশ্ন · ৪৮ CQ</span></summary><div class="q-drawer-body"><div class="cat-title"><span>১.</span> জ্ঞানমূলক, অনুধাবনমূলক ও বোর্ড MCQ</div><div class="subcat-blk"><div class="subcat-head">কন্ট্রোল স্টেটমেন্ট, if...else বনাম switch ও টার্নারি MCQ</div><div class="qa-row"><div class="qa-top"><span class="qa-q">১. কন্ট্রোল স্টেটমেন্ট কাকে বলে ও উদাহরণসহ ব্যাখ্যা করো</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link" data-ref="tpcq_4" onclick="openRef('tpcq_4')" type="button">#4 ক</button><button class="r-link" data-ref="tpcq_31" onclick="openRef('tpcq_31')" type="button">#31 ক</button><button class="r-link" data-ref="tpcq_74" onclick="openRef('tpcq_74')" type="button">#74 খ</button></div><div class="qa-ans"><p>প্রোগ্রামের স্টেটমেন্টগুলো কী ক্রমে বা কোন শর্তে নির্বাহ হবে তা নিয়ন্ত্রণকারী বিবৃতিকে (<code>if</code>, <code>switch</code>, লুপ) কন্ট্রোল স্টেটমেন্ট বলে।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">২. if...else এবং switch স্টেটমেন্ট এক নয় কেন? (ধারণা ও CQ প্রয়োগ)</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link" data-ref="tpcq_87" onclick="openRef('tpcq_87')" type="button">#87 ঘ</button></div><div class="qa-ans"><p><code>if-else</code>-এ যেকোনো রেঞ্জ (<code>&gt;=80</code>), ফ্লোট ও জটিল যৌগিক শর্ত যাচাই করা যায়; কিন্তু <code>switch</code>-এ কেবল নির্দিষ্ট <code>int</code> বা <code>char</code> ধ্রুবক ও <code>break;</code> ব্যবহৃত হয়। (অপশন নির্বাচন ও শর্তের তুলনা <button class="r-link" data-ref="tpcq_87" onclick="openRef('tpcq_87')" type="button">#87 ঘ</button>-তে ব্যবহৃত হয়েছে)।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">৩. (MCQ) switch কোন ধরনের স্টেটমেন্ট ও সংক্ষিপ্ত শর্ত টার্নারি অপারেটর ?: কী?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link m" data-ref="mold_500_mcq125" onclick="openRef('mold_500_mcq125')" type="button">পৃ. ৫০০ #১২৫</button><button class="r-link mcq" data-ref="tpmcq_414" onclick="openRef('tpmcq_414')" type="button">#414</button><button class="r-link mcq" data-ref="bmcq_dha25_q9" onclick="openRef('bmcq_dha25_q9')" type="button">ঢা. ’২৫ #৯</button></div><div class="qa-ans"><p><code>switch</code> হলো কন্ডিশনাল কন্ট্রোল স্টেটমেন্ট (<button class="r-link m" data-ref="mold_500_mcq125" onclick="openRef('mold_500_mcq125')" type="button">পৃ. ৫০০ #১২৫</button>); লুপ/প্যাটার্ন MCQ (<button class="r-link mcq" data-ref="tpmcq_414" onclick="openRef('tpmcq_414')" type="button">#414</button>); এবং <code>(a &gt; b) ? a : b;</code> হলো এক লাইনের <code>if...else</code> বিকল্প (<button class="r-link mcq" data-ref="bmcq_dha25_q9" onclick="openRef('bmcq_dha25_q9')" type="button">ঢা. ’২৫ #৯</button>)।</p></div></div></div><div class="cat-title"><span>২.</span> কন্ডিশনাল সৃজনশীল ক্যাটাগরি (গ ও ঘ — সম্পূর্ণ তালিকা)</div><div class="subcat-blk"><div class="subcat-head">টপিক ১ — অধিবর্ষ (Leap Year) নির্ণয়</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">জন্মসাল অধিবর্ষ কি না (অ্যালগরিদম) ও চাকরির বয়স 18–32</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_1" onclick="openRef('tpcq_1')" type="button">#1 ঢা. ’২৫</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> সৌরভের জন্মসাল অধিবর্ষ কি না তা নির্ণয়ের অ্যালগরিদম লেখো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> <code>18</code> থেকে <code>32</code> বছরের মধ্যে বয়স চাকরির উপযুক্ত কি না নির্ণয়ের সি প্রোগ্রাম লেখো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">অধিবর্ষ নির্ণয়ের ফ্লোচার্ট ও if-else C প্রোগ্রাম</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_10" onclick="openRef('tpcq_10')" type="button">#10 কু. ’২৫</button><button class="r-link" data-ref="tpcq_26" onclick="openRef('tpcq_26')" type="button">#26 কু. ’২৪</button><button class="r-link" data-ref="tpcq_65" onclick="openRef('tpcq_65')" type="button">#65 রা. ক্যা.</button><button class="r-link" data-ref="tpcq_79" onclick="openRef('tpcq_79')" type="button">#79 DRMC</button><button class="r-link" data-ref="tpcq_135" onclick="openRef('tpcq_135')" type="button">#135 ইস্পাহানী</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> অধিবর্ষের ফ্লোচার্ট প্রতীক ব্যাখ্যা অথবা ফ্লোচার্ট/অ্যালগরিদম লেখো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> <code>((y%400==0) || (y%4==0 &amp;&amp; y%100!=0))</code> শর্তে সি প্রোগ্রাম লেখো।</div></div><div class="sim-line">↳ অনুরূপ: <button class="r-link" data-ref="tpcq_162" onclick="openRef('tpcq_162')" type="button">#162 হাতেম আলী</button> (২০২৮ সাল অধিবর্ষ কি না অ্যালগরিদম)</div></div></div><div class="subcat-blk"><div class="subcat-head">টপিক ২ — ২ বা ৩ সংখ্যার বৃহত্তম ও ক্ষুদ্রতম (Max / Min)</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">৩ বন্ধু বা ৩ নম্বরের মধ্যে বৃহত্তম/সর্বোচ্চ (&amp;&amp; / nested if-else)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_7" onclick="openRef('tpcq_7')" type="button">#7 দি. ’২৫</button><button class="r-link" data-ref="tpcq_32" onclick="openRef('tpcq_32')" type="button">#32 য. ’২৪</button><button class="r-link" data-ref="tpcq_37" onclick="openRef('tpcq_37')" type="button">#37 ম. ’২৩</button><button class="r-link" data-ref="tpcq_42" onclick="openRef('tpcq_42')" type="button">#42 কু. ’২৩</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> ৩ জনের মধ্যে বড় বয়স/সংখ্যার অ্যালগরিদম বা ফ্লোচার্ট লেখো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> অফসেট (<code>a+5, b+6, c+9</code>) সহ সর্বোচ্চ মান বা রান নির্ণয়ের সি প্রোগ্রাম লেখো।</div></div><div class="sim-line">↳ অনুরূপ: <button class="r-link" data-ref="tpcq_76" onclick="openRef('tpcq_76')" type="button">#76 ফৌজ.</button> (ক্যাডেট) <button class="r-link" data-ref="tpcq_92" onclick="openRef('tpcq_92')" type="button">#92 আদমজী</button> (সর্বোচ্চ রান) <button class="r-link" data-ref="tpcq_115" onclick="openRef('tpcq_115')" type="button">#115 ইয়াজউদ্দিন</button> (P,Q,R বড়) <button class="r-link" data-ref="tpcq_126" onclick="openRef('tpcq_126')" type="button">#126 রা. ম.</button> (৩ বোন)</div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">বৃহত্তম সংখ্যা জোড় না বিজোড় যাচাই এবং ৩ সংখ্যার ক্ষুদ্রতম (Min)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_77" onclick="openRef('tpcq_77')" type="button">#77 সি. ক্যা.</button><button class="r-link" data-ref="tpcq_96" onclick="openRef('tpcq_96')" type="button">#96 উদয়ন</button><button class="r-link" data-ref="tpcq_97" onclick="openRef('tpcq_97')" type="button">#97 শাহীন ঢা.</button><button class="r-link" data-ref="tpcq_160" onclick="openRef('tpcq_160')" type="button">#160 অমৃত লাল</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> সর্বনিম্ন মানের সুডোকোড/ফ্লোচার্ট অথবা বড় সংখ্যার ফ্লোচার্ট আঁকো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> বৃহত্তম মানটি জোড় না বিজোড় তা যাচাই অথবা ক্ষুদ্রতম মানের সি প্রোগ্রাম লেখো।</div></div><div class="sim-line">↳ অনুরূপ: <button class="r-link" data-ref="tpcq_152" onclick="openRef('tpcq_152')" type="button">#152 শাহীন য.</button> (৪ পণ্যের সর্বোচ্চ মূল্য)</div></div></div><div class="subcat-blk"><div class="subcat-head">টপিক ৩ — জোড়-বিজোড়, বিভাজ্যতা (%) ও ধনাত্মক-ঋণাত্মক</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">দুই সংখ্যা দিয়ে বিভাজ্যতা (৫ ও ৭, ৬ ও ৪, ৩ ও ৫) ও রঙ/শব্দ প্রিন্ট</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_4" onclick="openRef('tpcq_4')" type="button">#4 ম. ’২৫</button><button class="r-link" data-ref="tpcq_28" onclick="openRef('tpcq_28')" type="button">#28 চ. ’২৪</button><button class="r-link" data-ref="tpcq_94" onclick="openRef('tpcq_94')" type="button">#94 সায়েন্স</button><button class="r-link" data-ref="tpcq_105" onclick="openRef('tpcq_105')" type="button">#105 মাইল.</button><button class="r-link" data-ref="tpcq_110" onclick="openRef('tpcq_110')" type="button">#110 সফি.</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> জোড়/ঋণাত্মক শর্তে Red/Green/Blue বা বিভাজ্যতা (Flower/River/Good) ফ্লোচার্ট আঁকো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> সংখ্যাটি বিভাজ্য কি না নির্ণয়ের সি প্রোগ্রাম লেখো।</div></div><div class="sim-line">↳ অনুরূপ: <button class="r-link" data-ref="tpcq_122" onclick="openRef('tpcq_122')" type="button">#122 মোমেনশাহী</button> (Bela/Rose/Lotus)</div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">সাধারণ জোড়-বিজোড়, ৩/৫ দ্বারা বিভাজ্য ও Positive/Negative/Zero</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_17" onclick="openRef('tpcq_17')" type="button">#17 ব. ’২৫</button><button class="r-link" data-ref="tpcq_24" onclick="openRef('tpcq_24')" type="button">#24 দি. ’২৪</button><button class="r-link" data-ref="tpcq_43" onclick="openRef('tpcq_43')" type="button">#43 চ. ’২৩</button><button class="r-link" data-ref="tpcq_109" onclick="openRef('tpcq_109')" type="button">#109 ঢা. ম.</button><button class="r-link" data-ref="tpcq_128" onclick="openRef('tpcq_128')" type="button">#128 বগুড়া</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> জোড়-বিজোড় বা ধনাত্মক-ঋণাত্মক-শূন্য যাচাইয়ের প্রবাহচিত্র আঁকো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> ৩ বা ৫ দ্বারা বিভাজ্য অথবা nested <code>if</code> দিয়ে পজিটিভ-নেগেটিভ সি প্রোগ্রাম লেখো।</div></div><div class="sim-line">↳ অনুরূপ: <button class="r-link" data-ref="tpcq_124" onclick="openRef('tpcq_124')" type="button">#124 শেরপুর</button> (অ্যালগরিদম) <button class="r-link" data-ref="tpcq_148" onclick="openRef('tpcq_148')" type="button">#148 হালিশহর</button> (রোল জোড়-বিজোড়)</div></div></div><div class="subcat-blk"><div class="subcat-head">টপিক ৪ — সময়, রোল গ্রুপ, প্রজন্ম, প্যাকেজ ও Authorization (else if)</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">সময় (Morning/Evening/Night) ও জন্মসাল অনুযায়ী প্রজন্ম গ্রুপ</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_11" onclick="openRef('tpcq_11')" type="button">#11 চ. ’২৫</button><button class="r-link" data-ref="tpcq_13" onclick="openRef('tpcq_13')" type="button">#13 সি. ’২৫</button><button class="r-link" data-ref="tpcq_89" onclick="openRef('tpcq_89')" type="button">#89 আইডিয়াল</button><button class="r-link" data-ref="tpcq_114" onclick="openRef('tpcq_114')" type="button">#114 রাজেন্দ্র</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> সময়-সারণি বা জন্মসাল অনুযায়ী Group-A/B/C ফ্লোচার্ট বা অ্যালগরিদম লেখো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> <code>else if</code> ল্যাডার ব্যবহার করে Gen M/Z/Alpha অথবা সময়ের সি প্রোগ্রাম লেখো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">রোল নম্বর গ্রুপ (A/B/C বা X/Y/Z), ISP প্যাকেজ ও Auth Logic (X, Y)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_34" onclick="openRef('tpcq_34')" type="button">#34 ব. ’২৪</button><button class="r-link" data-ref="tpcq_70" onclick="openRef('tpcq_70')" type="button">#70 জয়পুরহাট</button><button class="r-link" data-ref="tpcq_90" onclick="openRef('tpcq_90')" type="button">#90 ঢা. ক.</button><button class="r-link" data-ref="tpcq_121" onclick="openRef('tpcq_121')" type="button">#121 আনন্দ মোহন</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> রোল রেঞ্জ বা GB ডেটা প্যাকেজ বা X, Y শর্তের অ্যালগরিদম আঁকো।</div><div class="cq-line"><span class="p-tag">ঘ.</span> দল গঠন/প্যাকেজ নির্ধারণের সি প্রোগ্রাম লেখো।</div></div><div class="sim-line">↳ অনুরূপ: <button class="r-link" data-ref="tpcq_127" onclick="openRef('tpcq_127')" type="button">#127 নিউ গভ.</button> (রোল গ্রুপ) <button class="r-link" data-ref="tpcq_141" onclick="openRef('tpcq_141')" type="button">#141 চ. ক্যান্ট.</button> (X/Y/Z গ্রুপ)</div></div></div><div class="extra-sec"><div class="extra-title">অতিরিক্ত অনুশীলন (Extra Problems)</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">ধনাত্মক বিয়োগফল abs (#80), ঋণাত্মক তাপমাত্রা ব্লক (#23) ও মেনু পছন্দ 1/2 (#87)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_80" onclick="openRef('tpcq_80')" type="button">#80 হলি ক্রস</button><button class="r-link" data-ref="tpcq_23" onclick="openRef('tpcq_23')" type="button">#23 রা. ’২৪</button><button class="r-link" data-ref="tpcq_87" onclick="openRef('tpcq_87')" type="button">#87 রাজউক</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> ঋণাত্মক তাপমাত্রা বাতিল শর্ত বা ধনাত্মক পার্থক্য (<code>if(a&gt;b)</code>) নির্ণয়ের সি প্রোগ্রাম লেখো।</div></div></div></div></div></details>
 <div class="dhap-sep"><span>ধাপ ৯ সমাপ্ত</span></div>
 <h2 id="sec-10">১০. ধাপ ১০ — লুপ কন্ট্রোল, জাম্প (<code>goto</code>, <code>break</code>, <code>continue</code>), ধারা-সংখ্যাতত্ত্ব ও লুপ রূপান্তর</h2>
@@ -3303,56 +3247,10 @@ Monday</pre></div></details>
 <p class="pt-body"><mark class="hl-r">যোগফলের ধারার শুরুতে <code>sum = 0;</code>, কিন্তু গুণফল বা ফ্যাক্টোরিয়ালের শুরুতে অবশ্যই <code>fact = 1;</code> ধরবেন (<code>0</code> ধরলে পুরো গুণফল <code>0</code> হয়ে যাবে)।</mark></p>
 </li>
 </ul>
-<h4>২. While বনাম Do...while তুলনা <button class="ref-pill m" data-ref="mold_452_while_cmp" onclick="openRef('mold_452_while_cmp')" type="button">📘 মাহবুব পৃ. ৪৫১–৪৫২</button></h4>
-<div class="tbl-wrap compact"><table>
-<thead><tr><th>তুলনার বিষয়</th><th><code>while</code> (Entry-Controlled)</th><th><code>do...while</code> (Exit-Controlled)</th></tr></thead>
-<tbody>
-<tr><td class="col-key">শর্ত যাচাইয়ের সময়</td><td>লুপের শুরুতে <span class="ref-group">(<button class="ref-pill mcq" data-ref="tpmcq_357" onclick="openRef('tpmcq_357')" type="button">📒 #357</button>)</span></td><td>লুপের শেষে</td></tr>
-<tr><td class="col-key">শর্ত মিথ্যা হলে চলা</td><td>একবারও চলে না (০ বার)</td><td><mark class="hl-r">কমপক্ষে ১ বার নির্বাহ হয়ই</mark></td></tr>
-<tr><td class="col-key">সেমিকোলন (<code>;</code>)</td><td><code>while(cond)</code>-এর শেষে <code>;</code> নেই</td><td><code>} while(cond);</code>-এর শেষে <code>;</code> বাধ্যতামূলক</td></tr>
-</tbody>
-</table></div>
-<ul class="air-list">
-<li class="is-trap">
-<div class="pt-cap">লুপ লেখায় আপডেট সতর্কতা <button class="ref-pill m" data-ref="mold_456_3loop_sumN" onclick="openRef('mold_456_3loop_sumN')" type="button">📘 পৃ. ৪৫৬</button></div>
-<p class="pt-body">সর্বদা সঠিক প্রারম্ভিক মান (<code>i = 1</code>) ধরুন এবং আপডেটে <code>i = i++;</code> না লিখে <code>i++;</code> লিখুন (<code>1+2+...+50 = 1275</code>)।</p>
-</li>
-</ul>
-<ul class="air-list"><li class="is-trap"><div class="pt-cap">লুপের সেমিকোলন (<code>;</code>) নিয়ম <span class="ref-group">(<span class="ts-chip">▶ Emon 02:32:07</span>)</span></div><ul class="air-sub"><li><span class="sub-k">হেডার নোট:</span> <code>for(...)</code> ও <code>while(...)</code>-এর হেডারের পর কখনোই <code>;</code> বসে না (বসালে ফাঁকা বডি হয়ে লুপের ভেতরের কাজ বাদ পড়ে বা ভুল হয়)।</li><li><span class="sub-k">একমাত্র ব্যতিক্রম:</span> <mark class="hl-r"><code>do { ... } while (condition);</code> লুপের শেষে <code>;</code> বসানো বাধ্যতামূলক।</mark></li></ul></li></ul>
-<h4>৩. প্রতিটি লুপ আলাদা আলাদা: সিনট্যাক্স → ছোট কোড (<code>1..5</code>) → ট্রেস</h4>
-<div class="sub-label">ক. <code>for</code> লুপ — নিজস্ব সিনট্যাক্স ও ১ থেকে ৫ প্রিন্ট</div>
+<h4>২. প্রতিটি লুপ আলাদা আলাদা: সিনট্যাক্স → ছোট কোড (<code>1..5</code>) → ট্রেস</h4>
+<div class="sub-label">ক. <code>while</code> লুপ — নিজস্ব সিনট্যাক্স ও ১ থেকে ৫ প্রিন্ট</div>
 <div class="syntax-box">
-<div class="sx-head"><span>সিনট্যাক্স — <code>for</code> লুপ (Entry-Controlled)</span><span>ধাপ ১০.১ (ক)</span></div>
-<pre class="sx-code"><span class="sx-kw">for</span> (① <span class="sx-ph">initialization</span>; ② <span class="sx-ph">condition</span>; ③ <span class="sx-ph">update</span>) {
-    ④ <span class="sx-st">statement</span>;
-}</pre>
-</div>
-<div class="sub-label">উদাহরণ: <code>for</code> লুপে ১ থেকে ৫ প্রিন্ট</div>
-<pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
-<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
-    <span class="ck-kw">int</span> i;
-    <span class="ck-kw">for</span> (i = <span class="ck-num">1</span>; i &lt;= <span class="ck-num">5</span>; i++) {
-        <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
-    }
-    <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
-    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
-}</code></pre>
-<div class="sub-label">ড্রাই-রান ট্রেস ছক: <code>for (i = 1; i &lt;= 5; i++)</code> মেমোরিতে কীভাবে ঘোরে?</div>
-<div class="tbl-wrap compact"><table>
-<thead><tr><th>আবর্তন</th><th>① বর্তমান <code>i</code></th><th>② শর্ত (<code>i &lt;= 5</code>)</th><th>④ আউটপুট</th><th>③ আপডেট (<code>i++</code>) → পরবর্তী <code>i</code></th></tr></thead>
-<tbody>
-<tr><td class="col-key">ধাপ ১</td><td><code>1</code></td><td><code>1 &lt;= 5</code> (সত্য)</td><td><code>1</code></td><td><code>1 + 1 = 2</code></td></tr>
-<tr><td class="col-key">ধাপ ২</td><td><code>2</code></td><td><code>2 &lt;= 5</code> (সত্য)</td><td><code>2</code></td><td><code>2 + 1 = 3</code></td></tr>
-<tr><td class="col-key">ধাপ ৩</td><td><code>3</code></td><td><code>3 &lt;= 5</code> (সত্য)</td><td><code>3</code></td><td><code>3 + 1 = 4</code></td></tr>
-<tr><td class="col-key">ধাপ ৪</td><td><code>4</code></td><td><code>4 &lt;= 5</code> (সত্য)</td><td><code>4</code></td><td><code>4 + 1 = 5</code></td></tr>
-<tr><td class="col-key">ধাপ ৫</td><td><code>5</code></td><td><code>5 &lt;= 5</code> (সত্য)</td><td><code>5</code></td><td><code>5 + 1 = 6</code></td></tr>
-<tr><td class="col-key">সমাপ্তি</td><td><code>6</code></td><td><code>6 &lt;= 5</code> <mark class="hl-r">মিথ্যা</mark></td><td>বডি আর চলে না — লুপ শেষ</td><td>চূড়ান্ত <code>i = 6</code></td></tr>
-</tbody>
-</table></div>
-
-<div class="sub-label">খ. <code>while</code> লুপ — নিজস্ব সিনট্যাক্স ও ১ থেকে ৫ প্রিন্ট</div>
-<div class="syntax-box">
-<div class="sx-head"><span>সিনট্যাক্স — <code>while</code> লুপ (Entry-Controlled)</span><span>ধাপ ১০.১ (খ)</span></div>
+<div class="sx-head"><span>সিনট্যাক্স — <code>while</code> লুপ (Entry-Controlled)</span><span>ধাপ ১০.১ (ক)</span></div>
 <pre class="sx-code">① <span class="sx-ph">initialization</span>;
 <span class="sx-kw">while</span> (② <span class="sx-ph">condition</span>) {
     ④ <span class="sx-st">statement</span>;
@@ -3371,9 +3269,9 @@ Monday</pre></div></details>
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 
-<div class="sub-label">গ. <code>do...while</code> লুপ — নিজস্ব সিনট্যাক্স, ১ থেকে ৫ ও মিথ্যা শর্তের উদাহরণ</div>
+<div class="sub-label">খ. <code>do...while</code> লুপ — নিজস্ব সিনট্যাক্স, ১ থেকে ৫ ও মিথ্যা শর্তের উদাহরণ</div>
 <div class="syntax-box">
-<div class="sx-head"><span>সিনট্যাক্স — <code>do...while</code> লুপ (Exit-Controlled · শেষে <code>;</code> আবশ্যক)</span><span>ধাপ ১০.১ (গ)</span></div>
+<div class="sx-head"><span>সিনট্যাক্স — <code>do...while</code> লুপ (Exit-Controlled · শেষে <code>;</code> আবশ্যক)</span><span>ধাপ ১০.১ (খ)</span></div>
 <pre class="sx-code">① <span class="sx-ph">initialization</span>;
 <span class="sx-kw">do</span> {
     ④ <span class="sx-st">statement</span>;
@@ -3402,6 +3300,36 @@ Monday</pre></div></details>
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 <details class="predict-box"><summary>🧠 আগে আউটপুট ভাবুন (Predict First): <code>i = 10</code> অথচ শর্ত <code>i &lt;= 5</code> — কয় বার প্রিন্ট হবে?</summary><div class="predict-body"><p><code>do...while</code> লুপ আগে একবার বডি চালিয়ে তারপর শেষে শর্ত দেখে। তাই ঠিক ১ বার প্রিন্ট হয়ে থামবে:</p><pre class="predict-out">Run once! i = 10</pre></div></details>
+<div class="sub-label">গ. <code>for</code> লুপ — নিজস্ব সিনট্যাক্স ও ১ থেকে ৫ প্রিন্ট</div>
+<div class="syntax-box">
+<div class="sx-head"><span>সিনট্যাক্স — <code>for</code> লুপ (Entry-Controlled)</span><span>ধাপ ১০.১ (গ)</span></div>
+<pre class="sx-code"><span class="sx-kw">for</span> (① <span class="sx-ph">initialization</span>; ② <span class="sx-ph">condition</span>; ③ <span class="sx-ph">update</span>) {
+    ④ <span class="sx-st">statement</span>;
+}</pre>
+</div>
+<div class="sub-label">উদাহরণ: <code>for</code> লুপে ১ থেকে ৫ প্রিন্ট</div>
+<pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> i;
+    <span class="ck-kw">for</span> (i = <span class="ck-num">1</span>; i &lt;= <span class="ck-num">5</span>; i++) {
+        <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
+    }
+    <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+<div class="sub-label">ড্রাই-রান ট্রেস ছক: <code>for (i = 1; i &lt;= 5; i++)</code> মেমোরিতে কীভাবে ঘোরে?</div>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th>আবর্তন</th><th>① বর্তমান <code>i</code></th><th>② শর্ত (<code>i &lt;= 5</code>)</th><th>④ আউটপুট</th><th>③ আপডেট (<code>i++</code>) → পরবর্তী <code>i</code></th></tr></thead>
+<tbody>
+<tr><td class="col-key">ধাপ ১</td><td><code>1</code></td><td><code>1 &lt;= 5</code> (সত্য)</td><td><code>1</code></td><td><code>1 + 1 = 2</code></td></tr>
+<tr><td class="col-key">ধাপ ২</td><td><code>2</code></td><td><code>2 &lt;= 5</code> (সত্য)</td><td><code>2</code></td><td><code>2 + 1 = 3</code></td></tr>
+<tr><td class="col-key">ধাপ ৩</td><td><code>3</code></td><td><code>3 &lt;= 5</code> (সত্য)</td><td><code>3</code></td><td><code>3 + 1 = 4</code></td></tr>
+<tr><td class="col-key">ধাপ ৪</td><td><code>4</code></td><td><code>4 &lt;= 5</code> (সত্য)</td><td><code>4</code></td><td><code>4 + 1 = 5</code></td></tr>
+<tr><td class="col-key">ধাপ ৫</td><td><code>5</code></td><td><code>5 &lt;= 5</code> (সত্য)</td><td><code>5</code></td><td><code>5 + 1 = 6</code></td></tr>
+<tr><td class="col-key">সমাপ্তি</td><td><code>6</code></td><td><code>6 &lt;= 5</code> <mark class="hl-r">মিথ্যা</mark></td><td>বডি আর চলে না — লুপ শেষ</td><td>চূড়ান্ত <code>i = 6</code></td></tr>
+</tbody>
+</table></div>
+
 <div class="sub-label">ঘ. লুপের ধাপ (Step) পরিবর্তনের ৩টি ধরন: <code>+1</code>, <code>+2</code> (বিজোড়) ও <code>-1</code> (উল্টো গণনা)</div>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* লুপে শুধু শুরু, শর্ত ও ধাপ বদলালেই আলাদা প্যাটার্ন তৈরি হয় */</span>
 <span class="ck-preproc">#include &lt;stdio.h&gt;</span>
@@ -3425,40 +3353,48 @@ Monday</pre></div></details>
     <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
+<h4>৩. While বনাম Do...while তুলনা ও সতর্কতা <button class="ref-pill m" data-ref="mold_452_while_cmp" onclick="openRef('mold_452_while_cmp')" type="button">📘 মাহবুব পৃ. ৪৫১–৪৫২</button></h4>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th>তুলনার বিষয়</th><th><code>while</code> (Entry-Controlled)</th><th><code>do...while</code> (Exit-Controlled)</th></tr></thead>
+<tbody>
+<tr><td class="col-key">শর্ত যাচাইয়ের সময়</td><td>লুপের শুরুতে <span class="ref-group">(<button class="ref-pill mcq" data-ref="tpmcq_357" onclick="openRef('tpmcq_357')" type="button">📒 #357</button>)</span></td><td>লুপের শেষে</td></tr>
+<tr><td class="col-key">শর্ত মিথ্যা হলে চলা</td><td>একবারও চলে না (০ বার)</td><td><mark class="hl-r">কমপক্ষে ১ বার নির্বাহ হয়ই</mark></td></tr>
+<tr><td class="col-key">সেমিকোলন (<code>;</code>)</td><td><code>while(cond)</code>-এর শেষে <code>;</code> নেই</td><td><code>} while(cond);</code>-এর শেষে <code>;</code> বাধ্যতামূলক</td></tr>
+</tbody>
+</table></div>
+<ul class="air-list">
+<li class="is-trap">
+<div class="pt-cap">লুপ লেখায় আপডেট সতর্কতা <button class="ref-pill m" data-ref="mold_456_3loop_sumN" onclick="openRef('mold_456_3loop_sumN')" type="button">📘 পৃ. ৪৫৬</button></div>
+<p class="pt-body">সর্বদা সঠিক প্রারম্ভিক মান (<code>i = 1</code>) ধরুন এবং আপডেটে <code>i = i++;</code> না লিখে <code>i++;</code> লিখুন (<code>1+2+...+50 = 1275</code>)।</p>
+</li>
+</ul>
+<ul class="air-list"><li class="is-trap"><div class="pt-cap">লুপের সেমিকোলন (<code>;</code>) নিয়ম <span class="ref-group">(<span class="ts-chip">▶ Emon 02:32:07</span>)</span></div><ul class="air-sub"><li><span class="sub-k">হেডার নোট:</span> <code>for(...)</code> ও <code>while(...)</code>-এর হেডারের পর কখনোই <code>;</code> বসে না (বসালে ফাঁকা বডি হয়ে লুপের ভেতরের কাজ বাদ পড়ে বা ভুল হয়)।</li><li><span class="sub-k">একমাত্র ব্যতিক্রম:</span> <mark class="hl-r"><code>do { ... } while (condition);</code> লুপের শেষে <code>;</code> বসানো বাধ্যতামূলক।</mark></li></ul></li></ul>
 <hr/>
-<h3 data-tier="A" id="sub-21"><input class="sub-cb" data-sub="sub-21" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">১০.২ জাম্প স্টেটমেন্ট (<code>goto</code>, <code>break</code>, <code>continue</code>) ও আউটপুট ট্রেস</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">ক, খ, গ, ঘ, MCQ</span></span></div></h3>
+<h3 data-tier="A" id="sub-21"><input class="sub-cb" data-sub="sub-21" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">১০.২ জাম্প স্টেটমেন্ট (<code>break</code>, <code>continue</code> ও <code>goto</code>) ও আউটপুট ট্রেস</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">ক, খ, গ, ঘ, MCQ</span></span></div></h3>
+<div class="sub-label"><code>continue;</code> <button class="ref-pill m" data-ref="mold_465_continue" onclick="openRef('mold_465_continue')" type="button">📘 পৃ. ৪৬৫</button> — (বর্তমান ধাপ এড়িয়ে পরবর্তী ধাপে যাওয়া)</div>
 <ul class="air-list">
 <li>
-<div class="pt-cap"><code>goto</code> স্টেটমেন্ট <button class="ref-pill m" data-ref="mold_462_goto" onclick="openRef('mold_462_goto')" type="button">📘 পৃ. ৪৬২–৪৬৩</button></div>
-<p class="pt-body"><code>goto</code> হলো একটি শর্তহীন জাম্প স্টেটমেন্ট, যা প্রোগ্রামের নিয়ন্ত্রণ একই ফাংশনের ভেতর কোনো নির্দিষ্ট লেবেলে (Label) সরাসরি স্থানান্তর করে:</p>
-<ul class="air-sub">
-<li><span class="sub-k">Forward Jump:</span> নিচে লাফ দিয়ে মাঝের অংশ স্কিপ করে চলে যাওয়া।</li>
-<li><span class="sub-k">Backward Jump:</span> উপরে ফিরে লুপের মতো পুনরাবৃত্তি চালানো।</li>
-<li><span class="sub-k">সতর্কতা <button class="ref-pill m" data-ref="mold_417_testing" onclick="openRef('mold_417_testing')" type="button">📘 পৃ. ৪১৭</button>:</span> অতিরিক্ত <code>goto</code> ব্যবহার করলে প্রোগ্রামের পাঠযোগ্যতা ও দক্ষতা কমে যায়।</li>
-</ul>
+<div class="pt-cap">সংজ্ঞা ও কাজ</div>
+<p class="pt-body"><code>continue;</code> সম্পূর্ণ লুপ বন্ধ করে না — কেবল <b>বর্তমান আবর্তনের নিচের লাইনগুলো বাদ দিয়ে</b> পরবর্তী আবর্তনে চলে যায় (রাস্তায় স্পিডব্রেকার টপকে সামনে এগোনোর মতো)।</p>
+</li>
+<li>
+<div class="pt-cap">মনে রাখুন</div>
+<p class="pt-body">এটি শুধু লুপের (<code>for</code>, <code>while</code>, <code>do...while</code>) ভেতরেই কাজ করে। শুধু <code>if</code> বা শুধু <code>switch</code>-এ (বাইরে লুপ না থাকলে) লিখলে কম্পাইলেশন এরর দেয়।</p>
 </li>
 </ul>
 <div class="syntax-box">
-<div class="sx-head"><span>সিনট্যাক্স — <code>goto</code> ও লেবেল</span><span>ধাপ ১০.২</span></div>
-<pre class="sx-code"><span class="sx-kw">goto</span> <span class="sx-ph">label_name</span>;
-<span class="sx-st">...</span>
-<span class="sx-ph">label_name</span>:
-    <span class="sx-ph">statement</span>;</pre>
+<div class="sx-head"><span>সিনট্যাক্স — <code>continue;</code></span><span>ধাপ ১০.২</span></div>
+<pre class="sx-code"><span class="sx-kw">continue</span>;</pre>
 </div>
-<div class="sub-label">উদাহরণ: <code>goto</code> দিয়ে ১ থেকে ৫ প্রিন্ট (Backward Jump)</div>
-<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* goto দিয়ে ১ থেকে ৫ পর্যন্ত প্রিন্ট (Backward Jump) */</span>
-<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
-<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
-    <span class="ck-kw">int</span> i = <span class="ck-num">1</span>;
-start:
-    <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
-    i++;
-    <span class="ck-kw">if</span> (i &lt;= <span class="ck-num">5</span>)
-        <span class="ck-kw">goto</span> start;
-    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
-}</code></pre>
-<div class="sub-label"><code>break;</code> বনাম <code>continue;</code> তুলনা (ধাপ ৯.৩ অংশ ১-এর লুপ প্রয়োগ)</div>
-<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">ধাপ <b>৯.৩ (অংশ ১)</b>-এ নিয়ম ও সীমা শিখেছেন — এবার লুপ (ধাপ ১০.১) শেখা শেষ হওয়ায় <code>for</code> + <code>if</code>-সহ <code>break;</code> ও <code>continue;</code> দুটিরই হাতে-কলমে পার্থক্য দেখুন:</p>
+<ul class="air-list" style="margin-bottom:14px;">
+<li>
+<div class="pt-cap">সহজ উদাহরণ (ধারণাগত)</div>
+<p class="pt-body">ধরুন ১ থেকে ৫ পর্যন্ত সংখ্যা ছাপানোর একটি লুপ চলছে; সেখানে <code>if (i == 3) continue;</code> দিলে শুধু <code>3</code> ছাপা বাদ পড়বে এবং বাকি <code>1 2 4 5</code> স্বাভাবিকভাবে ছাপা হবে।</p>
+</li>
+</ul>
+
+<div class="sub-label"><code>break;</code> বনাম <code>continue;</code> তুলনা (লুপে প্রয়োগ)</div>
+<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">লুপ (ধাপ ১০.১) শেখা শেষ হওয়ায় এবার <code>for</code> + <code>if</code>-সহ <code>break;</code> ও <code>continue;</code>-এর পূর্ণ পার্থক্য ও আউটপুট দেখুন:</p>
 <div class="tbl-wrap compact"><table>
 <thead><tr><th>বৈশিষ্ট্য</th><th><code>break;</code> <button class="ref-pill m" data-ref="mold_464_break" onclick="openRef('mold_464_break')" type="button">📘 পৃ. ৪৬৪</button></th><th><code>continue;</code> <button class="ref-pill m" data-ref="mold_465_continue" onclick="openRef('mold_465_continue')" type="button">📘 পৃ. ৪৬৫</button></th></tr></thead>
 <tbody>
@@ -3490,17 +3426,35 @@ start:
 }</code></pre>
 <details class="predict-box"><summary>🧠 আগে আউটপুট ভাবুন (Predict First): <code>break</code> এবং <code>continue</code> লাইনে কোন কোন সংখ্যা প্রিন্ট হবে?</summary><div class="predict-body"><p><code>break</code> পেলে ৩-এই লুপ ভেঙে বের হয় (<code>1 2</code>); আর <code>continue</code> কেবল ৩-কে টপকে পরের ধাপে চলে যায় (<code>1 2 4 5</code>):</p><pre class="predict-out">break (i==3):    1 2
 continue (i==3): 1 2 4 5</pre></div></details>
-<div class="sub-label"><code>if...goto</code> ব্যবহার করে ১–৫ প্রিন্ট (বোর্ডের লুপ ↔ <code>goto</code> রূপান্তর ভিত্তি)</div>
-<pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<hr style="opacity:0.35;margin:14px 0;"/>
+<ul class="air-list">
+<li>
+<div class="pt-cap"><code>goto</code> স্টেটমেন্ট <button class="ref-pill m" data-ref="mold_462_goto" onclick="openRef('mold_462_goto')" type="button">📘 পৃ. ৪৬২–৪৬৩</button></div>
+<p class="pt-body"><code>goto</code> হলো একটি শর্তহীন জাম্প স্টেটমেন্ট, যা প্রোগ্রামের নিয়ন্ত্রণ একই ফাংশনের ভেতর কোনো নির্দিষ্ট লেবেলে (Label) সরাসরি স্থানান্তর করে:</p>
+<ul class="air-sub">
+<li><span class="sub-k">Forward Jump:</span> নিচে লাফ দিয়ে মাঝের অংশ স্কিপ করে চলে যাওয়া।</li>
+<li><span class="sub-k">Backward Jump:</span> উপরে ফিরে লুপের মতো পুনরাবৃত্তি চালানো।</li>
+<li><span class="sub-k">সতর্কতা <button class="ref-pill m" data-ref="mold_417_testing" onclick="openRef('mold_417_testing')" type="button">📘 পৃ. ৪১৭</button>:</span> অতিরিক্ত <code>goto</code> ব্যবহার করলে প্রোগ্রামের পাঠযোগ্যতা ও দক্ষতা কমে যায়।</li>
+</ul>
+</li>
+</ul>
+<div class="syntax-box">
+<div class="sx-head"><span>সিনট্যাক্স — <code>goto</code> ও লেবেল</span><span>ধাপ ১০.২</span></div>
+<pre class="sx-code"><span class="sx-kw">goto</span> <span class="sx-ph">label_name</span>;
+<span class="sx-st">...</span>
+<span class="sx-ph">label_name</span>:
+    <span class="sx-ph">statement</span>;</pre>
+</div>
+<div class="sub-label">উদাহরণ: <code>if...goto</code> দিয়ে ১ থেকে ৫ প্রিন্ট (Backward Jump — লুপ রূপান্তরের ভিত্তি)</div>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* goto দিয়ে ১ থেকে ৫ পর্যন্ত প্রিন্ট (Backward Jump) */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">int</span> i = <span class="ck-num">1</span>;
 start:
-    <span class="ck-kw">if</span> (i &lt;= <span class="ck-num">5</span>) {
-        <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
-        i++;
+    <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
+    i++;
+    <span class="ck-kw">if</span> (i &lt;= <span class="ck-num">5</span>)
         <span class="ck-kw">goto</span> start;
-    }
-    <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 <hr/>
@@ -3511,35 +3465,7 @@ start:
 <p class="pt-body">প্রথম পদ (start), শেষ শর্ত (end), ধাপ (step) এবং প্রতিটি পদে কী যোগ বা গুণ হবে (term) — এই ৪টি বিষয় নির্ধারণ করলেই যেকোনো ধারার প্রোগ্রাম হয়ে যায়।</p>
 </li>
 </ul>
-<h4>১. বোর্ডের সকল ধারার সার্বজনীন টেমপ্লেট কার্ড</h4>
-<div class="gen-stack">
-<div class="gen-card">
-<div class="gen-head"><span class="gen-title">১. সমান্তর যোগফল ধারা</span><span class="gen-meta"><span class="gen-era">$1+2+\dots+N$, $100+90+\dots+10$</span></span></div>
-<div class="kv-list">
-<div class="kv-row"><span class="kv-k">start / end / step</span><span class="kv-v"><code>i=1; i&lt;=N; i++</code> অথবা <code>i=100; i&gt;=10; i-=10</code></span></div>
-<div class="kv-row"><span class="kv-k">মূল স্টেটমেন্ট</span><span class="kv-v"><code>sum += i;</code> (#9, #44)</span></div>
-<div class="kv-row"><span class="kv-k">বিশেষ সতর্কতা</span><span class="kv-v">প্রথম ৪০ পদ চাইলে আলাদা <code>count</code> চালান <button class="ref-pill tp" data-ref="tpcq_2" onclick="openRef('tpcq_2')" type="button">📕 #2</button> <button class="ref-pill tp" data-ref="tpcq_156" onclick="openRef('tpcq_156')" type="button">📕 #156</button>।</span></div></div></div>
-<div class="gen-card">
-<div class="gen-head"><span class="gen-title">২. বর্গ ও ঘাত ধারা</span><span class="gen-meta"><span class="gen-era">$1^2+2^2+\dots+N^2$, $2^2+5^2+\dots$</span></span></div>
-<div class="kv-list">
-<div class="kv-row"><span class="kv-k">start / step</span><span class="kv-v"><code>i=1..N</code> বা <code>i=2; ...; i+=3</code></span></div>
-<div class="kv-row"><span class="kv-k">মূল স্টেটমেন্ট</span><span class="kv-v"><code>sum += i * i;</code></span></div>
-<div class="kv-row"><span class="kv-k">বোর্ড টিপ</span><span class="kv-v"><code>&lt;math.h&gt;</code> ছাড়াই <code>i * i</code> লেখা সবচেয়ে দ্রুত ও <code>int</code> নিরাপদ।</span></div></div></div>
-<div class="gen-card">
-<div class="gen-head"><span class="gen-title">৩. ভগ্নাংশ ও গুণোত্তর ধারা</span><span class="gen-meta"><span class="gen-era">$1 + \frac{1}{2} + \dots + \frac{1}{N}$, $2^1 + 2^2 + \dots$</span></span></div>
-<div class="kv-list">
-<div class="kv-row"><span class="kv-k">মূল স্টেটমেন্ট</span><span class="kv-v"><code>float sum = 0; sum += 1.0 / i;</code></span></div>
-<div class="kv-row"><span class="kv-k">সতর্কতা</span><span class="kv-v"><mark class="hl-r"><code>1 / i</code> লিখলে ইন্টেজার ভাগে <code>0</code> হয়ে যাবে — অবশ্যই <code>1.0 / i</code> লিখবেন।</mark></span></div></div></div>
-<div class="gen-card">
-<div class="gen-head"><span class="gen-title">৪. ধনাত্মক-ঋণাত্মক বিকল্প চিহ্ন ধারা</span><span class="gen-meta"><span class="gen-era">$1 - 2 + 3 - 4 + \dots \pm N$</span></span></div>
-<div class="kv-list">
-<div class="kv-row"><span class="kv-k">মূল স্টেটমেন্ট</span><span class="kv-v"><code>if (i % 2 == 1) s += i; else s -= i;</code> (অথবা <code>sign = -sign</code>)</span></div>
-<div class="kv-row"><span class="kv-k">লজিক</span><span class="kv-v">বিজোড় পদ যোগ এবং জোড় পদ বিয়োগ করা হয়।</span></div></div></div>
-<div class="gen-card">
-<div class="gen-head"><span class="gen-title">৫. গুণফল ধারা / ফ্যাক্টোরিয়াল ($N!$)</span><span class="gen-meta"><span class="gen-era">$1 \times 2 \times \dots \times N$</span></span></div>
-<div class="kv-list">
-<div class="kv-row"><span class="kv-k">মূল স্টেটমেন্ট</span><span class="kv-v"><code>long long fact = 1; fact *= i;</code></span></div>
-<div class="kv-row"><span class="kv-k">বাধ্যতামূলক নিয়ম</span><span class="kv-v">প্রারম্ভিক মান অবশ্যই <code>fact = 1</code> হতে হবে (#63, #86, #91, #132)।</span></div></div></div></div>
+<h4>১. মূল ধারা ($1+2+\dots+N$), ফ্যাক্টোরিয়াল ($N!$) ও সার্বজনীন টেমপ্লেট</h4>
 <div class="sub-label">হাতে-কলমে মূল ধারা ($1+2+\dots+N$) ও ফ্যাক্টোরিয়াল ($N!$) — পূর্ণ কোড ও Dry-Run</div>
 <pre class="code-pre" data-def-input="4"><code class="language-c"><span class="ck-comment">/* ১. সমান্তর যোগফল ধারা: 1 + 2 + 3 + ... + N (#7, #39, #102) */</span>
 <span class="ck-preproc">#include &lt;stdio.h&gt;</span>
@@ -3585,8 +3511,106 @@ start:
 <tr><td class="col-key">আবর্তন ৪</td><td><code>4</code></td><td><code>6 + 4 = 10</code> (চূড়ান্ত)</td><td><code>6 × 4 = 24</code> (চূড়ান্ত)</td></tr>
 </tbody>
 </table></div>
-<h4>২. সংখ্যাতত্ত্বের ৪টি মাস্টার C প্রোগ্রাম (gcc-যাচাইকৃত)</h4>
-<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ১. গ.সা.গু (GCD) ও ল.সা.গু (LCM) — ইউক্লিডীয় পদ্ধতি */</span>
+<div class="sub-label">বোর্ডের সকল ধারার সার্বজনীন টেমপ্লেট কার্ড</div>
+<div class="gen-stack">
+<div class="gen-card">
+<div class="gen-head"><span class="gen-title">১. সমান্তর যোগফল ধারা</span><span class="gen-meta"><span class="gen-era">$1+2+\dots+N$, $100+90+\dots+10$</span></span></div>
+<div class="kv-list">
+<div class="kv-row"><span class="kv-k">start / end / step</span><span class="kv-v"><code>i=1; i&lt;=N; i++</code> অথবা <code>i=100; i&gt;=10; i-=10</code></span></div>
+<div class="kv-row"><span class="kv-k">মূল স্টেটমেন্ট</span><span class="kv-v"><code>sum += i;</code> (#9, #44)</span></div>
+<div class="kv-row"><span class="kv-k">বিশেষ সতর্কতা</span><span class="kv-v">প্রথম ৪০ পদ চাইলে আলাদা <code>count</code> চালান <button class="ref-pill tp" data-ref="tpcq_2" onclick="openRef('tpcq_2')" type="button">📕 #2</button> <button class="ref-pill tp" data-ref="tpcq_156" onclick="openRef('tpcq_156')" type="button">📕 #156</button>।</span></div></div></div>
+<div class="gen-card">
+<div class="gen-head"><span class="gen-title">২. বর্গ ও ঘাত ধারা</span><span class="gen-meta"><span class="gen-era">$1^2+2^2+\dots+N^2$, $2^2+5^2+\dots$</span></span></div>
+<div class="kv-list">
+<div class="kv-row"><span class="kv-k">start / step</span><span class="kv-v"><code>i=1..N</code> বা <code>i=2; ...; i+=3</code></span></div>
+<div class="kv-row"><span class="kv-k">মূল স্টেটমেন্ট</span><span class="kv-v"><code>sum += i * i;</code></span></div>
+<div class="kv-row"><span class="kv-k">বোর্ড টিপ</span><span class="kv-v"><code>&lt;math.h&gt;</code> ছাড়াই <code>i * i</code> লেখা সবচেয়ে দ্রুত ও <code>int</code> নিরাপদ।</span></div></div></div>
+<div class="gen-card">
+<div class="gen-head"><span class="gen-title">৩. ভগ্নাংশ ও গুণোত্তর ধারা</span><span class="gen-meta"><span class="gen-era">$1 + \frac{1}{2} + \dots + \frac{1}{N}$, $2^1 + 2^2 + \dots$</span></span></div>
+<div class="kv-list">
+<div class="kv-row"><span class="kv-k">মূল স্টেটমেন্ট</span><span class="kv-v"><code>float sum = 0; sum += 1.0 / i;</code></span></div>
+<div class="kv-row"><span class="kv-k">সতর্কতা</span><span class="kv-v"><mark class="hl-r"><code>1 / i</code> লিখলে ইন্টেজার ভাগে <code>0</code> হয়ে যাবে — অবশ্যই <code>1.0 / i</code> লিখবেন।</mark></span></div></div></div>
+<div class="gen-card">
+<div class="gen-head"><span class="gen-title">৪. ধনাত্মক-ঋণাত্মক বিকল্প চিহ্ন ধারা</span><span class="gen-meta"><span class="gen-era">$1 - 2 + 3 - 4 + \dots \pm N$</span></span></div>
+<div class="kv-list">
+<div class="kv-row"><span class="kv-k">মূল স্টেটমেন্ট</span><span class="kv-v"><code>if (i % 2 == 1) s += i; else s -= i;</code> (অথবা <code>sign = -sign</code>)</span></div>
+<div class="kv-row"><span class="kv-k">লজিক</span><span class="kv-v">বিজোড় পদ যোগ এবং জোড় পদ বিয়োগ করা হয়।</span></div></div></div>
+<div class="gen-card">
+<div class="gen-head"><span class="gen-title">৫. গুণফল ধারা / ফ্যাক্টোরিয়াল ($N!$)</span><span class="gen-meta"><span class="gen-era">$1 \times 2 \times \dots \times N$</span></span></div>
+<div class="kv-list">
+<div class="kv-row"><span class="kv-k">মূল স্টেটমেন্ট</span><span class="kv-v"><code>long long fact = 1; fact *= i;</code></span></div>
+<div class="kv-row"><span class="kv-k">বাধ্যতামূলক নিয়ম</span><span class="kv-v">প্রারম্ভিক মান অবশ্যই <code>fact = 1</code> হতে হবে (#63, #86, #91, #132)।</span></div></div></div></div>
+<h4>২. ফিবোনাকি ও সংখ্যাতত্ত্বের ৪টি C প্রোগ্রাম (সহজ → কঠিন, gcc-যাচাইকৃত)</h4>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ১. ফিবোনাকি ধারা (0, 1, 1, 2, 3, 5, ...) — #41, #75, #120 */</span>
+<span class="ck-kw">int</span> n, i, t1 = <span class="ck-num">0</span>, t2 = <span class="ck-num">1</span>, next;
+<span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;n);
+<span class="ck-kw">for</span> (i = <span class="ck-num">1</span>; i &lt;= n; i++) {
+    <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, t1);
+    next = t1 + t2;
+    t1 = t2;
+    t2 = next;
+}</code></pre>
+<div class="sub-label">ড্রাই-রান ট্রেস: <code>n = 5</code> হলে ফিবোনাকি চলক <code>t1, t2, next</code> যেভাবে সরে</div>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th>আবর্তন (<code>i</code>)</th><th>প্রিন্ট (<code>t1</code>)</th><th><code>next = t1 + t2</code></th><th>পরবর্তী <code>t1 = t2</code></th><th>পরবর্তী <code>t2 = next</code></th></tr></thead>
+<tbody>
+<tr><td class="col-key"><code>i = 1</code></td><td><code>0</code></td><td><code>0 + 1 = 1</code></td><td><code>1</code></td><td><code>1</code></td></tr>
+<tr><td class="col-key"><code>i = 2</code></td><td><code>1</code></td><td><code>1 + 1 = 2</code></td><td><code>1</code></td><td><code>2</code></td></tr>
+<tr><td class="col-key"><code>i = 3</code></td><td><code>1</code></td><td><code>1 + 2 = 3</code></td><td><code>2</code></td><td><code>3</code></td></tr>
+<tr><td class="col-key"><code>i = 4</code></td><td><code>2</code></td><td><code>2 + 3 = 5</code></td><td><code>3</code></td><td><code>5</code></td></tr>
+<tr><td class="col-key"><code>i = 5</code></td><td><code>3</code></td><td><code>3 + 5 = 8</code></td><td><code>5</code></td><td><code>8</code></td></tr>
+</tbody>
+</table></div>
+<ul class="air-list" style="margin:8px 0 6px;">
+<li>
+<div class="pt-cap">অঙ্ক আলাদা করা ও উল্টানোর ৩টি মূল কৌশল</div>
+<ul class="air-sub">
+<li><span class="sub-k"><code>n % 10</code>:</span> সংখ্যার একদম শেষ অঙ্কটি বের করে (যেমন <code>123 % 10 = 3</code>)।</li>
+<li><span class="sub-k"><code>n /= 10</code> (<code>n = n / 10</code>):</span> পূর্ণসংখ্যা ভাগে শেষ অঙ্কটি বাদ দেয় (যেমন <code>123 / 10 = 12</code>)।</li>
+<li><span class="sub-k"><code>rev = rev * 10 + r</code>:</span> আগের উল্টানো সংখ্যাকে ১০ দিয়ে গুণ করে এক ঘর বামে সরিয়ে নতুন অঙ্ক জোড়া লাগায়।</li>
+</ul>
+</li>
+</ul>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ২. অঙ্ক উল্টানো, প্যালিনড্রোম ও অঙ্কের যোগফল (#41, #129, #155) */</span>
+<span class="ck-kw">int</span> n, orig, r, rev = <span class="ck-num">0</span>, sum = <span class="ck-num">0</span>;
+<span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;n);
+orig = n;
+<span class="ck-kw">while</span> (n != <span class="ck-num">0</span>) {
+    r = n % <span class="ck-num">10</span>;
+    rev = rev * <span class="ck-num">10</span> + r;
+    sum += r;
+    n /= <span class="ck-num">10</span>;
+}
+<span class="ck-fn">printf</span>(<span class="ck-string">"Reverse = %d, Digit Sum = %d\n"</span>, rev, sum);
+<span class="ck-kw">if</span> (orig == rev)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"%d is Palindrome\n"</span>, orig);
+<span class="ck-kw">else</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"%d is Not Palindrome\n"</span>, orig);</code></pre>
+<div class="sub-label">ড্রাই-রান ট্রেস: <code>n = 123</code> ধরে <code>Reverse = 321</code> ও <code>Digit Sum = 6</code></div>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th>আবর্তন</th><th>বর্তমান <code>n</code></th><th><code>r = n % 10</code></th><th><code>rev = rev * 10 + r</code></th><th><code>sum += r</code></th><th><code>n /= 10</code></th></tr></thead>
+<tbody>
+<tr><td class="col-key">ধাপ ১</td><td><code>123</code></td><td><code>3</code></td><td><code>0 × 10 + 3 = 3</code></td><td><code>3</code></td><td><code>12</code></td></tr>
+<tr><td class="col-key">ধাপ ২</td><td><code>12</code></td><td><code>2</code></td><td><code>3 × 10 + 2 = 32</code></td><td><code>5</code></td><td><code>1</code></td></tr>
+<tr><td class="col-key">ধাপ ৩</td><td><code>1</code></td><td><code>1</code></td><td><code>32 × 10 + 1 = 321</code></td><td><code>6</code></td><td><code>0</code> (শেষ)</td></tr>
+</tbody>
+</table></div>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ৩. মৌলিক সংখ্যা (Prime Number) যাচাই (#47, #72, #83, #117, #147, #159) */</span>
+<span class="ck-kw">int</span> n, i, flag = <span class="ck-num">1</span>;
+<span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;n);
+<span class="ck-kw">if</span> (n &lt;= <span class="ck-num">1</span>)
+    flag = <span class="ck-num">0</span>;
+<span class="ck-kw">for</span> (i = <span class="ck-num">2</span>; i &lt;= n / <span class="ck-num">2</span>; i++) {
+    <span class="ck-kw">if</span> (n % i == <span class="ck-num">0</span>) {
+        flag = <span class="ck-num">0</span>;
+        <span class="ck-kw">break</span>;
+    }
+}
+<span class="ck-kw">if</span> (flag == <span class="ck-num">1</span>)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Prime\n"</span>);
+<span class="ck-kw">else</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Not Prime\n"</span>);</code></pre>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ৪. গ.সা.গু (GCD) ও ল.সা.গু (LCM) — ইউক্লিডীয় পদ্ধতি */</span>
 <span class="ck-kw">int</span> a, b, x, y, rem;
 <span class="ck-fn">scanf</span>(<span class="ck-string">"%d %d"</span>, &amp;a, &amp;b);
 x = a;
@@ -3617,75 +3641,6 @@ y = b;
 </ul>
 </li>
 </ul>
-<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ২. মৌলিক সংখ্যা (Prime Number) যাচাই (#47, #72, #83, #117, #147, #159) */</span>
-<span class="ck-kw">int</span> n, i, flag = <span class="ck-num">1</span>;
-<span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;n);
-<span class="ck-kw">if</span> (n &lt;= <span class="ck-num">1</span>)
-    flag = <span class="ck-num">0</span>;
-<span class="ck-kw">for</span> (i = <span class="ck-num">2</span>; i &lt;= n / <span class="ck-num">2</span>; i++) {
-    <span class="ck-kw">if</span> (n % i == <span class="ck-num">0</span>) {
-        flag = <span class="ck-num">0</span>;
-        <span class="ck-kw">break</span>;
-    }
-}
-<span class="ck-kw">if</span> (flag == <span class="ck-num">1</span>)
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Prime\n"</span>);
-<span class="ck-kw">else</span>
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Not Prime\n"</span>);</code></pre>
-<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ৩. ফিবোনাকি ধারা (0, 1, 1, 2, 3, 5, ...) — #41, #75, #120 */</span>
-<span class="ck-kw">int</span> n, i, t1 = <span class="ck-num">0</span>, t2 = <span class="ck-num">1</span>, next;
-<span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;n);
-<span class="ck-kw">for</span> (i = <span class="ck-num">1</span>; i &lt;= n; i++) {
-    <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, t1);
-    next = t1 + t2;
-    t1 = t2;
-    t2 = next;
-}</code></pre>
-<div class="sub-label">ড্রাই-রান ট্রেস: <code>n = 5</code> হলে ফিবোনাকি চলক <code>t1, t2, next</code> যেভাবে সরে</div>
-<div class="tbl-wrap compact"><table>
-<thead><tr><th>আবর্তন (<code>i</code>)</th><th>প্রিন্ট (<code>t1</code>)</th><th><code>next = t1 + t2</code></th><th>পরবর্তী <code>t1 = t2</code></th><th>পরবর্তী <code>t2 = next</code></th></tr></thead>
-<tbody>
-<tr><td class="col-key"><code>i = 1</code></td><td><code>0</code></td><td><code>0 + 1 = 1</code></td><td><code>1</code></td><td><code>1</code></td></tr>
-<tr><td class="col-key"><code>i = 2</code></td><td><code>1</code></td><td><code>1 + 1 = 2</code></td><td><code>1</code></td><td><code>2</code></td></tr>
-<tr><td class="col-key"><code>i = 3</code></td><td><code>1</code></td><td><code>1 + 2 = 3</code></td><td><code>2</code></td><td><code>3</code></td></tr>
-<tr><td class="col-key"><code>i = 4</code></td><td><code>2</code></td><td><code>2 + 3 = 5</code></td><td><code>3</code></td><td><code>5</code></td></tr>
-<tr><td class="col-key"><code>i = 5</code></td><td><code>3</code></td><td><code>3 + 5 = 8</code></td><td><code>5</code></td><td><code>8</code></td></tr>
-</tbody>
-</table></div>
-<ul class="air-list" style="margin:8px 0 6px;">
-<li>
-<div class="pt-cap">অঙ্ক আলাদা করা ও উল্টানোর ৩টি মূল কৌশল</div>
-<ul class="air-sub">
-<li><span class="sub-k"><code>n % 10</code>:</span> সংখ্যার একদম শেষ অঙ্কটি বের করে (যেমন <code>123 % 10 = 3</code>)।</li>
-<li><span class="sub-k"><code>n /= 10</code> (<code>n = n / 10</code>):</span> পূর্ণসংখ্যা ভাগে শেষ অঙ্কটি বাদ দেয় (যেমন <code>123 / 10 = 12</code>)।</li>
-<li><span class="sub-k"><code>rev = rev * 10 + r</code>:</span> আগের উল্টানো সংখ্যাকে ১০ দিয়ে গুণ করে এক ঘর বামে সরিয়ে নতুন অঙ্ক জোড়া লাগায়।</li>
-</ul>
-</li>
-</ul>
-<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ৪. অঙ্ক উল্টানো, প্যালিনড্রোম ও অঙ্কের যোগফল (#41, #129, #155) */</span>
-<span class="ck-kw">int</span> n, orig, r, rev = <span class="ck-num">0</span>, sum = <span class="ck-num">0</span>;
-<span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;n);
-orig = n;
-<span class="ck-kw">while</span> (n != <span class="ck-num">0</span>) {
-    r = n % <span class="ck-num">10</span>;
-    rev = rev * <span class="ck-num">10</span> + r;
-    sum += r;
-    n /= <span class="ck-num">10</span>;
-}
-<span class="ck-fn">printf</span>(<span class="ck-string">"Reverse = %d, Digit Sum = %d\n"</span>, rev, sum);
-<span class="ck-kw">if</span> (orig == rev)
-    <span class="ck-fn">printf</span>(<span class="ck-string">"%d is Palindrome\n"</span>, orig);
-<span class="ck-kw">else</span>
-    <span class="ck-fn">printf</span>(<span class="ck-string">"%d is Not Palindrome\n"</span>, orig);</code></pre>
-<div class="sub-label">ড্রাই-রান ট্রেস: <code>n = 123</code> ধরে <code>Reverse = 321</code> ও <code>Digit Sum = 6</code></div>
-<div class="tbl-wrap compact"><table>
-<thead><tr><th>আবর্তন</th><th>বর্তমান <code>n</code></th><th><code>r = n % 10</code></th><th><code>rev = rev * 10 + r</code></th><th><code>sum += r</code></th><th><code>n /= 10</code></th></tr></thead>
-<tbody>
-<tr><td class="col-key">ধাপ ১</td><td><code>123</code></td><td><code>3</code></td><td><code>0 × 10 + 3 = 3</code></td><td><code>3</code></td><td><code>12</code></td></tr>
-<tr><td class="col-key">ধাপ ২</td><td><code>12</code></td><td><code>2</code></td><td><code>3 × 10 + 2 = 32</code></td><td><code>5</code></td><td><code>1</code></td></tr>
-<tr><td class="col-key">ধাপ ৩</td><td><code>1</code></td><td><code>1</code></td><td><code>32 × 10 + 1 = 321</code></td><td><code>6</code></td><td><code>0</code> (শেষ)</td></tr>
-</tbody>
-</table></div>
 <h4>৩. নেস্টেড লুপ (Nested Loop) ও প্যাটার্ন প্রিন্ট <button class="ref-pill m" data-ref="mold_461_nested_prime" onclick="openRef('mold_461_nested_prime')" type="button">📘 পৃ. ৪৬১</button></h4>
 <ul class="air-list">
 <li>
