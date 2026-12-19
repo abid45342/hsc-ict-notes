@@ -1032,7 +1032,6 @@ html[data-theme="light"] .qa-btn:hover { color: #ffffff; }
 .opt-tag { font-family: var(--font-head); font-size: 11px; font-weight: 600; color: var(--muted); background: var(--panel-2); border: 1px dashed var(--border); padding: 1.5px 8px; border-radius: 999px; white-space: nowrap; }
 </style>
 
-
 <style id="gh-public-guard">
 #openPdfLink, #newTabLink, #btnPdfMode { display: none !important; }
 img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
@@ -1979,6 +1978,12 @@ int c = a / b;    // ❌ 0 দিয়ে ভাগ!</pre><p style="font-size:0.88
 </li>
 </ul>
 <div class="sub-label">চলক ঘোষণা ও মান বসানোর ৫টি বেসিক ধরন (সামনের সব কোডের ভিত্তি)</div>
+<ul class="air-list" style="margin-bottom:8px;">
+<li>
+<div class="pt-cap">প্রিভিউ নোট — নিচের <code>printf</code> লাইন দুটির সংকেত</div>
+<p class="pt-body">এখানে শুধু চলকের মান পর্দায় দেখানোর জন্য <code>%d</code> (পূর্ণসংখ্যা), <code>%.1f</code> (১ ঘর দশমিক) ও <code>%c</code> (একক অক্ষর) ব্যবহার করা হয়েছে — এগুলোর পূর্ণ নিয়ম <b>ধাপ ৬.১ ও ৬.২</b>-এ বিস্তারিত শিখবেন।</p>
+</li>
+</ul>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ভ্যারিয়েবল ঘোষণা ও মান দেওয়ার সবগুলো পদ্ধতি */</span>
 <span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
@@ -2093,6 +2098,7 @@ int c = a / b;    // ❌ 0 দিয়ে ভাগ!</pre><p style="font-size:0.88
 </tbody>
 </table></div>
 <div class="sub-label">হাতে-কলমে চলক, ধ্রুবক ও এস্কেপ সিকুয়েন্স ব্যবহার (Run করে মিলিয়ে দেখুন)</div>
+<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.93em;">মনে রাখুন: <code>%.2f</code> দশমিকের পর ২ ঘর দেখায়; <code>\t</code> ট্যাব ও <code>\n</code> নতুন লাইন তৈরি করে (স্পেসিফায়ার বিস্তারিত <b>ধাপ ৬.২</b>-এ)।</p>
 <pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-preproc">#define PASS_MARK 33</span>
 
@@ -2248,6 +2254,14 @@ Pass:   33</pre></div></details>
 <div class="pt-cap">Unformatted I/O কাকে বলে?</div>
 <p class="pt-body">যে ইনপুট-আউটপুট ফাংশনে কোনো ফরম্যাট স্পেসিফায়ার (<code>%d</code>, <code>%f</code>, <code>%c</code>) লাগে না — সরাসরি অক্ষর বা পুরো লাইন নেয় ও দেখায়, তাকে <b>Unformatted I/O</b> বলে।</p>
 </li>
+<li>
+<div class="pt-cap">কোডটি পড়ার আগে ৩টি ছোট ধারণা</div>
+<ul class="air-sub">
+<li><span class="sub-k"><code>char name[40];</code></span> একসাথে সর্বোচ্চ ৪০টি অক্ষর (একটি স্ট্রিং লাইন) রাখার জন্য ৪০ ঘরের একটি টেক্সট বাক্স — পূর্ণ নিয়ম <b>ধাপ ১১.২</b>-এ শিখবেন।</li>
+<li><span class="sub-k"><code>sizeof(name)</code></span> (কমেন্টের আধুনিক <code>fgets</code> লাইনে) মানে ওই <code>name</code> বাক্সটির মোট বাইট মাপ (এখানে ৪০) — <code>sizeof</code> অপারেটর <b>ধাপ ৭.১</b>-এ আছে।</li>
+<li><span class="sub-k"><code>puts(name);</code></span> পুরো লেখাটি প্রিন্ট করে শেষে নিজেই একটি নতুন লাইন (<code>\n</code>) দিয়ে দেয়।</li>
+</ul>
+</li>
 </ul>
 <pre class="code-pre" data-def-input="K Abid Hasan"><code class="language-c"><span class="ck-comment">/* একক অক্ষর (getchar/putchar) ও পুরো লাইন (gets/puts) */</span>
 <span class="ck-preproc">#include &lt;stdio.h&gt;</span>
@@ -2379,7 +2393,7 @@ Pass:   33</pre></div></details>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">int</span> a = <span class="ck-num">5</span>, b = <span class="ck-num">2</span>;
     <span class="ck-fn">printf</span>(<span class="ck-string">"5 / 2 = %d (পূর্ণসংখ্যা ভাগ)\n"</span>, a / b);
-    <span class="ck-fn">printf</span>(<span class="ck-string">"(float)5 / 2 = %.1f\n"</span>, (<span class="ck-kw">float</span>)a / b);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"(float)5 / 2 = %.1f\n"</span>, (<span class="ck-kw">float</span>)a / b); <span class="ck-comment">// Type Casting: বিস্তারিত ধাপ ৭.৩-এ</span>
     <span class="ck-fn">printf</span>(<span class="ck-string">"17 %% 5 = %d (ভাগশেষ)\n"</span>, <span class="ck-num">17</span> % <span class="ck-num">5</span>);
     <span class="ck-fn">printf</span>(<span class="ck-string">"(5 &gt; 3) = %d, (5 == 2) = %d\n"</span>, (<span class="ck-num">5</span> &gt; <span class="ck-num">3</span>), (<span class="ck-num">5</span> == <span class="ck-num">2</span>));
     <span class="ck-fn">printf</span>(<span class="ck-string">"!(5 &gt; 3) = %d\n"</span>, !(<span class="ck-num">5</span> &gt; <span class="ck-num">3</span>));
@@ -2390,6 +2404,73 @@ Pass:   33</pre></div></details>
 17 % 5 = 2 (ভাগশেষ)
 (5 &gt; 3) = 1, (5 == 2) = 0
 !(5 &gt; 3) = 0</pre></div></details>
+
+<div class="sub-label">মাইক্রো-ল্যাব ১B: সংক্ষিপ্ত অ্যাসাইনমেন্ট (<code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>) হাতে-কলমে</div>
+<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.93em;">লুপ, ধারা ও অ্যারেতে (ধাপ ১০–১১) এই সংক্ষিপ্ত চিহ্নগুলো বারবার ব্যবহৃত হয় — এখানে প্রতিটি লাইন কীভাবে <code>x</code>-এর মান বদলায় দেখে নিন:</p>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* সংক্ষিপ্ত অ্যাসাইনমেন্ট: x-এর মান পরিবর্তন */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> x = <span class="ck-num">10</span>;
+    x += <span class="ck-num">5</span>;   <span class="ck-comment">// x = 10 + 5 = 15</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"After x += 5  : %d\n"</span>, x);
+    x -= <span class="ck-num">3</span>;   <span class="ck-comment">// x = 15 - 3 = 12</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"After x -= 3  : %d\n"</span>, x);
+    x *= <span class="ck-num">2</span>;   <span class="ck-comment">// x = 12 * 2 = 24</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"After x *= 2  : %d\n"</span>, x);
+    x /= <span class="ck-num">4</span>;   <span class="ck-comment">// x = 24 / 4 = 6</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"After x /= 4  : %d\n"</span>, x);
+    x %= <span class="ck-num">4</span>;   <span class="ck-comment">// x = 6 % 4 = 2 (ভাগশেষ)</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"After x %%= 4 : %d\n"</span>, x);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+
+<div class="sub-label">মাইক্রো-ল্যাব ১C: যৌগিক শর্তের মান নির্ণয় (<code>&amp;&amp;</code>, <code>||</code>, <code>!</code>, <code>!=</code>, <code>&lt;=</code>, <code>&gt;=</code> — <code>if</code> ছাড়াই!)</div>
+<ul class="air-list">
+<li>
+<div class="pt-cap">লজিক্যাল অপারেটরের সত্যক সারণি (C-তে <code>1</code> = সত্য, <code>0</code> = মিথ্যা)</div>
+<p class="pt-body"><code>if</code> শেখার আগেই দেখে নিন একাধিক শর্ত একসাথে জুড়ে দিলে C কীভাবে সেটির ফলাফল একটি মাত্র সংখ্যায় (<code>1</code> বা <code>0</code>) রূপান্তর করে:</p>
+</li>
+</ul>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th><code>A</code></th><th><code>B</code></th><th><code>A &amp;&amp; B</code> (দুটিই সত্য হলে <code>1</code>)</th><th><code>A || B</code> (যেকোনোটি সত্য হলে <code>1</code>)</th><th><code>!A</code> (উল্টে দেয়)</th></tr></thead>
+<tbody>
+<tr><td class="col-key"><code>1</code></td><td><code>1</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td></tr>
+<tr><td class="col-key"><code>1</code></td><td><code>0</code></td><td><code>0</code></td><td><code>1</code></td><td><code>0</code></td></tr>
+<tr><td class="col-key"><code>0</code></td><td><code>1</code></td><td><code>0</code></td><td><code>1</code></td><td><code>1</code></td></tr>
+<tr><td class="col-key"><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>1</code></td></tr>
+</tbody>
+</table></div>
+<div class="sub-label">বোর্ড পরীক্ষার বিখ্যাত যৌগিক রাশি: <code>(y % 400 == 0) || (y % 4 == 0 &amp;&amp; y % 100 != 0)</code>-এর মান কী হয়?</div>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th><code>y</code>-এর মান</th><th><code>y % 400 == 0</code></th><th><code>y % 4 == 0</code></th><th><code>y % 100 != 0</code></th><th>ধাপে ধাপে হিসাব</th><th>চূড়ান্ত মান</th></tr></thead>
+<tbody>
+<tr><td class="col-key"><code>2024</code></td><td><code>0</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0 || (1 &amp;&amp; 1)</code> → <code>0 || 1</code></td><td><b><code>1</code></b> (সত্য)</td></tr>
+<tr><td class="col-key"><code>1900</code></td><td><code>0</code></td><td><code>1</code></td><td><code>0</code></td><td><code>0 || (1 &amp;&amp; 0)</code> → <code>0 || 0</code></td><td><b><code>0</code></b> (মিথ্যা)</td></tr>
+<tr><td class="col-key"><code>2000</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0</code></td><td><code>1 || (1 &amp;&amp; 0)</code> → <code>1 || 0</code></td><td><b><code>1</code></b> (সত্য)</td></tr>
+</tbody>
+</table></div>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* if ছাড়াই যৌগিক শর্তের আসল মান (1 অথবা 0) দেখুন */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
+    <span class="ck-kw">int</span> y1 = <span class="ck-num">2024</span>, y2 = <span class="ck-num">1900</span>, y3 = <span class="ck-num">2000</span>;
+    <span class="ck-kw">int</span> a = <span class="ck-num">12</span>, b = <span class="ck-num">45</span>, c = <span class="ck-num">27</span>;
+    <span class="ck-kw">int</span> n = <span class="ck-num">15</span>, m = <span class="ck-num">120</span>;
+
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Leap(2024) = %d\n"</span>, (y1 % <span class="ck-num">400</span> == <span class="ck-num">0</span>) || (y1 % <span class="ck-num">4</span> == <span class="ck-num">0</span> &amp;&amp; y1 % <span class="ck-num">100</span> != <span class="ck-num">0</span>));
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Leap(1900) = %d\n"</span>, (y2 % <span class="ck-num">400</span> == <span class="ck-num">0</span>) || (y2 % <span class="ck-num">4</span> == <span class="ck-num">0</span> &amp;&amp; y2 % <span class="ck-num">100</span> != <span class="ck-num">0</span>));
+    <span class="ck-fn">printf</span>(<span class="ck-string">"Leap(2000) = %d\n"</span>, (y3 % <span class="ck-num">400</span> == <span class="ck-num">0</span>) || (y3 % <span class="ck-num">4</span> == <span class="ck-num">0</span> &amp;&amp; y3 % <span class="ck-num">100</span> != <span class="ck-num">0</span>));
+
+    <span class="ck-fn">printf</span>(<span class="ck-string">"a&gt;=b &amp;&amp; a&gt;=c (12,45,27) = %d\n"</span>, (a &gt;= b &amp;&amp; a &gt;= c));
+    <span class="ck-fn">printf</span>(<span class="ck-string">"n%%3==0 &amp;&amp; n%%5==0 (15)   = %d\n"</span>, (n % <span class="ck-num">3</span> == <span class="ck-num">0</span> &amp;&amp; n % <span class="ck-num">5</span> == <span class="ck-num">0</span>));
+    <span class="ck-fn">printf</span>(<span class="ck-string">"m&lt;0 || m&gt;100 (120)        = %d\n"</span>, (m &lt; <span class="ck-num">0</span> || m &gt; <span class="ck-num">100</span>));
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
+}</code></pre>
+<details class="predict-box"><summary>🧠 আগে আউটপুট ভাবো (Predict First): উপরের ৬টি লাইনে কোনটি <code>1</code> আর কোনটি <code>0</code> প্রিন্ট হবে?</summary><div class="predict-body"><p>মনে রাখুন: <code>&amp;&amp;</code>-এ দুটিই সত্য হলে <code>1</code>, আর <code>||</code>-এ যেকোনো একটি সত্য হলেই <code>1</code>।</p><pre class="predict-out">Leap(2024) = 1
+Leap(1900) = 0
+Leap(2000) = 1
+a&gt;=b &amp;&amp; a&gt;=c (12,45,27) = 0
+n%3==0 &amp;&amp; n%5==0 (15)   = 1
+m&lt;0 || m&gt;100 (120)        = 1</pre><p style="margin-top:6px;"><b>সামনের ধাপে সংযোগ:</b> ধাপ <b>৯.১</b>-এ আমরা ঠিক এই রাশিগুলোই <code>if (...)</code>-এর ভেতরে বসাব — মান <code>1</code> হলে <code>if</code> ব্লক চলবে, আর <code>0</code> হলে চলবে না!</p></div></details>
 <hr/>
 <h3 data-tier="S" id="sub-14"><input class="sub-cb" data-sub="sub-14" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৭.২ <code>i++</code> (Postfix) vs <code>++i</code> (Prefix) ও বিটওয়াইজ Shift <span class="opt-tag">MCQ-Focus</span></span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">খ, MCQ</span></span></div></h3>
 <h4>১. <code>x++</code> বনাম <code>++x</code> ধাপে ধাপে ট্রেস <button class="ref-pill m" data-ref="mold_437_inc_table" onclick="openRef('mold_437_inc_table')" type="button">📘 পৃ. ৪৩৬–৪৩৭</button></h4>
@@ -2509,6 +2590,12 @@ Prefix:  a=16, b=16</pre></div></details>
 <tr><td class="col-key">১০</td><td>টার্নারি ও অ্যাসাইনমেন্ট</td><td><code>?:</code> &rarr; <code>=</code>, <code>+=</code>, <code>-=</code></td></tr>
 </tbody>
 </table></div>
+<ul class="air-list" style="margin:-6px 0 12px;">
+<li>
+<div class="pt-cap">প্রায়োগিক সংযোগ — অধিবর্ষের শর্তে অগ্রাধিকার ক্রম</div>
+<p class="pt-body"><code>(y % 400 == 0) || (y % 4 == 0 &amp;&amp; y % 100 != 0)</code> রাশিতে C প্রথমে ভাগশেষ (<code>%</code>, ক্রম ৩), তারপর সমান/অসমান (<code>==, !=</code>, ক্রম ৭), তারপর <code>&amp;&amp;</code> এবং শেষে <code>||</code> (ক্রম ৯) হিসাব করে — তাই ধাপ ৭.১-এ পাওয়া <code>1</code> বা <code>0</code> মানটি সব সময় নিখুঁত আসে।</p>
+</li>
+</ul>
 <div class="tbl-wrap compact"><table>
 <thead><tr><th>গাণিতিক রাশি</th><th>বিশুদ্ধ C এক্সপ্রেশন (<code>&lt;math.h&gt;</code>)</th><th>সাধারণ ভুল ও সতর্কতা</th></tr></thead>
 <tbody>
@@ -2797,6 +2884,15 @@ a = a - b;</code></pre>
 }</code></pre>
 
 <h4>৩. বোর্ড পরীক্ষার সর্বাধিক কমন ৫টি কন্ডিশনাল প্রোগ্রাম (gcc-যাচাইকৃত)</h4>
+<ul class="air-list" style="margin-bottom:8px;">
+<li>
+<div class="pt-cap">প্রোগ্রামগুলো পড়ার আগে ২টি ছোট নিয়ম</div>
+<ul class="air-sub">
+<li><span class="sub-k">১. যৌগিক শর্ত (<code>1</code> / <code>0</code>):</span> ধাপ <b>৭.১ (মাইক্রো-ল্যাব ১C)</b>-এ শেখা শর্তের ফলাফলই এখানে <code>if (...)</code>-এর ভেতর বসে — মান <code>1</code> হলে <code>if</code> ব্লক চলে, আর <code>0</code> হলে <code>else</code> ব্লক চলে।</li>
+<li><span class="sub-k">২. এক লাইনে <code>{ }</code> ঐচ্ছিক:</span> <code>if</code> বা <code>else</code>-এর ভেতরে মাত্র <b>১টি স্টেটমেন্ট</b> থাকলে দ্বিতীয় বন্ধনী (<code>{ }</code>) না দিলেও চলে; তবে একাধিক স্টেটমেন্টে <code>{ }</code> দেওয়া বাধ্যতামূলক।</li>
+</ul>
+</li>
+</ul>
 <div class="sub-label">ক. অধিবর্ষ (Leap Year) নির্ণয় — বোর্ড ও কলেজ রানিং টপিক (#1, #13, #36, #46, #79, #135)</div>
 <ul class="air-list">
 <li class="is-trap">
@@ -2804,7 +2900,16 @@ a = a - b;</code></pre>
 <p class="pt-body"><mark class="hl-r">শুধু <code>y % 4 == 0</code> দিলে 1900 ভুলভাবে Leap Year হয়! শতাব্দী সাল হলে <code>400</code> দিয়েও ভাগ যেতে হবে, তাই পূর্ণাঙ্গ ৩-অংশ শর্ত ব্যবহার করুন।</mark></p>
 </li>
 </ul>
-<pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<div class="sub-label">ধাপে ধাপে শর্ত যাচাই: <code>if ((y % 400 == 0) || (y % 4 == 0 &amp;&amp; y % 100 != 0))</code></div>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th>ইনপুট <code>y</code></th><th>ধাপ ৭.১ অনুযায়ী মান হিসাব</th><th><code>if (...)</code>-এর ভেতরের ফলাফল</th><th>কোন ব্লক চলবে?</th></tr></thead>
+<tbody>
+<tr><td class="col-key"><code>2024</code></td><td><code>0 || (1 &amp;&amp; 1)</code> → <code>0 || 1</code></td><td><code>if (1)</code> → <b>সত্য</b></td><td><code>if</code> ব্লক → <code>2024 is Leap Year</code></td></tr>
+<tr><td class="col-key"><code>1900</code></td><td><code>0 || (1 &amp;&amp; 0)</code> → <code>0 || 0</code></td><td><code>if (0)</code> → <b>মিথ্যা</b></td><td><code>else</code> ব্লক → <code>1900 is Not Leap Year</code></td></tr>
+<tr><td class="col-key"><code>2000</code></td><td><code>1 || (1 &amp;&amp; 0)</code> → <code>1 || 0</code></td><td><code>if (1)</code> → <b>সত্য</b></td><td><code>if</code> ব্লক → <code>2000 is Leap Year</code></td></tr>
+</tbody>
+</table></div>
+<pre class="code-pre" data-def-input="2024"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">int</span> y;
     <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;y);
@@ -2815,7 +2920,8 @@ a = a - b;</code></pre>
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 <div class="sub-label">খ. তিনটি সংখ্যার মধ্যে বৃহত্তম/ক্ষুদ্রতম (#10, #11, #37, #70, #77, #97, #109, #128)</div>
-<pre class="code-pre"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">যেমন <code>12, 45, 27</code> দিলে: ১ম শর্ত <code>12 &gt;= 45 &amp;&amp; 12 &gt;= 27</code> → <code>0 &amp;&amp; 0 = 0</code> (বাদ); ২য় শর্ত <code>45 &gt;= 12 &amp;&amp; 45 &gt;= 27</code> → <code>1 &amp;&amp; 1 = 1</code> → <code>45 is Largest</code>।</p>
+<pre class="code-pre" data-def-input="12 45 27"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">int</span> a, b, c;
     <span class="ck-fn">scanf</span>(<span class="ck-string">"%d %d %d"</span>, &amp;a, &amp;b, &amp;c);
@@ -2834,6 +2940,7 @@ a = a - b;</code></pre>
 </li>
 </ul>
 <div class="sub-label">গ. জোড়-বেজোড়, ধনাত্মক-ঋণাত্মক ও বিভাজ্যতা (#4, #26, #42, #65, #89, #115, #141, #143)</div>
+<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">শর্ত যাচাই উদাহরণ: <code>n = 15</code> হলে <code>15%3==0 &amp;&amp; 15%5==0</code> → <code>1 &amp;&amp; 1 = 1</code> (সত্য); কিন্তু <code>n = 10</code> হলে <code>0 &amp;&amp; 1 = 0</code> (মিথ্যা)।</p>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ১. জোড়-বেজোড় যাচাই */</span>
 <span class="ck-kw">if</span> (n % <span class="ck-num">2</span> == <span class="ck-num">0</span>)
     <span class="ck-fn">printf</span>(<span class="ck-string">"Even\n"</span>);
@@ -2844,6 +2951,7 @@ a = a - b;</code></pre>
 <span class="ck-kw">if</span> (n % <span class="ck-num">3</span> == <span class="ck-num">0</span> &amp;&amp; n % <span class="ck-num">5</span> == <span class="ck-num">0</span>)
     <span class="ck-fn">printf</span>(<span class="ck-string">"Divisible by 3 and 5\n"</span>);</code></pre>
 <div class="sub-label">ঘ. গ্রেড নির্ণয় ও রেঞ্জ যাচাই (#28, #43, #96, #113, #114, #122)</div>
+<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">শুরুতে রেঞ্জ যাচাই: <code>m = 120</code> হলে <code>0 || 1 = 1</code> (Invalid); আর <code>m = 85</code> হলে <code>0 || 0 = 0</code> হওয়ায় নিচের <code>else if</code> ধাপে যায়।</p>
 <pre class="code-pre"><code class="language-c"><span class="ck-kw">if</span> (m &lt; <span class="ck-num">0</span> || m &gt; <span class="ck-num">100</span>)
     <span class="ck-fn">printf</span>(<span class="ck-string">"Invalid Number\n"</span>);
 <span class="ck-kw">else</span> <span class="ck-kw">if</span> (m &gt;= <span class="ck-num">80</span>)
@@ -2877,7 +2985,7 @@ a = a - b;</code></pre>
 </ul>
 </li>
 </ul>
-<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* দ্বিঘাত সমীকরণ: ax^2 + bx + c = 0 */</span>
+<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* দ্বিঘাত সমীকরণ: ax^2 + bx + c = 0 (পূর্ণ কোডে #include &lt;math.h&gt; আবশ্যক — ধাপ ৭.৩) */</span>
 d = b*b - <span class="ck-num">4</span>*a*c;
 <span class="ck-kw">if</span> (d &gt; <span class="ck-num">0</span>) {
     r1 = (-b + <span class="ck-fn">sqrt</span>(d)) / (<span class="ck-num">2.0</span>*a);
@@ -3096,7 +3204,7 @@ do {
     }
 
     <span class="ck-fn">printf</span>(<span class="ck-string">"\n2. Step +2 (Odd):    "</span>);
-    <span class="ck-kw">for</span> (i = <span class="ck-num">1</span>; i &lt;= <span class="ck-num">9</span>; i += <span class="ck-num">2</span>) {
+    <span class="ck-kw">for</span> (i = <span class="ck-num">1</span>; i &lt;= <span class="ck-num">9</span>; i += <span class="ck-num">2</span>) { <span class="ck-comment">// i = i + 2 (ধাপ ৭.১)</span>
         <span class="ck-fn">printf</span>(<span class="ck-string">"%d "</span>, i);
     }
 
@@ -3312,6 +3420,7 @@ start:
 <tr><td class="col-key">$N!$ (ফ্যাক্টোরিয়াল গুণফল)</td><td>শুরুতে <code>long fact = 1;</code> এবং বডিতে <code>fact = fact * i;</code> (<code>0</code> নয়!)</td></tr>
 </tbody>
 </table></div>
+<p class="pt-body" style="margin:6px 0 6px;color:var(--muted);font-size:0.92em;">মনে রাখুন: বড় গুণফল ধরতে এখানে <code>long</code> (বড় পূর্ণসংখ্যা) ও তার স্পেসিফায়ার <code>%ld</code> ব্যবহার করা হয়েছে (ধাপ ৫.১ ও ৬.২)।</p>
 <pre class="code-pre" data-def-input="4"><code class="language-c"><span class="ck-comment">/* ২. ফ্যাক্টোরিয়াল: N! = 1 * 2 * ... * N (#22, #41, #132) */</span>
 <span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
@@ -3347,6 +3456,26 @@ y = b;
     y = rem;
 }
 <span class="ck-fn">printf</span>(<span class="ck-string">"GCD = %d, LCM = %d\n"</span>, x, (a * b) / x);</code></pre>
+<div class="sub-label">ড্রাই-রান ট্রেস: <code>a = 12, b = 18</code> হলে ইউক্লিডীয় লুপ কীভাবে <code>GCD = 6</code> বের করে?</div>
+<p class="pt-body" style="margin:2px 0 6px;color:var(--muted);font-size:0.92em;">মূল <code>a, b</code>-কে <code>x, y</code>-তে কপি করা হয় যেন লুপ শেষে <code>(a * b) / x</code> সূত্রে আসল <code>a</code> ও <code>b</code> অক্ষত থাকে:</p>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th>আবর্তন</th><th>শর্ত (<code>y != 0</code>)</th><th><code>rem = x % y</code></th><th>নতুন <code>x = y</code></th><th>নতুন <code>y = rem</code></th></tr></thead>
+<tbody>
+<tr><td class="col-key">আবর্তন ১</td><td><code>18 != 0</code> (সত্য)</td><td><code>12 % 18 = 12</code></td><td><code>18</code></td><td><code>12</code></td></tr>
+<tr><td class="col-key">আবর্তন ২</td><td><code>12 != 0</code> (সত্য)</td><td><code>18 % 12 = 6</code></td><td><code>12</code></td><td><code>6</code></td></tr>
+<tr><td class="col-key">আবর্তন ৩</td><td><code>6 != 0</code> (সত্য)</td><td><code>12 % 6 = 0</code></td><td><code>6</code></td><td><code>0</code></td></tr>
+<tr><td class="col-key">সমাপ্তি</td><td><code>0 != 0</code> (মিথ্যা)</td><td>লুপ শেষ!</td><td><b><code>GCD = 6</code></b></td><td><code>LCM = (12×18)/6 = 36</code></td></tr>
+</tbody>
+</table></div>
+<ul class="air-list" style="margin:8px 0 6px;">
+<li>
+<div class="pt-cap">মৌলিক সংখ্যা কোডের আগে ২টি নতুন কৌশল: <code>flag</code> ও <code>n / 2</code></div>
+<ul class="air-sub">
+<li><span class="sub-k"><code>flag = 1</code> / <code>flag = 0</code> (নির্দেশক):</span> শুরুতে ধরে নিই সংখ্যাটি মৌলিক (<code>flag = 1</code>)। লুপে কোনো <code>i</code> দিয়ে ভাগ মিললে (<code>n % i == 0</code>) মানে এটি মৌলিক নয় → <code>flag = 0;</code> করে <code>break;</code> দিয়ে সাথে সাথে লুপ থামাই।</li>
+<li><span class="sub-k">কেন <code>i &lt;= n / 2</code>?</span> কোনো সংখ্যার অর্ধেকের চেয়ে বড় কোনো প্রকৃত ভাজক (নিজে ছাড়া) থাকে না — যেমন <code>9</code>-এর ক্ষেত্রে কেবল <code>i = 2, 3, 4</code> দেখলেই <code>9 % 3 == 0</code> ধরা পড়ে (<code>flag = 0</code> → Not Prime), আর <code>7</code>-এ কোনোটিই মেলে না (<code>flag = 1</code> → Prime)।</li>
+</ul>
+</li>
+</ul>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ২. মৌলিক সংখ্যা (Prime Number) যাচাই (#47, #72, #83, #117, #147, #159) */</span>
 <span class="ck-kw">int</span> n, i, flag = <span class="ck-num">1</span>;
 <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;n);
@@ -3371,6 +3500,27 @@ y = b;
     t1 = t2;
     t2 = next;
 }</code></pre>
+<div class="sub-label">ড্রাই-রান ট্রেস: <code>n = 5</code> হলে ফিবোনাকি চলক <code>t1, t2, next</code> যেভাবে সরে</div>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th>আবর্তন (<code>i</code>)</th><th>প্রিন্ট (<code>t1</code>)</th><th><code>next = t1 + t2</code></th><th>পরবর্তী <code>t1 = t2</code></th><th>পরবর্তী <code>t2 = next</code></th></tr></thead>
+<tbody>
+<tr><td class="col-key"><code>i = 1</code></td><td><code>0</code></td><td><code>0 + 1 = 1</code></td><td><code>1</code></td><td><code>1</code></td></tr>
+<tr><td class="col-key"><code>i = 2</code></td><td><code>1</code></td><td><code>1 + 1 = 2</code></td><td><code>1</code></td><td><code>2</code></td></tr>
+<tr><td class="col-key"><code>i = 3</code></td><td><code>1</code></td><td><code>1 + 2 = 3</code></td><td><code>2</code></td><td><code>3</code></td></tr>
+<tr><td class="col-key"><code>i = 4</code></td><td><code>2</code></td><td><code>2 + 3 = 5</code></td><td><code>3</code></td><td><code>5</code></td></tr>
+<tr><td class="col-key"><code>i = 5</code></td><td><code>3</code></td><td><code>3 + 5 = 8</code></td><td><code>5</code></td><td><code>8</code></td></tr>
+</tbody>
+</table></div>
+<ul class="air-list" style="margin:8px 0 6px;">
+<li>
+<div class="pt-cap">অঙ্ক আলাদা করা ও উল্টানোর ৩টি মূল কৌশল</div>
+<ul class="air-sub">
+<li><span class="sub-k"><code>n % 10</code>:</span> সংখ্যার একদম শেষ অঙ্কটি বের করে (যেমন <code>123 % 10 = 3</code>)।</li>
+<li><span class="sub-k"><code>n /= 10</code> (<code>n = n / 10</code>):</span> পূর্ণসংখ্যা ভাগে শেষ অঙ্কটি বাদ দেয় (যেমন <code>123 / 10 = 12</code>)।</li>
+<li><span class="sub-k"><code>rev = rev * 10 + r</code>:</span> আগের উল্টানো সংখ্যাকে ১০ দিয়ে গুণ করে এক ঘর বামে সরিয়ে নতুন অঙ্ক জোড়া লাগায়।</li>
+</ul>
+</li>
+</ul>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ৪. অঙ্ক উল্টানো, প্যালিনড্রোম ও অঙ্কের যোগফল (#41, #129, #155) */</span>
 <span class="ck-kw">int</span> n, r, rev = <span class="ck-num">0</span>, sum = <span class="ck-num">0</span>;
 <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;n);
@@ -3381,6 +3531,15 @@ y = b;
     n /= <span class="ck-num">10</span>;
 }
 <span class="ck-fn">printf</span>(<span class="ck-string">"Reverse = %d, Digit Sum = %d\n"</span>, rev, sum);</code></pre>
+<div class="sub-label">ড্রাই-রান ট্রেস: <code>n = 123</code> ধরে <code>Reverse = 321</code> ও <code>Digit Sum = 6</code></div>
+<div class="tbl-wrap compact"><table>
+<thead><tr><th>আবর্তন</th><th>বর্তমান <code>n</code></th><th><code>r = n % 10</code></th><th><code>rev = rev * 10 + r</code></th><th><code>sum += r</code></th><th><code>n /= 10</code></th></tr></thead>
+<tbody>
+<tr><td class="col-key">ধাপ ১</td><td><code>123</code></td><td><code>3</code></td><td><code>0 × 10 + 3 = 3</code></td><td><code>3</code></td><td><code>12</code></td></tr>
+<tr><td class="col-key">ধাপ ২</td><td><code>12</code></td><td><code>2</code></td><td><code>3 × 10 + 2 = 32</code></td><td><code>5</code></td><td><code>1</code></td></tr>
+<tr><td class="col-key">ধাপ ৩</td><td><code>1</code></td><td><code>1</code></td><td><code>32 × 10 + 1 = 321</code></td><td><code>6</code></td><td><code>0</code> (শেষ!)</td></tr>
+</tbody>
+</table></div>
 <h4>৩. নেস্টেড লুপ (Nested Loop) ও প্যাটার্ন প্রিন্ট <button class="ref-pill m" data-ref="mold_461_nested_prime" onclick="openRef('mold_461_nested_prime')" type="button">📘 পৃ. ৪৬১</button></h4>
 <ul class="air-list">
 <li>
@@ -3465,6 +3624,7 @@ y = b;
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 <div class="sub-label">বোর্ড পরীক্ষার পূর্ণাঙ্গ 1D ও 2D অ্যারে টেমপ্লেট (Run করে দেখুন)</div>
+<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;"><b>কেন <code>max = a[0];</code> (<code>0</code> নয়)?</b> সবগুলো সংখ্যা ঋণাত্মক হলে (যেমন <code>-5, -2, -9</code>) <code>max = 0</code> ধরলে ভুল উত্তর <code>0</code> আসবে! তাই ১ম উপাদান <code>a[0]</code>-কে শুরুতে বড় ধরে পরের লুপটি <code>i = 1</code> থেকে চালানো হয়।</p>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* সর্বজনীন অ্যারে টেমপ্লেট: N সংখ্যার যোগফল, গড় ও সর্বোচ্চ মান (#32, #118, #123, #139) */</span>
 <span class="ck-kw">int</span> a[<span class="ck-num">100</span>], n, i, sum = <span class="ck-num">0</span>, max;
 <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;n);
@@ -3596,6 +3756,7 @@ max = a[<span class="ck-num">0</span>];
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 <div class="sub-label">ইউজার-ডিফাইন্ড ফাংশনের ৩টি অংশ <button class="ref-pill m" data-ref="mold_472_proto_rec" onclick="openRef('mold_472_proto_rec')" type="button">📘 পৃ. ৪৭২</button></div>
+<p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">নোট: <b>Function Prototype</b> লাইনে প্যারামিটারের নাম লেখা ঐচ্ছিক — <code>int add(int, int);</code> ও <code>int add(int x, int y);</code> কম্পাইলারের কাছে একই অর্থ বহন করে।</p>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ইউজার-ডিফাইন্ড ফাংশনের ৩টি অংশ */</span>
 <span class="ck-kw">int</span> <span class="ck-fn">add</span>(<span class="ck-kw">int</span>, <span class="ck-kw">int</span>);                  <span class="ck-comment">// ১. Function Prototype</span>
 
@@ -5804,6 +5965,7 @@ function initPortionHeaders() {
   setTimeout(drawLoopArrows, 180);
 })();
 </script>
+<a class="gh-home-pill" href="./" title="সব অধ্যায়ের সূচিপত্রে ফিরে যান">🏠 সব অধ্যায়</a>
 <script id="gh-public-guard-js">
 (function(){
   document.addEventListener('contextmenu', function(e){
@@ -5821,7 +5983,5 @@ function initPortionHeaders() {
   });
 })();
 </script>
-
-<a class="gh-home-pill" href="./" title="সব অধ্যায়ের সূচিপত্রে ফিরে যান">🏠 সব অধ্যায়</a>
 </body>
 </html>
