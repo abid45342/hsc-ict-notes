@@ -1429,7 +1429,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <div class="err-grid">
 <div class="err-item"><div class="err-item-title">১. Syntax Error (ব্যাকরণ ভুল)</div><pre class="err-pre">printf("Hello")   // ❌ শেষে ; নেই!
 Printf("ICT");    // ❌ বড় হাতের P</pre><p style="font-size:0.88em;margin:4px 0 0;">কম্পাইলার সঙ্গে সঙ্গে লাল দাগ দিয়ে আটকে দেয়।</p></div>
-<div class="err-item"><div class="err-item-title">২. Logical Error (যুক্তির ভুল)</div><pre class="err-pre">float avg = 10 + 20 / 2; // ❌ 15 ❌
+<div class="err-item"><div class="err-item-title">২. Logical Error (যুক্তির ভুল)</div><pre class="err-pre">float avg = 10 + 20 / 2; // ❌ 20.0 (ভুল! 15.0 হওয়া উচিত)
 // সঠিক সূত্র: (10 + 20) / 2.0  -&gt; 15.0</pre><p style="font-size:0.88em;margin:4px 0 0;">প্রোগ্রাম নির্বাহ হয়, কিন্তু ভুল ফলাফল (20) দেয়।</p></div>
 <div class="err-item"><div class="err-item-title">৩. Data Error (ইনপুট ভুল)</div><pre class="err-pre">// বয়স চাইলে কী-বোর্ডে:
 Input: "Abid" বা 28 (82-এর বদলে)</pre><p style="font-size:0.88em;margin:4px 0 0;">ব্যবহারকারীর ভুল টাইপে ভুল ফলাফল আসে।</p></div>
@@ -1833,13 +1833,15 @@ int c = a / b;    // ❌ 0 দিয়ে ভাগ!</pre><p style="font-size:0.88
 <div class="gen-head"><span class="gen-title">১. স্ট্রাকচার্ড প্রোগ্রামিং (Structured)</span><span class="gen-meta"><span class="gen-era">C, BASIC, Pascal · Top-Down</span><button class="ref-pill m" data-ref="mold_414_pseudo_model" onclick="openRef('mold_414_pseudo_model')" type="button">📘 পৃ. ৪১৪–৪১৫</button></span></div>
 <div class="kv-list">
 <div class="kv-row"><span class="kv-k">মূল কথা</span><span class="kv-v">সমস্যাকে ছোট ফাংশন ও ৩ কাঠামোয় (<b>Sequential</b>, <b>Loop</b>, <b>Decisional</b>) ভাগ করে সমাধান।</span></div>
-<div class="kv-row"><span class="kv-k">উদাহরণ</span><span class="kv-v"><pre class="mini-code"><code><span class="ck-kw">int</span> <span class="ck-fn">add</span>(<span class="ck-kw">int</span> a, <span class="ck-kw">int</span> b) {
+<div class="kv-row"><span class="kv-k">উদাহরণ</span><span class="kv-v"><pre class="mini-code"><code><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
+<span class="ck-kw">int</span> <span class="ck-fn">add</span>(<span class="ck-kw">int</span> a, <span class="ck-kw">int</span> b) {
     <span class="ck-kw">return</span> a + b;
 }
 
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">int</span> s = <span class="ck-fn">add</span>(<span class="ck-num">5</span>, <span class="ck-num">3</span>);
     <span class="ck-fn">printf</span>(<span class="ck-string">"%d"</span>, s);
+    <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre></span></div>
 </div>
 <div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border-soft);font-size:0.92em;color:var(--muted);"><b style="color:var(--accent);">কেন Structured?</b> <code>main()</code> থেকে ধাপে ধাপে ফাংশন (<code>add</code>) কল করে সুশৃঙ্খল কাঠামোয় সমাধান হয়েছে বলে।</div>
@@ -1949,7 +1951,7 @@ int c = a / b;    // ❌ 0 দিয়ে ভাগ!</pre><p style="font-size:0.88
     <span class="ck-fn">printf</span>(<span class="ck-string">"Hello HSC ICT!\n"</span>); <span class="ck-comment">// ৩. পর্দায় লেখা প্রদর্শন</span>
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;                   <span class="ck-comment">// ৪. সফল সমাপ্তির সংকেত</span>
 }</code></pre>
-<div class="sub-label">উপরের ৪ লাইনের শব্দ-বাই-শব্দ বিশ্লেষণ</div>
+<div class="sub-label">উপরের প্রোগ্রামের ৫টি অংশের শব্দ-বাই-শব্দ বিশ্লেষণ</div>
 <div class="tbl-wrap compact"><table>
 <thead><tr><th>কোডের অংশ</th><th>সহজ বাংলায় এর কাজ</th></tr></thead>
 <tbody>
@@ -2104,7 +2106,7 @@ int c = a / b;    // ❌ 0 দিয়ে ভাগ!</pre><p style="font-size:0.88
 <ul class="air-list">
 <li>
 <div class="pt-cap">ধ্রুবক (Constant) <button class="ref-pill m" data-ref="mold_429_const" onclick="openRef('mold_429_const')" type="button">📘 পৃ. ৪২৯</button></div>
-<p class="pt-body">প্রোগ্রাম চলার সময় যে মানের কোনো পরিবর্তন হয় না, তাকে ধ্রুবক বলে। C-তে ধ্রুবক ঘোষণার ২টি পদ্ধতি (<code>const</code> না দিলে টাইপ <code>int</code> ধরে):</p>
+<p class="pt-body">প্রোগ্রাম চলার সময় যে মানের কোনো পরিবর্তন হয় না, তাকে ধ্রুবক বলে। C-তে ধ্রুবক ঘোষণার ২টি পদ্ধতি (আধুনিক C-তে ডেটা টাইপ উল্লেখ করা বাধ্যতামূলক):</p>
 </li>
 </ul>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* C-তে ধ্রুবক (Constant) ঘোষণার ২টি পদ্ধতি */</span>
@@ -2290,10 +2292,11 @@ Pass:   33</pre></div></details>
 
     <span class="ck-fn">printf</span>(<span class="ck-string">"1. Only text: Hello ICT\n"</span>);
     <span class="ck-fn">printf</span>(<span class="ck-string">"2. Single int: %d\n"</span>, a);
-    <span class="ck-fn">printf</span>(<span class="ck-string">"3. Two ints: a=%d, b=%d\n"</span>, a, b);
-    <span class="ck-fn">printf</span>(<span class="ck-string">"4. Expression: a+b = %d\n"</span>, a + b);
-    <span class="ck-fn">printf</span>(<span class="ck-string">"5. Float: %f | 2 digits: %.2f\n"</span>, gpa, gpa);
-    <span class="ck-fn">printf</span>(<span class="ck-string">"6. Mixed: Roll=%d, GPA=%.2f, Grade=%c\n"</span>, a, gpa, grade);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"3. Text + int: Roll = %d\n"</span>, a);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"4. Two ints: a=%d, b=%d\n"</span>, a, b);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"5. Mixed: Roll=%d, GPA=%.2f, Grade=%c\n"</span>, a, gpa, grade);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"6. Expression: a+b = %d\n"</span>, a + b);
+    <span class="ck-fn">printf</span>(<span class="ck-string">"7. Float: %f | 2 digits: %.2f\n"</span>, gpa, gpa);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
 
@@ -3657,15 +3660,20 @@ y = b;
 </li>
 </ul>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ৪. অঙ্ক উল্টানো, প্যালিনড্রোম ও অঙ্কের যোগফল (#41, #129, #155) */</span>
-<span class="ck-kw">int</span> n, r, rev = <span class="ck-num">0</span>, sum = <span class="ck-num">0</span>;
+<span class="ck-kw">int</span> n, orig, r, rev = <span class="ck-num">0</span>, sum = <span class="ck-num">0</span>;
 <span class="ck-fn">scanf</span>(<span class="ck-string">"%d"</span>, &amp;n);
+orig = n;
 <span class="ck-kw">while</span> (n != <span class="ck-num">0</span>) {
     r = n % <span class="ck-num">10</span>;
     rev = rev * <span class="ck-num">10</span> + r;
     sum += r;
     n /= <span class="ck-num">10</span>;
 }
-<span class="ck-fn">printf</span>(<span class="ck-string">"Reverse = %d, Digit Sum = %d\n"</span>, rev, sum);</code></pre>
+<span class="ck-fn">printf</span>(<span class="ck-string">"Reverse = %d, Digit Sum = %d\n"</span>, rev, sum);
+<span class="ck-kw">if</span> (orig == rev)
+    <span class="ck-fn">printf</span>(<span class="ck-string">"%d is Palindrome\n"</span>, orig);
+<span class="ck-kw">else</span>
+    <span class="ck-fn">printf</span>(<span class="ck-string">"%d is Not Palindrome\n"</span>, orig);</code></pre>
 <div class="sub-label">ড্রাই-রান ট্রেস: <code>n = 123</code> ধরে <code>Reverse = 321</code> ও <code>Digit Sum = 6</code></div>
 <div class="tbl-wrap compact"><table>
 <thead><tr><th>আবর্তন</th><th>বর্তমান <code>n</code></th><th><code>r = n % 10</code></th><th><code>rev = rev * 10 + r</code></th><th><code>sum += r</code></th><th><code>n /= 10</code></th></tr></thead>
@@ -3929,7 +3937,7 @@ max = a[<span class="ck-num">0</span>];
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">char</span> s[<span class="ck-num">20</span>] = <span class="ck-string">"ICT"</span>, copy[<span class="ck-num">20</span>], tag[] = <span class="ck-string">" Book"</span>;
     <span class="ck-fn">printf</span>(<span class="ck-string">"strlen(\"ICT\") = %d, sizeof(tag) = %d\n"</span>,
-        <span class="ck-fn">strlen</span>(s), <span class="ck-kw">sizeof</span>(tag));
+        (<span class="ck-kw">int</span>)<span class="ck-fn">strlen</span>(s), (<span class="ck-kw">int</span>)<span class="ck-kw">sizeof</span>(tag));
     <span class="ck-fn">strcpy</span>(copy, s);
     <span class="ck-fn">printf</span>(<span class="ck-string">"Copy: %s | strcmp(copy, s) = %d\n"</span>, copy, <span class="ck-fn">strcmp</span>(copy, s));
     <span class="ck-fn">strcat</span>(s, tag);
@@ -3983,6 +3991,7 @@ max = a[<span class="ck-num">0</span>];
 <div class="sub-label">ইউজার-ডিফাইন্ড ফাংশনের ৩টি অংশ <button class="ref-pill m" data-ref="mold_472_proto_rec" onclick="openRef('mold_472_proto_rec')" type="button">📘 পৃ. ৪৭২</button></div>
 <p class="pt-body" style="margin:2px 0 8px;color:var(--muted);font-size:0.92em;">নোট: <b>Function Prototype</b> লাইনে প্যারামিটারের নাম লেখা ঐচ্ছিক — <code>int add(int, int);</code> ও <code>int add(int x, int y);</code> কম্পাইলারের কাছে একই অর্থ বহন করে।</p>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* ইউজার-ডিফাইন্ড ফাংশনের ৩টি অংশ */</span>
+<span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">add</span>(<span class="ck-kw">int</span>, <span class="ck-kw">int</span>);                  <span class="ck-comment">// ১. Function Prototype</span>
 
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
@@ -4043,9 +4052,12 @@ Inside show(), Global g = 100</pre></div></details>
 <li><code>log(x)</code> → প্রাকৃতিক লগারিদম ($\ln x$)</li>
 </ul>
 </li>
+</ul>
+<h4>রিকার্সন (Recursion) <button class="ref-pill m" data-ref="mold_472_proto_rec" onclick="openRef('mold_472_proto_rec')" type="button">📘 পৃ. ৪৭২</button></h4>
+<ul class="air-list">
 <li>
-<div class="pt-cap">রিকার্সন (Recursion) <button class="ref-pill m" data-ref="mold_472_proto_rec" onclick="openRef('mold_472_proto_rec')" type="button">📘 পৃ. ৪৭২</button></div>
-<p class="pt-body">যখন কোনো ফাংশন নির্দিষ্ট বেস কেস (<code>if(n&lt;=1)</code>) না পৌঁছানো পর্যন্ত নিজেকেই নিজে কল করে, তাকে রিকার্সিভ ফাংশন বলে:</p>
+<div class="pt-cap">সংজ্ঞা ও মূল নিয়ম (Base Case বনাম Recursive Case)</div>
+<p class="pt-body">যখন কোনো ফাংশন একটি নির্দিষ্ট <b>Base Case</b> (যেমন <code>if (n &lt;= 1)</code>) না পৌঁছানো পর্যন্ত নিজেকেই নিজে কল করে (<b>Recursive Case</b>), তাকে রিকার্সিভ ফাংশন বলে।</p>
 </li>
 </ul>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* রিকার্সনের মাধ্যমে ফ্যাক্টোরিয়াল নির্ণয় */</span>
