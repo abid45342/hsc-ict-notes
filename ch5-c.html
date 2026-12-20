@@ -1360,6 +1360,28 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
   margin: 4px 0 0;
 }
 
+
+/* === LIVE PAGE NUMBER PILL (BOTTOM CENTER) === */
+.pn-pill {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9997;
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+@media print { .pn-pill { display: none !important; } }
+
 </style>
 </head>
 <body>
@@ -6992,6 +7014,31 @@ function initPortionHeaders() {
       }
     });
   }
+})();
+</script>
+
+
+<div class="pn-pill" id="pnPill">পৃষ্ঠা ১</div>
+
+<script id="pn-pill-js">
+(function(){
+  const pill = document.getElementById('pnPill');
+  const note = document.getElementById('noteArea');
+  if (!pill || !note) return;
+  const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  function updPn() {
+    const h3s = Array.from(note.querySelectorAll('h3'));
+    if (!h3s.length) return;
+    const line = note.getBoundingClientRect().top + 140;
+    let idx = 0;
+    for (let i = 0; i < h3s.length; i++) {
+      if (h3s[i].getBoundingClientRect().top <= line) idx = i;
+    }
+    pill.textContent = `পৃষ্ঠা ${bn(idx + 1)} / ${bn(h3s.length)}`;
+  }
+  note.addEventListener('scroll', updPn, { passive: true });
+  window.addEventListener('scroll', updPn, { passive: true });
+  setTimeout(updPn, 200);
 })();
 </script>
 
