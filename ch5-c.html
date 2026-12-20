@@ -1271,6 +1271,22 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
   margin-right: 5px;
   font-weight: 700;
 }
+.ai-voice-lbl {
+  grid-column: span 2;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+  font-weight: 600;
+}
+.ai-btn.voice {
+  border-color: var(--green-line);
+  background: var(--green-bg);
+  color: var(--green);
+}
+.ai-btn.voice:hover {
+  border-color: var(--green);
+  filter: brightness(1.08);
+}
 .ai-flash {
   outline: 2px solid var(--accent) !important;
   outline-offset: 4px;
@@ -6548,6 +6564,9 @@ function initPortionHeaders() {
       <button class="ai-btn" type="button" onclick="openFreeAi('claude')">Claude-তে খুলুন</button>
       <button class="ai-btn" type="button" onclick="openFreeAi('gemini')">Gemini-তে খুলুন</button>
       <button class="ai-btn" type="button" onclick="copyAiPromptOnly()">প্রম্পট কপি করুন</button>
+      <div class="ai-voice-lbl">🎙 লাইভ ভয়েস কথোপকথন (ফ্রি টায়ার · বাংলায় প্রশ্নোত্তর):</div>
+      <button class="ai-btn voice" type="button" onclick="openFreeVoiceAi('chatgpt')">🎙 ChatGPT Voice</button>
+      <button class="ai-btn voice" type="button" onclick="openFreeVoiceAi('gemini')">🎙 Gemini Live</button>
     </div>
     <div class="ai-toast" id="aiToast"></div>
     <div class="ai-results" id="aiResults"></div>
@@ -6733,6 +6752,31 @@ function initPortionHeaders() {
       showAiToast(inc && copied
         ? `${label} খোলা হয়েছে; টপিকের টেক্সটসহ পূর্ণ প্রম্পট ক্লিপবোর্ডে কপি আছে।`
         : `${label} খোলা হয়েছে (ফ্রি ওয়েব)।`);
+    }
+  };
+
+  window.openFreeVoiceAi = async function(target) {
+    const info = getActiveTopicInfo();
+    const inc = !!document.getElementById('aiIncludeCtx')?.checked;
+    const inp = (document.getElementById('aiHelperInput')?.value || '').trim();
+    const extra = inp ? `\nআমার প্রশ্ন/বিষয়: ${inp}` : '';
+    const shortVoice = `তুমি আমার HSC ICT শিক্ষক। আমি অধ্যায় ৫ (C প্রোগ্রামিং)-এর "${info.title}" টপিকটি পড়ছি। আমার সাথে সহজ বাংলায় ছোট ছোট বাক্যে মুখে প্রশ্নোত্তরের মতো আলোচনা করো — একবারে ১টি ছোট ধারণা বা ১টি প্রশ্ন বলো।${extra}`;
+    let fullVoice = shortVoice;
+    if (inc && info.snippet) {
+      fullVoice += `\n\nনোটের প্রাসঙ্গিক অংশ:\n${info.snippet}`;
+    }
+    const copied = await copyText(fullVoice);
+    if (target === 'chatgpt') {
+      const q = encodeURIComponent(shortVoice.slice(0, 420));
+      window.open('https://chatgpt.com/?q=' + q, '_blank', 'noopener,noreferrer');
+      showAiToast(copied
+        ? 'ভয়েস টিউটর প্রম্পট কপি ও ChatGPT খোলা হয়েছে — ওখানে Voice আইকনে চাপুন।'
+        : 'ChatGPT খোলা হয়েছে — ওখানে Voice আইকনে চাপুন।', !copied);
+    } else {
+      window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+      showAiToast(copied
+        ? 'ভয়েস টিউটর প্রম্পট কপি হয়েছে — Gemini-তে Ctrl+V ও Enter দিয়ে Live/Mic আইকনে চাপুন।'
+        : 'Gemini খোলা হয়েছে — Live/Mic আইকনে চাপুন।', !copied);
     }
   };
 
