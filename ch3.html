@@ -929,6 +929,180 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
   transition: transform .15s, border-color .15s;
 }
 .gh-home-pill:hover { transform: translateY(-1px); border-color: #38bdf8; color: #7dd3fc; }
+
+/* === CH3 STRUCTURED CODING DIAGRAMS (NOTEBOOK LAYOUT) === */
+.cd-bridge {
+  margin: 6px 0 12px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--blue-bg);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.96em;
+  color: var(--note-text);
+}
+.cd-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+.cd-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 14px;
+}
+@media (max-width: 720px) {
+  .cd-grid-2, .cd-grid-3 { grid-template-columns: 1fr; }
+}
+.cd-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+.cd-card-title {
+  font-weight: 700;
+  color: var(--cap-fg);
+  font-size: 0.98em;
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cd-tag {
+  font-size: 0.78em;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--blue-line);
+  background: var(--blue-bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+.cd-clock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 8px 0 6px;
+}
+.cd-digit {
+  width: 34px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent);
+  border-radius: 7px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+.cd-colon { font-size: 1.25em; font-weight: 700; color: var(--accent); }
+.cd-caption { text-align: center; font-size: 0.85em; color: var(--muted); }
+.cd-tree-root {
+  text-align: center;
+  display: inline-block;
+  margin: 0 auto 6px;
+  padding: 3px 14px;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  border: 1px solid var(--blue-line);
+  color: var(--accent);
+  font-weight: 700;
+}
+.cd-tree-wrap { text-align: center; }
+.cd-tree-branches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 2px solid var(--border);
+}
+.cd-branch-box {
+  background: var(--panel-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 6px 8px;
+  text-align: center;
+  font-size: 0.9em;
+}
+.cd-branch-box b { display: block; color: var(--text); margin-bottom: 3px; }
+.cd-branch-box span { color: var(--muted); font-size: 0.92em; line-height: 1.5; display: block; }
+.cd-split-flow {
+  text-align: center;
+  font-size: 0.93em;
+  margin-top: 6px;
+}
+.cd-num-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  font-family: ui-monospace, Consolas, monospace;
+  font-weight: 700;
+  color: var(--text);
+}
+.cd-arrow-down { color: var(--accent); font-weight: 700; margin: 2px 0; font-size: 0.95em; }
+.cd-split-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+.cd-split-unit {
+  background: var(--panel-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 7px;
+  padding: 4px 10px;
+  text-align: center;
+  font-family: ui-monospace, Consolas, monospace;
+}
+.cd-split-unit .u-top { font-weight: 700; color: var(--text); display: block; }
+.cd-split-unit .u-bot { color: var(--green); font-weight: 700; display: block; font-size: 0.95em; }
+.cd-result {
+  margin-top: 7px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--green-bg);
+  border: 1px solid var(--green-line);
+  color: var(--green);
+  font-family: ui-monospace, Consolas, monospace;
+  font-weight: 700;
+  font-size: 0.95em;
+  display: inline-block;
+}
+.cd-bits-bar {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0 6px;
+  font-size: 0.86em;
+  text-align: center;
+}
+.cd-bit-seg {
+  border-radius: 6px;
+  padding: 5px 6px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  line-height: 1.3;
+}
+.cd-bit-seg.parity { flex: 1; background: var(--red-bg); border-color: var(--red-line); color: var(--red); }
+.cd-bit-seg.zone { flex: 3; background: var(--blue-bg); border-color: var(--blue-line); color: var(--accent); }
+.cd-bit-seg.zone4 { flex: 4; background: var(--blue-bg); border-color: var(--blue-line); color: var(--accent); }
+.cd-bit-seg.val { flex: 4; background: var(--green-bg); border-color: var(--green-line); color: var(--green); }
+.cd-bit-seg.full { flex: 1; background: var(--green-bg); border-color: var(--green-line); color: var(--green); }
+.cd-bit-seg small { display: block; font-weight: 400; font-size: 0.85em; opacity: 0.9; }
+.cd-note-sm { font-size: 0.88em; color: var(--note-text); line-height: 1.55; margin: 4px 0 0; }
+
 </style>
 
 </head>
@@ -1668,8 +1842,65 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <details class="q-drawer"><summary><span class="qd-arrow">▶</span><span class="qd-title">প্রশ্নভাণ্ডার ৬.২ — ২-এর পরিপূরক (ক, খ, MCQ ও ৮৬টি পাঞ্জেরী CQ তালিকা) (ক্লিক করে খুলুন)</span><span class="qd-badge">৩ ক্যাটাগরি · ৪ প্রশ্ন · ৮৬ CQ</span></summary><div class="q-drawer-body"><div class="cat-title"><span>১.</span> জ্ঞানমূলক ও অনুধাবনমূলক (ক ও খ)</div><div class="subcat-blk"><div class="subcat-head">২-এর পরিপূরক, নিগেশন ও যোগের মাধ্যমে বিয়োগের গুরুত্ব</div><div class="qa-row"><div class="qa-top"><span class="qa-q">১. ২-এর পরিপূরক ও নিগেশন কী? (যশোর ’২৫, মাইলস্টোন, বগুড়া)</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link" data-ref="tpcq_15" onclick="openRef('tpcq_15')" type="button">#15 যশোর ’২৫</button><button class="r-link" data-ref="tpcq_150" onclick="openRef('tpcq_150')" type="button">#150 মাইলস্টোন কলেজ</button><button class="r-link" data-ref="tpcq_177" onclick="openRef('tpcq_177')" type="button">#177 নিউ গভঃ ডিগ্রি কলেজ</button></div><div class="qa-ans"><p><b>২-এর পরিপূরক:</b> কোনো বাইনারি সংখ্যার ১-এর পরিপূরকের সাথে ১ যোগ করে প্রাপ্ত গঠন যা দ্বারা ঋণাত্মক সংখ্যা প্রকাশ ও যোগের মাধ্যমে বিয়োগ করা হয়। <b>নিগেশন:</b> ২-এর পরিপূরক প্রয়োগে সংখ্যার মান অক্ষুণ্ণ রেখে শুধু চিহ্ন বদলানো।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">২. বিয়োগের কাজ যোগের মাধ্যমে করা সম্ভব / ডিজিটাল বর্তনীকে সরল করে কেন?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link" data-ref="tpcq_20" onclick="openRef('tpcq_20')" type="button">#20 ঢাকা ’২৪</button><button class="r-link" data-ref="tpcq_61" onclick="openRef('tpcq_61')" type="button">#61 রাজশাহী ’১৯</button><button class="r-link" data-ref="tpcq_79" onclick="openRef('tpcq_79')" type="button">#79 রাজশাহী, কুমিল্লা, চট্টগ্রাম ও বরিশাল ’১৮</button><button class="r-link" data-ref="tpcq_134" onclick="openRef('tpcq_134')" type="button">#134 ঢাকা কলেজ</button></div><div class="qa-ans"><p>২-এর পরিপূরক পদ্ধতিতে বিয়োজ্যের ২-এর পরিপূরক নিয়ে বিয়োজনের পরিবর্তে যোগ করা হয় বলে প্রসেসরে আলাদা বিয়োগ-সার্কিট লাগে না — কেবল ফুল অ্যাডার সার্কিট দিয়েই যোগ, বিয়োগ, গুণ ও ভাগ দ্রুত সম্পাদন করা যায়।</p></div></div></div><div class="cat-title"><span>২.</span> ২-এর পরিপূরক MCQ অনুশীলন (১ প্রশ্ন · ১ উত্তর)</div><div class="subcat-blk"><div class="subcat-head">৮-বিট গঠন, কুমিল্লা ’২৫ *২২ ফাঁদ ও চিহ্ন বিট</div><div class="qa-row"><div class="qa-top"><span class="qa-q">৩. কুমিল্লা ২০২৫ MCQ #২২: (+34)_10 এর ২-এর পরিপূরক কত? (ও চিটাগং সিটি #১৩)</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="bmcq_cum25_q22" onclick="openRef('bmcq_cum25_q22')" type="button">📒 কুমিল্লা বোর্ড ২০২৫</button><button class="r-link mcq" data-ref="tpmcq_201" onclick="openRef('tpmcq_201')" type="button">📒 MCQ #201</button><button class="r-link mcq" data-ref="bmcq_ctg_city_q13" onclick="openRef('bmcq_ctg_city_q13')" type="button">📒 চট্টগ্রাম সিটি কর্পোরেশন আন্তঃকলেজ</button></div><div class="qa-ans"><p>$34_{10} = (00100010)_2 ⇒$ ৮-বিটে ২-এর পরিপূরক = $\mathbf{11011110}$। (পাঞ্জেরী প্রশ্নপত্রে ৭-বিটে <code>1011110</code> ছাপায় বোর্ড উত্তরপত্রে <code>*২২: সঠিক উত্তর নেই</code> দেওয়া হয়েছে; আর <code>#201 চ. ’২৪</code> $(31)_{10}$-এর উত্তর $\mathbf{11100001}$)।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">৪. (-12)_10 এর ৮-বিট ২-এর পরিপূরক কত? (পাঞ্জেরী এক্সক্লুসিভ #১৭৩) এবং 86 + (−20)?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_173" onclick="openRef('tpmcq_173')" type="button">📒 MCQ #173</button><button class="r-link mcq" data-ref="bmcq_cum_cadet_q11" onclick="openRef('bmcq_cum_cadet_q11')" type="button">📒 কুমিল্লা ক্যাডেট কলেজ</button><button class="r-link mcq" data-ref="bmcq_dhaka25_q14" onclick="openRef('bmcq_dhaka25_q14')" type="button">📒 ঢা. ’২৫ #14 (1s comp)</button><button class="r-link mcq" data-ref="tpmcq_228" onclick="openRef('tpmcq_228')" type="button">📒 মা. ’১৮ #228 (চিহ্ন বিট ১)</button></div><div class="qa-ans"><p>$+12 = 00001100 ⇒ -12$-এর সঠিক ২-এর পরিপূরক $\mathbf{11110100}$। আর $86 + (-20) = 66_{10} = \mathbf{(01000010)_2}$।</p></div></div></div><div class="cat-title"><span>৩.</span> পাঞ্জেরী টেস্ট পেপার ও কলেজ CQ (ক্যাটাগরি ২.১ – ২.৩)</div><div class="subcat-blk"><div class="subcat-head">ক্যাটাগরি ২.১ — বড় − ছোট ও ১৬-বিট প্রয়োজনীয়তা (৫৭টি CQ)</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">1. দিনাজপুর বোর্ড 2025 — দুই বন্ধুর মূল্যের পার্থক্য ২-এর পরিপূরকে (দিনাজপুর ’২৫)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_7" onclick="openRef('tpcq_7')" type="button">#7</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>মিনা (165)<sub>8</sub> ও রিনার (7A)<sub>16</sub> বইয়ের ক্রয়মূল্য যথাক্রমে দশমিক ও অক্টাল সংখ্যায় প্রকাশ করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span>যোগের মাধ্যমে বই দুটির মূল্যের পার্থক্য (টিনার উক্তি) ২-এর পরিপূরকে যাচাই করো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">2. ঢাকা বোর্ড 2023 — রনি ও জনির বইয়ের মূল্যে ১৬-বিট প্রয়োজনীয়তা (ঢাকা ’২৩)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_38" onclick="openRef('tpcq_38')" type="button">#38</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>রনি (346)<sub>8</sub> ও জনি (10110110)<sub>2</sub> মোট কত টাকার বই কিনেছিল তা ডেসিমেলে (৪১২ টাকা) নির্ণয় করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span>দুইজনের মধ্যে কে বেশি মূল্যের বই কিনেছিল তা ২-এর পরিপূরক পদ্ধতিতে (১৬-বিট বিবেচনাসহ) নির্ণয় করো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">3. চট্টগ্রাম বোর্ড 2017 — ৮-বিট রেজিস্টারে স্নেহা ও মিতার নম্বরের পার্থক্য (চট্টগ্রাম ’১৭ / পাবনা ক্যা.)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_90" onclick="openRef('tpcq_90')" type="button">#90</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>স্নেহা (4C)<sub>16</sub> ও মিতার (103)<sub>8</sub> প্রাপ্ত নম্বর দশভিত্তিক সংখ্যায় রূপান্তর করে বিশ্লেষণ করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span>৮-বিট রেজিস্টার ব্যবহার করে ২-এর পরিপূরক পদ্ধতিতে স্নেহা ও মিতার প্রাপ্ত নম্বরের পার্থক্য নির্ণয় করো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">4. ময়মনসিংহ বোর্ড 2023 — তিনজনের টাকার পার্থক্য ১৬-বেসে ও উর্ধ্বক্রম (ময়মনসিংহ ’২৩)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_40" onclick="openRef('tpcq_40')" type="button">#40</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>A = (1001000)<sub>2</sub> ও B = (67)<sub>10</sub>-এর টাকার পার্থক্য যোগের মাধ্যমে (২-এর পরিপূরকে) নির্ণয় করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span>A, B ও C = (502)<sub>8</sub>-এর মধ্যে টাকার পার্থক্য ১৬ বেসে রূপান্তরপূর্বক উর্ধ্বক্রমে (5, FA, FF) দেখাও।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">5. ভিকারুননিসা নূন স্কুল এন্ড কলেজ, ঢাকা — বাকী টাকা বের করতে ১৬-বিট ও ভগ্নাংশের গরমিল এড়ানো (ভিকারুননিসা)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_127" onclick="openRef('tpcq_127')" type="button">#127</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>80 - 71 ২-এর পরিপূরকে</div><div class="cq-line"><span class="p-tag">ঘ.</span>ভগ্নাংশসহ বাইনারি যোগ ও দশমিকে রূপান্তর</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">6. বাংলাদেশ বিমান বাহিনী শাহীন কলেজ, যশোর — ক্রেডিট কার্ডে অবশিষ্ট টাকা — ১৬-বিট ব্যালেন্স (শাহীন কলেজ যশোর)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_208" onclick="openRef('tpcq_208')" type="button">#208</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>মোট খরচ ৬০৮</div><div class="cq-line"><span class="p-tag">ঘ.</span>১৬-বিট ২-এর পরিপূরকে ১০২৩ − ৬০৮ = ৪১৫</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">7. মাদরাসা বোর্ড ২০১৯ — সরাসরি বাইনারি বিয়োগ 1100 − 1010 (মাদরাসা ’১৯)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_76" onclick="openRef('tpcq_76')" type="button">#76</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>উদ্দীপকের দুটি বাইনারি সংখ্যা 1100 ও 1010-কে (২-এর পরিপূরক ছাড়াই) সরাসরি বাইনারি নিয়মে বিয়োগ (0010) করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span>সংখ্যা দুটির গুণফল 1000 হলে কোন লজিক গেইটকে (AND) নির্দেশ করে তা চিত্রসহ বিশ্লেষণ করো।</div></div></div><div class="extra-sec"><div class="extra-title">অনুরূপ বোর্ড ও শীর্ষ কলেজ অনুশীলন তালিকা</div><div class="sim-line"><span class="sim-lbl">অনুরূপ বোর্ড প্রশ্ন (23টি):</span><button class="r-link" data-ref="tpcq_3" onclick="openRef('tpcq_3')" type="button">#3 ময়মনসিংহ ’২৫</button><button class="r-link" data-ref="tpcq_5" onclick="openRef('tpcq_5')" type="button">#5 রাজশাহী ’২৫</button><button class="r-link" data-ref="tpcq_11" onclick="openRef('tpcq_11')" type="button">#11 চট্টগ্রাম ’২৫</button><button class="r-link" data-ref="tpcq_17" onclick="openRef('tpcq_17')" type="button">#17 বরিশাল ’২৫</button><button class="r-link" data-ref="tpcq_28" onclick="openRef('tpcq_28')" type="button">#28 কুমিল্লা ’২৪</button><button class="r-link" data-ref="tpcq_30" onclick="openRef('tpcq_30')" type="button">#30 চট্টগ্রাম ’২৪</button><button class="r-link" data-ref="tpcq_32" onclick="openRef('tpcq_32')" type="button">#32 সিলেট ’২৪</button><button class="r-link" data-ref="tpcq_34" onclick="openRef('tpcq_34')" type="button">#34 যশোর ’২৪</button><button class="r-link" data-ref="tpcq_36" onclick="openRef('tpcq_36')" type="button">#36 বরিশাল ’২৪</button><button class="r-link" data-ref="tpcq_42" onclick="openRef('tpcq_42')" type="button">#42 রাজশাহী ’২৩</button><button class="r-link" data-ref="tpcq_44" onclick="openRef('tpcq_44')" type="button">#44 দিনাজপুর ’২৩</button><button class="r-link" data-ref="tpcq_46" onclick="openRef('tpcq_46')" type="button">#46 কুমিল্লা ’২৩</button><button class="r-link" data-ref="tpcq_48" onclick="openRef('tpcq_48')" type="button">#48 চট্টগ্রাম ’২৩</button><button class="r-link" data-ref="tpcq_51" onclick="openRef('tpcq_51')" type="button">#51 সিলেট ’২৩</button><button class="r-link" data-ref="tpcq_52" onclick="openRef('tpcq_52')" type="button">#52 যশোর ’২৩</button><button class="r-link" data-ref="tpcq_59" onclick="openRef('tpcq_59')" type="button">#59 ঢাকা ’১৯</button><button class="r-link" data-ref="tpcq_63" onclick="openRef('tpcq_63')" type="button">#63 দিনাজপুর ’১৯</button><button class="r-link" data-ref="tpcq_65" onclick="openRef('tpcq_65')" type="button">#65 কুমিল্লা ’১৯</button><button class="r-link" data-ref="tpcq_67" onclick="openRef('tpcq_67')" type="button">#67 চট্টগ্রাম ’১৯</button><button class="r-link" data-ref="tpcq_77" onclick="openRef('tpcq_77')" type="button">#77 ঢাকা, দিনাজপুর, সিলেট ও যশোর ’১৮</button><button class="r-link" data-ref="tpcq_83" onclick="openRef('tpcq_83')" type="button">#83 ঢাকা ’১৭</button><button class="r-link" data-ref="tpcq_86" onclick="openRef('tpcq_86')" type="button">#86 রাজশাহী ’১৭</button><button class="r-link" data-ref="tpcq_88" onclick="openRef('tpcq_88')" type="button">#88 কুমিল্লা ’১৭</button></div><div class="sim-line"><span class="sim-lbl">অনুরূপ শীর্ষ কলেজ প্রশ্ন (27টি):</span><button class="r-link" data-ref="tpcq_104" onclick="openRef('tpcq_104')" type="button">#104 মির্জাপুর ক্যাডেট কলেজ</button><button class="r-link" data-ref="tpcq_107" onclick="openRef('tpcq_107')" type="button">#107 রাজশাহী ক্যাডেট কলেজ</button><button class="r-link" data-ref="tpcq_108" onclick="openRef('tpcq_108')" type="button">#108 পাবনা ক্যাডেট কলেজ</button><button class="r-link" data-ref="tpcq_115" onclick="openRef('tpcq_115')" type="button">#115 কুমিল্লা ক্যাডেট কলেজ</button><button class="r-link" data-ref="tpcq_116" onclick="openRef('tpcq_116')" type="button">#116 ফৌজদারহাট ক্যাডেট কলেজ</button><button class="r-link" data-ref="tpcq_131" onclick="openRef('tpcq_131')" type="button">#131 আইডিয়াল স্কুল অ্যান্ড কলেজ</button><button class="r-link" data-ref="tpcq_133" onclick="openRef('tpcq_133')" type="button">#133 ঢাকা কলেজ</button><button class="r-link" data-ref="tpcq_137" onclick="openRef('tpcq_137')" type="button">#137 সরকারি বিজ্ঞান কলেজ</button><button class="r-link" data-ref="tpcq_143" onclick="openRef('tpcq_143')" type="button">#143 উদয়ন উচ্চ মাধ্যমিক বিদ্যালয়</button><button class="r-link" data-ref="tpcq_144" onclick="openRef('tpcq_144')" type="button">#144 ঢাকা ইম্পিরিয়াল কলেজ</button><button class="r-link" data-ref="tpcq_146" onclick="openRef('tpcq_146')" type="button">#146 ঢাকা কমার্স কলেজ</button><button class="r-link" data-ref="tpcq_150" onclick="openRef('tpcq_150')" type="button">#150 মাইলস্টোন কলেজ</button><button class="r-link" data-ref="tpcq_154" onclick="openRef('tpcq_154')" type="button">#154 আইডিয়াল কলেজ</button><button class="r-link" data-ref="tpcq_156" onclick="openRef('tpcq_156')" type="button">#156 ঢাকা মহানগর মহিলা কলেজ</button><button class="r-link" data-ref="tpcq_164" onclick="openRef('tpcq_164')" type="button">#164 আব্দুল কাদির মোল্লা সিটি ক…</button><button class="r-link" data-ref="tpcq_165" onclick="openRef('tpcq_165')" type="button">#165 ঘাটাইল ক্যান্টনমেন্ট পাবলি…</button><button class="r-link" data-ref="tpcq_171" onclick="openRef('tpcq_171')" type="button">#171 ক্যান্টনমেন্ট পাবলিক স্কুল…</button><button class="r-link" data-ref="tpcq_175" onclick="openRef('tpcq_175')" type="button">#175 রাজশাহী সরকারি মহিলা কলেজ</button><button class="r-link" data-ref="tpcq_180" onclick="openRef('tpcq_180')" type="button">#180 সরকারি আজিজুল হক কলেজ</button><button class="r-link" data-ref="tpcq_185" onclick="openRef('tpcq_185')" type="button">#185 ইস্পাহানী ক্যান্টনমেন্ট পা…</button><button class="r-link" data-ref="tpcq_187" onclick="openRef('tpcq_187')" type="button">#187 কুমিল্লা ভিক্টোরিয়া সরকারি…</button><button class="r-link" data-ref="tpcq_189" onclick="openRef('tpcq_189')" type="button">#189 ইস্পাহানি পাবলিক স্কুল এন্…</button><button class="r-link" data-ref="tpcq_193" onclick="openRef('tpcq_193')" type="button">#193 সরকারি সিটি কলেজ</button><button class="r-link" data-ref="tpcq_201" onclick="openRef('tpcq_201')" type="button">#201 সরকারি কমার্স কলেজ</button><button class="r-link" data-ref="tpcq_202" onclick="openRef('tpcq_202')" type="button">#202 হালিশহর ক্যান্টনমেন্ট পাবল…</button><button class="r-link" data-ref="tpcq_213" onclick="openRef('tpcq_213')" type="button">#213 মাগুরা সরকারি মহিলা কলেজ</button><button class="r-link" data-ref="tpcq_216" onclick="openRef('tpcq_216')" type="button">#216 সরকারি সৈয়দ হাতেম আলী কলেজ</button></div></div></div><div class="subcat-blk"><div class="subcat-head">ক্যাটাগরি ২.২ — কথামালা ও বাস্তব সমস্যা থেকে ২-এর পরিপূরক (১৯টি CQ)</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">1. কুমিল্লা বোর্ড 2025 — কুমিল্লা ২০২৫ (প্র. ৫) — অর্চির (25)<sub>8</sub> ছাড় ও ব্যাগের দাম (BC)<sub>16</sub> vs বাইনারি</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_10" onclick="openRef('tpcq_10')" type="button">#10</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>স্নেহা (250)<sub>10</sub> ও অর্চির (২৫)<sub>৮</sub> = ২১ টাকা ছাড়ে কেনা বইয়ের মোট মূল্য অক্টালে (৭৩৭)<sub>৮</sub> প্রকাশ করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span>যোগের মাধ্যমে স্নেহার (11011011)<sub>2</sub> ও বান্ধবীর (BC)<sub>16</sub> ব্যাগের মূল্যের পার্থক্য নির্ণয় করো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">2. বরিশাল বোর্ড 2019 — ছাত্রের বর্তমান (375)<sub>10</sub> বনাম গত বছরের (17C)<sub>16</sub> রোল তুলনা (বরিশাল ’১৯ / দিনাজপুর সরকারি)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_73" onclick="openRef('tpcq_73')" type="button">#73</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>শিক্ষকের প্রদর্শিত অক্টাল সংখ্যা পদ্ধতিতে বর্তমান রোল (375)<sub>10</sub>-কে (567)<sub>8</sub>-এ রূপান্তর করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span>গত বছরের রোল (17C)<sub>16</sub> = ৩৮০ ও বর্তমান রোলের পার্থক্য ১৬-বিটে যোগের মাধ্যমে নির্ণয় করে শিক্ষকের মন্তব্য মূল্যায়ন করো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">3. আনন্দ মোহন কলেজ, ময়মনসিংহ — ভেনচিত্র সেট তত্ত্ব + ২-এর পরিপূরক (আনন্দ মোহন কলেজ)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_169" onclick="openRef('tpcq_169')" type="button">#169</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>সেট+বেস-৫ বাইনারিতে</div><div class="cq-line"><span class="p-tag">ঘ.</span>১৬-বিট ২-এর পরিপূরকে ৩০০ − ২০০</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">4. রাজউক উত্তরা মডেল কলেজ — আয়তক্ষেত্রের পরিসীমা (300)<sub>8</sub> থেকে দৈর্ঘ্য ও প্রস্থের পার্থক্য (রাজউক উত্তরা)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_129" onclick="openRef('tpcq_129')" type="button">#129</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>(300)₈ → হেক্সা</div><div class="cq-line"><span class="p-tag">ঘ.</span>দৈর্ঘ্য ৬৪ − প্রস্থ ৩২</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">5. সরকারি মজিদ মেমোরিয়াল সিটি কলেজ, খুলনা — সারণিতে ৪টি মান সমান প্রমাণ ও বেস-৬ পার্থক্য (মজিদ মেমোরিয়াল খুলনা)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_211" onclick="openRef('tpcq_211')" type="button">#211</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>M=(401)₅=101₁₀ প্রমাণ</div><div class="cq-line"><span class="p-tag">ঘ.</span>(401)₆ − (65)₁₆</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">6. জয়পুরহাট গার্লস ক্যাডেট কলেজ — বেজ-৬ বিল, (20)₈ ছাড় ও কুপনের ফেরত হিসাব (১৬-বিট)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_110" onclick="openRef('tpcq_110')" type="button">#110</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>আইসক্রিম (74)<sub>8</sub>, ওয়াফেল (320)<sub>6</sub> ও ফ্রাই (1010000)<sub>2</sub> ডেসিমেলে যোগ করে (20)<sub>8</sub> ডিসকাউন্ট বাদে চূড়ান্ত বিল (২৪৪ টাকা) গণনা করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span>১৬-বিট ২-এর পরিপূরকে কুপন (FA)<sub>16</sub> = ২৫০ থেকে বিল ২৪৪ বাদ দিয়ে ৬ টাকা ফেরত পাবে তা নির্ণয় করো।</div></div></div><div class="extra-sec"><div class="extra-title">অনুরূপ বোর্ড ও শীর্ষ কলেজ অনুশীলন তালিকা</div><div class="sim-line"><span class="sim-lbl">অনুরূপ শীর্ষ কলেজ প্রশ্ন (13টি):</span><button class="r-link" data-ref="tpcq_121" onclick="openRef('tpcq_121')" type="button">#121 ঢাকা রেসিডেনসিয়াল মডেল কলেজ</button><button class="r-link" data-ref="tpcq_123" onclick="openRef('tpcq_123')" type="button">#123 হলি ক্রস কলেজ</button><button class="r-link" data-ref="tpcq_141" onclick="openRef('tpcq_141')" type="button">#141 বাংলাদেশ বিমান বাহিনী শাহী…</button><button class="r-link" data-ref="tpcq_152" onclick="openRef('tpcq_152')" type="button">#152 বীরশ্রেষ্ঠ নূর মোহাম্মদ পা…</button><button class="r-link" data-ref="tpcq_158" onclick="openRef('tpcq_158')" type="button">#158 সফিউদ্দিন সরকার একাডেমি এন…</button><button class="r-link" data-ref="tpcq_161" onclick="openRef('tpcq_161')" type="button">#161 প্রফেসর ড. ইয়াজউদ্দিন আহম্…</button><button class="r-link" data-ref="tpcq_177" onclick="openRef('tpcq_177')" type="button">#177 নিউ গভঃ ডিগ্রি কলেজ</button><button class="r-link" data-ref="tpcq_181" onclick="openRef('tpcq_181')" type="button">#181 দিনাজপুর সরকারি কলেজ</button><button class="r-link" data-ref="tpcq_183" onclick="openRef('tpcq_183')" type="button">#183 ক্যান্টনমেন্ট পাবলিক স্কুল…</button><button class="r-link" data-ref="tpcq_196" onclick="openRef('tpcq_196')" type="button">#196 চট্টগ্রাম ক্যান্টনমেন্ট পা…</button><button class="r-link" data-ref="tpcq_205" onclick="openRef('tpcq_205')" type="button">#205 সরকারি মদন মোহন কলেজ</button><button class="r-link" data-ref="tpcq_206" onclick="openRef('tpcq_206')" type="button">#206 জালালাবাদ ক্যান্টনমেন্ট পা…</button><button class="r-link" data-ref="tpcq_208" onclick="openRef('tpcq_208')" type="button">#208 বাংলাদেশ বিমান বাহিনী শাহী…</button></div></div></div><div class="subcat-blk"><div class="subcat-head">ক্যাটাগরি ২.৩ — ছোট − বড় (ঋণাত্মক ফলাফল) ও −A − B যোগ (১০টি CQ)</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">1. ঢাকা বোর্ড 2025 — ঋণাত্মক ফলাফল S = 52 - 67 = -15 এবং C-এর সাথে যোগ (ঢাকা ’২৫ প্র. ৩ ঘ)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_1" onclick="openRef('tpcq_1')" type="button">#1</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>A = (52)<sub>10</sub>-এর মান (34)<sub>n</sub> হলে বেজ n নির্ণয় করো (n = 16)।</div><div class="cq-line"><span class="p-tag">ঘ.</span>A ও B = (103)<sub>8</sub>-এর পার্থক্য S যোগের সাহায্যে নির্ণয় (−15) এবং S ও C = (A25.6C)<sub>16</sub>-এর বাইনারি যোগফল নির্ণয় করো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">2. সিলেট বোর্ড 2025 — ছোট থেকে বড় বিয়োগ (20 - 42 = -22) (সিলেট ’২৫ প্র. ৪ ঘ / চট্টগ্রাম কলেজ)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_13" onclick="openRef('tpcq_13')" type="button">#13</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>দৃশ্যকল্প-১-এর সমীকরণ (56)<sub>10</sub> + (?)<sub>8</sub> = (BD)<sub>16</sub> থেকে অজানা অক্টাল মান (?)<sub>8</sub> = (205)<sub>8</sub> নির্ণয় করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span>দৃশ্যকল্প-২ অনুযায়ী ২-এর পরিপূরকে (20)<sub>10</sub> থেকে (42)<sub>10</sub> বিয়োগ (ফলাফল −22) ব্যাখ্যা করো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">3. ময়মনসিংহ বোর্ড 2024 — দুটি ঋণাত্মক সংখ্যার যোগ (-66) + (-43) = -109 (ময়মনসিংহ ’২৪ প্র. ৩ ঘ)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_21" onclick="openRef('tpcq_21')" type="button">#21</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>P = (66)<sub>10</sub>-এর মান (102)<sub>n</sub> হলে অজানা বেজ n-এর মান নির্ণয় করো (n = 8)।</div><div class="cq-line"><span class="p-tag">ঘ.</span>Q = (2B)<sub>16</sub> ধরে ২-এর পরিপূরকের সাহায্যে (-P)<sub>10</sub> + (-Q)<sub>10</sub> = -109 নির্ণয় করো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">4. নটর ডেম কলেজ, ঢাকা — −23 থেকে +32 বিয়োগ: (−23) − (+32) = −55 (নটর ডেম কলেজ)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_126" onclick="openRef('tpcq_126')" type="button">#126</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>(?)₂ = 1000.1</div><div class="cq-line"><span class="p-tag">ঘ.</span>-23 - (+32) = -55</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">5. ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ, রংপুর — দশমিক মান (&gt;127 সমষ্টি না হলেও ১৬/৮-বিট যাচাই) (-Y) + (-Z) (রংপুর ক্যান্ট.)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_183" onclick="openRef('tpcq_183')" type="button">#183</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>(76)₁₀ → অক্টাল ও হেক্সা</div><div class="cq-line"><span class="p-tag">ঘ.</span>-৮০ + (-৬১) = -১৪১, ১৬-বিট প্রয়োজন</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">6. সরকারি হাজী মুহম্মদ মহসিন কলেজ, চট্টগ্রাম — (+60) ও (+67) নিগেশন যোগ এবং ৪BF_16 vs 1345_8 তুলনা (মহসিন কলেজ)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_192" onclick="openRef('tpcq_192')" type="button">#192</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>(-৬০)+(-৬৭) = -১২৭</div><div class="cq-line"><span class="p-tag">ঘ.</span>(4BF)₁₆ বনাম (1345)₈ র‍্যাম তুলনা</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">7. আদমজী ক্যান্টনমেন্ট কলেজ, ঢাকা — সমকোণী ত্রিভুজের পিথাগোরাস + ১৬-বিট ঋণাত্মক (−3BC − 2AB)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_135" onclick="openRef('tpcq_135')" type="button">#135</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>সমকোণী ত্রিভুজের লম্ব AB = (35)<sub>10</sub> ও ভূমি BC = (35)<sub>8</sub> হলে পিথাগোরাসের উপপাদ্যে অতিভুজ AC বাইনারিতে (101101)<sub>2</sub> নির্ণয় করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span>১৬-বিট রেজিস্টারে ২-এর পরিপূরকে (−3BC − 2AB) = (−87) + (−70) = −157 নির্ণয় করো।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">8. চট্টগ্রাম ক্যান্টনমেন্ট পাবলিক কলেজ — বড় ধনাত্মকসহ রাশি (−P) − (−Q) = −66 + 139 (চট্টগ্রাম ক্যান্ট.)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_196" onclick="openRef('tpcq_196')" type="button">#196</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span>P = (1000010)<sub>2</sub> = (102)<sub>n</sub> হলে অজানা বেজ n = 8 নির্ণয় করো।</div><div class="cq-line"><span class="p-tag">ঘ.</span>Q = (8B)<sub>16</sub> ধরে ২-এর পরিপূরকে (−P)<sub>10</sub> − (−Q)<sub>10</sub> = −66 + 139 = +73 (ক্যারি বিট বর্জনীয়) নির্ণয় করো।</div></div></div><div class="extra-sec"><div class="extra-title">অনুরূপ বোর্ড ও শীর্ষ কলেজ অনুশীলন তালিকা</div><div class="sim-line"><span class="sim-lbl">অনুরূপ বোর্ড প্রশ্ন (1টি):</span><button class="r-link" data-ref="tpcq_24" onclick="openRef('tpcq_24')" type="button">#24 রাজশাহী ’২৪</button></div><div class="sim-line"><span class="sim-lbl">অনুরূপ শীর্ষ কলেজ প্রশ্ন (1টি):</span><button class="r-link" data-ref="tpcq_198" onclick="openRef('tpcq_198')" type="button">#198 চট্টগ্রাম কলেজ</button></div></div></div></div></details>
 <div class="dhap-sep"><span>ধাপ 6 সমাপ্ত</span></div>
 <h2 id="sec-7">৭. ধাপ ৭ — ডিজিটাল কোড (BCD, EBCDIC, ASCII, Unicode/UTF, Gray) ও টপিক ৩ CQ ব্যাংক</h2>
-<h3 data-tier="S" id="sub-12"><input class="sub-cb" data-sub="sub-12" onchange="toggleSubDone(this)" title="সম্পন্ন হিসেবে চিহ্নিত করুন" type="checkbox"/><span class="h3-body"><span class="h3-main">৭.১ কম্পিউটার কোড, BCD (8421) বনাম বাইনারি এবং ২০২৭-এর ৫টি BCD রূপান্তর</span><span class="h3-badges"><span class="tier-tag tier-s">Tier S</span><span class="qtype-tag">ক / খ / গ / MCQ</span></span></span></h3>
-<h4>কম্পিউটার কোড ও BCD (8421) বনাম বাইনারি</h4><ol class="air-list">
+<h3 data-tier="S" id="sub-12"><input class="sub-cb" data-sub="sub-12" onchange="toggleSubDone(this)" title="সম্পন্ন হিসেবে চিহ্নিত করুন" type="checkbox"/><span class="h3-body"><span class="h3-main">৭.১ কোডিং-এর শ্রেণিবিভাগ ও নিউমেরিক কোড (BCD, Octal, Hexa)</span><span class="h3-badges"><span class="tier-tag tier-s">Tier S</span><span class="qtype-tag">ক / খ / গ / MCQ</span></span></span></h3>
+<p class="cd-bridge"><b>ধাপ ৬-এর সংযোগ:</b> ২-এর পরিপূরক (2's Complement) কোনো সংখ্যার <b>negation</b> (ধনাত্মক ↔ ঋণাত্মক) করে। আর <b>কোডিং (Coding)</b> বর্ণ, সংখ্যা ও বিশেষ চিহ্নকে (Special Character) কম্পিউটারের বোধগম্য <code>0</code> ও <code>1</code>-এ রূপান্তর করে।</p>
+<h4>১. কোডিংয়ের ধারণা, বাস্তব উদাহরণ ও শ্রেণিবিভাগ</h4>
+<div class="cd-grid-2">
+  <div class="cd-card">
+    <div class="cd-card-title"><span>ডিজিটাল ঘড়ির উদাহরণ (<code>10:45</code>)</span><span class="cd-tag">প্রতি অঙ্ক আলাদা</span></div>
+    <div class="cd-clock" aria-label="10:45 digital clock display">
+      <span class="cd-digit">1</span><span class="cd-digit">0</span><span class="cd-colon">:</span><span class="cd-digit">4</span><span class="cd-digit">5</span>
+    </div>
+    <div class="cd-caption">৪টি আলাদা ডিসপ্লে বক্স — প্রতিটি অঙ্ককে আলাদাভাবে <code>0/1</code> কোডে দেখানো হয়</div>
+  </div>
+  <div class="cd-card cd-tree-wrap">
+    <div class="cd-tree-root">Coding (কোডিং)</div>
+    <div class="cd-tree-branches">
+      <div class="cd-branch-box"><b>Numeric (সংখ্যা)</b><span>BCD · Octal · Hexa</span></div>
+      <div class="cd-branch-box"><b>Alpha-Numeric (বর্ণ+সংখ্যা)</b><span>ASCII · EBCDIC · Unicode</span></div>
+    </div>
+  </div>
+</div>
+<h4>২. নিউমেরিক কোড: BCD, Octal ও Hexadecimal (হাতে-কলমে উদাহরণ)</h4>
+<div class="cd-grid-3">
+  <div class="cd-card">
+    <div class="cd-card-title"><span>BCD (D → B)</span><span class="cd-tag">৪-বিট করে</span></div>
+    <div class="cd-split-flow">
+      <span class="cd-num-pill">(15)₁₀</span>
+      <div class="cd-arrow-down">↓ প্রতিটি অঙ্ক ৪-বিটে</div>
+      <div class="cd-split-row">
+        <div class="cd-split-unit"><span class="u-top">1</span><span class="u-bot">0001</span></div>
+        <div class="cd-split-unit"><span class="u-top">5</span><span class="u-bot">0101</span></div>
+      </div>
+      <div class="cd-result">0001 0101</div>
+    </div>
+  </div>
+  <div class="cd-card">
+    <div class="cd-card-title"><span>Octal Code</span><span class="cd-tag">৩-বিট করে</span></div>
+    <div class="cd-split-flow">
+      <span class="cd-num-pill">(46)₁₀</span>
+      <div class="cd-arrow-down">↓ অক্টালে → <span class="cd-num-pill">(56)₈</span></div>
+      <div class="cd-split-row">
+        <div class="cd-split-unit"><span class="u-top">5</span><span class="u-bot">101</span></div>
+        <div class="cd-split-unit"><span class="u-top">6</span><span class="u-bot">110</span></div>
+      </div>
+      <div class="cd-result">101 110</div>
+    </div>
+  </div>
+  <div class="cd-card">
+    <div class="cd-card-title"><span>Hexa Code</span><span class="cd-tag">৪-বিট করে</span></div>
+    <div class="cd-split-flow">
+      <span class="cd-num-pill">(46)₁₀</span>
+      <div class="cd-arrow-down">↓ হেক্সায় → <span class="cd-num-pill">(2E)₁₆</span></div>
+      <div class="cd-split-row">
+        <div class="cd-split-unit"><span class="u-top">2</span><span class="u-bot">0010</span></div>
+        <div class="cd-split-unit"><span class="u-top">E</span><span class="u-bot">1110</span></div>
+      </div>
+      <div class="cd-result">0010 1110</div>
+    </div>
+  </div>
+</div>
+<h4>৩. কম্পিউটার কোড ও BCD (8421) বনাম বাইনারি (বিস্তারিত)</h4><ol class="air-list">
 <li>
 <div class="pt-cap">কম্পিউটার কোড ও কার্যপ্রবাহ <button class="ref-pill m" data-ref="mp1_coding_bcd_intro" onclick="openRef('mp1_coding_bcd_intro')" type="button">📘 মাহবুব পৃ. ২১২</button> <button class="ref-pill nctb" data-ref="nctb_bcd_ebcdic_ascii" onclick="openRef('nctb_bcd_ebcdic_ascii')" type="button">📗 NCTB পৃ. ৯৩</button></div>
 <p class="pt-body">কম্পিউটার মানুষের ভাষা বা অঙ্ক সরাসরি বোঝে না — কীবোর্ড থেকে টাইপ করা প্রতিটি বর্ণ, অঙ্ক বা চিহ্নকে অনন্য বিট-সমষ্টি ($0$ ও $1$) দিয়ে প্রকাশ করার নিয়মকে <mark class="hl-y">কোড (Code)</mark> বলে (ফ্লো: কী-বোর্ড $→$ এনকোডার $→$ $0/1$ বাইনারি সিগন্যাল $→$ CPU)।</p>
@@ -1685,7 +1916,42 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 </li>
 </ol>
 <h3 data-tier="S" id="sub-13"><input class="sub-cb" data-sub="sub-13" onchange="toggleSubDone(this)" title="সম্পন্ন হিসেবে চিহ্নিত করুন" type="checkbox"/><span class="h3-body"><span class="h3-main">৭.২ আলফানিউমেরিক কোড: EBCDIC, ASCII-7/8, Unicode (UTF-8/16/32) ও Gray Code</span><span class="h3-badges"><span class="tier-tag tier-s">Tier S</span><span class="qtype-tag">ক / খ / MCQ</span></span></span></h3>
-<h4>EBCDIC, ASCII, Unicode (UTF) ও Gray কোড তুলনা</h4><div class="tbl-wrap compact">
+<h4>১. প্রতিটি আলফানিউমেরিক কোডের বিট-বিন্যাস</h4>
+<div class="cd-grid-2">
+  <div class="cd-card">
+    <div class="cd-card-title"><span>ASCII-7</span><span class="cd-tag">7-bit · $2^7 = 128$টি</span></div>
+    <div class="cd-bits-bar">
+      <div class="cd-bit-seg zone">3 bit<small>Zone</small></div>
+      <div class="cd-bit-seg val">4 bit<small>Value</small></div>
+    </div>
+    <p class="cd-note-sm">মোট $128$টি চিহ্ন — ৩২টি নিয়ন্ত্রণ কোড (<code>0–31</code>) ও ৯৬টি মুদ্রণযোগ্য বর্ণ/সংখ্যা (<code>32–127</code>)।</p>
+  </div>
+  <div class="cd-card">
+    <div class="cd-card-title"><span>ASCII-8</span><span class="cd-tag">8-bit · $2^8 = 256$টি</span></div>
+    <div class="cd-bits-bar">
+      <div class="cd-bit-seg parity">1<small>Parity</small></div>
+      <div class="cd-bit-seg zone">3 bit<small>Zone</small></div>
+      <div class="cd-bit-seg val">4 bit<small>Value</small></div>
+    </div>
+    <p class="cd-note-sm">ভুল নির্ণয়ের জন্য শুরুতে ১টি Parity বিট যুক্ত হয়ে মোট $256$টি চিহ্ন প্রকাশ করে।</p>
+  </div>
+  <div class="cd-card">
+    <div class="cd-card-title"><span>EBCDIC (Extended BCD)</span><span class="cd-tag">8-bit · $2^8 = 256$টি</span></div>
+    <div class="cd-bits-bar">
+      <div class="cd-bit-seg zone4">4 bit<small>Zone</small></div>
+      <div class="cd-bit-seg val">4 bit<small>Value</small></div>
+    </div>
+    <p class="cd-note-sm"><b>Zone কোড:</b> <code>0–9</code> → <code>1111</code> · <code>A–Z</code> → <code>1100</code> (A–I), <code>1101</code> (J–R), <code>1110</code> (S–Z)।<br/><b>উদাহরণ (<code>5</code>):</b> <code>1111</code> (zone) + <code>0101</code> (5) = <span class="cd-result" style="margin-top:2px;padding:1px 7px;">1111 0101</span></p>
+  </div>
+  <div class="cd-card">
+    <div class="cd-card-title"><span>Unicode</span><span class="cd-tag">16-bit · $2^{16} = 65,536$টি</span></div>
+    <div class="cd-bits-bar">
+      <div class="cd-bit-seg full">16 bit (আধুনিক UTF-এ ২১ বিট পর্যন্ত)<small>বিশ্বের সকল ভাষা (All Languages)</small></div>
+    </div>
+    <p class="cd-note-sm">বাংলা, ইংরেজি, আরবি, চীনাসহ পৃথিবীর সব ভাষা ও ইমোজি এক সাথে সমর্থন করে (বাংলা ব্লক: <code>U+0980–U+09FF</code>)।</p>
+  </div>
+</div>
+<h4>২. EBCDIC, ASCII, Unicode (UTF) ও Gray কোড তুলনা</h4><div class="tbl-wrap compact">
 <table>
 <thead><tr><th>কোড পদ্ধতি</th><th>বিট ও মোট চিহ্ন</th><th>গঠন ও পরীক্ষার অতি-গুরুত্বপূর্ণ তথ্য</th></tr></thead>
 <tbody>
