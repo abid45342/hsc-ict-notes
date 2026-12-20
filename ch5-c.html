@@ -2675,7 +2675,14 @@ Pass:   33</pre></div></details>
     <div class="op-simple-head">
       <span class="op-simple-title">১. গাণিতিক অপারেটর (Arithmetic)</span>
     </div>
-    <p class="op-simple-body">প্রতীক: <code>+ , - , * , / , %</code><br/>যোগ, বিয়োগ, গুণ, ভাগ ও ভাগশেষ বের করতে ব্যবহৃত হয়। পূর্ণসংখ্যার ভাগে <code>/</code> ভাগফল দেয় (<code>5 / 2 = 2</code>) এবং <code>%</code> ভাগশেষ দেয় (<code>5 % 2 = 1</code>)।</p>
+    <p class="op-simple-body">যোগ, বিয়োগ, গুণ, ভাগ ও ভাগশেষ বের করতে গাণিতিক অপারেটর ব্যবহৃত হয়:</p>
+    <ul class="op-simple-body" style="margin:0 0 10px 18px;padding:0;line-height:1.7;">
+      <li><code>+</code> — যোগের জন্য</li>
+      <li><code>-</code> — বিয়োগের জন্য</li>
+      <li><code>*</code> — গুণের জন্য</li>
+      <li><code>/</code> — ভাগের জন্য (দুটি পূর্ণসংখ্যা ভাগ করলে দশমিক বাদ পড়ে)</li>
+      <li><code>%</code> — ভাগশেষ বের করার জন্য</li>
+    </ul>
     <pre class="code-pre"><code class="language-c"><span class="ck-fn">printf</span>(<span class="ck-string">"5 + 2 = %d\n"</span>, <span class="ck-num">5</span> + <span class="ck-num">2</span>);
 <span class="ck-fn">printf</span>(<span class="ck-string">"5 / 2 = %d\n"</span>, <span class="ck-num">5</span> / <span class="ck-num">2</span>);
 <span class="ck-fn">printf</span>(<span class="ck-string">"5 %% 2 = %d\n"</span>, <span class="ck-num">5</span> % <span class="ck-num">2</span>);</code></pre>
