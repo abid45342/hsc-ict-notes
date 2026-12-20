@@ -1296,6 +1296,70 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
   .ai-fab, .ai-panel { display: none !important; }
 }
 
+
+/* === SIMPLIFIED CALM OPERATOR CARDS (STEP 7.1) === */
+.op-simple-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 10px 0 16px;
+}
+.op-simple-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.op-simple-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.op-simple-title {
+  font-size: 1em;
+  font-weight: 700;
+  color: var(--text);
+}
+.op-simple-body {
+  font-size: 0.96em;
+  line-height: 1.65;
+  color: var(--note-text);
+  margin: 0 0 8px;
+}
+.op-simple-body code,
+.op-simple-note code,
+.op-logic-lbl code {
+  background: none !important;
+  border: none !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.95em;
+}
+.op-simple-note {
+  font-size: 0.89em;
+  color: var(--muted);
+  margin: 6px 0 0;
+  line-height: 1.5;
+}
+.op-logic-item {
+  margin-top: 8px;
+}
+.op-logic-lbl {
+  font-size: 0.94em;
+  color: var(--note-text);
+  margin: 0 0 4px;
+  line-height: 1.55;
+}
+.op-simple-card .code-card {
+  margin: 4px 0 0;
+}
+
 </style>
 </head>
 <body>
@@ -2605,53 +2669,106 @@ Pass:   33</pre></div></details>
 <p class="pt-body"><code>sum = a + b;</code> স্টেটমেন্টে <code>+</code> ও <code>=</code> হলো <mark class="hl-y">অপারেটর</mark> (কাজের সংকেত) এবং <code>a, b</code> হলো <mark class="hl-y">অপারেন্ড</mark> (যাদের ওপর কাজ হয়)। কাজের ভিত্তিতে C-তে ৮ শ্রেণির অপারেটর রয়েছে:</p>
 </li>
 </ul>
-<div class="gen-stack">
-<div class="gen-card">
-<div class="gen-head"><span class="gen-title">১. গাণিতিক অপারেটর (Arithmetic)</span><span class="gen-meta"><span class="gen-era">বাইনারি</span></span></div>
-<div class="kv-list">
-<div class="kv-row"><span class="kv-k">প্রতীক</span><span class="kv-v"><code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code></span></div>
-<div class="kv-row"><span class="kv-k">কাজের ধরন</span><span class="kv-v">পূর্ণসংখ্যার ভাগে <code>/</code> দেয় ভাগফল (<code>5 / 2 = 2</code>) এবং <code>%</code> (মডুলাস) দেয় ভাগশেষ (<code>5 % 2 = 1</code>)।</span></div>
-<div class="kv-row"><span class="kv-k">সতর্কতা</span><span class="kv-v"><mark class="hl-r">ভগ্নাংশ বা দশমিকে <code>%</code> কাজ করে না — <code>5.5 % 2</code> লিখলে Compilation Error।</mark></span></div></div></div>
-<div class="gen-card">
-<div class="gen-head"><span class="gen-title">২. রিলেশনাল অপারেটর (Relational)</span><span class="gen-meta"><span class="gen-era">মোট ৬টি</span> <button class="ref-pill m" data-ref="mold_435_op_rel" onclick="openRef('mold_435_op_rel')" type="button">📘 পৃ. ৪৩৫</button></span></div>
-<div class="kv-list">
-<div class="kv-row"><span class="kv-k">প্রতীক</span><span class="kv-v"><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code> <span class="ref-group">(<button class="ref-pill mcq" data-ref="tpmcq_399" onclick="openRef('tpmcq_399')" type="button">📒 #399</button>)</span></span></div>
-<div class="kv-row"><span class="kv-k">রিটার্ন মান ও উদাহরণ</span><span class="kv-v">শর্ত সত্য হলে <code>1</code>, মিথ্যা হলে <code>0</code> — যেমন <code>5 &gt; 3</code> → <code>1</code>, <code>5 == 2</code> → <code>0</code>।</span></div>
-<div class="kv-row"><span class="kv-k">সতর্কতা</span><span class="kv-v"><mark class="hl-r">সমান যাচাই করার চিহ্ন <code>==</code>; একটি <code>=</code> হলো অ্যাসাইনমেন্ট।</mark></span></div></div></div>
-<div class="gen-card">
-<div class="gen-head"><span class="gen-title">৩. লজিক্যাল অপারেটর (Logical)</span><span class="gen-meta"><span class="gen-era">৩টি</span> <button class="ref-pill m" data-ref="mold_435_op_logic" onclick="openRef('mold_435_op_logic')" type="button">📘 পৃ. ৪৩৫</button></span></div>
-<div class="kv-list">
-<div class="kv-row"><span class="kv-k">প্রতীক ও উদাহরণ</span><span class="kv-v">একাধিক রিলেশনাল শর্ত যুক্ত বা উল্টে দিতে ব্যবহৃত হয়:<ul class="air-sub">
-<li><code>&amp;&amp;</code> (<b>Logical AND</b> — বাইনারি): দুটি শর্তই সত্য হলে <code>1</code>, না হলে <code>0</code> — যেমন <code>(5 &gt; 3) &amp;&amp; (8 &gt; 6)</code> → <code>1</code>, <code>(5 &gt; 3) &amp;&amp; (8 &lt; 6)</code> → <code>0</code></li>
-<li><code>||</code> (<b>Logical OR</b> — বাইনারি): যেকোনো একটি সত্য হলেই <code>1</code>, দুটিই মিথ্যা হলে <code>0</code> — যেমন <code>(5 &gt; 3) || (8 &lt; 6)</code> → <code>1</code>, <code>(5 &lt; 3) || (8 &lt; 6)</code> → <code>0</code></li>
-<li><code>!</code> (<b>Logical NOT</b> — ইউনারি): ফলাফল উল্টে দেয় — যেমন <code>!(5 &gt; 3)</code> → <code>0</code>, <code>!(5 &lt; 3)</code> → <code>1</code></li>
-</ul></span></div>
-<div class="kv-row"><span class="kv-k">বোর্ড নোট</span><span class="kv-v">রা. বো. '২৫ #৮ অনুযায়ী লজিক্যাল অপারেটর <code>!</code> (<code>&amp;</code> নয়) <span class="ref-group">(<button class="ref-pill mcq" data-ref="bmcq_raj25_q8" onclick="openRef('bmcq_raj25_q8')" type="button">📒 রা. বো. '২৫ #৮</button>)</span>।</span></div></div></div>
-<div class="gen-card">
-<div class="gen-head"><span class="gen-title">৪. টার্নারি / কন্ডিশনাল অপারেটর</span><span class="gen-meta"><span class="gen-era">৩ অপারেন্ড</span> <button class="ref-pill m" data-ref="mold_435_op_ternary" onclick="openRef('mold_435_op_ternary')" type="button">📘 পৃ. ৪৩৫</button></span></div>
-<div class="kv-list">
-<div class="kv-row"><span class="kv-k">সিনট্যাক্স</span><span class="kv-v"><code>(Cond) ? Exp1 : Exp2;</code></span></div>
-<div class="kv-row"><span class="kv-k">কাজ ও উদাহরণ</span><span class="kv-v">শর্ত সত্য হলে <code>Exp1</code> আর মিথ্যা হলে <code>Exp2</code> দেয় (<code>if...else</code>-এর সংক্ষিপ্ত বিকল্প — পূর্ণ কোড উদাহরণ কন্ডিশনাল <b>ধাপ ৯.১</b>-এ দেখুন)।</span></div></div></div>
-<div class="gen-card">
-<div class="gen-head"><span class="gen-title">৫. অ্যাসাইনমেন্ট অপারেটর</span><span class="gen-meta"><span class="gen-era">সংক্ষিপ্ত রূপ</span><button class="ref-pill m" data-ref="mold_438_assign_expr" onclick="openRef('mold_438_assign_expr')" type="button">📘 পৃ. ৪৩৮</button></span></div>
-<div class="kv-list">
-<div class="kv-row"><span class="kv-k">প্রতীক</span><span class="kv-v"><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code></span></div>
-<div class="kv-row"><span class="kv-k">উদাহরণ</span><span class="kv-v"><ul class="air-sub">
-<li><code>a += 5</code> অর্থ <code>a = a + 5;</code></li>
-<li><code>X = 20; X += 10; Y = X % 5;</code> → <code>Y = 0</code> <span class="ref-group">(<button class="ref-pill mcq" data-ref="bmcq_raj25_q9" onclick="openRef('bmcq_raj25_q9')" type="button">📒 রা. বো. '২৫ #৯</button>)</span></li>
-</ul></span></div></div></div>
-<div class="gen-card">
-<div class="gen-head"><span class="gen-title">৬. ইনক্রিমেন্ট / ডিক্রিমেন্ট (Unary)</span><span class="gen-meta"><span class="gen-era">১ অপারেন্ড</span></span></div>
-<div class="kv-list">
-<div class="kv-row"><span class="kv-k">প্রতীক ও কাজ</span><span class="kv-v"><code>++</code>, <code>--</code> — চলকের মান <code>1</code> বাড়ায় বা কমায় (<code>i++</code> Postfix, <code>++i</code> Prefix)।</span></div></div></div>
-<div class="gen-card">
-<div class="gen-head"><span class="gen-title">৭. বিটওয়াইজ অপারেটর (Bitwise)</span><span class="gen-meta"><span class="gen-era">বিট-ভিত্তিক</span></span></div>
-<div class="kv-list">
-<div class="kv-row"><span class="kv-k">প্রতীক ও কাজ</span><span class="kv-v"><code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code> — সংখ্যার প্রতিটি বিটের (<code>0/1</code>) ওপর লজিক ও শিফট প্রয়োগ করে (বিস্তারিত নিচে <code>৭.২</code> [ঐচ্ছিক / MCQ-Focus]-এ)।</span></div></div></div>
-<div class="gen-card">
-<div class="gen-head"><span class="gen-title">৮. স্পেশাল অপারেটর (Special)</span><span class="gen-meta"><span class="gen-era">অন্যান্য</span><button class="ref-pill m" data-ref="mold_437_special" onclick="openRef('mold_437_special')" type="button">📘 পৃ. ৪৩৭</button></span></div>
-<div class="kv-list">
-<div class="kv-row"><span class="kv-k">প্রতীক ও কাজ</span><span class="kv-v"><code>sizeof()</code> · কমা (<code>,</code>) · ঠিকানা (<code>&amp;</code>) — <code>sizeof(int)</code> বাইট মাপ দেয়; কমা একাধিক এক্সপ্রেশন ক্রমানুসারে মূল্যায়ন করে ডানপাশের মানটি দেয়; <code>&amp;</code> মেমোরি ঠিকানা বোঝায় <i>(উচ্চতর C-তে পয়েন্টার <code>*</code>-ও বিশেষ অপারেটর)</i>।</span></div></div></div></div>
+<div class="op-simple-stack">
+
+  <div class="op-simple-card">
+    <div class="op-simple-head">
+      <span class="op-simple-title">১. গাণিতিক অপারেটর (Arithmetic)</span>
+    </div>
+    <p class="op-simple-body">প্রতীক: <code>+ , - , * , / , %</code><br/>যোগ, বিয়োগ, গুণ, ভাগ ও ভাগশেষ বের করতে ব্যবহৃত হয়। পূর্ণসংখ্যার ভাগে <code>/</code> ভাগফল দেয় (<code>5 / 2 = 2</code>) এবং <code>%</code> ভাগশেষ দেয় (<code>5 % 2 = 1</code>)।</p>
+    <pre class="code-pre"><code class="language-c"><span class="ck-fn">printf</span>(<span class="ck-string">"5 + 2 = %d\n"</span>, <span class="ck-num">5</span> + <span class="ck-num">2</span>);
+<span class="ck-fn">printf</span>(<span class="ck-string">"5 / 2 = %d\n"</span>, <span class="ck-num">5</span> / <span class="ck-num">2</span>);
+<span class="ck-fn">printf</span>(<span class="ck-string">"5 %% 2 = %d\n"</span>, <span class="ck-num">5</span> % <span class="ck-num">2</span>);</code></pre>
+    <p class="op-simple-note">নোট: ভগ্নাংশ বা দশমিকে <code>%</code> কাজ করে না — <code>5.5 % 2</code> লিখলে Compilation Error হয়।</p>
+  </div>
+
+  <div class="op-simple-card">
+    <div class="op-simple-head">
+      <span class="op-simple-title">২. রিলেশনাল অপারেটর (Relational — মোট ৬টি)</span>
+      <button class="ref-pill m" data-ref="mold_435_op_rel" onclick="openRef('mold_435_op_rel')" type="button">📘 পৃ. ৪৩৫</button>
+    </div>
+    <p class="op-simple-body">প্রতীক: <code>&lt; , &lt;= , &gt; , &gt;= , == , !=</code> <button class="ref-pill mcq" data-ref="tpmcq_399" onclick="openRef('tpmcq_399')" type="button">📒 #399</button><br/>দুটি মানের তুলনা করে। শর্ত সত্য হলে <code>1</code>, আর মিথ্যা হলে <code>0</code> ফেরত দেয়।</p>
+    <pre class="code-pre"><code class="language-c"><span class="ck-fn">printf</span>(<span class="ck-string">"5 &gt; 3 = %d\n"</span>, <span class="ck-num">5</span> &gt; <span class="ck-num">3</span>);
+<span class="ck-fn">printf</span>(<span class="ck-string">"5 == 2 = %d\n"</span>, <span class="ck-num">5</span> == <span class="ck-num">2</span>);</code></pre>
+    <p class="op-simple-note">নোট: সমান যাচাই করার চিহ্ন <code>==</code>; একটি <code>=</code> মানে মান বসানো (অ্যাসাইনমেন্ট)।</p>
+  </div>
+
+  <div class="op-simple-card">
+    <div class="op-simple-head">
+      <span class="op-simple-title">৩. লজিক্যাল অপারেটর (Logical — ৩টি)</span>
+      <button class="ref-pill m" data-ref="mold_435_op_logic" onclick="openRef('mold_435_op_logic')" type="button">📘 পৃ. ৪৩৫</button>
+    </div>
+    <p class="op-simple-body">একাধিক রিলেশনাল শর্ত একসাথে যুক্ত করতে বা ফলাফল উল্টে দিতে ব্যবহৃত হয়:</p>
+    <div class="op-logic-item">
+      <p class="op-logic-lbl">ক. <code>&amp;&amp;</code> (Logical AND) — দুটি শর্তই সত্য হলে <code>1</code>, না হলে <code>0</code>:</p>
+      <pre class="code-pre"><code class="language-c"><span class="ck-fn">printf</span>(<span class="ck-string">"%d\n"</span>, (<span class="ck-num">5</span> &gt; <span class="ck-num">3</span>) &amp;&amp; (<span class="ck-num">8</span> &gt; <span class="ck-num">6</span>));
+<span class="ck-fn">printf</span>(<span class="ck-string">"%d\n"</span>, (<span class="ck-num">5</span> &gt; <span class="ck-num">3</span>) &amp;&amp; (<span class="ck-num">8</span> &lt; <span class="ck-num">6</span>));</code></pre>
+    </div>
+    <div class="op-logic-item">
+      <p class="op-logic-lbl">খ. <code>||</code> (Logical OR) — যেকোনো একটি সত্য হলেই <code>1</code>, দুটিই মিথ্যা হলে <code>0</code>:</p>
+      <pre class="code-pre"><code class="language-c"><span class="ck-fn">printf</span>(<span class="ck-string">"%d\n"</span>, (<span class="ck-num">5</span> &gt; <span class="ck-num">3</span>) || (<span class="ck-num">8</span> &lt; <span class="ck-num">6</span>));
+<span class="ck-fn">printf</span>(<span class="ck-string">"%d\n"</span>, (<span class="ck-num">5</span> &lt; <span class="ck-num">3</span>) || (<span class="ck-num">8</span> &lt; <span class="ck-num">6</span>));</code></pre>
+    </div>
+    <div class="op-logic-item">
+      <p class="op-logic-lbl">গ. <code>!</code> (Logical NOT — ইউনারি) — ফলাফল উল্টে দেয়:</p>
+      <pre class="code-pre"><code class="language-c"><span class="ck-fn">printf</span>(<span class="ck-string">"%d\n"</span>, !(<span class="ck-num">5</span> &gt; <span class="ck-num">3</span>));
+<span class="ck-fn">printf</span>(<span class="ck-string">"%d\n"</span>, !(<span class="ck-num">5</span> &lt; <span class="ck-num">3</span>));</code></pre>
+    </div>
+    <p class="op-simple-note">বোর্ড নোট: রা. বো. '২৫ #৮ অনুযায়ী লজিক্যাল অপারেটর <code>!</code> (<code>&amp;</code> নয়) <button class="ref-pill mcq" data-ref="bmcq_raj25_q8" onclick="openRef('bmcq_raj25_q8')" type="button">📒 রা. বো. '২৫ #৮</button>।</p>
+  </div>
+
+  <div class="op-simple-card">
+    <div class="op-simple-head">
+      <span class="op-simple-title">৪. টার্নারি / কন্ডিশনাল অপারেটর (?:)</span>
+      <button class="ref-pill m" data-ref="mold_435_op_ternary" onclick="openRef('mold_435_op_ternary')" type="button">📘 পৃ. ৪৩৫</button>
+    </div>
+    <p class="op-simple-body">সিনট্যাক্স: <code>(Cond) ? Exp1 : Exp2;</code><br/>শর্ত সত্য হলে <code>Exp1</code>, মিথ্যা হলে <code>Exp2</code> দেয় (<code>if...else</code>-এর সংক্ষিপ্ত রূপ — বিস্তারিত ধাপ ৯.১-এ)।</p>
+    <pre class="code-pre"><code class="language-c"><span class="ck-kw">int</span> max = (<span class="ck-num">5</span> &gt; <span class="ck-num">3</span>) ? <span class="ck-num">5</span> : <span class="ck-num">3</span>;
+<span class="ck-fn">printf</span>(<span class="ck-string">"max = %d\n"</span>, max);</code></pre>
+  </div>
+
+  <div class="op-simple-card">
+    <div class="op-simple-head">
+      <span class="op-simple-title">৫. অ্যাসাইনমেন্ট অপারেটর (সংক্ষিপ্ত রূপ)</span>
+      <button class="ref-pill m" data-ref="mold_438_assign_expr" onclick="openRef('mold_438_assign_expr')" type="button">📘 পৃ. ৪৩৮</button>
+    </div>
+    <p class="op-simple-body">প্রতীক: <code>= , += , -= , *= , /= , %=</code><br/>ডানের মান বামের চলকে জমা রাখে; যেমন <code>a += 5</code> মানে <code>a = a + 5;</code>।</p>
+    <pre class="code-pre"><code class="language-c"><span class="ck-kw">int</span> x = <span class="ck-num">20</span>;
+x += <span class="ck-num">10</span>;
+<span class="ck-fn">printf</span>(<span class="ck-string">"x = %d, y = %d\n"</span>, x, x % <span class="ck-num">5</span>);</code></pre>
+    <p class="op-simple-note">বোর্ড নোট: রা. বো. '২৫ #৯ অনুযায়ী <code>X=20; X+=10; Y=X%5;</code> → <code>Y = 0</code> <button class="ref-pill mcq" data-ref="bmcq_raj25_q9" onclick="openRef('bmcq_raj25_q9')" type="button">📒 রা. বো. '২৫ #৯</button>।</p>
+  </div>
+
+  <div class="op-simple-card">
+    <div class="op-simple-head">
+      <span class="op-simple-title">৬. ইনক্রিমেন্ট / ডিক্রিমেন্ট অপারেটর (Unary)</span>
+    </div>
+    <p class="op-simple-body">প্রতীক: <code>++ , --</code><br/>চলকের মান <code>1</code> বাড়ায় বা কমায় (<code>i++</code> Postfix, <code>++i</code> Prefix — বিস্তারিত ধাপ ৭.২-এ)।</p>
+    <pre class="code-pre"><code class="language-c"><span class="ck-kw">int</span> i = <span class="ck-num">5</span>;
+i++;
+<span class="ck-fn">printf</span>(<span class="ck-string">"i = %d\n"</span>, i);</code></pre>
+  </div>
+
+  <div class="op-simple-card">
+    <div class="op-simple-head">
+      <span class="op-simple-title">৭. বিটওয়াইজ অপারেটর (Bitwise)</span>
+    </div>
+    <p class="op-simple-body">প্রতীক: <code>&amp; , | , ^ , ~ , &lt;&lt; , &gt;&gt;</code><br/>সংখ্যার প্রতিটি বাইনারি বিটের (0 বা 1) ওপর হিসাব ও শিফট করে (বিস্তারিত ধাপ ৭.২-এ)।</p>
+    <pre class="code-pre"><code class="language-c"><span class="ck-fn">printf</span>(<span class="ck-string">"5 &amp; 3 = %d\n"</span>, <span class="ck-num">5</span> &amp; <span class="ck-num">3</span>);
+<span class="ck-fn">printf</span>(<span class="ck-string">"5 | 3 = %d\n"</span>, <span class="ck-num">5</span> | <span class="ck-num">3</span>);</code></pre>
+  </div>
+
+  <div class="op-simple-card">
+    <div class="op-simple-head">
+      <span class="op-simple-title">৮. স্পেশাল অপারেটর (Special)</span>
+      <button class="ref-pill m" data-ref="mold_437_special" onclick="openRef('mold_437_special')" type="button">📘 পৃ. ৪৩৭</button>
+    </div>
+    <p class="op-simple-body">প্রতীক: <code>sizeof() , কমা (,) , ঠিকানা (&amp;)</code><br/><code>sizeof(int)</code> বাইট মাপ দেয়; কমা একাধিক এক্সপ্রেশন ক্রমানুসারে চালিয়ে ডানপাশের মান দেয়; <code>&amp;</code> মেমোরি ঠিকানা বোঝায়।</p>
+    <pre class="code-pre"><code class="language-c"><span class="ck-fn">printf</span>(<span class="ck-string">"int = %d bytes\n"</span>, (<span class="ck-kw">int</span>)<span class="ck-kw">sizeof</span>(<span class="ck-kw">int</span>));</code></pre>
+    <p class="op-simple-note">নোট: উচ্চতর C-তে পয়েন্টার <code>*</code>-ও বিশেষ অপারেটর হিসেবে গণ্য হয়।</p>
+  </div>
+
+</div>
 <div class="sub-label">ক. প্রথম পূর্ণাঙ্গ হিসাব প্রোগ্রাম: দুটি পূর্ণসংখ্যার যোগফল (<code>scanf</code> + <code>sum = a + b</code> + <code>printf</code>)</div>
 <pre class="code-pre" data-def-input="15 25"><code class="language-c"><span class="ck-comment">/* দুটি পূর্ণসংখ্যার যোগফল নির্ণয়ের আদর্শ ANSI-C প্রোগ্রাম */</span>
 <span class="ck-preproc">#include &lt;stdio.h&gt;              // ১. লিংক সেকশন (হেডার ফাইল)</span>
