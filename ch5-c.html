@@ -1361,26 +1361,18 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 }
 
 
-/* === LIVE PAGE NUMBER PILL (BOTTOM CENTER) === */
-.pn-pill {
-  position: fixed;
-  bottom: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 9997;
-  background: var(--panel);
+
+/* === INLINE PAGE NUMBER INSIDE CONTENT (NO FLOATING PILL) === */
+.in-page-num {
+  text-align: center;
   color: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 5px 14px;
-  font-family: var(--font-body);
   font-size: 13px;
-  font-weight: 600;
-  pointer-events: none;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-  white-space: nowrap;
+  font-family: var(--font-body);
+  letter-spacing: 0.03em;
+  margin: 14px 0 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-soft);
 }
-@media print { .pn-pill { display: none !important; } }
 
 </style>
 </head>
@@ -7018,27 +7010,30 @@ function initPortionHeaders() {
 </script>
 
 
-<div class="pn-pill" id="pnPill">পৃষ্ঠা ১</div>
 
-<script id="pn-pill-js">
+
+
+<script id="in-page-num-js">
 (function(){
-  const pill = document.getElementById('pnPill');
   const note = document.getElementById('noteArea');
-  if (!pill || !note) return;
+  if (!note) return;
   const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-  function updPn() {
-    const h3s = Array.from(note.querySelectorAll('h3'));
-    if (!h3s.length) return;
-    const line = note.getBoundingClientRect().top + 140;
-    let idx = 0;
-    for (let i = 0; i < h3s.length; i++) {
-      if (h3s[i].getBoundingClientRect().top <= line) idx = i;
+  const h3s = Array.from(note.querySelectorAll('h3'));
+  const total = h3s.length;
+  h3s.forEach((h, i) => {
+    let cur = h.nextElementSibling;
+    let last = h;
+    while (cur && cur.tagName !== 'H3' && cur.tagName !== 'H2' && !cur.classList.contains('dhap-sep')) {
+      last = cur;
+      cur = cur.nextElementSibling;
     }
-    pill.textContent = `পৃষ্ঠা ${bn(idx + 1)} / ${bn(h3s.length)}`;
-  }
-  note.addEventListener('scroll', updPn, { passive: true });
-  window.addEventListener('scroll', updPn, { passive: true });
-  setTimeout(updPn, 200);
+    const p = document.createElement('div');
+    p.className = 'in-page-num';
+    p.textContent = `— পৃষ্ঠা ${bn(i + 1)} / ${bn(total)} —`;
+    if (last && last.parentNode) {
+      last.parentNode.insertBefore(p, last.nextSibling);
+    }
+  });
 })();
 </script>
 
