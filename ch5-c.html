@@ -46,7 +46,7 @@ window.MathJax = {
   --green: #34d399;
   --green-bg: rgba(52, 211, 153, 0.08);
   --green-line: rgba(52, 211, 153, 0.34);
-  --inline-code-bg: rgba(148, 163, 184, 0.13);
+  --inline-code-bg: transparent;
   --inline-code-fg: #f1f5f9;
   --m-y: rgba(250, 204, 21, 0.12);
   --m-r: rgba(248, 113, 113, 0.14);
@@ -85,7 +85,7 @@ html[data-theme="light"] {
   --green: #047857;
   --green-bg: rgba(4, 120, 87, 0.06);
   --green-line: rgba(4, 120, 87, 0.32);
-  --inline-code-bg: rgba(15, 23, 42, 0.06);
+  --inline-code-bg: transparent;
   --inline-code-fg: #000000;
   --m-y: rgba(250, 204, 21, 0.22);
   --m-r: rgba(220, 38, 38, 0.11);
@@ -433,7 +433,7 @@ html[data-theme="light"] .note-inner li > strong:first-child { color: var(--cap-
 .note-inner code {
   font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 0.85em;
   background: var(--inline-code-bg); color: var(--inline-code-fg);
-  padding: 1px 5px; border-radius: 4px; border: none;
+  padding: 0 1px; border-radius: 0; border: none;
 }
 .note-inner td code { background: rgba(100, 116, 139, 0.08); font-size: 0.86em; }
 .note-inner pre.code-pre {
@@ -2666,7 +2666,7 @@ Pass:   33</pre></div></details>
 <ul class="air-list">
 <li>
 <div class="pt-cap">অপারেটর বনাম অপারেন্ড <button class="ref-pill m" data-ref="mold_435_op_rel" onclick="openRef('mold_435_op_rel')" type="button">📘 পৃ. ৪৩৫–৪৩৮</button></div>
-<p class="pt-body"><code>sum = a + b;</code> স্টেটমেন্টে <code>+</code> ও <code>=</code> হলো <mark class="hl-y">অপারেটর</mark> (কাজের সংকেত) এবং <code>a, b</code> হলো <mark class="hl-y">অপারেন্ড</mark> (যাদের ওপর কাজ হয়)। কাজের ভিত্তিতে C-তে ৮ শ্রেণির অপারেটর রয়েছে:</p>
+<p class="pt-body"><code>sum = a + b;</code> স্টেটমেন্টে <code>+</code> ও <code>=</code> হলো অপারেটর (কাজের সংকেত) এবং <code>a, b</code> হলো অপারেন্ড (যাদের ওপর কাজ হয়)। কাজের ভিত্তিতে C-তে ৮ শ্রেণির অপারেটর রয়েছে:</p>
 </li>
 </ul>
 <div class="op-simple-stack">
