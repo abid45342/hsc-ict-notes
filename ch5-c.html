@@ -2694,7 +2694,16 @@ Pass:   33</pre></div></details>
       <span class="op-simple-title">২. রিলেশনাল অপারেটর (Relational — মোট ৬টি)</span>
       <button class="ref-pill m" data-ref="mold_435_op_rel" onclick="openRef('mold_435_op_rel')" type="button">📘 পৃ. ৪৩৫</button>
     </div>
-    <p class="op-simple-body">প্রতীক: <code>&lt; , &lt;= , &gt; , &gt;= , == , !=</code> <button class="ref-pill mcq" data-ref="tpmcq_399" onclick="openRef('tpmcq_399')" type="button">📒 #399</button><br/>দুটি মানের তুলনা করে। শর্ত সত্য হলে <code>1</code>, আর মিথ্যা হলে <code>0</code> ফেরত দেয়।</p>
+    <p class="op-simple-body">দুটি মানের মধ্যে তুলনা করার জন্য রিলেশনাল অপারেটর ব্যবহৃত হয় <button class="ref-pill mcq" data-ref="tpmcq_399" onclick="openRef('tpmcq_399')" type="button">📒 #399</button>:</p>
+    <ul class="op-simple-body" style="margin:0 0 8px 18px;padding:0;line-height:1.7;">
+      <li><code>&lt;</code> — ছোট কি না</li>
+      <li><code>&lt;=</code> — ছোট বা সমান কি না</li>
+      <li><code>&gt;</code> — বড় কি না</li>
+      <li><code>&gt;=</code> — বড় বা সমান কি না</li>
+      <li><code>==</code> — সমান কি না</li>
+      <li><code>!=</code> — অসমান কি না</li>
+    </ul>
+    <p class="op-simple-body" style="margin:0 0 8px;">যেকোনো তুলনামূলক প্রশ্নের উত্তর কেবল দুটি হতে পারে — শর্ত সত্য হলে <code>1</code>, আর মিথ্যা হলে <code>0</code>।</p>
     <pre class="code-pre"><code class="language-c"><span class="ck-fn">printf</span>(<span class="ck-string">"5 &gt; 3 = %d\n"</span>, <span class="ck-num">5</span> &gt; <span class="ck-num">3</span>);
 <span class="ck-fn">printf</span>(<span class="ck-string">"5 == 2 = %d\n"</span>, <span class="ck-num">5</span> == <span class="ck-num">2</span>);</code></pre>
     <p class="op-simple-note">নোট: সমান যাচাই করার চিহ্ন <code>==</code>; একটি <code>=</code> মানে মান বসানো (অ্যাসাইনমেন্ট)।</p>
