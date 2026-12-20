@@ -2762,7 +2762,15 @@ Pass:   33</pre></div></details>
       <span class="op-simple-title">৫. অ্যাসাইনমেন্ট অপারেটর (সংক্ষিপ্ত রূপ)</span>
       <button class="ref-pill m" data-ref="mold_438_assign_expr" onclick="openRef('mold_438_assign_expr')" type="button">📘 পৃ. ৪৩৮</button>
     </div>
-    <p class="op-simple-body">প্রতীক: <code>= , += , -= , *= , /= , %=</code><br/>ডানের মান বামের চলকে জমা রাখে; যেমন <code>a += 5</code> মানে <code>a = a + 5;</code>।</p>
+    <p class="op-simple-body">ডানের মান বামের চলকে জমা রাখতে অ্যাসাইনমেন্ট অপারেটর ব্যবহৃত হয়:</p>
+    <ul class="op-simple-body" style="margin:0 0 8px 18px;padding:0;line-height:1.7;">
+      <li><code>=</code> — মান বসানো (<code>a = 5</code>)</li>
+      <li><code>+=</code> — যোগ করে বসানো (<code>a += 5</code> মানে <code>a = a + 5</code>)</li>
+      <li><code>-=</code> — বিয়োগ করে বসানো (<code>a -= 5</code> মানে <code>a = a - 5</code>)</li>
+      <li><code>*=</code> — গুণ করে বসানো (<code>a *= 5</code> মানে <code>a = a * 5</code>)</li>
+      <li><code>/=</code> — ভাগ করে বসানো (<code>a /= 5</code> মানে <code>a = a / 5</code>)</li>
+      <li><code>%=</code> — ভাগশেষ বসানো (<code>a %= 5</code> মানে <code>a = a % 5</code>)</li>
+    </ul>
     <pre class="code-pre"><code class="language-c"><span class="ck-kw">int</span> x = <span class="ck-num">20</span>;
 x += <span class="ck-num">10</span>;
 <span class="ck-fn">printf</span>(<span class="ck-string">"x = %d, y = %d\n"</span>, x, x % <span class="ck-num">5</span>);</code></pre>
@@ -2773,7 +2781,11 @@ x += <span class="ck-num">10</span>;
     <div class="op-simple-head">
       <span class="op-simple-title">৬. ইনক্রিমেন্ট / ডিক্রিমেন্ট অপারেটর (Unary)</span>
     </div>
-    <p class="op-simple-body">প্রতীক: <code>++ , --</code><br/>চলকের মান <code>1</code> বাড়ায় বা কমায় (<code>i++</code> Postfix, <code>++i</code> Prefix — বিস্তারিত ধাপ ৭.২-এ)।</p>
+    <p class="op-simple-body">চলকের মান ১ করে বাড়াতে বা কমাতে ব্যবহৃত হয় (বিস্তারিত ধাপ ৭.২-এ):</p>
+    <ul class="op-simple-body" style="margin:0 0 8px 18px;padding:0;line-height:1.7;">
+      <li><code>++</code> — মান ১ বাড়ায় (<code>i++</code> Postfix, <code>++i</code> Prefix)</li>
+      <li><code>--</code> — মান ১ কমায় (<code>i--</code> Postfix, <code>--i</code> Prefix)</li>
+    </ul>
     <pre class="code-pre"><code class="language-c"><span class="ck-kw">int</span> i = <span class="ck-num">5</span>;
 i++;
 <span class="ck-fn">printf</span>(<span class="ck-string">"i = %d\n"</span>, i);</code></pre>
@@ -2783,7 +2795,15 @@ i++;
     <div class="op-simple-head">
       <span class="op-simple-title">৭. বিটওয়াইজ অপারেটর (Bitwise)</span>
     </div>
-    <p class="op-simple-body">প্রতীক: <code>&amp; , | , ^ , ~ , &lt;&lt; , &gt;&gt;</code><br/>সংখ্যার প্রতিটি বাইনারি বিটের (0 বা 1) ওপর হিসাব ও শিফট করে (বিস্তারিত ধাপ ৭.২-এ)।</p>
+    <p class="op-simple-body">সংখ্যার প্রতিটি বাইনারি বিটের (0 বা 1) ওপর কাজ করে (বিস্তারিত ধাপ ৭.২-এ):</p>
+    <ul class="op-simple-body" style="margin:0 0 8px 18px;padding:0;line-height:1.7;">
+      <li><code>&amp;</code> — Bitwise AND</li>
+      <li><code>|</code> — Bitwise OR</li>
+      <li><code>^</code> — Bitwise XOR</li>
+      <li><code>~</code> — Bitwise NOT (বিট উল্টানো)</li>
+      <li><code>&lt;&lt;</code> — Left Shift (বামে সরানো)</li>
+      <li><code>&gt;&gt;</code> — Right Shift (ডানে সরানো)</li>
+    </ul>
     <pre class="code-pre"><code class="language-c"><span class="ck-fn">printf</span>(<span class="ck-string">"5 &amp; 3 = %d\n"</span>, <span class="ck-num">5</span> &amp; <span class="ck-num">3</span>);
 <span class="ck-fn">printf</span>(<span class="ck-string">"5 | 3 = %d\n"</span>, <span class="ck-num">5</span> | <span class="ck-num">3</span>);</code></pre>
   </div>
@@ -2793,7 +2813,12 @@ i++;
       <span class="op-simple-title">৮. স্পেশাল অপারেটর (Special)</span>
       <button class="ref-pill m" data-ref="mold_437_special" onclick="openRef('mold_437_special')" type="button">📘 পৃ. ৪৩৭</button>
     </div>
-    <p class="op-simple-body">প্রতীক: <code>sizeof() , কমা (,) , ঠিকানা (&amp;)</code><br/><code>sizeof(int)</code> বাইট মাপ দেয়; কমা একাধিক এক্সপ্রেশন ক্রমানুসারে চালিয়ে ডানপাশের মান দেয়; <code>&amp;</code> মেমোরি ঠিকানা বোঝায়।</p>
+    <p class="op-simple-body">বিশেষ কাজের জন্য ব্যবহৃত কয়েকটি অপারেটর:</p>
+    <ul class="op-simple-body" style="margin:0 0 8px 18px;padding:0;line-height:1.7;">
+      <li><code>sizeof()</code> — ডেটা টাইপ বা চলকের বাইট মাপ দেয়</li>
+      <li><code>,</code> (কমা) — একাধিক এক্সপ্রেশন ক্রমানুসারে চালিয়ে ডানপাশের মান দেয়</li>
+      <li><code>&amp;</code> — চলকের মেমোরি ঠিকানা বোঝায়</li>
+    </ul>
     <pre class="code-pre"><code class="language-c"><span class="ck-fn">printf</span>(<span class="ck-string">"int = %d bytes\n"</span>, (<span class="ck-kw">int</span>)<span class="ck-kw">sizeof</span>(<span class="ck-kw">int</span>));</code></pre>
     <p class="op-simple-note">নোট: উচ্চতর C-তে পয়েন্টার <code>*</code>-ও বিশেষ অপারেটর হিসেবে গণ্য হয়।</p>
   </div>
