@@ -3567,8 +3567,8 @@ d = b*b - <span class="ck-num">4</span>*a*c;
 <div class="pt-cap">সিনট্যাক্সে ব্যবহৃত <code>break;</code> ও Fall-through নোট <span class="ref-group">(<button class="ref-pill m" data-ref="mold_464_break" onclick="openRef('mold_464_break')" type="button">📘 পৃ. ৪৬৪</button>, <button class="ref-pill mcq" data-ref="tpmcq_414" onclick="openRef('tpmcq_414')" type="button">📒 #414</button>)</span></div>
 <ul class="air-sub">
 <li><span class="sub-k"><code>break;</code> সংজ্ঞা:</span> <code>switch</code> বা লুপ চলার সময় <code>break;</code> পেলে প্রোগ্রাম তৎক্ষণাৎ ওই ব্লক থেকে বেরিয়ে আসে <i>(<code>continue;</code> শুধু লুপের জন্য — ধাপ <b>১০.২</b>-এ দেখবেন)</i>।</li>
-<li><span class="sub-k">Fall-through সতর্কতা:</span> <mark class="hl-r"><code>break;</code> না দিলে মিলে যাওয়া কেসের পরের কেসগুলোও চলতে থাকে (Fall-through), যতক্ষণ না পরের <code>break;</code>, <code>return</code> বা <code>switch</code> ব্লকের শেষ আসে।</mark></li>
-<li><span class="sub-k"><code>default:</code>:</span> কোনো <code>case</code> না মিললে <code>default:</code> অংশ চলে (এটি সাধারণত সবার শেষে লেখা হয়, তবে C-তে যেকোনো স্থানেই থাকতে পারে) <span style="color:var(--muted);font-size:0.9em;">(<code>for + if</code> সহ <code>break/continue</code>-এর রানযোগ্য উদাহরণ ধাপ ১০.২-এ)</span>।</li>
+<li><span class="sub-k">Fall-through সতর্কতা:</span> <code>break;</code> না দিলে মিলে যাওয়া কেসের পরের কেসগুলোও চলতে থাকে (Fall-through), যতক্ষণ না পরের <code>break;</code>, <code>return</code> বা <code>switch</code> ব্লকের শেষ আসে।</li>
+<li><span class="sub-k"><code>default</code>:</span> কোনো <code>case</code> না মিললে <code>default:</code> অংশ চলে (এটি সাধারণত সবার শেষে লেখা হয়, তবে C-তে যেকোনো স্থানেই থাকতে পারে) <span style="color:var(--muted);font-size:0.9em;">(<code>for + if</code> সহ <code>break/continue</code>-এর রানযোগ্য উদাহরণ ধাপ ১০.২-এ)</span>।</li>
 </ul>
 </li>
 </ul>
