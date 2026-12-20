@@ -1064,6 +1064,222 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
   transition: transform .15s, border-color .15s;
 }
 .gh-home-pill:hover { transform: translateY(-1px); border-color: #38bdf8; color: #7dd3fc; }
+
+/* === FREE AI HELPER WIDGET (ZERO API KEY / ZERO COST) === */
+.ai-fab {
+  position: fixed;
+  bottom: 14px;
+  right: 18px;
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.ai-fab:hover {
+  transform: translateY(-2px);
+  background: var(--panel-2);
+}
+.ai-panel {
+  position: fixed;
+  bottom: 62px;
+  right: 18px;
+  z-index: 9998;
+  width: min(390px, calc(100vw - 28px));
+  max-height: min(560px, calc(100vh - 96px));
+  display: none;
+  flex-direction: column;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+.ai-panel.open { display: flex; }
+.ai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--border);
+}
+.ai-head-title { font-size: 15.5px; font-weight: 700; color: var(--text); }
+.ai-head-sub { font-size: 11.5px; color: var(--muted); font-weight: 400; display: block; }
+.ai-close {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.ai-close:hover { background: var(--border-soft); color: var(--text); }
+.ai-body {
+  padding: 12px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ai-ctx {
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--panel-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 6px 10px;
+  line-height: 1.45;
+}
+.ai-ctx b { color: var(--accent); }
+.ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ai-chip {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+}
+.ai-chip:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.ai-input-row {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+.ai-input {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.ai-input:focus { outline: none; border-color: var(--accent); }
+.ai-mic {
+  width: 40px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 17px;
+  cursor: pointer;
+}
+.ai-mic.listening {
+  border-color: var(--red);
+  background: var(--red-bg);
+  color: var(--red);
+}
+.ai-opt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+.ai-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+.ai-btn {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.ai-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+.ai-btn.primary {
+  grid-column: span 2;
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ai-toast {
+  display: none;
+  font-size: 12.5px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid var(--green-line);
+  line-height: 1.4;
+}
+.ai-toast.warn {
+  background: var(--red-bg);
+  color: var(--red);
+  border-color: var(--red-line);
+}
+.ai-results {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 8px;
+}
+.ai-res-head { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.ai-res-item {
+  text-align: left;
+  width: 100%;
+  border: 1px solid var(--border-soft);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.ai-res-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+.ai-res-tag {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--accent);
+  margin-right: 5px;
+  font-weight: 700;
+}
+.ai-flash {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+@media print {
+  .ai-fab, .ai-panel { display: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -6300,5 +6516,307 @@ function initPortionHeaders() {
   });
 })();
 </script>
+
+<button class="ai-fab" id="aiHelperFab" onclick="toggleAiHelper()" type="button" title="ফ্রি AI সহায়ক ও অফলাইন প্রশ্ন খোঁজ (০ খরচ)">🤖 AI সহায়ক</button>
+<section class="ai-panel" id="aiHelperPanel" aria-label="ফ্রি AI সহায়ক">
+  <div class="ai-head">
+    <div>
+      <span class="ai-head-title">🤖 ফ্রি AI সহায়ক</span>
+      <span class="ai-head-sub">API key ছাড়াই ০ খরচে · অফলাইন খোঁজ + ফ্রি AI</span>
+    </div>
+    <button class="ai-close" onclick="toggleAiHelper(false)" type="button" aria-label="বন্ধ করুন">✕</button>
+  </div>
+  <div class="ai-body">
+    <div class="ai-ctx">এখন দেখছেন: <b id="aiCtxTitle">অধ্যায় ৫</b></div>
+    <div class="ai-chips">
+      <button class="ai-chip" type="button" onclick="setAiQuick('এই টপিক থেকে HSC বোর্ড পরীক্ষার সবচেয়ে গুরুত্বপূর্ণ ক, খ, গ ও MCQ প্রশ্ন দাও।')">গুরুত্বপূর্ণ প্রশ্ন</button>
+      <button class="ai-chip" type="button" onclick="setAiQuick('একজন নতুন শিক্ষার্থীর জন্য এই টপিকটি সহজ বাংলায় সংক্ষিপ্ত উদাহরণসহ ব্যাখ্যা করো।')">সহজ ব্যাখ্যা</button>
+      <button class="ai-chip" type="button" onclick="setAiQuick('এই টপিকে শিক্ষার্থীরা সবচেয়ে বেশি কী ভুল করে এবং কমন MCQ ফাঁদগুলো কী?')">কমন ভুল ও MCQ</button>
+      <button class="ai-chip" type="button" onclick="setAiQuick('এই টপিকের ওপর ১টি ছোট, পরিষ্কার ও রানযোগ্য C প্রোগ্রাম উদাহরণ দাও (সংক্ষিপ্ত ব্যাখ্যাসহ)।')">ছোট কোড উদাহরণ</button>
+    </div>
+    <div class="ai-input-row">
+      <textarea class="ai-input" id="aiHelperInput" rows="2" placeholder="প্রশ্ন লিখুন বা 🎤 চাপুন (যেমন: scanf-এ & কেন লাগে?)"></textarea>
+      <button class="ai-mic" id="aiMicBtn" type="button" onclick="toggleAiVoice()" title="বাংলায় মুখে প্রশ্ন বলুন (Chrome/Edge)">🎤</button>
+    </div>
+    <label class="ai-opt">
+      <input type="checkbox" id="aiIncludeCtx" checked/>
+      <span>কপি করার সময় বর্তমান সেকশনের সংক্ষিপ্ত টেক্সট যুক্ত করুন</span>
+    </label>
+    <div class="ai-actions">
+      <button class="ai-btn primary" type="button" onclick="runAiLocalSearch()">⚡ এই নোটেই খুঁজুন (অফলাইন · ০ খরচ)</button>
+      <button class="ai-btn" type="button" onclick="openFreeAi('chatgpt')">ChatGPT-তে খুলুন</button>
+      <button class="ai-btn" type="button" onclick="openFreeAi('claude')">Claude-তে খুলুন</button>
+      <button class="ai-btn" type="button" onclick="openFreeAi('gemini')">Gemini-তে খুলুন</button>
+      <button class="ai-btn" type="button" onclick="copyAiPromptOnly()">প্রম্পট কপি করুন</button>
+    </div>
+    <div class="ai-toast" id="aiToast"></div>
+    <div class="ai-results" id="aiResults"></div>
+  </div>
+</section>
+
+<script id="ai-helper-js">
+(function(){
+  let recog = null;
+  let listening = false;
+  let toastTimer = null;
+
+  function showAiToast(msg, isWarn) {
+    const el = document.getElementById('aiToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'ai-toast' + (isWarn ? ' warn' : '');
+    el.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.style.display = 'none'; }, 4800);
+  }
+
+  function getActiveHeadingEl() {
+    const note = document.getElementById('noteArea');
+    if (!note) return null;
+    const h3s = Array.from(note.querySelectorAll('h3'));
+    if (!h3s.length) return null;
+    const top = note.getBoundingClientRect().top + 120;
+    let best = h3s[0];
+    for (const h of h3s) {
+      if (h.getBoundingClientRect().top <= top) best = h;
+    }
+    return best;
+  }
+
+  function getActiveTopicInfo() {
+    const h3 = getActiveHeadingEl();
+    let title = 'অধ্যায় ৫ (প্রোগ্রামিং ভাষা ও C)';
+    let snippet = '';
+    if (h3) {
+      const m = h3.querySelector('.h3-main');
+      title = (m ? m.textContent : h3.textContent).replace(/\s+/g, ' ').trim();
+      let cur = h3.nextElementSibling;
+      let parts = [];
+      let len = 0;
+      while (cur && cur.tagName !== 'H3' && cur.tagName !== 'H2' && len < 1100) {
+        if (!cur.classList.contains('q-drawer')) {
+          const tx = (cur.innerText || cur.textContent || '').replace(/\s+/g, ' ').trim();
+          if (tx) { parts.push(tx); len += tx.length; }
+        }
+        cur = cur.nextElementSibling;
+      }
+      snippet = parts.join('\n').slice(0, 1100);
+    }
+    return { title, snippet };
+  }
+
+  function updateAiCtx() {
+    const el = document.getElementById('aiCtxTitle');
+    if (el) el.textContent = getActiveTopicInfo().title;
+  }
+
+  function buildPrompt(includeSnippet) {
+    const info = getActiveTopicInfo();
+    const inp = document.getElementById('aiHelperInput');
+    const q = (inp ? inp.value : '').trim() ||
+      'এই টপিক থেকে HSC বোর্ড পরীক্ষার সবচেয়ে গুরুত্বপূর্ণ ক, খ, গ ও MCQ প্রশ্ন ও সংক্ষিপ্ত উত্তর দাও।';
+    let p = `আমি HSC ICT অধ্যায় ৫ (C প্রোগ্রামিং)-এর "${info.title}" টপিকটি পড়ছি।\nপ্রশ্ন: ${q}\nসহজ ও পরিষ্কার বাংলায় সংক্ষিপ্ত উত্তর দাও।`;
+    if (includeSnippet && info.snippet) {
+      p += `\n\nনোটের প্রাসঙ্গিক অংশ:\n${info.snippet}`;
+    }
+    return p;
+  }
+
+  async function copyText(txt) {
+    try {
+      await navigator.clipboard.writeText(txt);
+      return true;
+    } catch (_) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch (__) {
+        return false;
+      }
+    }
+  }
+
+  window.toggleAiHelper = function(force) {
+    const panel = document.getElementById('aiHelperPanel');
+    if (!panel) return;
+    const next = typeof force === 'boolean' ? force : !panel.classList.contains('open');
+    panel.classList.toggle('open', next);
+    if (next) {
+      updateAiCtx();
+      const inp = document.getElementById('aiHelperInput');
+      if (inp) inp.focus();
+    }
+  };
+
+  window.setAiQuick = function(text) {
+    const inp = document.getElementById('aiHelperInput');
+    if (!inp) return;
+    inp.value = text;
+    updateAiCtx();
+    inp.focus();
+  };
+
+  window.toggleAiVoice = function() {
+    const btn = document.getElementById('aiMicBtn');
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      showAiToast('এই ব্রাউজারে ভয়েস ইনপুট নেই — Chrome/Edge ব্যবহার করুন বা লিখে প্রশ্ন করুন।', true);
+      return;
+    }
+    if (listening && recog) {
+      recog.stop();
+      return;
+    }
+    try {
+      recog = new SR();
+      recog.lang = 'bn-BD';
+      recog.interimResults = false;
+      recog.maxAlternatives = 1;
+      recog.onstart = () => {
+        listening = true;
+        if (btn) btn.classList.add('listening');
+        showAiToast('শুনছি... বাংলায় প্রশ্ন বলুন।');
+      };
+      recog.onresult = (ev) => {
+        const tr = ev.results?.[0]?.[0]?.transcript || '';
+        const inp = document.getElementById('aiHelperInput');
+        if (inp && tr) inp.value = (inp.value ? inp.value + ' ' : '') + tr;
+        showAiToast('ভয়েস টেক্সট বক্সে বসেছে।');
+      };
+      recog.onerror = () => {
+        showAiToast('মাইক অনুমতি পাওয়া যায়নি (file:// মোডে ব্লক হতে পারে — টাইপ করুন বা GitHub Pages-এ খুলুন)।', true);
+      };
+      recog.onend = () => {
+        listening = false;
+        if (btn) btn.classList.remove('listening');
+      };
+      recog.start();
+    } catch (_) {
+      listening = false;
+      if (btn) btn.classList.remove('listening');
+      showAiToast('ভয়েস চালু করা যায়নি — লিখে প্রশ্ন করুন।', true);
+    }
+  };
+
+  window.copyAiPromptOnly = async function() {
+    const inc = !!document.getElementById('aiIncludeCtx')?.checked;
+    const ok = await copyText(buildPrompt(inc));
+    showAiToast(ok ? 'প্রম্পট কপি হয়েছে — যেকোনো AI চ্যাটে Paste করুন।' : 'কপি করা যায়নি, ম্যানুয়ালি কপি করুন।', !ok);
+  };
+
+  window.openFreeAi = async function(target) {
+    const inc = !!document.getElementById('aiIncludeCtx')?.checked;
+    const fullPrompt = buildPrompt(inc);
+    const shortPrompt = buildPrompt(false);
+    const copied = await copyText(fullPrompt);
+    const q = encodeURIComponent(shortPrompt.slice(0, 420));
+    let url = 'https://chatgpt.com/?q=' + q;
+    let label = 'ChatGPT';
+    if (target === 'claude') {
+      url = 'https://claude.ai/new?q=' + q;
+      label = 'Claude';
+    } else if (target === 'gemini') {
+      url = 'https://gemini.google.com/app';
+      label = 'Gemini';
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
+    if (target === 'gemini') {
+      showAiToast(copied ? 'প্রম্পট কপি হয়েছে — Gemini ট্যাবে Ctrl+V করে Enter চাপুন।' : 'Gemini খোলা হয়েছে।', !copied);
+    } else {
+      showAiToast(inc && copied
+        ? `${label} খোলা হয়েছে; টপিকের টেক্সটসহ পূর্ণ প্রম্পট ক্লিপবোর্ডে কপি আছে।`
+        : `${label} খোলা হয়েছে (ফ্রি ওয়েব)।`);
+    }
+  };
+
+  window.runAiLocalSearch = function() {
+    const box = document.getElementById('aiResults');
+    const note = document.getElementById('noteArea');
+    if (!box || !note) return;
+    const rawQ = (document.getElementById('aiHelperInput')?.value || '').trim().toLowerCase();
+    const stop = new Set(['এর','কী','কি','কেন','কোন','করে','দাও','বলো','হবে','থেকে','এই','ও','এবং','জন্য','সম্পর্কে','একটা','একটি','সহজ','বাংলায়','ব্যাখ্যা','করো','প্রশ্ন']);
+    const terms = rawQ
+      .replace(/[?,।.!()"'`]/g, ' ')
+      .split(/\s+/)
+      .filter(w => w.length >= 2 && !stop.has(w));
+    const items = [];
+    const pushItem = (el, tag, text) => {
+      const clean = text.replace(/\s+/g, ' ').trim();
+      if (!clean) return;
+      const hay = clean.toLowerCase();
+      let score = 0;
+      for (const tk of terms) {
+        if (hay.includes(tk)) score += (tk.length >= 4 ? 3 : 2);
+      }
+      if (!terms.length) {
+        const active = getActiveHeadingEl();
+        if (active && el.closest && active.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          score = 1;
+        } else return;
+      }
+      if (score > 0) items.push({ el, tag, text: clean.slice(0, 125), score });
+    };
+    note.querySelectorAll('h3').forEach(el => pushItem(el, 'টপিক', el.querySelector('.h3-main')?.textContent || el.textContent));
+    note.querySelectorAll('h4').forEach(el => pushItem(el, 'পর্ব', el.textContent));
+    note.querySelectorAll('.qa-row').forEach(el => pushItem(el, 'প্রশ্ন', el.querySelector('.qa-q')?.textContent || el.textContent));
+    note.querySelectorAll('.gen-card').forEach(el => pushItem(el, 'কার্ড', el.querySelector('.gen-title')?.textContent || el.textContent));
+    items.sort((a, b) => b.score - a.score);
+    const top = items.slice(0, 6);
+    box.innerHTML = '';
+    const head = document.createElement('div');
+    head.className = 'ai-res-head';
+    head.textContent = top.length
+      ? `নোটের ভেতর থেকে ${top.length}টি মিল (ক্লিক করে যান):`
+      : 'সরাসরি মিল পাওয়া যায়নি — নিচের ChatGPT / Claude / Gemini বাটনে ক্লিক করুন।';
+    box.appendChild(head);
+    top.forEach(it => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ai-res-item';
+      const tg = document.createElement('span');
+      tg.className = 'ai-res-tag';
+      tg.textContent = '[' + it.tag + ']';
+      btn.appendChild(tg);
+      btn.appendChild(document.createTextNode(it.text + (it.text.length >= 125 ? '…' : '')));
+      btn.onclick = () => {
+        const dr = it.el.closest('details.q-drawer');
+        if (dr) dr.open = true;
+        if (it.el.classList && it.el.classList.contains('qa-row')) {
+          const qb = it.el.querySelector('.qa-btn');
+          const ans = it.el.querySelector('.qa-ans');
+          if (qb && ans && !ans.classList.contains('open')) qb.click();
+        }
+        it.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        it.el.classList.add('ai-flash');
+        setTimeout(() => it.el.classList.remove('ai-flash'), 1600);
+      };
+      box.appendChild(btn);
+    });
+    box.style.display = 'flex';
+  };
+
+  document.addEventListener('scroll', () => {
+    const p = document.getElementById('aiHelperPanel');
+    if (p && p.classList.contains('open')) updateAiCtx();
+  }, true);
+  const inpEl = document.getElementById('aiHelperInput');
+  if (inpEl) {
+    inpEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        window.runAiLocalSearch();
+      }
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
