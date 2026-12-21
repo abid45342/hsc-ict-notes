@@ -4358,7 +4358,8 @@ start:
     <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
-<div class="sub-label">৪. ২-মাত্রিক (2D) অ্যারে / ম্যাট্রিক্স — সিনট্যাক্স, ইনডেক্স ছক ও নেস্টেড লুপ কোড</div>
+<div class="sub-label">৪. ২-মাত্রিক (2D) অ্যারে / ম্যাট্রিক্স — কেন দরকার, সিনট্যাক্স ও ইনডেক্স ছক</div>
+<p style="margin:6px 0 10px;"><strong>কেন 2D অ্যারে দরকার?</strong> 1D অ্যারে দিয়ে ক্লাসের সবার শুধু <strong>১টি বিষয়ের</strong> (যেমন: গণিতের) নম্বর রাখা যায়। কিন্তু সবার <strong>সব বিষয়ের</strong> নম্বর একসাথে <strong>স্প্রেডশিট বা টেবিল</strong> আকারে রাখতে চাইলে 2D অ্যারে লাগে — যেখানে প্রতিটি <strong>সারি (Row)</strong> হলো ১ জন শিক্ষার্থী এবং প্রতিটি <strong>কলাম (Column)</strong> হলো ১টি বিষয় (যেমন: <code>int marks[50][5];</code> অর্থাৎ ৫০ জন শিক্ষার্থী × ৫টি বিষয়; আর <code>Mark[5,4]</code> অবৈধ কারণ কমা দিয়ে মাত্রা আলাদা করা যায় না)।</p>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — 2D অ্যারে (ম্যাট্রিক্স) ঘোষণা</span><span>ধাপ ১১.১</span></div>
 <pre class="sx-code"><span class="sx-ph">data_type</span> <span class="sx-st">array_name</span>[<span class="sx-ph">row</span>][<span class="sx-ph">col</span>];
