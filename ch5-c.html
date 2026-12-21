@@ -6771,6 +6771,8 @@ function initPortionHeaders() {
       <button class="ai-chip" type="button" onclick="setAiQuick('একজন নতুন শিক্ষার্থীর জন্য এই টপিকটি সহজ বাংলায় সংক্ষিপ্ত উদাহরণসহ ব্যাখ্যা করো।')">সহজ ব্যাখ্যা</button>
       <button class="ai-chip" type="button" onclick="setAiQuick('এই টপিকে শিক্ষার্থীরা সবচেয়ে বেশি কী ভুল করে এবং কমন MCQ ফাঁদগুলো কী?')">কমন ভুল ও MCQ</button>
       <button class="ai-chip" type="button" onclick="setAiQuick('এই টপিকের ওপর ১টি ছোট, পরিষ্কার ও রানযোগ্য C প্রোগ্রাম উদাহরণ দাও (সংক্ষিপ্ত ব্যাখ্যাসহ)।')">ছোট কোড উদাহরণ</button>
+      <button class="ai-chip" type="button" onclick="showAiPreset('topics')">🔥 সেরা ১০ টপিক</button>
+      <button class="ai-chip" type="button" onclick="showAiPreset('questions')">🎯 সেরা ১০ প্রশ্ন</button>
     </div>
     <div class="ai-input-row">
       <textarea class="ai-input" id="aiHelperInput" rows="2" placeholder="প্রশ্ন লিখুন বা 🎤 চাপুন (যেমন: scanf-এ & কেন লাগে?)"></textarea>
@@ -6789,6 +6791,8 @@ function initPortionHeaders() {
       <div class="ai-voice-lbl">🎙 লাইভ ভয়েস কথোপকথন (ফ্রি টায়ার · বাংলায় প্রশ্নোত্তর):</div>
       <button class="ai-btn voice" type="button" onclick="openFreeVoiceAi('chatgpt')">🎙 ChatGPT Voice</button>
       <button class="ai-btn voice" type="button" onclick="openFreeVoiceAi('gemini')">🎙 Gemini Live</button>
+      <button class="ai-btn" type="button" onclick="speakAiBox()">🔊 পড়ে শোনান</button>
+      <button class="ai-btn" type="button" onclick="stopAiSpeak()">⏹ থামান</button>
     </div>
     <div class="ai-toast" id="aiToast"></div>
     <div class="ai-results" id="aiResults"></div>
@@ -7000,6 +7004,85 @@ function initPortionHeaders() {
         ? 'ভয়েস টিউটর প্রম্পট কপি হয়েছে — Gemini-তে Ctrl+V ও Enter দিয়ে Live/Mic আইকনে চাপুন।'
         : 'Gemini খোলা হয়েছে — Live/Mic আইকনে চাপুন।', !copied);
     }
+  };
+
+  const AI_PRESETS = {
+    topics: {
+      head: 'চ্যাপ্টার ৫ — সবচেয়ে গুরুত্বপূর্ণ ১০টি টপিক (Tier S):',
+      items: [
+        '১. অনুবাদক প্রোগ্রাম (২.২): Compiler, Interpreter ও Assembler-এর তুলনা।',
+        '২. অ্যালগরিদম ও ফ্লোচার্ট (৩.২): প্রতীক ও ড্রাই-রান।',
+        '৩. ডেটা টাইপ, চলক ও ধ্রুবক (৫.২): নামকরণের নিয়ম ও মেমোরি সাইজ।',
+        '৪. ফরম্যাট স্পেসিফায়ার ও scanf()/printf() (৬.১–৬.২)।',
+        '৫. অপারেটর ও অগ্রাধিকার (৭.১): গাণিতিক, রিলেশনাল, লজিক্যাল ও কাস্টিং।',
+        '৬. i++ বনাম ++i (৭.২): Postfix ও Prefix ট্রেস।',
+        '৭. কন্ডিশনাল স্টেটমেন্ট (৯.১–৯.২): Leap Year, বৃহত্তম ও গ্রেড।',
+        '৮. ৩টি লুপের মেকানিক্স (১০.১): while, do...while ও for।',
+        '৯. ধারা ও সংখ্যাতত্ত্ব (১০.৩): ফ্যাক্টোরিয়াল, ফিবোনাচ্চি, মৌলিক, GCD/LCM।',
+        '১০. লুপ রূপান্তর (১০.৪): for ↔ while ↔ do...while ↔ if...goto।'
+      ]
+    },
+    questions: {
+      head: 'চ্যাপ্টার ৫ — সবচেয়ে গুরুত্বপূর্ণ ১০টি বোর্ড প্রশ্ন:',
+      items: [
+        '১. Compiler নাকি Interpreter সুবিধাজনক? (ঘ)',
+        '২. ধারা → অ্যালগরিদম/ফ্লোচার্ট (গ) ও C প্রোগ্রাম (ঘ)।',
+        '৩. লুপ রূপান্তর (for ↔ while ↔ do...while) ও পরিবর্তন বিশ্লেষণ (ঘ)।',
+        '৪. লিপ ইয়ার নির্ণয়: (y%400==0) || (y%4==0 && y%100!=0)।',
+        '৫. ৩টি সংখ্যার বৃহত্তম/ক্ষুদ্রতম ও জোড়-বিজোড় (গ)।',
+        '৬. ফ্যাক্টোরিয়াল (N!) — fact = 1 ধরে।',
+        '৭. ফিবোনাচ্চি ধারা (0, 1, 1, 2, 3...)।',
+        '৮. মৌলিক সংখ্যা যাচাই ও গ.সা.গু / ল.সা.গু।',
+        '৯. i++ vs ++i আউটপুট ট্রেস ও scanf-এ & কেন লাগে (খ/MCQ)।',
+        '১০. continue ও break সহ লুপের আউটপুট ট্রেস (১০.২ ও ১০.৪)।'
+      ]
+    }
+  };
+
+  window.showAiPreset = function(key) {
+    const data = AI_PRESETS[key];
+    const box = document.getElementById('aiResults');
+    if (!data || !box) return;
+    box.innerHTML = '';
+    const head = document.createElement('div');
+    head.className = 'ai-res-head';
+    head.textContent = data.head;
+    box.appendChild(head);
+    data.items.forEach(line => {
+      const div = document.createElement('div');
+      div.className = 'ai-res-item';
+      div.textContent = line;
+      box.appendChild(div);
+    });
+    box.style.display = 'flex';
+    window.__aiLastSpoken = data.head + ' ' + data.items.join(' ');
+    showAiToast('তালিকা প্রস্তুত — 🔊 পড়ে শোনান চাপলে বাংলায় পড়ে শোনাবে।');
+  };
+
+  window.speakAiBox = function() {
+    if (!('speechSynthesis' in window)) {
+      showAiToast('এই ব্রাউজারে স্পিচ রিডার সাপোর্ট নেই।', true);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const box = document.getElementById('aiResults');
+    const txt = window.__aiLastSpoken
+      || (box && box.style.display !== 'none' ? box.innerText : '')
+      || getActiveTopicInfo().title + '। ' + getActiveTopicInfo().snippet;
+    if (!txt || !txt.trim()) {
+      showAiToast('পড়ে শোনানোর মতো কোনো লেখা পাওয়া যায়নি।', true);
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(txt.slice(0, 1200));
+    u.lang = 'bn-BD';
+    u.rate = 0.98;
+    window.speechSynthesis.speak(u);
+    showAiToast('পড়ে শোনানো হচ্ছে... থামাতে ⏹ থামান চাপুন।');
+  };
+
+  window.stopAiSpeak = function() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    showAiToast('পড়া থামানো হয়েছে।');
   };
 
   window.runAiLocalSearch = function() {
