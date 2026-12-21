@@ -6613,6 +6613,9 @@ function initCodeRunners(root) {
       if (on) {
         ed.style.height = Math.max(150, Math.min(420, ed.value.split('\n').length * 24 + 28)) + 'px';
         ed.focus();
+      } else if (ed.dataset.dirty === '1') {
+        const codeEl = pre.querySelector('code') || pre;
+        codeEl.textContent = ed.value;
       }
     });
 
