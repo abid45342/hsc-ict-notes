@@ -7124,7 +7124,7 @@ function initPortionHeaders() {
     }
     const prompt = `তুমি একজন সহজ ও পেশাদার HSC ICT শিক্ষক। শিক্ষার্থী এখন অধ্যায় ৫ (C প্রোগ্রামিং)-এর "${info.title}" টপিকটি পড়ছে।\nনোটের প্রাসঙ্গিক অংশ:\n${info.snippet}\n\nশিক্ষার্থীর প্রশ্ন: ${q}\nসহজ, সংক্ষিপ্ত ও নির্ভুল বাংলায় উত্তর দাও।`;
     try {
-      const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key);
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + encodeURIComponent(key);
       const r = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
