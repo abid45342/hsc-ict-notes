@@ -1410,32 +1410,34 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 }
 
 
-/* === CLEAR HEADING & CAPTION HIERARCHY (APPROVED) === */
+/* === CLEAR SCALING HEADING & CAPTION HIERARCHY (SCALES WITH A+/A-) === */
 #noteArea h2 {
-  font-size: 26px !important;
+  font-size: calc(var(--note-fs) * 1.32) !important;
   color: var(--text) !important;
   font-weight: 700 !important;
 }
 #noteArea h3 {
-  font-size: 22px !important;
+  font-size: calc(var(--note-fs) * 1.16) !important;
   color: #60a5fa !important;
   font-weight: 700 !important;
 }
 #noteArea h4 {
-  font-size: 20px !important;
+  font-size: calc(var(--note-fs) * 1.08) !important;
   color: #7dd3fc !important;
   font-weight: 700 !important;
 }
 #noteArea .sub-label,
 #noteArea .pt-cap,
 #noteArea .op-simple-title {
-  font-size: 19px !important;
+  font-size: calc(var(--note-fs) * 1.03) !important;
   color: #6ee7b7 !important;
   font-weight: 600 !important;
 }
 #noteArea .pt-body,
-#noteArea .op-simple-body {
-  font-size: 18px !important;
+#noteArea .op-simple-body,
+#noteArea .air-sub li,
+#noteArea .op-simple-card li {
+  font-size: calc(var(--note-fs) * 0.95) !important;
   font-weight: 400 !important;
 }
 [data-theme="light"] #noteArea h3 { color: #1d4ed8 !important; }
