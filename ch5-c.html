@@ -3609,14 +3609,6 @@ Prefix:  a=16, b=16</pre></div></details>
 </li>
 </ul>
 <div class="sub-label">ধাপে ধাপে শর্ত যাচাই: <code>if ((y % 400 == 0) || (y % 4 == 0 &amp;&amp; y % 100 != 0))</code></div>
-<div class="tbl-wrap compact"><table>
-<thead><tr><th>ইনপুট <code>y</code></th><th>ধাপ ৭.১ অনুযায়ী মান হিসাব</th><th><code>if (...)</code>-এর ভেতরের ফলাফল</th><th>কোন ব্লক চলবে?</th></tr></thead>
-<tbody>
-<tr><td class="col-key"><code>2024</code></td><td><code>0 || (1 &amp;&amp; 1)</code> → <code>0 || 1</code></td><td><code>if (1)</code> → <b>সত্য</b></td><td><code>if</code> ব্লক → <code>2024 is Leap Year</code></td></tr>
-<tr><td class="col-key"><code>1900</code></td><td><code>0 || (1 &amp;&amp; 0)</code> → <code>0 || 0</code></td><td><code>if (0)</code> → <b>মিথ্যা</b></td><td><code>else</code> ব্লক → <code>1900 is Not Leap Year</code></td></tr>
-<tr><td class="col-key"><code>2000</code></td><td><code>1 || (1 &amp;&amp; 0)</code> → <code>1 || 0</code></td><td><code>if (1)</code> → <b>সত্য</b></td><td><code>if</code> ব্লক → <code>2000 is Leap Year</code></td></tr>
-</tbody>
-</table></div>
 <pre class="code-pre" data-def-input="2024"><code class="language-c"><span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">int</span> y;
