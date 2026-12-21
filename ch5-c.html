@@ -6775,7 +6775,8 @@ function initPortionHeaders() {
       <span>কপি করার সময় বর্তমান সেকশনের সংক্ষিপ্ত টেক্সট যুক্ত করুন</span>
     </label>
     <div class="ai-actions">
-      <button class="ai-btn primary" type="button" onclick="askGeminiInPage()">✨ AI উত্তর দিন (Gemini API · ফ্রি টায়ার)</button>
+      <button class="ai-btn primary" id="aiLiveLoopBtn" type="button" onclick="toggleAiLiveLoop()">🎙 লাইভ ভয়েস চালু (১ ক্লিকে মুখে প্রশ্ন-উত্তর)</button>
+      <button class="ai-btn" style="grid-column:span 2;" type="button" onclick="askGeminiInPage()">✨ AI উত্তর দিন (টেক্সট · Gemini API)</button>
       <button class="ai-btn" style="grid-column:span 2;" type="button" onclick="runAiLocalSearch()">⚡ এই নোটেই খুঁজুন (অফলাইন)</button>
       <button class="ai-btn" type="button" onclick="openFreeAi('chatgpt')">ChatGPT-তে খুলুন</button>
       <button class="ai-btn" type="button" onclick="openFreeAi('claude')">Claude-তে খুলুন</button>
@@ -7095,6 +7096,76 @@ function initPortionHeaders() {
     const v = (document.getElementById('aiGeminiKey')?.value || '').trim();
     try { localStorage.setItem('ch5_gemini_key', v); } catch (_) {}
     showAiToast(v ? 'API Key আপনার ব্রাউজারে সেভ হয়েছে।' : 'API Key মুছে ফেলা হয়েছে।', !v);
+  };
+
+  let liveLoopOn = false;
+  let liveRec = null;
+
+  function stopLiveLoopUI(msg) {
+    liveLoopOn = false;
+    try { if (liveRec) liveRec.stop(); } catch (_) {}
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+    const b = document.getElementById('aiLiveLoopBtn');
+    if (b) b.textContent = '🎙 লাইভ ভয়েস চালু (১ ক্লিকে মুখে প্রশ্ন-উত্তর)';
+    if (msg) showAiToast(msg);
+  }
+
+  function startLiveListenTurn() {
+    if (!liveLoopOn) return;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      stopLiveLoopUI('এই ব্রাউজারে ভয়েস সাপোর্ট নেই (Chrome/Edge ব্যবহার করুন)।');
+      return;
+    }
+    try {
+      liveRec = new SR();
+      liveRec.lang = 'bn-BD';
+      liveRec.interimResults = false;
+      liveRec.maxAlternatives = 1;
+      liveRec.onstart = () => showAiToast('🎙 শুনছি... বাংলায় প্রশ্ন বলুন (থামাতে বাটনে চাপুন)।');
+      liveRec.onresult = async (ev) => {
+        const spoken = (ev.results?.[0]?.[0]?.transcript || '').trim();
+        if (!spoken || !liveLoopOn) return;
+        const inp = document.getElementById('aiHelperInput');
+        if (inp) inp.value = spoken;
+        await window.askGeminiInPage();
+        if (!liveLoopOn) return;
+        const ans = window.__aiLastSpoken || '';
+        if (ans && ('speechSynthesis' in window)) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(ans.slice(0, 1200));
+          u.lang = 'bn-BD';
+          u.rate = 0.98;
+          u.onend = () => { if (liveLoopOn) setTimeout(startLiveListenTurn, 250); };
+          u.onerror = () => { if (liveLoopOn) setTimeout(startLiveListenTurn, 400); };
+          window.speechSynthesis.speak(u);
+        } else if (liveLoopOn) {
+          setTimeout(startLiveListenTurn, 400);
+        }
+      };
+      liveRec.onerror = () => {
+        if (liveLoopOn) setTimeout(startLiveListenTurn, 600);
+      };
+      liveRec.start();
+    } catch (_) {
+      stopLiveLoopUI('মাইক চালু করা যায়নি — Chrome/Edge ও https:// লিংকে ব্যবহার করুন।');
+    }
+  }
+
+  window.toggleAiLiveLoop = function() {
+    if (liveLoopOn) {
+      stopLiveLoopUI('লাইভ ভয়েস বন্ধ করা হয়েছে।');
+      return;
+    }
+    const key = (document.getElementById('aiGeminiKey')?.value || localStorage.getItem('ch5_gemini_key') || '').trim();
+    if (!key) {
+      showAiToast('প্রথমে নিচে 🔑 Gemini API Key সেটআপ করে key সেভ করুন।', true);
+      return;
+    }
+    liveLoopOn = true;
+    const b = document.getElementById('aiLiveLoopBtn');
+    if (b) b.textContent = '⏹ লাইভ ভয়েস থামান (শুনছে...)';
+    startLiveListenTurn();
   };
 
   window.askGeminiInPage = async function() {
