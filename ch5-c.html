@@ -3627,28 +3627,6 @@ Prefix:  a=16, b=16</pre></div></details>
         <span class="ck-fn">printf</span>(<span class="ck-string">"%d is Not Leap Year\n"</span>, y);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
-<div class="sub-label">চ. দ্বিঘাত সমীকরণের মূল ($ax^2 + bx + c = 0$) — <b>০টি CQ (পাঠ্যবই উদাহরণ)</b> <button class="ref-pill m" data-ref="mold_448_3col_switch" onclick="openRef('mold_448_3col_switch')" type="button">📘 পৃ. ৪৪৮</button></div>
-<ul class="air-list">
-<li>
-<div class="pt-cap">নিশ্চায়ক $D = b^2 - 4ac$ অনুযায়ী ৩ অবস্থা</div>
-<ul class="air-sub">
-<li><span class="sub-k"><code>D &gt; 0</code>:</span> ২টি বাস্তব ও ভিন্ন মূল পাওয়া যায়</li>
-<li><span class="sub-k"><code>D == 0</code>:</span> ১টি সমান বাস্তব মূল ($-b / 2a$)</li>
-<li><span class="sub-k"><code>D &lt; 0</code>:</span> কাল্পনিক মূল (Imaginary Roots)</li>
-</ul>
-</li>
-</ul>
-<pre class="code-pre"><code class="language-c"><span class="ck-comment">/* দ্বিঘাত: ax^2+bx+c=0 (#include &lt;math.h&gt; আবশ্যক) */</span>
-d = b*b - <span class="ck-num">4</span>*a*c;
-<span class="ck-kw">if</span> (d &gt; <span class="ck-num">0</span>) {
-    r1 = (-b + <span class="ck-fn">sqrt</span>(d)) / (<span class="ck-num">2.0</span>*a);
-    r2 = (-b - <span class="ck-fn">sqrt</span>(d)) / (<span class="ck-num">2.0</span>*a);
-} <span class="ck-kw">else</span> <span class="ck-kw">if</span> (d == <span class="ck-num">0</span>) {
-    r1 = -b / (<span class="ck-num">2.0</span>*a);   <span class="ck-comment">// সমান বাস্তব মূল</span>
-} <span class="ck-kw">else</span> {
-    <span class="ck-fn">printf</span>(<span class="ck-string">"Imaginary Roots\n"</span>);
-}</code></pre>
-<hr/>
 <h3 data-tier="B" id="sub-19"><input class="sub-cb" data-sub="sub-19" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৯.৩ <code>switch-case-default</code>, <code>break;</code> ও <code>if-else</code> তুলনা</span><span class="h3-badges"><span class="tier-tag tier-b">মাঝারি (Tier B)</span><span class="qtype-tag">ক, খ, গ, MCQ</span></span></div></h3>
 <p class="pt-body" style="margin:6px 0 8px;">একই চলকের মান অনেকগুলো নির্দিষ্ট ধ্রুবকের (যেমন ১–৭ দিন বা বর্ণ) সাথে মেলাতে বারবার <code>if...else if</code> লেখার চেয়ে <code>switch</code> ব্যবহার করা বেশি পরিচ্ছন্ন।</p>
 <ul class="air-list" style="margin-bottom:8px;">
