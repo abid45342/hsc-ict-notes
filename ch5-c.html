@@ -1386,26 +1386,27 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 }
 
 
-/* === TRIAL HIGHLIGHT COMPARISON (SOFT YELLOW vs SOFT RED) === */
-#noteArea mark.trial-y {
-  background: linear-gradient(transparent 58%, rgba(250, 204, 21, 0.42) 58%) !important;
-  color: #f8fafc !important;
-  padding: 0 2px !important;
+
+/* === CLEAN PURE-TEXT HIGHLIGHTS (NO BOX / NO MARKER BAR) === */
+#noteArea mark.hl-y {
+  background: transparent !important;
+  color: #fde047 !important;
+  padding: 0 !important;
   border-radius: 0 !important;
+  font-weight: 600 !important;
 }
-#noteArea mark.trial-r {
-  background: linear-gradient(transparent 58%, rgba(248, 113, 113, 0.36) 58%) !important;
-  color: #f8fafc !important;
-  padding: 0 2px !important;
+#noteArea mark.hl-r {
+  background: transparent !important;
+  color: #fca5a5 !important;
+  padding: 0 !important;
   border-radius: 0 !important;
+  font-weight: 600 !important;
 }
-[data-theme="light"] #noteArea mark.trial-y {
-  background: linear-gradient(transparent 58%, #fde047 58%) !important;
-  color: #0f172a !important;
+[data-theme="light"] #noteArea mark.hl-y {
+  color: #b45309 !important;
 }
-[data-theme="light"] #noteArea mark.trial-r {
-  background: linear-gradient(transparent 58%, #fecaca 58%) !important;
-  color: #0f172a !important;
+[data-theme="light"] #noteArea mark.hl-r {
+  color: #b91c1c !important;
 }
 
 </style>
@@ -1519,11 +1520,11 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <ul class="air-list">
 <li>
 <div class="pt-cap">প্রোগ্রাম (Program)</div>
-<p class="pt-body">কম্পিউটার নিজের বুদ্ধিতে কিছুই করতে পারে না। কোনো সমস্যা সমাধানের জন্য কম্পিউটারের ভাষায় ধারাবাহিকভাবে যে সুনির্দিষ্ট কমান্ড বা নির্দেশ লেখা হয়, তার সমষ্টিই <mark class="hl-y trial-y">প্রোগ্রাম</mark>।</p>
+<p class="pt-body">কম্পিউটার নিজের বুদ্ধিতে কিছুই করতে পারে না। কোনো সমস্যা সমাধানের জন্য কম্পিউটারের ভাষায় ধারাবাহিকভাবে যে সুনির্দিষ্ট কমান্ড বা নির্দেশ লেখা হয়, তার সমষ্টিই <mark class="hl-y">প্রোগ্রাম</mark>।</p>
 </li>
 <li>
 <div class="pt-cap">প্রোগ্রামিং ভাষা (Programming Language)</div>
-<p class="pt-body">প্রোগ্রামের নির্দেশ লেখার জন্য ব্যবহৃত শব্দ, বর্ণ, অঙ্ক, সংকেত ও ব্যাকরণের সুনির্দিষ্ট নিয়মকে <mark class="hl-y trial-y">প্রোগ্রামিং ভাষা</mark> বলে।</p>
+<p class="pt-body">প্রোগ্রামের নির্দেশ লেখার জন্য ব্যবহৃত শব্দ, বর্ণ, অঙ্ক, সংকেত ও ব্যাকরণের সুনির্দিষ্ট নিয়মকে <mark class="hl-y">প্রোগ্রামিং ভাষা</mark> বলে।</p>
 </li>
 <li>
 <div class="pt-cap">প্রবর্তক ও সোর্স কোড <button class="ref-pill m" data-ref="mold_385_5gen" onclick="openRef('mold_385_5gen')" type="button">📘 পৃ. ৩৮৫</button></div>
@@ -1641,7 +1642,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <ul class="air-list">
 <li>
 <div class="pt-cap">অনুবাদক প্রোগ্রাম (Translator) <button class="ref-pill m" data-ref="mold_394_translator" onclick="openRef('mold_394_translator')" type="button">📘 পৃ. ৩৯৪</button></div>
-<p class="pt-body">উচ্চস্তর (C, Python) বা অ্যাসেম্বলির সোর্স কোডকে যন্ত্রভাষার (<code>0/1</code>) অবজেক্ট কোডে রূপান্তর করার সফটওয়্যারই <mark class="hl-y trial-y">অনুবাদক প্রোগ্রাম (Translator)</mark>।</p>
+<p class="pt-body">উচ্চস্তর (C, Python) বা অ্যাসেম্বলির সোর্স কোডকে যন্ত্রভাষার (<code>0/1</code>) অবজেক্ট কোডে রূপান্তর করার সফটওয়্যারই <mark class="hl-y">অনুবাদক প্রোগ্রাম (Translator)</mark>।</p>
 </li>
 <li>
 <div class="pt-cap">৩ অনুবাদকের সংক্ষিপ্ত তুলনা</div>
@@ -1732,7 +1733,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 </li>
 <li>
 <div class="pt-cap">৫. বাস্তবায়ন — টেস্টিং ও ডিবাগিং <button class="ref-pill m" data-ref="mold_417_testing" onclick="openRef('mold_417_testing')" type="button">📘 পৃ. ৪১৭</button></div>
-<p class="pt-body">প্রোগ্রামের ভুল (Bug) পরীক্ষা করাকে <mark class="hl-y trial-r">টেস্টিং</mark> এবং তা খুঁজে সংশোধন করাকে <mark class="hl-y trial-r">ডিবাগিং</mark> বলে।</p>
+<p class="pt-body">প্রোগ্রামের ভুল (Bug) পরীক্ষা করাকে <mark class="hl-y">টেস্টিং</mark> এবং তা খুঁজে সংশোধন করাকে <mark class="hl-y">ডিবাগিং</mark> বলে।</p>
 </li>
 <li>
 <div class="pt-cap">৬. ডকুমেন্টেশন (Documentation)</div>
@@ -1749,7 +1750,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <div class="gen-head"><span class="gen-title">১. সিনট্যাক্স ভুল (Syntax Error)</span><span class="gen-meta"><span class="gen-era">কম্পাইল সময়ের ভুল</span></span></div>
 <div class="kv-list">
 <div class="kv-row"><span class="kv-k">কখন ঘটে</span><span class="kv-v">ভাষার ব্যাকরণ বা লেখার নিয়ম ভঙ্গ করলে (যেমন নির্দেশের বানান ভুল বা লাইনের শেষে <code>;</code> বাদ দেওয়া)</span></div>
-<div class="kv-row"><span class="kv-k">কম্পাইলার বার্তা</span><span class="kv-v"><mark class="hl-r trial-r">হ্যাঁ — কম্পাইল করার সময়েই বার্তা দিয়ে ধরিয়ে দেয়</mark></span></div>
+<div class="kv-row"><span class="kv-k">কম্পাইলার বার্তা</span><span class="kv-v"><mark class="hl-r">হ্যাঁ — কম্পাইল করার সময়েই বার্তা দিয়ে ধরিয়ে দেয়</mark></span></div>
 <div class="kv-row"><span class="kv-k">কমন উদাহরণ</span><span class="kv-v">কোনো নির্দেশের বানান ভুল করা, বড়-ছোট হাতের অক্ষর উল্টে লেখা বা লাইন শেষের যতিচিহ্ন (যেমন <code>;</code>) বাদ দেওয়া <i>(বাস্তব C কোড উদাহরণ ধাপ ৭.১ শেষে)</i></span></div></div></div>
 <div class="gen-card is-trap">
 <div class="gen-head"><span class="gen-title">২. লজিক্যাল ভুল (Logical Error)</span><span class="gen-meta"><span class="gen-era">যুক্তি বা সূত্রের ভুল</span></span></div>
@@ -1794,7 +1795,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <ul class="air-list">
 <li>
 <div class="pt-cap">অ্যালগরিদম (Algorithm) <button class="ref-pill m" data-ref="mold_398_alg_dry" onclick="openRef('mold_398_alg_dry')" type="button">📘 পৃ. ৩৯৮</button></div>
-<p class="pt-body">মুসলিম গণিতবিদ মুসা আল খারিজমির নাম থেকে এসেছে। <mark class="hl-y trial-r">কোনো সমস্যা সমাধানের যুক্তিসংগত, সহজবোধ্য ও সসীম ধাপবিশিষ্ট পর্যায়ক্রমিক লিখিত বর্ণনাই অ্যালগরিদম</mark>।</p>
+<p class="pt-body">মুসলিম গণিতবিদ মুসা আল খারিজমির নাম থেকে এসেছে। <mark class="hl-y">কোনো সমস্যা সমাধানের যুক্তিসংগত, সহজবোধ্য ও সসীম ধাপবিশিষ্ট পর্যায়ক্রমিক লিখিত বর্ণনাই অ্যালগরিদম</mark>।</p>
 </li>
 <li>
 <div class="pt-cap">ড্রাই রান (Dry Run)</div>
@@ -1858,7 +1859,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 </li>
 <li>
 <div class="pt-cap"><span class="rule-num">নিয়ম ৩</span> বক্স নাম্বারিং অগ্রাধিকার — শর্ত/প্রসেস আগে, <code>Print</code> পরে</div>
-<p class="pt-body">একটি সিদ্ধান্ত হীরক (Diamond) থেকে বের হওয়া দুটি পথের একটিতে <b>আরেকটি শর্ত বা লুপ প্রক্রিয়া</b> থাকলে সেটিকে অগ্রাধিকার দিয়ে <mark class="hl-y trial-r">ছোট নম্বর (যেমন <code>৪</code>)</mark> দিন, আর যে পথে সরাসরি <b><code>Print</code> / ফলাফল</b> থাকে সেটিকে <mark class="hl-y trial-r">বড় নম্বর (যেমন <code>৫</code>, <code>৬</code>, <code>৭</code>)</mark> দিয়ে নিচে রাখুন — সবশেষে <code>End</code> (যেমন <code>else if</code>, <code>Leap Year</code> ও <code>Prime</code>)।</p>
+<p class="pt-body">একটি সিদ্ধান্ত হীরক (Diamond) থেকে বের হওয়া দুটি পথের একটিতে <b>আরেকটি শর্ত বা লুপ প্রক্রিয়া</b> থাকলে সেটিকে অগ্রাধিকার দিয়ে <mark class="hl-y">ছোট নম্বর (যেমন <code>৪</code>)</mark> দিন, আর যে পথে সরাসরি <b><code>Print</code> / ফলাফল</b> থাকে সেটিকে <mark class="hl-y">বড় নম্বর (যেমন <code>৫</code>, <code>৬</code>, <code>৭</code>)</mark> দিয়ে নিচে রাখুন — সবশেষে <code>End</code> (যেমন <code>else if</code>, <code>Leap Year</code> ও <code>Prime</code>)।</p>
 </li>
 <li>
 <div class="pt-cap"><span class="rule-num">নিয়ম ৪</span> শর্ত (Diamond) থাকলে নিয়ম অনুযায়ী <code>(ক)</code> ও <code>(খ)</code> শাখা লিখুন <span class="ts-chip">▶ Emon 02:59:47</span></div>
@@ -2169,7 +2170,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <ul class="air-list">
 <li>
 <div class="pt-cap">প্রোগ্রাম ডিজাইন মডেল কী? <span class="ref-group">(<button class="ref-pill m" data-ref="mold_414_pseudo_model" onclick="openRef('mold_414_pseudo_model')" type="button">📘 পৃ. ৪১৪</button>, <button class="ref-pill m" data-ref="mold_415_ctrl_oop" onclick="openRef('mold_415_ctrl_oop')" type="button">📘 পৃ. ৪১৫–৪১৬</button>)</span></div>
-<p class="pt-body"><mark class="hl-y trial-r">প্রোগ্রাম ডিজাইন বলতে প্রোগ্রামের গঠনরীতিকে বোঝায়।</mark> কোড ও কাজের প্রবাহকে কীভাবে সাজানো হবে তার পদ্ধতিই <b>প্রোগ্রাম ডিজাইন মডেল</b>। আধুনিক প্রধান ৪টি মডেল <span style="color:var(--muted);font-size:0.9em;">(নিচের কোড নমুনাগুলো শুধু প্রিভিউ — C কোড ধাপ ৪.২ ও ফাংশন ধাপ ১১.৩-এ বিস্তারিত শিখবেন)</span>:</p>
+<p class="pt-body"><mark class="hl-y">প্রোগ্রাম ডিজাইন বলতে প্রোগ্রামের গঠনরীতিকে বোঝায়।</mark> কোড ও কাজের প্রবাহকে কীভাবে সাজানো হবে তার পদ্ধতিই <b>প্রোগ্রাম ডিজাইন মডেল</b>। আধুনিক প্রধান ৪টি মডেল <span style="color:var(--muted);font-size:0.9em;">(নিচের কোড নমুনাগুলো শুধু প্রিভিউ — C কোড ধাপ ৪.২ ও ফাংশন ধাপ ১১.৩-এ বিস্তারিত শিখবেন)</span>:</p>
 <ul class="air-sub">
 <li><span class="sub-k">১.</span> Structured Programming</li>
 <li><span class="sub-k">২.</span> Object Oriented Programming (OOP)</li>
