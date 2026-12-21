@@ -6783,7 +6783,8 @@ function initPortionHeaders() {
       <span>কপি করার সময় বর্তমান সেকশনের সংক্ষিপ্ত টেক্সট যুক্ত করুন</span>
     </label>
     <div class="ai-actions">
-      <button class="ai-btn primary" type="button" onclick="runAiLocalSearch()">⚡ এই নোটেই খুঁজুন (অফলাইন · ০ খরচ)</button>
+      <button class="ai-btn primary" type="button" onclick="askGeminiInPage()">✨ AI উত্তর দিন (Gemini API · ফ্রি টায়ার)</button>
+      <button class="ai-btn" style="grid-column:span 2;" type="button" onclick="runAiLocalSearch()">⚡ এই নোটেই খুঁজুন (অফলাইন)</button>
       <button class="ai-btn" type="button" onclick="openFreeAi('chatgpt')">ChatGPT-তে খুলুন</button>
       <button class="ai-btn" type="button" onclick="openFreeAi('claude')">Claude-তে খুলুন</button>
       <button class="ai-btn" type="button" onclick="openFreeAi('gemini')">Gemini-তে খুলুন</button>
@@ -6794,6 +6795,13 @@ function initPortionHeaders() {
       <button class="ai-btn" type="button" onclick="speakAiBox()">🔊 পড়ে শোনান</button>
       <button class="ai-btn" type="button" onclick="stopAiSpeak()">⏹ থামান</button>
     </div>
+    <details style="font-size:12.5px;color:var(--muted);">
+      <summary style="cursor:pointer;font-weight:600;">🔑 Gemini API Key সেটআপ (শুধু আপনার ব্রাউজারে সেভ হবে)</summary>
+      <div style="display:flex;gap:6px;margin-top:6px;">
+        <input id="aiGeminiKey" type="password" placeholder="AIza... (aistudio.google.com)" style="flex:1;min-width:0;padding:5px 8px;border-radius:7px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:12.5px;"/>
+        <button class="ai-btn" type="button" onclick="saveGeminiKey()" style="padding:5px 10px;">সেভ</button>
+      </div>
+    </details>
     <div class="ai-toast" id="aiToast"></div>
     <div class="ai-results" id="aiResults"></div>
   </div>
@@ -7083,6 +7091,71 @@ function initPortionHeaders() {
   window.stopAiSpeak = function() {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     showAiToast('পড়া থামানো হয়েছে।');
+  };
+
+  try {
+    const savedK = localStorage.getItem('ch5_gemini_key') || '';
+    const ke = document.getElementById('aiGeminiKey');
+    if (ke && savedK) ke.value = savedK;
+  } catch (_) {}
+
+  window.saveGeminiKey = function() {
+    const v = (document.getElementById('aiGeminiKey')?.value || '').trim();
+    try { localStorage.setItem('ch5_gemini_key', v); } catch (_) {}
+    showAiToast(v ? 'API Key আপনার ব্রাউজারে সেভ হয়েছে।' : 'API Key মুছে ফেলা হয়েছে।', !v);
+  };
+
+  window.askGeminiInPage = async function() {
+    const key = (document.getElementById('aiGeminiKey')?.value || localStorage.getItem('ch5_gemini_key') || '').trim();
+    if (!key) {
+      showAiToast('প্রথমে নিচে 🔑 Gemini API Key সেটআপ খুলে আপনার ফ্রি key দিন।', true);
+      return;
+    }
+    const q = (document.getElementById('aiHelperInput')?.value || '').trim();
+    if (!q) {
+      showAiToast('একটি প্রশ্ন লিখুন বা 🎤 চাপুন।', true);
+      return;
+    }
+    const info = getActiveTopicInfo();
+    const box = document.getElementById('aiResults');
+    if (box) {
+      box.innerHTML = '<div class="ai-res-head">AI উত্তর তৈরি হচ্ছে...</div>';
+      box.style.display = 'flex';
+    }
+    const prompt = `তুমি একজন সহজ ও পেশাদার HSC ICT শিক্ষক। শিক্ষার্থী এখন অধ্যায় ৫ (C প্রোগ্রামিং)-এর "${info.title}" টপিকটি পড়ছে।\nনোটের প্রাসঙ্গিক অংশ:\n${info.snippet}\n\nশিক্ষার্থীর প্রশ্ন: ${q}\nসহজ, সংক্ষিপ্ত ও নির্ভুল বাংলায় উত্তর দাও।`;
+    try {
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key);
+      const r = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      const data = await r.json();
+      if (!r.ok) {
+        const msg = data?.error?.message || ('HTTP ' + r.status);
+        if (box) box.innerHTML = '<div class="ai-res-head" style="color:var(--red);">ত্রুটি: ' + msg + '</div>';
+        showAiToast('API উত্তর আসেনি — key বা ইন্টারনেট যাচাই করুন।', true);
+        return;
+      }
+      const ans = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'কোনো উত্তর পাওয়া যায়নি।';
+      if (box) {
+        box.innerHTML = '';
+        const h = document.createElement('div');
+        h.className = 'ai-res-head';
+        h.textContent = '✨ Gemini উত্তর:';
+        const d = document.createElement('div');
+        d.className = 'ai-res-item';
+        d.style.whiteSpace = 'pre-wrap';
+        d.textContent = ans;
+        box.appendChild(h);
+        box.appendChild(d);
+      }
+      window.__aiLastSpoken = ans;
+      showAiToast('উত্তর প্রস্তুত — শুনতে 🔊 পড়ে শোনান চাপুন।');
+    } catch (err) {
+      if (box) box.innerHTML = '<div class="ai-res-head" style="color:var(--red);">নেটওয়ার্ক ত্রুটি — ইন্টারনেট চেক করুন।</div>';
+      showAiToast('সংযোগ করা যায়নি।', true);
+    }
   };
 
   window.runAiLocalSearch = function() {
