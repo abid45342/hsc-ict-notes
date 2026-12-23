@@ -3768,12 +3768,12 @@ Monday</pre></div></details>
 </li>
 <li>
 <div class="pt-cap">লুপের ①②③④ আবর্তন ক্রম</div>
-<p class="pt-body">আবর্তনের ধারা: ① শুরু → ② শর্ত (সত্য) → ④ বডি → ③ আপডেট → ② শর্ত...। যে মুহূর্তে ② শর্ত মিথ্যা হবে, বডিতে না ঢুকে বেরিয়ে যাবে:</p>
+<p class="pt-body">আবর্তনের ধারা (Entry-Controlled): ① শুরু → ② শর্ত (সত্য) → ③ বডি → ④ আপডেট → ② শর্ত...। যে মুহূর্তে ② শর্ত মিথ্যা হবে, বডিতে না ঢুকে বেরিয়ে যাবে (আর Exit-Controlled <code>do...while</code>-এ আগে ③ বডি ও ④ আপডেট চলে, তারপর শেষে ② শর্ত যাচাই হয়):</p>
 <ul class="air-sub">
 <li><span class="sub-k">① Initialization:</span> <code>i = 1</code></li>
 <li><span class="sub-k">② Condition:</span> <code>i &lt;= n</code></li>
-<li><span class="sub-k">③ Update:</span> <code>i++</code></li>
-<li><span class="sub-k">④ Statement / Body:</span> <code>printf("%d ", i);</code></li>
+<li><span class="sub-k">③ Statement / Body:</span> <code>printf("%d ", i);</code></li>
+<li><span class="sub-k">④ Update:</span> <code>i++</code></li>
 </ul>
 </li>
 </ul>
@@ -3783,8 +3783,8 @@ Monday</pre></div></details>
 <div class="sx-head"><span>সিনট্যাক্স — <code>while</code> লুপ (Entry-Controlled)</span><span>ধাপ ১০.১ (ক)</span></div>
 <pre class="sx-code">① <span class="sx-ph">initialization</span>;
 <span class="sx-kw">while</span> (② <span class="sx-ph">condition</span>) {
-    ④ <span class="sx-st">statement</span>;
-    ③ <span class="sx-ph">update</span>;
+    ③ <span class="sx-st">statement</span>;
+    ④ <span class="sx-ph">update</span>;
 }</pre>
 </div>
 <div class="sub-label">উদাহরণ: <code>while</code> লুপে ১ থেকে ৫ প্রিন্ট</div>
@@ -3800,7 +3800,7 @@ Monday</pre></div></details>
 }</code></pre>
 <div class="sub-label">ড্রাই-রান ট্রেস ছক: <code>while (i &lt;= 5)</code> (শুরু <code>i = 1</code>, আপডেট <code>i++</code>) মেমোরিতে কীভাবে ঘোরে?</div>
 <div class="tbl-wrap compact"><table>
-<thead><tr><th>আবর্তন</th><th>① বর্তমান <code>i</code></th><th>② শর্ত (<code>i &lt;= 5</code>)</th><th>④ আউটপুট</th><th>③ আপডেট (<code>i++</code>) → পরবর্তী <code>i</code></th></tr></thead>
+<thead><tr><th>আবর্তন</th><th>① বর্তমান <code>i</code></th><th>② শর্ত (<code>i &lt;= 5</code>)</th><th>③ আউটপুট</th><th>④ আপডেট (<code>i++</code>) → পরবর্তী <code>i</code></th></tr></thead>
 <tbody>
 <tr><td class="col-key">ধাপ ১</td><td><code>1</code></td><td><code>1 &lt;= 5</code> (সত্য)</td><td><code>1</code></td><td><code>1 + 1 = 2</code></td></tr>
 <tr><td class="col-key">ধাপ ২</td><td><code>2</code></td><td><code>2 &lt;= 5</code> (সত্য)</td><td><code>2</code></td><td><code>2 + 1 = 3</code></td></tr>
@@ -3816,8 +3816,8 @@ Monday</pre></div></details>
 <div class="sx-head"><span>সিনট্যাক্স — <code>do...while</code> লুপ (Exit-Controlled · শেষে <code>;</code> আবশ্যক)</span><span>ধাপ ১০.১ (খ)</span></div>
 <pre class="sx-code">① <span class="sx-ph">initialization</span>;
 <span class="sx-kw">do</span> {
-    ④ <span class="sx-st">statement</span>;
-    ③ <span class="sx-ph">update</span>;
+    ③ <span class="sx-st">statement</span>;
+    ④ <span class="sx-ph">update</span>;
 } <span class="sx-kw">while</span> (② <span class="sx-ph">condition</span>);</pre>
 </div>
 <div class="sub-label">উদাহরণ: <code>do...while</code> লুপে ১ থেকে ৫ প্রিন্ট</div>
@@ -3845,8 +3845,8 @@ Monday</pre></div></details>
 <div class="sub-label">গ. <code>for</code> লুপ — নিজস্ব সিনট্যাক্স ও ১ থেকে ৫ প্রিন্ট</div>
 <div class="syntax-box">
 <div class="sx-head"><span>সিনট্যাক্স — <code>for</code> লুপ (Entry-Controlled)</span><span>ধাপ ১০.১ (গ)</span></div>
-<pre class="sx-code"><span class="sx-kw">for</span> (① <span class="sx-ph">initialization</span>; ② <span class="sx-ph">condition</span>; ③ <span class="sx-ph">update</span>) {
-    ④ <span class="sx-st">statement</span>;
+<pre class="sx-code"><span class="sx-kw">for</span> (① <span class="sx-ph">initialization</span>; ② <span class="sx-ph">condition</span>; ④ <span class="sx-ph">update</span>) {
+    ③ <span class="sx-st">statement</span>;
 }</pre>
 </div>
 <div class="sub-label">উদাহরণ: <code>for</code> লুপে ১ থেকে ৫ প্রিন্ট</div>
@@ -3859,7 +3859,7 @@ Monday</pre></div></details>
     <span class="ck-fn">printf</span>(<span class="ck-string">"\n"</span>);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
-<p class="pt-body" style="margin:4px 0 8px;color:var(--muted);font-size:0.92em;"><b>ড্রাই-রান নোট:</b> উপরের <code>while</code> লুপের ঠিক একই ৫টি আবর্তন (<code>1 → 2 → 3 → 4 → 5</code>, শেষে <code>i = 6</code> হলে শর্ত মিথ্যা হয়ে সমাপ্তি) এই <code>for</code> লুপেও ঘটে — পার্থক্য শুধু ① ② ③ অংশ তিনটি এক লাইনে লেখা।</p>
+<p class="pt-body" style="margin:4px 0 8px;color:var(--muted);font-size:0.92em;"><b>ড্রাই-রান নোট:</b> উপরের <code>while</code> লুপের ঠিক একই ৫টি আবর্তন (<code>1 → 2 → 3 → 4 → 5</code>, শেষে <code>i = 6</code> হলে শর্ত মিথ্যা হয়ে সমাপ্তি) এই <code>for</code> লুপেও ঘটে — পার্থক্য শুধু ① শুরু, ② শর্ত ও ④ আপডেট এক লাইনে লেখা (তবুও ④ আপডেট সবসময় ③ বডি চলার পরই নির্বাহ হয়)।</p>
 
 <div class="sub-label">ঘ. লুপের ধাপ (Step) পরিবর্তনের ৩টি ধরন: <code>+1</code>, <code>+2</code> (বিজোড়) ও <code>-1</code> (উল্টো গণনা)</div>
 <pre class="code-pre"><code class="language-c"><span class="ck-comment">/* লুপে শুধু শুরু, শর্ত ও ধাপ বদলালেই আলাদা প্যাটার্ন তৈরি হয় */</span>
@@ -4236,8 +4236,8 @@ start:
 <div class="wc-sub">
 <span class="tag-1">① Init (শুরু)</span>
 <span class="tag-2">② Condition (শর্ত)</span>
-<span class="tag-3">③ Update (বৃদ্ধি)</span>
-<span class="tag-4">④ Statement (কাজ)</span>
+<span class="tag-3">③ Statement (কাজ)</span>
+<span class="tag-4">④ Update (বৃদ্ধি)</span>
 <span>— উদাহরণ: $5+10+\dots+100 = 1050$</span>
 <button class="ref-pill tp" onclick="openRef('tpcq_48')" type="button">📕 #48</button></div></div>
 <div class="wc-tabs">
@@ -4250,30 +4250,30 @@ start:
 <div class="loop-grid">
 <div class="loop-box" id="lbFor">
 <div class="lb-cap">মূল উদ্দীপক: <code>for</code> লুপ</div>
-<pre class="lb-code"><code><span class="lp-key">for</span> (<span class="lp-1" id="f1">① i = 5</span>; <span class="lp-2" id="f2">② i &lt;= 100</span>; <span class="lp-3" id="f3">③ i += 5</span>) {
-    <span class="lp-4" id="f4">④ s = s + i;</span>
+<pre class="lb-code"><code><span class="lp-key">for</span> (<span class="lp-1" id="f1">① i = 5</span>; <span class="lp-2" id="f2">② i &lt;= 100</span>; <span class="lp-4" id="f4">④ i += 5</span>) {
+    <span class="lp-3" id="f3">③ s = s + i;</span>
 }</code></pre></div>
 <div class="loop-box" id="lbWhile">
 <div class="lb-cap">রূপান্তর ১: <code>while</code> (শুরুতে শর্ত)</div>
 <pre class="lb-code"><code><span class="lp-1" id="w1">① i = 5;</span>
 <span class="lp-key">while</span> (<span class="lp-2" id="w2">② i &lt;= 100</span>) {
-    <span class="lp-4" id="w4">④ s = s + i;</span>
-    <span class="lp-3" id="w3">③ i += 5;</span>
+    <span class="lp-3" id="w3">③ s = s + i;</span>
+    <span class="lp-4" id="w4">④ i += 5;</span>
 }</code></pre></div>
 <div class="loop-box" id="lbDo">
 <div class="lb-cap">রূপান্তর ২: <code>do...while</code> (শেষে <code>;</code> বাধ্যতামূলক)</div>
 <pre class="lb-code"><code><span class="lp-1" id="d1">① i = 5;</span>
 <span class="lp-key">do</span> {
-    <span class="lp-4" id="d4">④ s = s + i;</span>
-    <span class="lp-3" id="d3">③ i += 5;</span>
+    <span class="lp-3" id="d3">③ s = s + i;</span>
+    <span class="lp-4" id="d4">④ i += 5;</span>
 } <span class="lp-key">while</span> (<span class="lp-2" id="d2">② i &lt;= 100</span>)<span class="lp-semi">;</span></code></pre></div>
 <div class="loop-box" id="lbGoto">
 <div class="lb-cap">রূপান্তর ৩: <code>if...goto</code> শর্তসাপেক্ষ জাম্প</div>
 <pre class="lb-code"><code><span class="lp-1" id="g1">① i = 5;</span>
 <span class="lp-lbl">start:</span>
 <span class="lp-key">if</span> (<span class="lp-2" id="g2">② i &lt;= 100</span>) {
-    <span class="lp-4" id="g4">④ s = s + i;</span>
-    <span class="lp-3" id="g3">③ i += 5;</span>
+    <span class="lp-3" id="g3">③ s = s + i;</span>
+    <span class="lp-4" id="g4">④ i += 5;</span>
     <span class="lp-key">goto</span> start;
 }</code></pre></div></div></div></div>
 <div class="sub-label">বোর্ড ঘ প্রশ্নে লিখিত বিশ্লেষণ (পূর্ণ নম্বর পাওয়ার ৩টি পরিবর্তন সূত্র)</div>
@@ -4283,12 +4283,12 @@ start:
 <div class="kv-list">
 <div class="kv-row"><span class="kv-k">① Initialization</span><span class="kv-v"><code>while</code>-এর আগেই লুপের বাইরে উপরে চলে যায়।</span></div>
 <div class="kv-row"><span class="kv-k">② Condition</span><span class="kv-v"><code>while( ... )</code>-এর ভেতর কেবল শর্ত থাকে — ভেতরের দুটি <code>;</code> উঠে যায়।</span></div>
-<div class="kv-row"><span class="kv-k">③ Update</span><span class="kv-v">লুপ বডির ভেতর শেষে বসে; <code>continue</code> থাকলে তার আগেও আপডেট লিখতে হয়, না হলে অসীম লুপ হবে।</span></div></div></div>
+<div class="kv-row"><span class="kv-k">④ Update</span><span class="kv-v">লুপ বডির ভেতর শেষে বসে; <code>continue</code> থাকলে তার আগেও আপডেট লিখতে হয়, না হলে অসীম লুপ হবে।</span></div></div></div>
 <div class="gen-card">
 <div class="gen-head"><span class="gen-title">২. <code>for</code> → <code>do...while</code> রূপান্তর</span><span class="gen-meta"><span class="gen-era">Entry → Exit</span></span></div>
 <div class="kv-list">
 <div class="kv-row"><span class="kv-k">① Initialization</span><span class="kv-v">লুপের শুরুতে উপরে বসে।</span></div>
-<div class="kv-row"><span class="kv-k">② ও ③ কাঠামো</span><span class="kv-v">শুরুতে <code>do {</code> বসে, শেষে আপডেট ও নিচে <code>} while (Condition);</code> বসে; প্রথম শর্ত মিথ্যা হলেও এটি ১ বার চলে বলে সমতুল্য রাখতে <code>if</code> গার্ড দরকার হয়।</span></div>
+<div class="kv-row"><span class="kv-k">② ও ④ কাঠামো</span><span class="kv-v">শুরুতে <code>do {</code> বসে, ③ বডির শেষে ④ আপডেট ও নিচে <code>} while (② Condition);</code> বসে; প্রথম শর্ত মিথ্যা হলেও এটি ১ বার চলে বলে সমতুল্য রাখতে <code>if</code> গার্ড দরকার হয়।</span></div>
 <div class="kv-row"><span class="kv-k">বাধ্যতামূলক নিয়ম</span><span class="kv-v"><mark class="hl-r"><code>} while (Condition);</code>-এর শেষে সেমিকোলন <code>;</code> দেওয়া বাধ্যতামূলক।</mark></span></div></div></div>
 <div class="gen-card">
 <div class="gen-head"><span class="gen-title">৩. <code>for</code> → <code>if...goto</code> রূপান্তর</span><span class="gen-meta"><span class="gen-era">Conditional Jump</span></span></div>
@@ -5660,9 +5660,9 @@ function drawLoopArrows() {
       if (!a || !b || !b.offsetParent) return;
       const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
       const x1 = ra.left + ra.width * 0.5 - st.left;
-      const y1 = (n === 4 ? ra.bottom : ra.top) - st.top;
+      const y1 = (n === 3 ? ra.bottom : ra.top) - st.top;
       const x2 = rb.left - st.left, y2 = rb.top + rb.height * 0.5 - st.top;
-      const arcY = n === 4 ? Math.max(y1, y2) + 18 : Math.min(y1, y2) - (14 + idx * 8);
+      const arcY = n === 3 ? Math.max(y1, y2) + 18 : Math.min(y1, y2) - (14 + idx * 8);
       const mx = (x1 + x2) * 0.5;
       paths += `<path d="M ${x1} ${y1} Q ${mx} ${arcY}, ${x2} ${y2}" fill="none" stroke="${colors[idx]}" stroke-width="1.8" stroke-dasharray="4,3" opacity="0.82"/>`;
       paths += `<circle cx="${x1}" cy="${y1}" r="2.6" fill="${colors[idx]}" opacity="0.9"/>`;
