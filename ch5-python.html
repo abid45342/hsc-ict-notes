@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HSC ICT Ch05 (Python) — NotebookLM Continuous Highlight & Split Reader</title>
+  <title>এইচএসসি আইসিটি — অধ্যায় ৫ (Python — ২০২৭ নতুন সিলেবাস মাস্টার নোট ও স্প্লিট রিডার)</title>
   <link rel="preconnect" href="https://fonts.maateen.me" />
   <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet" />
   <script>
@@ -14,7 +14,15 @@
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
   <style>
+    @font-face {
+      font-family: 'Kalpurush';
+      src: url('./assets/fonts/kalpurush.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
     :root {
+      --note-fs: 17px;
       --bg: #131314;
       --panel: #1e1f20;
       --panel-2: #17181a;
@@ -57,7 +65,7 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: "Kalpurush", "Nirmala UI", "Segoe UI", sans-serif;
+      font-family: "Kalpurush", "Nirmala UI", "Vrinda", sans-serif;
       height: 100vh;
       display: flex;
       flex-direction: column;
@@ -88,7 +96,7 @@
       background: #2f2516;
       color: #fde047;
       border: 1px solid #6b5317;
-      font-size: 11.5px;
+      font-size: 12px;
       padding: 2px 9px;
       border-radius: 999px;
       font-weight: 600;
@@ -184,7 +192,7 @@
       padding: 24px 30px 72px;
       overflow-y: auto;
       line-height: 1.78;
-      font-size: 16.5px;
+      font-size: var(--note-fs);
       scroll-behavior: smooth;
     }
     .source-pane {
@@ -222,7 +230,7 @@
     }
     .source-sub {
       color: var(--muted);
-      font-size: 11.5px;
+      font-size: 12px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -310,24 +318,34 @@
       display: none;
     }
     /* Note typography */
-    .note-pane h1 { font-size: 25px; color: var(--accent); margin-top: 0; }
+    .note-pane h1 { font-size: calc(var(--note-fs) * 1.52); color: #f8fafc; margin-top: 0; line-height: 1.32; }
     .note-pane h2 {
-      font-size: 20.5px;
-      color: var(--accent);
-      margin-top: 32px;
-      padding: 8px 12px;
-      background: var(--panel);
-      border-left: 4px solid var(--accent);
-      border-radius: 6px;
+      font-size: calc(var(--note-fs) * 1.24);
+      color: #f8fafc;
+      margin-top: 34px;
+      padding: 11px 15px;
+      background: rgba(96, 165, 250, 0.08);
+      border: 1px solid rgba(96, 165, 250, 0.34);
+      border-left: 4px solid #60a5fa;
+      border-radius: 9px;
+      line-height: 1.4;
     }
     .note-pane h3 {
-      font-size: 18px;
-      color: var(--accent-2);
-      margin-top: 24px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--border);
+      font-size: calc(var(--note-fs) * 1.12);
+      color: #60a5fa;
+      margin-top: 26px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid rgba(96, 165, 250, 0.34);
+      line-height: 1.44;
     }
-    .note-pane h4 { font-size: 16.5px; margin-top: 18px; }
+    .note-pane h4 {
+      font-size: calc(var(--note-fs) * 1.04);
+      color: #5eead4;
+      margin-top: 20px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(94, 234, 212, 0.38);
+      line-height: 1.45;
+    }
     .note-pane blockquote {
       margin: 14px 0;
       padding: 10px 16px;
@@ -372,7 +390,7 @@
       position: absolute;
       top: 7px;
       right: 8px;
-      font-size: 11.5px;
+      font-size: 12px;
       padding: 2px 8px;
       border-radius: 5px;
       border: 1px solid var(--border);
@@ -400,6 +418,49 @@
     .ref-pill.active { outline: 2px solid #ffffff; }
     .ref-nctb { background: var(--pill-nctb-bg); color: var(--pill-nctb-fg); border: 1px solid #2c527a; }
     .ref-m27  { background: var(--pill-m27-bg);  color: var(--pill-m27-fg);  border: 1px solid #285b42; }
+    /* Font-size control group */
+    .fs-grp { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--panel-2); flex-shrink: 0; }
+    .fs-grp button { border: 0; background: transparent; color: var(--text); padding: 5px 8px; cursor: pointer; font-weight: 700; font-size: 12.5px; font-family: inherit; }
+    .fs-grp button:hover { background: var(--pill-nctb-bg); }
+    .fs-lbl { font-size: 12px; color: var(--muted); padding: 0 6px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+    /* Responsive tables */
+    .tbl-wrap { width: 100%; overflow-x: auto; margin: 14px 0; -webkit-overflow-scrolling: touch; }
+    .tbl-wrap table { margin: 0; }
+    /* Bold Bengali ordered-list markers & hierarchy */
+    .note-pane ol { list-style-type: bengali; }
+    .note-pane li::marker { font-weight: 400; color: var(--muted); }
+    .note-pane ol > li::marker { color: #93c5fd; font-weight: 700; }
+    html[data-theme="light"] .note-pane ol > li::marker { color: #1e40af; }
+    html[data-theme="light"] .note-pane h1,
+    html[data-theme="light"] .note-pane h2 { color: #0f172a; }
+    html[data-theme="light"] .note-pane h2 { background: rgba(29, 78, 216, 0.06); border-color: rgba(29, 78, 216, 0.28); border-left-color: #1d4ed8; }
+    html[data-theme="light"] .note-pane h3 { color: #1d4ed8; border-bottom-color: rgba(29, 78, 216, 0.28); }
+    html[data-theme="light"] .note-pane h4 { color: #0369a1; border-bottom-color: rgba(3, 105, 161, 0.28); }
+    /* Mobile responsive layout (<= 800px) */
+    .mob-close-ref { display: none; }
+    @media (max-width: 800px) {
+      body { height: 100%; overflow: hidden; }
+      header { height: auto; flex-wrap: wrap; padding: 7px 10px; gap: 6px; }
+      .brand { width: 100%; justify-content: flex-start; font-size: 14px; }
+      .brand-tag { display: none; }
+      .controls {
+        width: 100%; overflow-x: auto; flex-wrap: nowrap; padding: 0 22px 2px 0;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%);
+      }
+      .controls::-webkit-scrollbar { display: none; }
+      .controls .btn, .controls .fs-grp, .controls .search-box { flex-shrink: 0; }
+      .search-box { width: 135px; }
+      .workspace { flex: 1; min-height: 0; height: auto; }
+      .note-pane { width: 100% !important; min-width: 0 !important; flex: 1 1 100% !important; padding: 18px 14px 86px !important; }
+      .source-pane:not(.hidden) { position: fixed; inset: 0; z-index: 80; width: 100%; height: 100%; flex: none; }
+      .source-toolbar { height: auto; flex-wrap: wrap; padding: 8px 10px; gap: 6px; }
+      .toc-drawer.open { position: fixed; top: 0; bottom: 0; left: 0; z-index: 90; width: min(310px, 86vw); max-width: 86vw; box-shadow: 4px 0 24px rgba(0, 0, 0, 0.6); }
+      .mob-close-ref { display: inline-flex !important; }
+      .note-pane pre { max-width: 100%; overflow-x: auto; }
+      .gh-home-pill { bottom: 10px; left: 10px; padding: 5px 10px; font-size: 12px; }
+    }
   </style>
 
 <style id="gh-public-guard">
@@ -429,10 +490,11 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
     <div class="brand">
       <button class="btn" onclick="toggleToc()">📑 সূচিপত্র</button>
       <span>এইচএসসি আইসিটি — অধ্যায় ৫ (Python)</span>
-      <span class="brand-tag">Continuous Highlight + PDF</span>
+      <span class="brand-tag">২০২৭ সিলেবাস</span>
     </div>
     <div class="controls">
       <input id="searchInput" class="search-box" type="text" placeholder="🔍 খুঁজুন (Enter)..." onkeydown="if(event.key==='Enter') findNext()" />
+      <div class="fs-grp" title="ফন্টের আকার পরিবর্তন"><button id="fsDec" onclick="changeFont(-1)" type="button">A−</button><span class="fs-lbl" id="fsLbl">17px</span><button id="fsInc" onclick="changeFont(1)" type="button">A+</button></div>
       <button class="btn" onclick="toggleTheme()">🌗 থিম</button>
       <button class="btn" id="paneToggleBtn" onclick="toggleSourcePane()">📄 প্যান লুকান</button>
     </div>
@@ -440,60 +502,60 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 
   <div class="workspace">
     <nav id="tocDrawer" class="toc-drawer">
-      <div style="font-size:13px; color:var(--muted); margin-bottom:6px; padding:0 6px;">অধ্যায় ৫ — ধাপ ১ → ধাপ ১০</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px; color:var(--muted); margin-bottom:6px; padding:0 6px;"><span>অধ্যায় ৫ — ধাপ ১ → ধাপ ১০</span><button class="btn mob-close-ref" onclick="toggleToc()" type="button" style="padding:2px 7px;font-size:12px;">✕</button></div>
       <div class="toc-now" id="tocNow" onclick="focusCurToc()" style="display:none;" title="সূচিপত্রে বর্তমান অবস্থানে যান"><span class="toc-now-lbl">এখন:</span><span class="toc-now-txt" id="tocNowTxt">—</span></div>
       <a href="#শূন্য-থেকে-পূর্ণাঙ্গ-প্রস্তুতি-এনসিটিবি-২০২৬-২৭-মাহবুবুর-রহমান-২০২৭-রূপান্তরিত-বোর্ড-cq-mcq-ও-সহজ-কৌশলের-সমন্বয়" class="toc-link toc-h2" onclick="jumpToc(event, 'শূন্য-থেকে-পূর্ণাঙ্গ-প্রস্তুতি-এনসিটিবি-২০২৬-২৭-মাহবুবুর-রহমান-২০২৭-রূপান্তরিত-বোর্ড-cq-mcq-ও-সহজ-কৌশলের-সমন্বয়')">শূন্য থেকে পূর্ণাঙ্গ প্রস্তুতি — এনসিটিবি ২০২৬–২৭, মাহবুবুর রহমান ২০২৭, রূপান্তরিত বোর্ড CQ–MCQ ও সহজ কৌশলের সমন্বয়</a>
 <a href="#১-অধ্যায়-পরিচিতি-রিসোর্স-সারসংক্ষেপ-ও-গুরুত্ব-স্তর" class="toc-link toc-h2" onclick="jumpToc(event, '১-অধ্যায়-পরিচিতি-রিসোর্স-সারসংক্ষেপ-ও-গুরুত্ব-স্তর')">১. অধ্যায় পরিচিতি, রিসোর্স সারসংক্ষেপ ও গুরুত্ব স্তর</a>
 <a href="#১-১-পরীক্ষার-নম্বর-বণ্টন-ও-নতুন-২০২৭-সিলেবাসে-যা-বদলেছে" class="toc-link toc-h3" onclick="jumpToc(event, '১-১-পরীক্ষার-নম্বর-বণ্টন-ও-নতুন-২০২৭-সিলেবাসে-যা-বদলেছে')">১.১ পরীক্ষার নম্বর বণ্টন ও নতুন ২০২৭ সিলেবাসে যা বদলেছে</a>
 <a href="#১-২-গুরুত্ব-স্তর-priority-tiers" class="toc-link toc-h3" onclick="jumpToc(event, '১-২-গুরুত্ব-স্তর-priority-tiers')">১.২ গুরুত্ব স্তর (Priority Tiers)</a>
-<a href="#১-৩-ধারাবাহিক-পাঠক্রম-ধাপ-১-xmathx3xmathx-ধাপ-১০" class="toc-link toc-h3" onclick="jumpToc(event, '১-৩-ধারাবাহিক-পাঠক্রম-ধাপ-১-xmathx3xmathx-ধাপ-১০')">১.৩ ধারাবাহিক পাঠক্রম (ধাপ ১ $\to$ ধাপ ১০)</a>
-<a href="#২-ধাপ-১-প্রোগ্রামিংয়ের-ধারণা-ভাষার-প্রজন্ম-1gl-5gl-ও-অনুবাদক-প্রোগ্রাম-৫-১-৫-৩" class="toc-link toc-h2" onclick="jumpToc(event, '২-ধাপ-১-প্রোগ্রামিংয়ের-ধারণা-ভাষার-প্রজন্ম-1gl-5gl-ও-অনুবাদক-প্রোগ্রাম-৫-১-৫-৩')">২. ধাপ ১ — প্রোগ্রামিংয়ের ধারণা, ভাষার প্রজন্ম (1GL–5GL) ও অনুবাদক প্রোগ্রাম (৫.১–৫.৩)</a>
+<a href="#১-৩-ধারাবাহিক-পাঠক্রম-ধাপ-১-xmathx3xmathx-ধাপ-১০" class="toc-link toc-h3" onclick="jumpToc(event, '১-৩-ধারাবাহিক-পাঠক্রম-ধাপ-১-xmathx3xmathx-ধাপ-১০')">১.৩ ধারাবাহিক পাঠক্রম (ধাপ ১ → ধাপ ১০)</a>
+<a href="#২-ধাপ-১-প্রোগ্রামিংয়ের-ধারণা-ভাষার-প্রজন্ম-1gl-5gl-ও-অনুবাদক-প্রোগ্রাম-৫-১-৫-৩" class="toc-link toc-h2" onclick="jumpToc(event, '২-ধাপ-১-প্রোগ্রামিংয়ের-ধারণা-ভাষার-প্রজন্ম-1gl-5gl-ও-অনুবাদক-প্রোগ্রাম-৫-১-৫-৩')">ধাপ ১ — প্রোগ্রামিংয়ের ধারণা, ভাষার প্রজন্ম (1GL–5GL) ও অনুবাদক (৫.১–৫.৩)</a>
 <a href="#২-১-প্রোগ্রাম-ও-প্রোগ্রামিং-ভাষা-কী-মাঝারি-tier-b-ক-খ" class="toc-link toc-h3" onclick="jumpToc(event, '২-১-প্রোগ্রাম-ও-প্রোগ্রামিং-ভাষা-কী-মাঝারি-tier-b-ক-খ')">২.১ প্রোগ্রাম ও প্রোগ্রামিং ভাষা কী? — [মাঝারি (Tier B) | ক, খ]</a>
 <a href="#২-২-প্রোগ্রামিং-ভাষার-৫-প্রজন্ম-1gl-5gl-উচ্চ-গুরুত্ব-tier-a-ক-খ-গ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '২-২-প্রোগ্রামিং-ভাষার-৫-প্রজন্ম-1gl-5gl-উচ্চ-গুরুত্ব-tier-a-ক-খ-গ-mcq')">২.২ প্রোগ্রামিং ভাষার ৫ প্রজন্ম (1GL–5GL) — [উচ্চ গুরুত্ব (Tier A) | ক, খ, গ, MCQ]</a>
 <a href="#২-৩-অনুবাদক-প্রোগ্রাম-translator-program-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '২-৩-অনুবাদক-প্রোগ্রাম-translator-program-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq')">২.৩ অনুবাদক প্রোগ্রাম (Translator Program) — [অতি জরুরি (Tier S) | ক, খ, গ, ঘ, MCQ]</a>
-<a href="#৩-ধাপ-২-প্রোগ্রাম-ডিজাইন-মডেল-oop-ও-প্রোগ্রামের-ত্রুটি-৫-৪" class="toc-link toc-h2" onclick="jumpToc(event, '৩-ধাপ-২-প্রোগ্রাম-ডিজাইন-মডেল-oop-ও-প্রোগ্রামের-ত্রুটি-৫-৪')">৩. ধাপ ২ — প্রোগ্রাম ডিজাইন মডেল, OOP ও প্রোগ্রামের ত্রুটি (৫.৪)</a>
+<a href="#৩-ধাপ-২-প্রোগ্রাম-ডিজাইন-মডেল-oop-ও-প্রোগ্রামের-ত্রুটি-৫-৪" class="toc-link toc-h2" onclick="jumpToc(event, '৩-ধাপ-২-প্রোগ্রাম-ডিজাইন-মডেল-oop-ও-প্রোগ্রামের-ত্রুটি-৫-৪')">ধাপ ২ — প্রোগ্রাম ডিজাইন মডেল, OOP ও প্রোগ্রামের ত্রুটি (৫.৪)</a>
 <a href="#৩-১-তিনটি-প্রোগ্রাম-ডিজাইন-মডেল-structured-modular-oop-উচ্চ-গুরুত্ব-tier-a-খ-গ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৩-১-তিনটি-প্রোগ্রাম-ডিজাইন-মডেল-structured-modular-oop-উচ্চ-গুরুত্ব-tier-a-খ-গ-mcq')">৩.১ তিনটি প্রোগ্রাম ডিজাইন মডেল (Structured, Modular, OOP) — [উচ্চ গুরুত্ব (Tier A) | খ, গ, MCQ]</a>
 <a href="#৩-২-oop-এর-৪টি-মূল-স্তম্ভ-মাঝারি-tier-b-ক-খ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৩-২-oop-এর-৪টি-মূল-স্তম্ভ-মাঝারি-tier-b-ক-খ-mcq')">৩.২ OOP-এর ৪টি মূল স্তম্ভ — [মাঝারি (Tier B) | ক, খ, MCQ]</a>
 <a href="#৩-৩-প্রোগ্রামের-ভুল-bug-ডিবাগিং-debugging-ও-৩-ধরনের-ত্রুটি-error-মাঝারি-tier-b-ক-খ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৩-৩-প্রোগ্রামের-ভুল-bug-ডিবাগিং-debugging-ও-৩-ধরনের-ত্রুটি-error-মাঝারি-tier-b-ক-খ-mcq')">৩.৩ প্রোগ্রামের ভুল (Bug), ডিবাগিং (Debugging) ও ৩ ধরনের ত্রুটি (Error) — [মাঝারি (Tier B) | ক, খ, MCQ]</a>
-<a href="#৪-ধাপ-৩-কম্পিউটেশনাল-থিঙ্কিং-ipo-মডেল-অ্যালগরিদম-ফ্লোচার্ট-ও-ড্রাই-রান-৫-৫-৫-৮" class="toc-link toc-h2" onclick="jumpToc(event, '৪-ধাপ-৩-কম্পিউটেশনাল-থিঙ্কিং-ipo-মডেল-অ্যালগরিদম-ফ্লোচার্ট-ও-ড্রাই-রান-৫-৫-৫-৮')">৪. ধাপ ৩ — কম্পিউটেশনাল থিঙ্কিং, IPO মডেল, অ্যালগরিদম, ফ্লোচার্ট ও ড্রাই রান (৫.৫–৫.৮)</a>
+<a href="#৪-ধাপ-৩-কম্পিউটেশনাল-থিঙ্কিং-ipo-মডেল-অ্যালগরিদম-ফ্লোচার্ট-ও-ড্রাই-রান-৫-৫-৫-৮" class="toc-link toc-h2" onclick="jumpToc(event, '৪-ধাপ-৩-কম্পিউটেশনাল-থিঙ্কিং-ipo-মডেল-অ্যালগরিদম-ফ্লোচার্ট-ও-ড্রাই-রান-৫-৫-৫-৮')">ধাপ ৩ — কম্পিউটেশনাল থিঙ্কিং, IPO, অ্যালগরিদম ও ফ্লোচার্ট (৫.৫–৫.৮)</a>
 <a href="#৪-১-কম্পিউটেশনাল-থিঙ্কিং-computational-thinking-উচ্চ-গুরুত্ব-tier-a-ক-খ-গ" class="toc-link toc-h3" onclick="jumpToc(event, '৪-১-কম্পিউটেশনাল-থিঙ্কিং-computational-thinking-উচ্চ-গুরুত্ব-tier-a-ক-খ-গ')">৪.১ কম্পিউটেশনাল থিঙ্কিং (Computational Thinking) — [উচ্চ গুরুত্ব (Tier A) | ক, খ, গ]</a>
 <a href="#৪-২-সমস্যা-বিশ্লেষণ-ও-ipo-মডেল-input-process-output-উচ্চ-গুরুত্ব-tier-a-গ-নতুন-সিলেবাস-cq" class="toc-link toc-h3" onclick="jumpToc(event, '৪-২-সমস্যা-বিশ্লেষণ-ও-ipo-মডেল-input-process-output-উচ্চ-গুরুত্ব-tier-a-গ-নতুন-সিলেবাস-cq')">৪.২ সমস্যা বিশ্লেষণ ও IPO মডেল (Input–Process–Output) — [উচ্চ গুরুত্ব (Tier A) | গ (নতুন সিলেবাস CQ!)]</a>
-<a href="#৪-৩-অ্যালগরিদম-ও-ফ্লোচার্ট-algorithm-flowchart-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৪-৩-অ্যালগরিদম-ও-ফ্লোচার্ট-algorithm-flowchart-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq')">৪.৩ অ্যালগরিদম ও ফ্লোচার্ট (Algorithm &amp;amp; Flowchart) — [অতি জরুরি (Tier S) | ক, খ, গ, ঘ, MCQ]</a>
+<a href="#৪-৩-অ্যালগরিদম-ও-ফ্লোচার্ট-algorithm-flowchart-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৪-৩-অ্যালগরিদম-ও-ফ্লোচার্ট-algorithm-flowchart-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq')">৪.৩ অ্যালগরিদম ও ফ্লোচার্ট (Algorithm &amp; Flowchart) — [অতি জরুরি (Tier S) | ক, খ, গ, ঘ, MCQ]</a>
 <a href="#৪-৪-ড্রাই-রান-dry-run-ও-ট্রেস-টেবিল-trace-table-অতি-জরুরি-tier-s-গ-ঘ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৪-৪-ড্রাই-রান-dry-run-ও-ট্রেস-টেবিল-trace-table-অতি-জরুরি-tier-s-গ-ঘ-mcq')">৪.৪ ড্রাই রান (Dry Run) ও ট্রেস টেবিল (Trace Table) — [অতি জরুরি (Tier S) | গ, ঘ, MCQ]</a>
 <a href="#৪-৫-মডেল-উদাহরণ-ও-রূপান্তরিত-বোর্ড-cq-ধাপ-৩-এর-পূর্ণাঙ্গ-প্রয়োগ" class="toc-link toc-h3" onclick="jumpToc(event, '৪-৫-মডেল-উদাহরণ-ও-রূপান্তরিত-বোর্ড-cq-ধাপ-৩-এর-পূর্ণাঙ্গ-প্রয়োগ')">৪.৫ মডেল উদাহরণ ও রূপান্তরিত বোর্ড CQ (ধাপ ৩-এর পূর্ণাঙ্গ প্রয়োগ)</a>
-<a href="#৫-ধাপ-৪-পাইথন-পরিচিতি-গঠন-কীওয়ার্ড-চলক-ধ্রুবক-ডেটা-টাইপ-ও-ইনপুট-আউটপুট-৫-৯-৫-১১" class="toc-link toc-h2" onclick="jumpToc(event, '৫-ধাপ-৪-পাইথন-পরিচিতি-গঠন-কীওয়ার্ড-চলক-ধ্রুবক-ডেটা-টাইপ-ও-ইনপুট-আউটপুট-৫-৯-৫-১১')">৫. ধাপ ৪ — পাইথন পরিচিতি, গঠন, কীওয়ার্ড-চলক-ধ্রুবক, ডেটা টাইপ ও ইনপুট-আউটপুট (৫.৯–৫.১১)</a>
+<a href="#৫-ধাপ-৪-পাইথন-পরিচিতি-গঠন-কীওয়ার্ড-চলক-ধ্রুবক-ডেটা-টাইপ-ও-ইনপুট-আউটপুট-৫-৯-৫-১১" class="toc-link toc-h2" onclick="jumpToc(event, '৫-ধাপ-৪-পাইথন-পরিচিতি-গঠন-কীওয়ার্ড-চলক-ধ্রুবক-ডেটা-টাইপ-ও-ইনপুট-আউটপুট-৫-৯-৫-১১')">ধাপ ৪ — পাইথন ভিত্তি, চলক-ধ্রুবক, ডেটা টাইপ ও I/O (৫.৯–৫.১১)</a>
 <a href="#৫-১-পাইথনের-ইতিহাস-সংস্করণ-ide-ও-প্রোগ্রামের-সাধারণ-গঠন-উচ্চ-গুরুত্ব-tier-a-ক-খ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৫-১-পাইথনের-ইতিহাস-সংস্করণ-ide-ও-প্রোগ্রামের-সাধারণ-গঠন-উচ্চ-গুরুত্ব-tier-a-ক-খ-mcq')">৫.১ পাইথনের ইতিহাস, সংস্করণ, IDE ও প্রোগ্রামের সাধারণ গঠন — [উচ্চ গুরুত্ব (Tier A) | ক, খ, MCQ]</a>
 <a href="#৫-২-টোকেন-৩৫টি-keywords-চলকের-variable-নিয়ম-ও-ধ্রুবক-constant-অতি-জরুরি-tier-s-ক-খ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৫-২-টোকেন-৩৫টি-keywords-চলকের-variable-নিয়ম-ও-ধ্রুবক-constant-অতি-জরুরি-tier-s-ক-খ-mcq')">৫.২ টোকেন, ৩৫টি Keywords, চলকের (Variable) নিয়ম ও ধ্রুবক (Constant) — [অতি জরুরি (Tier S) | ক, খ, MCQ]</a>
 <a href="#৫-৩-৪টি-মৌলিক-ডেটা-টাইপ-int-float-str-bool-উচ্চ-গুরুত্ব-tier-a-ক-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৫-৩-৪টি-মৌলিক-ডেটা-টাইপ-int-float-str-bool-উচ্চ-গুরুত্ব-tier-a-ক-mcq')">৫.৩ ৪টি মৌলিক ডেটা টাইপ (int, float, str, bool) — [উচ্চ গুরুত্ব (Tier A) | ক, MCQ]</a>
 <a href="#৫-৪-input-print-sep-end-f-string-ও-type-casting-অতি-জরুরি-tier-s-খ-গ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৫-৪-input-print-sep-end-f-string-ও-type-casting-অতি-জরুরি-tier-s-খ-গ-mcq')">৫.৪ input(), print() (sep, end, f-string) ও Type Casting — [অতি জরুরি (Tier S) | খ, গ, MCQ]</a>
-<a href="#৬-ধাপ-৫-অপারেটরসমূহ-ও-শর্তসাপেক্ষ-নিয়ন্ত্রণ-if-elif-else-ternary-match-case-৫-১২-৫-১৩" class="toc-link toc-h2" onclick="jumpToc(event, '৬-ধাপ-৫-অপারেটরসমূহ-ও-শর্তসাপেক্ষ-নিয়ন্ত্রণ-if-elif-else-ternary-match-case-৫-১২-৫-১৩')">৬. ধাপ ৫ — অপারেটরসমূহ ও শর্তসাপেক্ষ নিয়ন্ত্রণ (if, elif, else, Ternary, match-case) (৫.১২–৫.১৩)</a>
+<a href="#৬-ধাপ-৫-অপারেটরসমূহ-ও-শর্তসাপেক্ষ-নিয়ন্ত্রণ-if-elif-else-ternary-match-case-৫-১২-৫-১৩" class="toc-link toc-h2" onclick="jumpToc(event, '৬-ধাপ-৫-অপারেটরসমূহ-ও-শর্তসাপেক্ষ-নিয়ন্ত্রণ-if-elif-else-ternary-match-case-৫-১২-৫-১৩')">ধাপ ৫ — অপারেটর ও শর্তসাপেক্ষ নিয়ন্ত্রণ (if–elif–else, match-case) (৫.১২–৫.১৩)</a>
 <a href="#৬-১-পাইথনের-সব-অপারেটর-and-or-not-in-is-ও-অগ্রাধিকার-অতি-জরুরি-tier-s-গ-ঘ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৬-১-পাইথনের-সব-অপারেটর-and-or-not-in-is-ও-অগ্রাধিকার-অতি-জরুরি-tier-s-গ-ঘ-mcq')">৬.১ পাইথনের সব অপারেটর (//, **, %, and/or/not, in, is) ও অগ্রাধিকার — [অতি জরুরি (Tier S) | গ, ঘ, MCQ]</a>
 <a href="#৬-২-শর্তসাপেক্ষ-নিয়ন্ত্রণ-if-elif-else-ternary-match-case-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৬-২-শর্তসাপেক্ষ-নিয়ন্ত্রণ-if-elif-else-ternary-match-case-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq')">৬.২ শর্তসাপেক্ষ নিয়ন্ত্রণ (if, elif, else, Ternary, match-case) — [অতি জরুরি (Tier S) | ক, খ, গ, ঘ, MCQ]</a>
 <a href="#৬-৩-শর্তসাপেক্ষ-নিয়ন্ত্রণের-বোর্ড-স্ট্যান্ডার্ড-cq-সলভ-cq-৪-থেকে-cq-৮" class="toc-link toc-h3" onclick="jumpToc(event, '৬-৩-শর্তসাপেক্ষ-নিয়ন্ত্রণের-বোর্ড-স্ট্যান্ডার্ড-cq-সলভ-cq-৪-থেকে-cq-৮')">৬.৩ শর্তসাপেক্ষ নিয়ন্ত্রণের বোর্ড-স্ট্যান্ডার্ড CQ সলভ (CQ-৪ থেকে CQ-৮)</a>
-<a href="#৭-ধাপ-৬-লুপ-for-while-nested-loop-break-continue-ও-৪০-ধারা-প্যাটার্ন-মাস্টারি-৫-১৪" class="toc-link toc-h2" onclick="jumpToc(event, '৭-ধাপ-৬-লুপ-for-while-nested-loop-break-continue-ও-৪০-ধারা-প্যাটার্ন-মাস্টারি-৫-১৪')">৭. ধাপ ৬ — লুপ (for, while, Nested Loop), break/continue ও ৪০+ ধারা-প্যাটার্ন মাস্টারি (৫.১৪)</a>
+<a href="#৭-ধাপ-৬-লুপ-for-while-nested-loop-break-continue-ও-৪০-ধারা-প্যাটার্ন-মাস্টারি-৫-১৪" class="toc-link toc-h2" onclick="jumpToc(event, '৭-ধাপ-৬-লুপ-for-while-nested-loop-break-continue-ও-৪০-ধারা-প্যাটার্ন-মাস্টারি-৫-১৪')">ধাপ ৬ — লুপ (for, while), break/continue ও ধারা মাস্টারি (৫.১৪)</a>
 <a href="#৭-১-for-লুপ-while-লুপ-range-ও-for-while-রূপান্তর-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৭-১-for-লুপ-while-লুপ-range-ও-for-while-রূপান্তর-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq')">৭.১ for লুপ, while লুপ, range() ও for ↔ while রূপান্তর — [অতি জরুরি (Tier S) | ক, খ, গ, ঘ, MCQ]</a>
 <a href="#৭-২-break-বনাম-continue-এবং-while-এ-অসীম-লুপ-ফাঁদ-অতি-জরুরি-tier-s-খ-গ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৭-২-break-বনাম-continue-এবং-while-এ-অসীম-লুপ-ফাঁদ-অতি-জরুরি-tier-s-খ-গ-mcq')">৭.২ break বনাম continue এবং while-এ অসীম লুপ ফাঁদ — [অতি জরুরি (Tier S) | খ, গ, MCQ]</a>
 <a href="#৭-৩-৪টি-মৌলিক-লুপ-প্যাটার্ন-sum-0-বনাম-fact-1-অতি-জরুরি-tier-s-গ-ঘ" class="toc-link toc-h3" onclick="jumpToc(event, '৭-৩-৪টি-মৌলিক-লুপ-প্যাটার্ন-sum-0-বনাম-fact-1-অতি-জরুরি-tier-s-গ-ঘ')">৭.৩ ৪টি মৌলিক লুপ প্যাটার্ন (sum = 0 বনাম fact = 1) — [অতি জরুরি (Tier S) | গ, ঘ]</a>
 <a href="#৭-৪-ধারা-ও-বোর্ড-স্ট্যান্ডার্ড-লুপ-প্রোগ্রামের-মহাভান্ডার-cq-৯-থেকে-cq-১৮" class="toc-link toc-h3" onclick="jumpToc(event, '৭-৪-ধারা-ও-বোর্ড-স্ট্যান্ডার্ড-লুপ-প্রোগ্রামের-মহাভান্ডার-cq-৯-থেকে-cq-১৮')">৭.৪ ধারা ও বোর্ড-স্ট্যান্ডার্ড লুপ প্রোগ্রামের মহাভান্ডার (CQ-৯ থেকে CQ-১৮)</a>
 <a href="#৭-৫-৪৩-ধারার-সম্পূর্ণ-ফর্মুলা-চিট-শিট-মাহবুব-পৃ-৫৯৯-৬০০-২০-৫২-বোর্ড-ধারা" class="toc-link toc-h3" onclick="jumpToc(event, '৭-৫-৪৩-ধারার-সম্পূর্ণ-ফর্মুলা-চিট-শিট-মাহবুব-পৃ-৫৯৯-৬০০-২০-৫২-বোর্ড-ধারা')">৭.৫ ৪৩+ ধারার সম্পূর্ণ ফর্মুলা চিট-শিট (মাহবুব 📗 পৃ. ৫৯৯–৬০০ #২০–#৫২ + বোর্ড ধারা)</a>
 <a href="#৭-৬-নেস্টেড-লুপ-nested-loop-ও-প্যাটার্ন-প্রিন্টিং-উচ্চ-গুরুত্ব-tier-a-গ-ঘ" class="toc-link toc-h3" onclick="jumpToc(event, '৭-৬-নেস্টেড-লুপ-nested-loop-ও-প্যাটার্ন-প্রিন্টিং-উচ্চ-গুরুত্ব-tier-a-গ-ঘ')">৭.৬ নেস্টেড লুপ (Nested Loop) ও প্যাটার্ন প্রিন্টিং — [উচ্চ গুরুত্ব (Tier A) | গ, ঘ]</a>
-<a href="#৮-ধাপ-৭-পাইথনের-৫টি-ডেটা-স্ট্রাকচার-list-tuple-string-dictionary-set-৫-১৫" class="toc-link toc-h2" onclick="jumpToc(event, '৮-ধাপ-৭-পাইথনের-৫টি-ডেটা-স্ট্রাকচার-list-tuple-string-dictionary-set-৫-১৫')">৮. ধাপ ৭ — পাইথনের ৫টি ডেটা স্ট্রাকচার (List, Tuple, String, Dictionary, Set) (৫.১৫)</a>
+<a href="#৮-ধাপ-৭-পাইথনের-৫টি-ডেটা-স্ট্রাকচার-list-tuple-string-dictionary-set-৫-১৫" class="toc-link toc-h2" onclick="jumpToc(event, '৮-ধাপ-৭-পাইথনের-৫টি-ডেটা-স্ট্রাকচার-list-tuple-string-dictionary-set-৫-১৫')">ধাপ ৭ — পাইথনের ৫টি ডেটা স্ট্রাকচার (List, Tuple, String, Dictionary, Set) (৫.১৫)</a>
 <a href="#৮-১-ডেটা-স্ট্রাকচার-কী-ও-c-array-বনাম-python-list-উচ্চ-গুরুত্ব-tier-a-ক-খ" class="toc-link toc-h3" onclick="jumpToc(event, '৮-১-ডেটা-স্ট্রাকচার-কী-ও-c-array-বনাম-python-list-উচ্চ-গুরুত্ব-tier-a-ক-খ')">৮.১ ডেটা স্ট্রাকচার কী ও C Array বনাম Python List — [উচ্চ গুরুত্ব (Tier A) | ক, খ]</a>
 <a href="#৮-২-list-৫-১৫-১-অপরিহার্য-তালিকা-ও-৪টি-কম্পিউটেশনাল-প্যাটার্ন-অতি-জরুরি-tier-s-গ-ঘ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৮-২-list-৫-১৫-১-অপরিহার্য-তালিকা-ও-৪টি-কম্পিউটেশনাল-প্যাটার্ন-অতি-জরুরি-tier-s-গ-ঘ-mcq')">৮.২ List (৫.১৫.১) — অপরিহার্য তালিকা ও ৪টি কম্পিউটেশনাল প্যাটার্ন — [অতি জরুরি (Tier S) | গ, ঘ, MCQ]</a>
 <a href="#৮-৩-tuple-৫-১৫-২-ও-list-বনাম-tuple-উচ্চ-গুরুত্ব-tier-a-খ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৮-৩-tuple-৫-১৫-২-ও-list-বনাম-tuple-উচ্চ-গুরুত্ব-tier-a-খ-mcq')">৮.৩ Tuple (৫.১৫.২) ও List বনাম Tuple — [উচ্চ গুরুত্ব (Tier A) | খ, MCQ]</a>
 <a href="#৮-৪-string-৫-১৫-৩-মেথড-vowel-গণনা-split-palindrome-ও-test-cases-অতি-জরুরি-tier-s-খ-গ-ঘ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৮-৪-string-৫-১৫-৩-মেথড-vowel-গণনা-split-palindrome-ও-test-cases-অতি-জরুরি-tier-s-খ-গ-ঘ-mcq')">৮.৪ String (৫.১৫.৩) — মেথড, Vowel গণনা, split(), Palindrome ও Test Cases — [অতি জরুরি (Tier S) | খ, গ, ঘ, MCQ]</a>
 <a href="#৮-৫-dictionary-৫-১৫-৪-ও-frequency-counting-প্যাটার্ন-অতি-জরুরি-tier-s-গ-ঘ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৮-৫-dictionary-৫-১৫-৪-ও-frequency-counting-প্যাটার্ন-অতি-জরুরি-tier-s-গ-ঘ-mcq')">৮.৫ Dictionary (৫.১৫.৪) ও Frequency Counting প্যাটার্ন — [অতি জরুরি (Tier S) | গ, ঘ, MCQ]</a>
 <a href="#৮-৬-set-৫-১৫-৫-ও-ডেটা-স্ট্রাকচার-নির্বাচন-সিদ্ধান্ত-ছক-৫-১৫-৬-উচ্চ-গুরুত্ব-tier-a-খ-গ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৮-৬-set-৫-১৫-৫-ও-ডেটা-স্ট্রাকচার-নির্বাচন-সিদ্ধান্ত-ছক-৫-১৫-৬-উচ্চ-গুরুত্ব-tier-a-খ-গ-mcq')">৮.৬ Set (৫.১৫.৫) ও ডেটা স্ট্রাকচার নির্বাচন সিদ্ধান্ত ছক (৫.১৫.৬) — [উচ্চ গুরুত্ব (Tier A) | খ, গ, MCQ]</a>
-<a href="#৯-ধাপ-৮-ও-৯-ফাংশন-স্কোপ-decomposition-এবং-ফাইল-হ্যান্ডলিং-ও-csv-৫-১৬-৫-১৭" class="toc-link toc-h2" onclick="jumpToc(event, '৯-ধাপ-৮-ও-৯-ফাংশন-স্কোপ-decomposition-এবং-ফাইল-হ্যান্ডলিং-ও-csv-৫-১৬-৫-১৭')">৯. ধাপ ৮ ও ৯ — ফাংশন, স্কোপ, Decomposition এবং ফাইল হ্যান্ডলিং ও CSV (৫.১৬–৫.১৭)</a>
+<a href="#৯-ধাপ-৮-ও-৯-ফাংশন-স্কোপ-decomposition-এবং-ফাইল-হ্যান্ডলিং-ও-csv-৫-১৬-৫-১৭" class="toc-link toc-h2" onclick="jumpToc(event, '৯-ধাপ-৮-ও-৯-ফাংশন-স্কোপ-decomposition-এবং-ফাইল-হ্যান্ডলিং-ও-csv-৫-১৬-৫-১৭')">ধাপ ৮ ও ৯ — ফাংশন, স্কোপ, Decomposition এবং ফাইল হ্যান্ডলিং ও CSV (৫.১৬–৫.১৭)</a>
 <a href="#৯-১-ফাংশন-def-function-contract-parameter-vs-argument-ও-return-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৯-১-ফাংশন-def-function-contract-parameter-vs-argument-ও-return-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq')">৯.১ ফাংশন (def), Function Contract, Parameter vs Argument ও return — [অতি জরুরি (Tier S) | ক, খ, গ, ঘ, MCQ]</a>
 <a href="#৯-২-স্কোপ-scope-৫-১৬-২-এবং-decomposition-৫-১৬-৩-উচ্চ-গুরুত্ব-tier-a-খ-গ-ঘ" class="toc-link toc-h3" onclick="jumpToc(event, '৯-২-স্কোপ-scope-৫-১৬-২-এবং-decomposition-৫-১৬-৩-উচ্চ-গুরুত্ব-tier-a-খ-গ-ঘ')">৯.২ স্কোপ (Scope — ৫.১৬.২) এবং Decomposition (৫.১৬.৩) — [উচ্চ গুরুত্ব (Tier A) | খ, গ, ঘ]</a>
 <a href="#৯-৩-ফাইল-হ্যান্ডলিং-৫-১৭-৫-১৭-১-ram-বনাম-file-মোড-w-a-r-ও-with-open-উচ্চ-গুরুত্ব-tier-a-ক-খ-গ-ঘ-mcq" class="toc-link toc-h3" onclick="jumpToc(event, '৯-৩-ফাইল-হ্যান্ডলিং-৫-১৭-৫-১৭-১-ram-বনাম-file-মোড-w-a-r-ও-with-open-উচ্চ-গুরুত্ব-tier-a-ক-খ-গ-ঘ-mcq')">৯.৩ ফাইল হ্যান্ডলিং (৫.১৭–৫.১৭.১): RAM বনাম File, মোড (w/a/r) ও with open — [উচ্চ গুরুত্ব (Tier A) | ক, খ, গ, ঘ, MCQ]</a>
 <a href="#৯-৪-ডাটা-প্রসেসিং-পাইপলাইন-৫-১৭-২-csv-csv-dictreader-ও-sales-txt-ট্রেস-উচ্চ-গুরুত্ব-tier-a-গ-ঘ" class="toc-link toc-h3" onclick="jumpToc(event, '৯-৪-ডাটা-প্রসেসিং-পাইপলাইন-৫-১৭-২-csv-csv-dictreader-ও-sales-txt-ট্রেস-উচ্চ-গুরুত্ব-tier-a-গ-ঘ')">৯.৪ ডাটা প্রসেসিং পাইপলাইন (৫.১৭.২), CSV (csv.DictReader) ও sales.txt ট্রেস — [উচ্চ গুরুত্ব (Tier A) | গ, ঘ]</a>
-<a href="#১০-ধাপ-১০-পরীক্ষা-প্রস্তুতি-মহাভাণ্ডার-শীর্ষ-ক-খ-ট্রিকি-mcq-কুইক-শিট-এবং-বইয়ের-errata-সংশোধনী" class="toc-link toc-h2" onclick="jumpToc(event, '১০-ধাপ-১০-পরীক্ষা-প্রস্তুতি-মহাভাণ্ডার-শীর্ষ-ক-খ-ট্রিকি-mcq-কুইক-শিট-এবং-বইয়ের-errata-সংশোধনী')">১০. ধাপ ১০ — পরীক্ষা প্রস্তুতি মহাভাণ্ডার: শীর্ষ ক, খ, ট্রিকি MCQ, কুইক-শিট এবং বইয়ের Errata সংশোধনী</a>
+<a href="#১০-ধাপ-১০-পরীক্ষা-প্রস্তুতি-মহাভাণ্ডার-শীর্ষ-ক-খ-ট্রিকি-mcq-কুইক-শিট-এবং-বইয়ের-errata-সংশোধনী" class="toc-link toc-h2" onclick="jumpToc(event, '১০-ধাপ-১০-পরীক্ষা-প্রস্তুতি-মহাভাণ্ডার-শীর্ষ-ক-খ-ট্রিকি-mcq-কুইক-শিট-এবং-বইয়ের-errata-সংশোধনী')">ধাপ ১০ — পরীক্ষা প্রস্তুতি: ক, খ, MCQ, কুইক-শিট ও Errata</a>
 <a href="#১০-১-বোর্ড-ও-নতুন-বইয়ের-বাছাই-৩০টি-জ্ঞানমূলক-ক-প্রশ্নোত্তর" class="toc-link toc-h3" onclick="jumpToc(event, '১০-১-বোর্ড-ও-নতুন-বইয়ের-বাছাই-৩০টি-জ্ঞানমূলক-ক-প্রশ্নোত্তর')">১০.১ বোর্ড ও নতুন বইয়ের বাছাই ৩০টি জ্ঞানমূলক (ক) প্রশ্নোত্তর</a>
 <a href="#১০-২-বাছাই-২০টি-অনুধাবনমূলক-খ-প্রশ্নোত্তর" class="toc-link toc-h3" onclick="jumpToc(event, '১০-২-বাছাই-২০টি-অনুধাবনমূলক-খ-প্রশ্নোত্তর')">১০.২ বাছাই ২০টি অনুধাবনমূলক (খ) প্রশ্নোত্তর</a>
 <a href="#১০-৩-top-২৫-বাছাই-mcq-ও-ব্যাখ্যাসহ-উত্তর-এনসিটিবি-মাহবুব-বোর্ড-ফাঁদ" class="toc-link toc-h3" onclick="jumpToc(event, '১০-৩-top-২৫-বাছাই-mcq-ও-ব্যাখ্যাসহ-উত্তর-এনসিটিবি-মাহবুব-বোর্ড-ফাঁদ')">১০.৩ Top ২৫ বাছাই MCQ ও ব্যাখ্যাসহ উত্তর (এনসিটিবি + মাহবুব + বোর্ড ফাঁদ)</a>
-<a href="#১০-৪-পরীক্ষার-হল-গেট-৫-মিনিটের-নোটবুকএলএম-কুইক-শিট-c-to-python-কুইক-রিম্যাপ" class="toc-link toc-h3" onclick="jumpToc(event, '১০-৪-পরীক্ষার-হল-গেট-৫-মিনিটের-নোটবুকএলএম-কুইক-শিট-c-to-python-কুইক-রিম্যাপ')">১০.৪ পরীক্ষার হল-গেট ৫ মিনিটের নোটবুকএলএম কুইক-শিট (C $\to$ Python কুইক-রিম্যাপ)</a>
+<a href="#১০-৪-পরীক্ষার-হল-গেট-৫-মিনিটের-নোটবুকএলএম-কুইক-শিট-c-to-python-কুইক-রিম্যাপ" class="toc-link toc-h3" onclick="jumpToc(event, '১০-৪-পরীক্ষার-হল-গেট-৫-মিনিটের-নোটবুকএলএম-কুইক-শিট-c-to-python-কুইক-রিম্যাপ')">১০.৪ পরীক্ষার হল-গেট ৫ মিনিটের নোটবুকএলএম কুইক-শিট (C → Python কুইক-রিম্যাপ)</a>
 <a href="#১০-৫-এনসিটিবি-২০২৬-২৭-ও-মাহবুব-২০২৭-বইয়ের-সম্পূর্ণ-মুদ্রণ-ত্রুটি-ও-সংশোধনী-errata-master-list" class="toc-link toc-h3" onclick="jumpToc(event, '১০-৫-এনসিটিবি-২০২৬-২৭-ও-মাহবুব-২০২৭-বইয়ের-সম্পূর্ণ-মুদ্রণ-ত্রুটি-ও-সংশোধনী-errata-master-list')">১০.৫ এনসিটিবি (২০২৬–২৭) ও মাহবুব (২০২৭) বইয়ের সম্পূর্ণ মুদ্রণ ত্রুটি ও সংশোধনী (Errata Master List)</a>
     </nav>
 
@@ -572,7 +634,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 </tr>
 </tbody>
 </table>
-<h3 id="১-৩-ধারাবাহিক-পাঠক্রম-ধাপ-১-xmathx3xmathx-ধাপ-১০">১.৩ ধারাবাহিক পাঠক্রম (ধাপ ১ $\to$ ধাপ ১০)</h3>
+<h3 id="১-৩-ধারাবাহিক-পাঠক্রম-ধাপ-১-xmathx3xmathx-ধাপ-১০">১.৩ ধারাবাহিক পাঠক্রম (ধাপ ১ → ধাপ ১০)</h3>
 <ol>
 <li><strong>ধাপ ১:</strong> প্রোগ্রামিংয়ের ধারণা, ভাষার ৫ প্রজন্ম (<code>1GL–5GL</code>) এবং অনুবাদক প্রোগ্রাম (<code>Compiler</code>, <code>Interpreter</code>, <code>Assembler</code>)</li>
 <li><strong>ধাপ ২:</strong> প্রোগ্রাম ডিজাইন মডেল (<code>Structured</code>, <code>Modular</code>, <code>OOP</code>), <code>OOP</code>-এর ৪ স্তম্ভ ও প্রোগ্রামের ত্রুটি (<code>Bug</code> ও <code>Syntax/Logical/Runtime Error</code>)</li>
@@ -586,7 +648,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <li><strong>ধাপ ১০:</strong> পরীক্ষা প্রস্তুতি ব্যাংক (শীর্ষ <code>ক</code>, <code>খ</code>, ট্রিকি <code>MCQ</code> ও যুক্তি, নোটবুকএলএম কুইক-শিট এবং <strong>বইয়ের সম্পূর্ণ মুদ্রণ ত্রুটি সংশোধনী</strong>)</li>
 </ol>
 <hr />
-<h2 id="২-ধাপ-১-প্রোগ্রামিংয়ের-ধারণা-ভাষার-প্রজন্ম-1gl-5gl-ও-অনুবাদক-প্রোগ্রাম-৫-১-৫-৩">২. ধাপ ১ — প্রোগ্রামিংয়ের ধারণা, ভাষার প্রজন্ম (<code>1GL–5GL</code>) ও অনুবাদক প্রোগ্রাম (<code>৫.১–৫.৩</code>)</h2>
+<h2 id="২-ধাপ-১-প্রোগ্রামিংয়ের-ধারণা-ভাষার-প্রজন্ম-1gl-5gl-ও-অনুবাদক-প্রোগ্রাম-৫-১-৫-৩">ধাপ ১ — প্রোগ্রামিংয়ের ধারণা, ভাষার প্রজন্ম (<code>1GL–5GL</code>) ও অনুবাদক (<code>৫.১–৫.৩</code>)</h2>
 <blockquote>
 <p><strong>ক্লাস শুরুর ভিত্তি:</strong> কম্পিউটার সরাসরি বাংলা বা ইংরেজি বোঝে না; সে বোঝে কেবল <strong>০ এবং ১ (বাইনারি সংকেত)</strong>। আমরা মানুষের ভাষায় যে নির্দেশনা লিখি তাকে কম্পিউটারের ভাষায় অনুবাদ করে চালানোর পুরো গল্পটাই হলো প্রোগ্রাম, প্রজন্ম ও অনুবাদক।</p>
 </blockquote>
@@ -748,7 +810,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 </ul>
 </blockquote>
 <hr />
-<h2 id="৩-ধাপ-২-প্রোগ্রাম-ডিজাইন-মডেল-oop-ও-প্রোগ্রামের-ত্রুটি-৫-৪">৩. ধাপ ২ — প্রোগ্রাম ডিজাইন মডেল, <code>OOP</code> ও প্রোগ্রামের ত্রুটি (<code>৫.৪</code>)</h2>
+<h2 id="৩-ধাপ-২-প্রোগ্রাম-ডিজাইন-মডেল-oop-ও-প্রোগ্রামের-ত্রুটি-৫-৪">ধাপ ২ — প্রোগ্রাম ডিজাইন মডেল, <code>OOP</code> ও প্রোগ্রামের ত্রুটি (<code>৫.৪</code>)</h2>
 <h3 id="৩-১-তিনটি-প্রোগ্রাম-ডিজাইন-মডেল-structured-modular-oop-উচ্চ-গুরুত্ব-tier-a-খ-গ-mcq">৩.১ তিনটি প্রোগ্রাম ডিজাইন মডেল (<code>Structured</code>, <code>Modular</code>, <code>OOP</code>) — <strong>[উচ্চ গুরুত্ব (<code>Tier A</code>) | <code>খ</code>, <code>গ</code>, <code>MCQ</code>]</strong></h3>
 <ul>
 <li><strong>সহজ ব্যাখ্যা:</strong> বড় বাড়ি বানানোর আগে যেমন নকশা লাগে, তেমনই বড় সফটওয়্যার গোছালো ও ত্রুটিমুক্ত রাখতে তিনটি নকশা বা <strong>ডিজাইন মডেল</strong> ব্যবহার করা হয়:</li>
@@ -881,7 +943,7 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 </ul>
 </blockquote>
 <hr />
-<h2 id="৪-ধাপ-৩-কম্পিউটেশনাল-থিঙ্কিং-ipo-মডেল-অ্যালগরিদম-ফ্লোচার্ট-ও-ড্রাই-রান-৫-৫-৫-৮">৪. ধাপ ৩ — কম্পিউটেশনাল থিঙ্কিং, <code>IPO</code> মডেল, অ্যালগরিদম, ফ্লোচার্ট ও ড্রাই রান (<code>৫.৫–৫.৮</code>)</h2>
+<h2 id="৪-ধাপ-৩-কম্পিউটেশনাল-থিঙ্কিং-ipo-মডেল-অ্যালগরিদম-ফ্লোচার্ট-ও-ড্রাই-রান-৫-৫-৫-৮">ধাপ ৩ — কম্পিউটেশনাল থিঙ্কিং, <code>IPO</code>, অ্যালগরিদম ও ফ্লোচার্ট (<code>৫.৫–৫.৮</code>)</h2>
 <blockquote>
 <p><strong>ক্লাস শুরুর ভিত্তি:</strong> সরাসরি কি-বোর্ডে কোড টাইপ করা ভালো প্রোগ্রামারের কাজ নয়। <strong>আগে মাথায় ও কাগজে সমাধান সাজাতে হবে</strong> — কীভাবে ভাবব (<code>Computational Thinking</code>), কী নেব-করব-দেখাব (<code>IPO</code>), ধাপে ধাপে কীভাবে লিখব (<code>Algorithm</code>), ছবির মতো কীভাবে আঁকব (<code>Flowchart</code>), এবং রান করার আগে ভুল কীভাবে ধরব (<code>Dry Run / Trace Table</code>)!</p>
 </blockquote>
@@ -1078,14 +1140,19 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
 <h3 id="৪-৫-মডেল-উদাহরণ-ও-রূপান্তরিত-বোর্ড-cq-ধাপ-৩-এর-পূর্ণাঙ্গ-প্রয়োগ">৪.৫ মডেল উদাহরণ ও রূপান্তরিত বোর্ড CQ (<code>ধাপ ৩</code>-এর পূর্ণাঙ্গ প্রয়োগ)</h3>
 <h4 id="cq-১-ত্রিভুজের-ক্ষেত্রফল-ও-বৃত্তের-ক্ষেত্রফল-ধ্রুবক-pi-3-1416-মাহবুব-পৃ-৫১১-৫৮৮-ও-বোর্ড-কমন">CQ-১: ত্রিভুজের ক্ষেত্রফল ও বৃত্তের ক্ষেত্রফল (ধ্রুবক <code>PI = 3.1416</code>) — <strong>[মাহবুব <button type="button" class="ref-pill ref-m27" data-ref="p025" onclick="openRef(this, 'p025')">📗 পৃ. ৫১১</button> <button type="button" class="ref-pill ref-m27" data-ref="p026" onclick="openRef(this, 'p026')">📗 পৃ. ৫৮৮</button> ও বোর্ড কমন]</strong></h4>
 <p><strong>প্রশ্ন (উদ্দীপক):</strong> একটি ত্রিভুজের ভূমি (<code>b</code>) এবং উচ্চতা (<code>h</code>) অথবা বৃত্তের ব্যাসার্ধ (<code>r</code>) দেওয়া থাকলে ক্ষেত্রফল নির্ণয়ের জন্য অ্যালগরিদম, ফ্লোচার্ট ও পাইথন প্রোগ্রাম লেখো।</p>
-<p><strong>অ্যালগরিদম ও ফ্লোচার্ট (ত্রিভুজের ক্ষেত্রফল):</strong>
-* <strong>অ্যালগরিদম:</strong>
-  * ধাপ ১: শুরু করি।
-  * ধাপ ২: ত্রিভুজের ভূমি <code>b</code> এবং উচ্চতা <code>h</code>-এর মান গ্রহণ করি।
-  * ধাপ ৩: <code>area = 0.5 * b * h</code> সূত্র ব্যবহার করে ক্ষেত্রফল নির্ণয় করি।
-  * ধাপ ৪: <code>area</code>-এর মান প্রদর্শন করি।
-  * ধাপ ৫: শেষ করি।
-* <strong>ফ্লোচার্ট:</strong> <code>(Start)</code> $\to$ <code>/Input b, h/</code> $\to$ <code>[area = 0.5 * b * h]</code> $\to$ <code>/Print area/</code> $\to$ <code>(End)</code></p>
+<p><strong>অ্যালগরিদম ও ফ্লোচার্ট (ত্রিভুজের ক্ষেত্রফল):</strong></p>
+<ul>
+<li><strong>অ্যালগরিদম:</strong>
+<ul>
+<li>ধাপ ১: শুরু করি।</li>
+<li>ধাপ ২: ত্রিভুজের ভূমি <code>b</code> এবং উচ্চতা <code>h</code>-এর মান গ্রহণ করি।</li>
+<li>ধাপ ৩: <code>area = 0.5 * b * h</code> সূত্র ব্যবহার করে ক্ষেত্রফল নির্ণয় করি।</li>
+<li>ধাপ ৪: <code>area</code>-এর মান প্রদর্শন করি।</li>
+<li>ধাপ ৫: শেষ করি।</li>
+</ul>
+</li>
+<li><strong>ফ্লোচার্ট:</strong> <code>(Start)</code> → <code>/Input b, h/</code> → <code>[area = 0.5 * b * h]</code> → <code>/Print area/</code> → <code>(End)</code></li>
+</ul>
 <p><strong>সমাধান (Python কোড):</strong></p>
 <pre><code class="language-python">b = float(input(&quot;ভূমি (b) লিখো: &quot;))
 h = float(input(&quot;উচ্চতা (h) লিখো: &quot;))
@@ -1103,9 +1170,11 @@ print(f&quot;ত্রিভুজের ক্ষেত্রফল = {area:.2f
 <hr />
 <h4 id="cq-২-সেলসিয়াস-xmathx17xmathx-ফারেনহাইট-তাপমাত্রা-রূপান্তর-চট্টগ্রাম-২৫-কুমিল্লা-২৪-রাজশাহী-২৩-রূপান্তরিত">CQ-২: সেলসিয়াস $\leftrightarrow$ ফারেনহাইট তাপমাত্রা রূপান্তর — <strong>[চট্টগ্রাম '২৫, কুমিল্লা '২৪, রাজশাহী '২৩ রূপান্তরিত]</strong></h4>
 <p><strong>প্রশ্ন (উদ্দীপক):</strong> সেলসিয়াস স্কেলে প্রদত্ত কোনো স্থানের তাপমাত্রাকে ফারেনহাইট স্কেলে রূপান্তরের জন্য (<code>F = (9 * C) / 5 + 32</code>) অ্যালগরিদম, ফ্লোচার্ট এবং Python প্রোগ্রাম লেখো। <em>(বিপরীতক্রমে: <code>C = (F - 32) * 5 / 9</code>)</em></p>
-<p><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong>
-* <strong>অ্যালগরিদম:</strong> ধাপ ১: শুরু। ধাপ ২: সেলসিয়াস তাপমাত্রা <code>c</code> ইনপুট নিই। ধাপ ৩: <code>f = (9 * c) / 5 + 32</code> হিসাব করি। ধাপ ৪: <code>f</code> প্রদর্শন করি। ধাপ ৫: শেষ।
-* <strong>ফ্লোচার্ট:</strong> <code>(Start)</code> $\to$ <code>/Input c/</code> $\to$ <code>[f = (9 * c) / 5 + 32]</code> $\to$ <code>/Print f/</code> $\to$ <code>(End)</code></p>
+<p><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong></p>
+<ul>
+<li><strong>অ্যালগরিদম:</strong> ধাপ ১: শুরু। ধাপ ২: সেলসিয়াস তাপমাত্রা <code>c</code> ইনপুট নিই। ধাপ ৩: <code>f = (9 * c) / 5 + 32</code> হিসাব করি। ধাপ ৪: <code>f</code> প্রদর্শন করি। ধাপ ৫: শেষ।</li>
+<li><strong>ফ্লোচার্ট:</strong> <code>(Start)</code> → <code>/Input c/</code> → <code>[f = (9 * c) / 5 + 32]</code> → <code>/Print f/</code> → <code>(End)</code></li>
+</ul>
 <p><strong>সমাধান (Python কোড):</strong></p>
 <pre><code class="language-python">c = float(input(&quot;সেলসিয়াস তাপমাত্রা লিখো: &quot;))
 f = (9 * c) / 5 + 32
@@ -1119,17 +1188,22 @@ print(f&quot;ফারেনহাইট তাপমাত্রা = {f:.2f} F
 <hr />
 <h4 id="cq-৩-১-থেকে-১০০-পর্যন্ত-জোড়-সংখ্যাগুলোর-যোগফল-ও-গড়-মাহবুব-পৃ-৫১০-ও-বোর্ড-লুপ-অ্যালগরিদম">CQ-৩: ১ থেকে ১০০ পর্যন্ত জোড় সংখ্যাগুলোর যোগফল ও গড় — <strong>[মাহবুব <button type="button" class="ref-pill ref-m27" data-ref="p027" onclick="openRef(this, 'p027')">📗 পৃ. ৫১০</button> ও বোর্ড লুপ-অ্যালগরিদম]</strong></h4>
 <p><strong>প্রশ্ন (উদ্দীপক):</strong> <code>2 + 4 + 6 + ... + 100</code> ধারার সংখ্যাগুলোর যোগফল ও গড় নির্ণয়ের অ্যালগরিদম, ফ্লোচার্ট ও Python প্রোগ্রাম লেখো।</p>
-<p><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong>
-* <strong>অ্যালগরিদম:</strong>
-  * ধাপ ১: শুরু।
-  * ধাপ ২: চলক <code>s = 0</code>, <code>count = 0</code>, <code>i = 2</code> ধরি।
-  * ধাপ ৩: যদি <code>i &lt;= 100</code> সত্য হয়, তবে ধাপ ৪-এ যাই; নচেৎ ধাপ ৬-এ যাই।
-  * ধাপ ৪: <code>s = s + i</code>, <code>count = count + 1</code>, এবং <code>i = i + 2</code> করি।
-  * ধাপ ৫: পুনরায় ধাপ ৩-এ ফিরে যাই।
-  * ধাপ ৬: <code>avg = s / count</code> (বা <code>s / 50</code>) হিসাব করি।
-  * ধাপ ৭: <code>s</code> ও <code>avg</code> প্রদর্শন করি।
-  * ধাপ ৮: শেষ।
-* <strong>ফ্লোচার্ট:</strong> <code>(Start)</code> $\to$ <code>[s = 0, count = 0, i = 2]</code> $\to$ <code>◇ i &lt;= 100?</code> $\xrightarrow{\text{হ্যাঁ}}$ <code>[s = s + i; count += 1; i = i + 2]</code> $\to$ পুনরায় <code>◇ i &lt;= 100?</code>-এর আগে সংযোগ; <code>◇ i &lt;= 100?</code> $\xrightarrow{\text{না}}$ <code>[avg = s / count]</code> $\to$ <code>/Print s, avg/</code> $\to$ <code>(End)</code>।</p>
+<p><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong></p>
+<ul>
+<li><strong>অ্যালগরিদম:</strong>
+<ul>
+<li>ধাপ ১: শুরু।</li>
+<li>ধাপ ২: চলক <code>s = 0</code>, <code>count = 0</code>, <code>i = 2</code> ধরি।</li>
+<li>ধাপ ৩: যদি <code>i &lt;= 100</code> সত্য হয়, তবে ধাপ ৪-এ যাই; নচেৎ ধাপ ৬-এ যাই।</li>
+<li>ধাপ ৪: <code>s = s + i</code>, <code>count = count + 1</code>, এবং <code>i = i + 2</code> করি।</li>
+<li>ধাপ ৫: পুনরায় ধাপ ৩-এ ফিরে যাই।</li>
+<li>ধাপ ৬: <code>avg = s / count</code> (বা <code>s / 50</code>) হিসাব করি।</li>
+<li>ধাপ ৭: <code>s</code> ও <code>avg</code> প্রদর্শন করি।</li>
+<li>ধাপ ৮: শেষ।</li>
+</ul>
+</li>
+<li><strong>ফ্লোচার্ট:</strong> <code>(Start)</code> → <code>[s = 0, count = 0, i = 2]</code> → <code>◇ i &lt;= 100?</code> → <strong>(হ্যাঁ)</strong> → <code>[s = s + i; count += 1; i = i + 2]</code> → পুনরায় <code>◇ i &lt;= 100?</code>-এর আগে সংযোগ; <code>◇ i &lt;= 100?</code> → <strong>(না)</strong> → <code>[avg = s / count]</code> → <code>/Print s, avg/</code> → <code>(End)</code>।</li>
+</ul>
 <p><strong>সমাধান (Python কোড):</strong></p>
 <pre><code class="language-python">s = 0
 count = 0
@@ -1147,7 +1221,7 @@ print(&quot;গড় =&quot;, avg)
 </code></pre>
 <p><em>ট্রেস (শুরুর ৩ ধাপ ও শেষ ধাপ):</em> <code>i=2 -&gt; s=2, count=1</code> | <code>i=4 -&gt; s=6, count=2</code> | <code>i=6 -&gt; s=12, count=3</code> ... | <code>i=100 -&gt; s=2550, count=50</code> | <code>i=102 -&gt; False -&gt; avg = 2550/50 = 51.0</code>।</p>
 <hr />
-<h2 id="৫-ধাপ-৪-পাইথন-পরিচিতি-গঠন-কীওয়ার্ড-চলক-ধ্রুবক-ডেটা-টাইপ-ও-ইনপুট-আউটপুট-৫-৯-৫-১১">৫. ধাপ ৪ — পাইথন পরিচিতি, গঠন, কীওয়ার্ড-চলক-ধ্রুবক, ডেটা টাইপ ও ইনপুট-আউটপুট (<code>৫.৯–৫.১১</code>)</h2>
+<h2 id="৫-ধাপ-৪-পাইথন-পরিচিতি-গঠন-কীওয়ার্ড-চলক-ধ্রুবক-ডেটা-টাইপ-ও-ইনপুট-আউটপুট-৫-৯-৫-১১">ধাপ ৪ — পাইথন ভিত্তি, চলক-ধ্রুবক, ডেটা টাইপ ও I/O (<code>৫.৯–৫.১১</code>)</h2>
 <blockquote>
 <p><strong>ক্লাস শুরুর ভিত্তি:</strong> ডিজাইন আর অ্যালগরিদম বোঝা শেষ — এবার আমরা আসল <strong>Python</strong> কোডিংয়ে নামছি! মনে রাখবে, Python অনেকটা <strong>পরিষ্কার ইংরেজি বাক্যের মতো</strong>; এখানে পুরোনো C-এর মতো <code>#include</code>, <code>main()</code>, <code>{ }</code> বা প্রতি লাইনের শেষে সেমিকোলন (<code>;</code>) দেওয়ার ঝামেলা নেই।</p>
 </blockquote>
@@ -1390,7 +1464,7 @@ Hello World
 </ul>
 </blockquote>
 <hr />
-<h2 id="৬-ধাপ-৫-অপারেটরসমূহ-ও-শর্তসাপেক্ষ-নিয়ন্ত্রণ-if-elif-else-ternary-match-case-৫-১২-৫-১৩">৬. ধাপ ৫ — অপারেটরসমূহ ও শর্তসাপেক্ষ নিয়ন্ত্রণ (<code>if</code>, <code>elif</code>, <code>else</code>, Ternary, <code>match-case</code>) (<code>৫.১২–৫.১৩</code>)</h2>
+<h2 id="৬-ধাপ-৫-অপারেটরসমূহ-ও-শর্তসাপেক্ষ-নিয়ন্ত্রণ-if-elif-else-ternary-match-case-৫-১২-৫-১৩">ধাপ ৫ — অপারেটর ও শর্তসাপেক্ষ নিয়ন্ত্রণ (<code>if</code>–<code>elif</code>–<code>else</code>, <code>match-case</code>) (<code>৫.১২–৫.১৩</code>)</h2>
 <h3 id="৬-১-পাইথনের-সব-অপারেটর-and-or-not-in-is-ও-অগ্রাধিকার-অতি-জরুরি-tier-s-গ-ঘ-mcq">৬.১ পাইথনের সব অপারেটর (<code>//</code>, <code>**</code>, <code>%</code>, <code>and/or/not</code>, <code>in</code>, <code>is</code>) ও অগ্রাধিকার — <strong>[অতি জরুরি (<code>Tier S</code>) | <code>গ</code>, <code>ঘ</code>, <code>MCQ</code>]</strong></h3>
 <h4 id="ক-গাণিতিক-অপারেটর-arithmetic-operators-মাহবুব-পৃ-৫২৭-৫২৮">ক. গাণিতিক অপারেটর (<code>Arithmetic Operators — মাহবুব <button type="button" class="ref-pill ref-m27" data-ref="p043" onclick="openRef(this, 'p043')">📗 পৃ. ৫২৭–৫২৮</button></code>)</h4>
 <table>
@@ -1560,9 +1634,11 @@ match day:
 </blockquote>
 <h4 id="cq-৪-সংখ্যাটি-জোড়-বিজোড়-ও-ধনাত্মক-ঋণাত্মক-শূন্য-যাচাই-মাহবুব-পৃ-৫৯২-৭-৮-বোর্ড-বেসিক">CQ-৪: সংখ্যাটি জোড়/বিজোড় ও ধনাত্মক/ঋণাত্মক/শূন্য যাচাই — <strong>[মাহবুব <button type="button" class="ref-pill ref-m27" data-ref="p048" onclick="openRef(this, 'p048')">📗 পৃ. ৫৯২</button> (#৭–#৮) &amp; বোর্ড বেসিক]</strong></h4>
 <p><strong>প্রশ্ন (উদ্দীপক):</strong> কোনো পূর্ণসংখ্যা <code>n</code> ইনপুট নিয়ে সেটি <strong>জোড় (<code>Even</code>) নাকি বিজোড় (<code>Odd</code>)</strong> এবং সেটি <strong>ধনাত্মক, ঋণাত্মক নাকি শূন্য</strong> তা নির্ণয়ের অ্যালগরিদম, ফ্লোচার্ট ও Python প্রোগ্রাম লেখো।</p>
-<p><strong>অ্যালগরিদম ও ফ্লোচার্ট (জোড়-বিজোড়):</strong>
-* <strong>অ্যালগরিদম:</strong> ধাপ ১: শুরু। ধাপ ২: পূর্ণসংখ্যা <code>n</code> ইনপুট নিই। ধাপ ৩: যদি <code>n % 2 == 0</code> হয় তবে <code>"Even"</code> প্রিন্ট করি, নচেৎ <code>"Odd"</code> প্রিন্ট করি। ধাপ ৪: শেষ।
-* <strong>ফ্লোচার্ট:</strong> <code>(Start)</code> $\to$ <code>/Input n/</code> $\to$ <code>◇ n % 2 == 0?</code> $\to$ [হ্যাঁ: <code>/Print Even/</code>, না: <code>/Print Odd/</code>] $\to$ <code>(End)</code></p>
+<p><strong>অ্যালগরিদম ও ফ্লোচার্ট (জোড়-বিজোড়):</strong></p>
+<ul>
+<li><strong>অ্যালগরিদম:</strong> ধাপ ১: শুরু। ধাপ ২: পূর্ণসংখ্যা <code>n</code> ইনপুট নিই। ধাপ ৩: যদি <code>n % 2 == 0</code> হয় তবে <code>"Even"</code> প্রিন্ট করি, নচেৎ <code>"Odd"</code> প্রিন্ট করি। ধাপ ৪: শেষ।</li>
+<li><strong>ফ্লোচার্ট:</strong> <code>(Start)</code> → <code>/Input n/</code> → <code>◇ n % 2 == 0?</code> → [হ্যাঁ: <code>/Print Even/</code>, না: <code>/Print Odd/</code>] → <code>(End)</code></li>
+</ul>
 <p><strong>সমাধান (Python কোড — ১ ও ২ একসাথে বা আলাদা):</strong></p>
 <pre><code class="language-python"># ১. জোড় না বিজোড় নির্ণয়
 n = int(input(&quot;একটি পূর্ণসংখ্যা লিখো: &quot;))
@@ -1587,15 +1663,20 @@ else:
 <hr />
 <h4 id="cq-৫-৩টি-সংখ্যার-মধ্যে-বৃহত্তম-ও-ক্ষুদ্রতম-নির্ণয়-ঢাকা-২৫-সিলেট-২৫-দিনাজপুর-২৫-রূপান্তরিত-মাহবুব-পৃ-৫৯০-৫৯১-৫-৬">CQ-৫: ৩টি সংখ্যার মধ্যে বৃহত্তম ও ক্ষুদ্রতম নির্ণয় — <strong>[ঢাকা '২৫, সিলেট '২৫, দিনাজপুর '২৫ রূপান্তরিত | মাহবুব <button type="button" class="ref-pill ref-m27" data-ref="p049" onclick="openRef(this, 'p049')">📗 পৃ. ৫৯০–৫৯১</button> (#৫–#৬)]</strong></h4>
 <p><strong>প্রশ্ন (উদ্দীপক):</strong> তিনটি অসমান সংখ্যা <code>a</code>, <code>b</code>, <code>c</code> ইনপুট নিয়ে তাদের মধ্যে <strong>বৃহত্তম (<code>Largest</code>)</strong> সংখ্যাটি নির্ণয়ের ফ্লোচার্ট, অ্যালগরিদম এবং Python কোড লেখো। <em>(<code>ঘ</code>: ক্ষুদ্রতম নির্ণয় করতে হলে কী পরিবর্তন করবে?)</em></p>
-<p><strong>অ্যালগরিদম ও ফ্লোচার্ট (বৃহত্তম সংখ্যা):</strong>
-* <strong>অ্যালগরিদম:</strong>
-  * ধাপ ১: শুরু।
-  * ধাপ ২: তিনটি সংখ্যা <code>a</code>, <code>b</code>, <code>c</code> ইনপুট নিই।
-  * ধাপ ৩: যদি <code>a &gt;= b and a &gt;= c</code> হয়, তবে বৃহত্তম = <code>a</code> প্রিন্ট করি।
-  * ধাপ ৪: নচেৎ যদি <code>b &gt;= a and b &gt;= c</code> হয়, তবে বৃহত্তম = <code>b</code> প্রিন্ট করি।
-  * ধাপ ৫: নচেৎ বৃহত্তম = <code>c</code> প্রিন্ট করি।
-  * ধাপ ৬: শেষ।
-* <strong>ফ্লোচার্ট:</strong> <code>(Start)</code> $\to$ <code>/Input a, b, c/</code> $\to$ <code>◇ a &gt;= b and a &gt;= c?</code> $\to$ [হ্যাঁ: <code>/Print a/</code>] $\to$ [না: <code>◇ b &gt;= a and b &gt;= c?</code>] $\to$ [হ্যাঁ: <code>/Print b/</code>, না: <code>/Print c/</code>] $\to$ <code>(End)</code>।</p>
+<p><strong>অ্যালগরিদম ও ফ্লোচার্ট (বৃহত্তম সংখ্যা):</strong></p>
+<ul>
+<li><strong>অ্যালগরিদম:</strong>
+<ul>
+<li>ধাপ ১: শুরু।</li>
+<li>ধাপ ২: তিনটি সংখ্যা <code>a</code>, <code>b</code>, <code>c</code> ইনপুট নিই।</li>
+<li>ধাপ ৩: যদি <code>a &gt;= b and a &gt;= c</code> হয়, তবে বৃহত্তম = <code>a</code> প্রিন্ট করি।</li>
+<li>ধাপ ৪: নচেৎ যদি <code>b &gt;= a and b &gt;= c</code> হয়, তবে বৃহত্তম = <code>b</code> প্রিন্ট করি।</li>
+<li>ধাপ ৫: নচেৎ বৃহত্তম = <code>c</code> প্রিন্ট করি।</li>
+<li>ধাপ ৬: শেষ।</li>
+</ul>
+</li>
+<li><strong>ফ্লোচার্ট:</strong> <code>(Start)</code> → <code>/Input a, b, c/</code> → <code>◇ a &gt;= b and a &gt;= c?</code> → [হ্যাঁ: <code>/Print a/</code>] → [না: <code>◇ b &gt;= a and b &gt;= c?</code>] → [হ্যাঁ: <code>/Print b/</code>, না: <code>/Print c/</code>] → <code>(End)</code>।</li>
+</ul>
 <p><strong>সমাধান (Python কোড):</strong></p>
 <pre><code class="language-python">a = float(input(&quot;১ম সংখ্যা (a): &quot;))
 b = float(input(&quot;২য় সংখ্যা (b): &quot;))
@@ -1641,9 +1722,11 @@ print(&quot;ক্ষুদ্রতম সংখ্যা =&quot;, smallest)
 <li>সালটি <strong><code>400</code> দিয়ে নিঃশেষে বিভাজ্য</strong> হবে (<code>year % 400 == 0</code>), <strong>অথবা (<code>or</code>)</strong></li>
 <li>সালটি <strong><code>4</code> দিয়ে বিভাজ্য এবং (<code>and</code>) <code>100</code> দিয়ে বিভাজ্য নয়</strong> (<code>year % 4 == 0 and year % 100 != 0</code>)।</li>
 </ol>
-<p><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong>
-* <strong>অ্যালগরিদম:</strong> ধাপ ১: শুরু। ধাপ ২: <code>year</code> ইনপুট নিই। ধাপ ৩: যদি <code>(year % 400 == 0) or (year % 4 == 0 and year % 100 != 0)</code> সত্য হয়, তবে <code>"Leap Year"</code> প্রিন্ট করি; নচেৎ <code>"Not Leap Year"</code> প্রিন্ট করি। ধাপ ৪: শেষ।
-* <strong>ফ্লোচার্ট:</strong> <code>(Start)</code> $\to$ <code>/Input year/</code> $\to$ <code>◇ (year % 400 == 0) or (year % 4 == 0 and year % 100 != 0)?</code> $\to$ [হ্যাঁ: <code>/Print Leap Year/</code>, না: <code>/Print Not Leap Year/</code>] $\to$ <code>(End)</code>।</p>
+<p><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong></p>
+<ul>
+<li><strong>অ্যালগরিদম:</strong> ধাপ ১: শুরু। ধাপ ২: <code>year</code> ইনপুট নিই। ধাপ ৩: যদি <code>(year % 400 == 0) or (year % 4 == 0 and year % 100 != 0)</code> সত্য হয়, তবে <code>"Leap Year"</code> প্রিন্ট করি; নচেৎ <code>"Not Leap Year"</code> প্রিন্ট করি। ধাপ ৪: শেষ।</li>
+<li><strong>ফ্লোচার্ট:</strong> <code>(Start)</code> → <code>/Input year/</code> → <code>◇ (year % 400 == 0) or (year % 4 == 0 and year % 100 != 0)?</code> → [হ্যাঁ: <code>/Print Leap Year/</code>, না: <code>/Print Not Leap Year/</code>] → <code>(End)</code>।</li>
+</ul>
 <p><strong>সমাধান (Python কোড):</strong></p>
 <pre><code class="language-python">year = int(input(&quot;সাল লিখো: &quot;))
 
@@ -1755,7 +1838,7 @@ match op:
 ভাগফল = 2.5
 </code></pre>
 <hr />
-<h2 id="৭-ধাপ-৬-লুপ-for-while-nested-loop-break-continue-ও-৪০-ধারা-প্যাটার্ন-মাস্টারি-৫-১৪">৭. ধাপ ৬ — লুপ (<code>for</code>, <code>while</code>, <code>Nested Loop</code>), <code>break</code>/<code>continue</code> ও ৪০+ ধারা-প্যাটার্ন মাস্টারি (<code>৫.১৪</code>)</h2>
+<h2 id="৭-ধাপ-৬-লুপ-for-while-nested-loop-break-continue-ও-৪০-ধারা-প্যাটার্ন-মাস্টারি-৫-১৪">ধাপ ৬ — লুপ (<code>for</code>, <code>while</code>), <code>break</code>/<code>continue</code> ও ধারা মাস্টারি (<code>৫.১৪</code>)</h2>
 <blockquote>
 <p><strong>ক্লাস শুরুর ভিত্তি:</strong> কম্পিউটারকে দিয়ে একই কাজ ১ থেকে ১০০০ বা <code>N</code> বার করানোর জাদু হলো <strong>লুপ (<code>Loop / Iteration</code>)</strong>। যেকোনো লুপের ভেতরেই ৪টি অংশ থাকে: <strong>(১) শুরু (<code>Start / Init</code>)</strong>, <strong>(২) শর্ত (<code>Condition</code>)</strong>, <strong>(৩) মূল কাজ (<code>Body</code>)</strong>, এবং <strong>(৪) বৃদ্ধি বা হ্রাস (<code>Step / Increment-Decrement</code>)</strong>। এটি মনে রাখলে কখনো <code>for</code> থেকে <code>while</code> বা <code>while</code> থেকে <code>for</code> রূপান্তরে ভুল হবে না!</p>
 </blockquote>
@@ -1894,9 +1977,11 @@ while i &lt; 5:
 </blockquote>
 <h4 id="cq-৯-সমান্তর-ধারা-1-2-n-ও-5-10-15-n-ঢা-রা-য-২৩-২৫">CQ-৯: সমান্তর ধারা (<code>1 + 2 + ... + N</code> ও <code>5 + 10 + 15 + ... + N</code>) — <strong>[ঢা./রা./য. '২৩–'২৫]</strong></h4>
 <p><strong>প্রশ্ন (উদ্দীপক):</strong> <code>5 + 10 + 15 + ... + N</code> ধারাটির যোগফল নির্ণয়ের অ্যালগরিদম, ফ্লোচার্ট ও Python প্রোগ্রাম (<code>for</code> এবং <code>while</code> উভয় লুপে) লেখো।</p>
-<p><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong>
-* <strong>অ্যালগরিদম:</strong> ধাপ ১: শুরু। ধাপ ২: <code>n</code> ইনপুট নিই এবং <code>s = 0</code>, <code>i = 5</code> ধরি। ধাপ ৩: যদি <code>i &lt;= n</code> সত্য হয়, ধাপ ৪-এ যাই; নচেৎ ধাপ ৬-এ যাই। ধাপ ৪: <code>s = s + i</code> এবং <code>i = i + 5</code> করি। ধাপ ৫: ধাপ ৩-এ ফিরে যাই। ধাপ ৬: <code>s</code> প্রিন্ট করি। ধাপ ৭: শেষ।
-* <strong>ফ্লোচার্ট:</strong> <code>(Start)</code> $\to$ <code>/Input n/</code> $\to$ <code>[s = 0, i = 5]</code> $\to$ <code>◇ i &lt;= n?</code> $\to$ [হ্যাঁ: <code>[s = s + i; i = i + 5]</code> $\to$ আবার <code>◇ i &lt;= n?</code>] / [না: <code>/Print s/</code> $\to$ <code>(End)</code>]।</p>
+<p><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong></p>
+<ul>
+<li><strong>অ্যালগরিদম:</strong> ধাপ ১: শুরু। ধাপ ২: <code>n</code> ইনপুট নিই এবং <code>s = 0</code>, <code>i = 5</code> ধরি। ধাপ ৩: যদি <code>i &lt;= n</code> সত্য হয়, ধাপ ৪-এ যাই; নচেৎ ধাপ ৬-এ যাই। ধাপ ৪: <code>s = s + i</code> এবং <code>i = i + 5</code> করি। ধাপ ৫: ধাপ ৩-এ ফিরে যাই। ধাপ ৬: <code>s</code> প্রিন্ট করি। ধাপ ৭: শেষ।</li>
+<li><strong>ফ্লোচার্ট:</strong> <code>(Start)</code> → <code>/Input n/</code> → <code>[s = 0, i = 5]</code> → <code>◇ i &lt;= n?</code> → [হ্যাঁ: <code>[s = s + i; i = i + 5]</code> → আবার <code>◇ i &lt;= n?</code>] / [না: <code>/Print s/</code> → <code>(End)</code>]।</li>
+</ul>
 <p><strong>সমাধান (Python কোড):</strong></p>
 <pre><code class="language-python">n = int(input(&quot;N এর মান লিখো (যেমন 25): &quot;))
 
@@ -1999,9 +2084,11 @@ print(&quot;যোগফল =&quot;, s)
 <hr />
 <h4 id="cq-১৪-ফ্যাক্টরিয়াল-n-নির্ণয়-চ-য-২৫-বোর্ড-রূপান্তরিত">CQ-১৪: ফ্যাক্টরিয়াল (<code>n!</code>) নির্ণয় — <strong>[চ./য. '২৫ বোর্ড রূপান্তরিত]</strong></h4>
 <p><strong>প্রশ্ন (উদ্দীপক):</strong> কোনো অঋণাত্মক পূর্ণসংখ্যা <code>n</code>-এর ফ্যাক্টরিয়াল (<code>n! = 1 × 2 × 3 × ... × n</code>, এবং <code>0! = 1</code>) নির্ণয়ের অ্যালগরিদম, ফ্লোচার্ট, Python কোড ও <code>n = 4</code>-এর ট্রেস টেবিল তৈরি করো।</p>
-<p><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong>
-* <strong>অ্যালগরিদম:</strong> ধাপ ১: শুরু। ধাপ ২: <code>n</code> ইনপুট নিই এবং <code>fact = 1</code>, <code>i = 1</code> ধরি। ধাপ ৩: যদি <code>i &lt;= n</code> হয়, <code>fact = fact * i</code> এবং <code>i = i + 1</code> করে ধাপ ৩ পুনরাবৃত্তি করি। ধাপ ৪: <code>fact</code> প্রিন্ট করি। ধাপ ৫: শেষ।
-* <strong>ফ্লোচার্ট:</strong> <code>(Start)</code> $\to$ <code>/Input n/</code> $\to$ <code>[fact = 1, i = 1]</code> $\to$ <code>◇ i &lt;= n?</code> $\to$ [হ্যাঁ: <code>[fact = fact * i; i = i + 1]</code> $\to$ আবার <code>◇ i &lt;= n?</code>] / [না: <code>/Print fact/</code> $\to$ <code>(End)</code>]। <em>(নোট: <code>i = 1</code> দিয়ে শুরু করলে <code>n = 0</code> হলেও শর্ত <code>1 &lt;= 0</code> মিথ্যা হয়ে <code>fact = 1</code> প্রিন্ট করে!)</em></p>
+<p><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong></p>
+<ul>
+<li><strong>অ্যালগরিদম:</strong> ধাপ ১: শুরু। ধাপ ২: <code>n</code> ইনপুট নিই এবং <code>fact = 1</code>, <code>i = 1</code> ধরি। ধাপ ৩: যদি <code>i &lt;= n</code> হয়, <code>fact = fact * i</code> এবং <code>i = i + 1</code> করে ধাপ ৩ পুনরাবৃত্তি করি। ধাপ ৪: <code>fact</code> প্রিন্ট করি। ধাপ ৫: শেষ।</li>
+<li><strong>ফ্লোচার্ট:</strong> <code>(Start)</code> → <code>/Input n/</code> → <code>[fact = 1, i = 1]</code> → <code>◇ i &lt;= n?</code> → [হ্যাঁ: <code>[fact = fact * i; i = i + 1]</code> → আবার <code>◇ i &lt;= n?</code>] / [না: <code>/Print fact/</code> → <code>(End)</code>]। <em>(নোট: <code>i = 1</code> দিয়ে শুরু করলে <code>n = 0</code> হলেও শর্ত <code>1 &lt;= 0</code> মিথ্যা হয়ে <code>fact = 1</code> প্রিন্ট করে!)</em></li>
+</ul>
 <p><strong>সমাধান (Python কোড):</strong></p>
 <pre><code class="language-python">n = int(input(&quot;একটি সংখ্যা লিখো: &quot;))
 if n &lt; 0:
@@ -2338,7 +2425,7 @@ for i in range(1, 4):
 </ul>
 </blockquote>
 <hr />
-<h2 id="৮-ধাপ-৭-পাইথনের-৫টি-ডেটা-স্ট্রাকচার-list-tuple-string-dictionary-set-৫-১৫">৮. ধাপ ৭ — পাইথনের ৫টি ডেটা স্ট্রাকচার (<code>List</code>, <code>Tuple</code>, <code>String</code>, <code>Dictionary</code>, <code>Set</code>) (<code>৫.১৫</code>)</h2>
+<h2 id="৮-ধাপ-৭-পাইথনের-৫টি-ডেটা-স্ট্রাকচার-list-tuple-string-dictionary-set-৫-১৫">ধাপ ৭ — পাইথনের ৫টি ডেটা স্ট্রাকচার (<code>List</code>, <code>Tuple</code>, <code>String</code>, <code>Dictionary</code>, <code>Set</code>) (<code>৫.১৫</code>)</h2>
 <blockquote>
 <p><strong>ক্লাস শুরুর ভিত্তি:</strong> একজন ছাত্রের নম্বর রাখতে ১টি ভ্যারিয়েবল যথেষ্ট (<code>m = 85</code>), কিন্তু <strong>১০০০ শিক্ষার্থীর নম্বর, রোল-নাম জোড়া বা অনন্য টিকিট নম্বর</strong> রাখতে আলাদা ১০০০টি ভ্যারিয়েবল নেওয়া অসম্ভব! তাই ডেটা সুশৃঙ্খলভাবে সাজিয়ে রাখার জন্য Python-এ <strong>৫টি শক্তিশালী Data Structure</strong> ব্যবহার করা হয়।</p>
 </blockquote>
@@ -2520,8 +2607,8 @@ print(colors[0], colors[-1])    # ইনডেক্সিং List-এর মত
 <pre><code class="language-python">s = &quot;PYTHON&quot;
 print(s[0], s[-1], s[0:3])      # প্রথম অক্ষর, শেষ অক্ষর ও প্রথম ৩ অক্ষর
 </code></pre>
-<p><strong>আউটপুট:</strong> <code>P N PYT</code>
-* <strong>অপরিহার্য String মেথডসমূহ (<code>এনসিটিবি <button type="button" class="ref-pill ref-nctb" data-ref="p082" onclick="openRef(this, 'p082')">📘 পৃ. ১৯১–১৯৪</button></code>, <code>মাহবুব <button type="button" class="ref-pill ref-m27" data-ref="p083" onclick="openRef(this, 'p083')">📗 পৃ. ৫৬৬–৫৬৮</button></code>):</strong></p>
+<p><strong>আউটপুট:</strong> <code>P N PYT</code></p>
+<p><strong>অপরিহার্য String মেথডসমূহ (<code>এনসিটিবি <button type="button" class="ref-pill ref-nctb" data-ref="p082" onclick="openRef(this, 'p082')">📘 পৃ. ১৯১–১৯৪</button></code>, <code>মাহবুব <button type="button" class="ref-pill ref-m27" data-ref="p083" onclick="openRef(this, 'p083')">📗 পৃ. ৫৬৬–৫৬৮</button></code>):</strong></p>
 <table>
 <thead>
 <tr>
@@ -2752,7 +2839,7 @@ print(&quot;Difference (-):&quot;, A - B)    # শুধু A-তে আছে: 
 </tbody>
 </table>
 <hr />
-<h2 id="৯-ধাপ-৮-ও-৯-ফাংশন-স্কোপ-decomposition-এবং-ফাইল-হ্যান্ডলিং-ও-csv-৫-১৬-৫-১৭">৯. ধাপ ৮ ও ৯ — ফাংশন, স্কোপ, <code>Decomposition</code> এবং ফাইল হ্যান্ডলিং ও <code>CSV</code> (<code>৫.১৬–৫.১৭</code>)</h2>
+<h2 id="৯-ধাপ-৮-ও-৯-ফাংশন-স্কোপ-decomposition-এবং-ফাইল-হ্যান্ডলিং-ও-csv-৫-১৬-৫-১৭">ধাপ ৮ ও ৯ — ফাংশন, স্কোপ, <code>Decomposition</code> এবং ফাইল হ্যান্ডলিং ও <code>CSV</code> (<code>৫.১৬–৫.১৭</code>)</h2>
 <blockquote>
 <p><strong>ক্লাস শুরুর ভিত্তি:</strong> বড় প্রোগ্রামে একই কোড বারবার না লিখে সুন্দর একটি যন্ত্র বা <strong>ব্লেন্ডার</strong> বানিয়ে রাখার নামই <strong>ফাংশন (<code>Function</code>)</strong> — একবার বানাও, ভেতরে যা-ই দাও প্রসেস করে ফলাফল ফেরত পাও! আর প্রোগ্রাম বন্ধ করার পরও তথ্য চিরস্থায়ী রাখতে ব্যবহৃত হয় <strong>ফাইল (<code>File</code>)</strong>।</p>
 </blockquote>
@@ -3034,7 +3121,7 @@ print(sales)
 </tbody>
 </table>
 <hr />
-<h2 id="১০-ধাপ-১০-পরীক্ষা-প্রস্তুতি-মহাভাণ্ডার-শীর্ষ-ক-খ-ট্রিকি-mcq-কুইক-শিট-এবং-বইয়ের-errata-সংশোধনী">১০. ধাপ ১০ — পরীক্ষা প্রস্তুতি মহাভাণ্ডার: শীর্ষ <code>ক</code>, <code>খ</code>, ট্রিকি <code>MCQ</code>, কুইক-শিট এবং বইয়ের <code>Errata</code> সংশোধনী</h2>
+<h2 id="১০-ধাপ-১০-পরীক্ষা-প্রস্তুতি-মহাভাণ্ডার-শীর্ষ-ক-খ-ট্রিকি-mcq-কুইক-শিট-এবং-বইয়ের-errata-সংশোধনী">ধাপ ১০ — পরীক্ষা প্রস্তুতি: <code>ক</code>, <code>খ</code>, <code>MCQ</code>, কুইক-শিট ও <code>Errata</code></h2>
 <h3 id="১০-১-বোর্ড-ও-নতুন-বইয়ের-বাছাই-৩০টি-জ্ঞানমূলক-ক-প্রশ্নোত্তর">১০.১ বোর্ড ও নতুন বইয়ের বাছাই ৩০টি জ্ঞানমূলক (<code>ক</code>) প্রশ্নোত্তর</h3>
 <ol>
 <li><strong>প্রোগ্রাম কী?</strong> — কোনো সমস্যা সমাধানের জন্য কম্পিউটারকে দেওয়া ধারাবাহিক নির্দেশাবলির সমষ্টিকে প্রোগ্রাম বলে।</li>
@@ -3231,7 +3318,7 @@ print(sales)
 </tbody>
 </table>
 <hr />
-<h3 id="১০-৪-পরীক্ষার-হল-গেট-৫-মিনিটের-নোটবুকএলএম-কুইক-শিট-c-to-python-কুইক-রিম্যাপ">১০.৪ পরীক্ষার হল-গেট ৫ মিনিটের নোটবুকএলএম কুইক-শিট (<code>C $\to$ Python</code> কুইক-রিম্যাপ)</h3>
+<h3 id="১০-৪-পরীক্ষার-হল-গেট-৫-মিনিটের-নোটবুকএলএম-কুইক-শিট-c-to-python-কুইক-রিম্যাপ">১০.৪ পরীক্ষার হল-গেট ৫ মিনিটের নোটবুকএলএম কুইক-শিট (<code>C → Python</code> কুইক-রিম্যাপ)</h3>
 <p>পুরোনো বোর্ড প্রশ্ন (<code>২০১৬–২৫</code>) বা পুরোনো অনুশীলনী দেখলে সাথে সাথে নিচের রূপান্তর ছক মনে রাখবে:</p>
 <table>
 <thead>
@@ -3403,6 +3490,7 @@ print(sales)
           <button id="btnHighlightMode" class="active-mode" onclick="setMode('highlight')">🎯 হাইলাইট</button>
           <button id="btnPdfMode" onclick="setMode('pdf')">📄 PDF ভিউ</button>
           <a id="newTabLink" href="/ICT_Main_Book.pdf#page=168" target="_blank" rel="noopener">↗</a>
+          <button class="mob-close-ref" onclick="toggleSourcePane()" type="button">✕ নোট</button>
         </div>
       </div>
 
@@ -3675,6 +3763,10 @@ print(sales)
     }
     function jumpToc(e, id) {
       e.preventDefault();
+      if (window.innerWidth <= 800) {
+        const dr = document.getElementById('tocDrawer');
+        if (dr) dr.classList.remove('open');
+      }
       const target = document.getElementById(id);
       if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3704,6 +3796,17 @@ print(sales)
       }
       updateTocActive(false, false);
     })();
+    function applyFont(px, save = true) {
+      const v = Math.min(24, Math.max(13, parseInt(px, 10) || 17));
+      document.documentElement.style.setProperty('--note-fs', v + 'px');
+      const lbl = document.getElementById('fsLbl');
+      if (lbl) lbl.textContent = v + 'px';
+      if (save) { try { localStorage.setItem('ch5py_fs', String(v)); } catch (e) {} }
+    }
+    function changeFont(delta) {
+      const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--note-fs'), 10) || 17;
+      applyFont(cur + delta, true);
+    }
     function toggleTheme() {
       const root = document.documentElement;
       root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
@@ -3714,6 +3817,14 @@ print(sales)
       const hidden = pane.classList.toggle('hidden');
       btn.textContent = hidden ? '📄 বই দেখান' : '📄 প্যান লুকান';
     }
+
+    document.querySelectorAll('#notePane table').forEach(tbl => {
+      if (tbl.parentElement && tbl.parentElement.classList.contains('tbl-wrap')) return;
+      const w = document.createElement('div');
+      w.className = 'tbl-wrap';
+      tbl.parentNode.insertBefore(w, tbl);
+      w.appendChild(tbl);
+    });
 
     document.querySelectorAll('#notePane pre').forEach(pre => {
       const wrap = document.createElement('div');
@@ -3736,10 +3847,24 @@ print(sales)
       if (q && window.find) window.find(q, false, false, true);
     }
 
+    (function initFs() {
+      let saved = 17;
+      try { saved = parseInt(localStorage.getItem('ch5py_fs') || '17', 10); } catch (e) {}
+      applyFont(saved, false);
+    })();
+
     window.addEventListener('load', () => {
       buildStacks();
-      const firstPill = document.querySelector('.ref-pill[data-ref="p001"]');
-      if (firstPill) openRef(firstPill, 'p001');
+      if (window.innerWidth <= 800) {
+        const pane = document.getElementById('sourcePane');
+        const btn = document.getElementById('paneToggleBtn');
+        if (pane) pane.classList.add('hidden');
+        if (btn) btn.textContent = '📄 বই দেখান';
+        renderHighlight('p001', false);
+      } else {
+        const firstPill = document.querySelector('.ref-pill[data-ref="p001"]');
+        if (firstPill) openRef(firstPill, 'p001');
+      }
     });
   </script>
 <script id="gh-public-guard-js">
