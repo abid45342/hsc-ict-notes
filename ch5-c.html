@@ -4459,13 +4459,12 @@ start:
     <span class="ck-fn">printf</span>(<span class="ck-string">"s1 = %s, s2 = %s, name = %s\n"</span>, s1, s2, name);
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
-<div class="sub-label">স্পেসসহ পুরো লাইন ইনপুট ও আউটপুট: <code>gets()</code> ও <code>puts()</code> (আধুনিক C11: <code>fgets</code>)</div>
+<div class="sub-label">স্পেসসহ পুরো লাইন ইনপুট ও আউটপুট: <code>gets()</code> ও <code>puts()</code></div>
 <pre class="code-pre" data-def-input="Abid Hasan"><code class="language-c"><span class="ck-comment">/* স্পেসসহ পুরো বাক্য ইনপুট (gets) ও অটো \n-সহ প্রিন্ট (puts) */</span>
 <span class="ck-preproc">#include &lt;stdio.h&gt;</span>
 <span class="ck-kw">int</span> <span class="ck-fn">main</span>() {
     <span class="ck-kw">char</span> name[<span class="ck-num">40</span>];
-    <span class="ck-fn">fgets</span>(name, <span class="ck-kw">sizeof</span>(name), stdin); <span class="ck-comment">// নিরাপদ (C11)</span>
-    <span class="ck-comment">// পুরোনো HSC বইয়ে gets(name); থাকে (C11-এ বাদ)</span>
+    <span class="ck-fn">gets</span>(name);     <span class="ck-comment">// HSC বই/বোর্ডের নিয়ম (আধুনিক C11-এ fgets ব্যবহৃত হয়)</span>
     <span class="ck-fn">puts</span>(name);     <span class="ck-comment">// শেষে নিজেই \n দিয়ে দেখায়</span>
     <span class="ck-kw">return</span> <span class="ck-num">0</span>;
 }</code></pre>
