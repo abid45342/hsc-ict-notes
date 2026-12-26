@@ -1895,7 +1895,7 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
 <blockquote>
 <p><strong>পড়ার নির্দেশিকা ও বৈশিষ্ট্য:</strong></p>
 <ul>
-<li>প্রতিটি ধাপ <strong>একেবারে শূন্য থেকে পূর্বশর্ত মেনে (Zero Forward-Dependency)</strong> সাজানো হয়েছে — যাতে আগের ধাপ না পড়ে পরের ধাপে আটকে যেতে না হয় এবং বর্তমান ও ২০২৬–২৭ উভয় ব্যাচের সকল টপিক <strong>পূর্ণাঙ্গ</strong> থাকে।</li>
+<li>প্রতিটি ধাপ <strong>সহজ থেকে কঠিন ক্রমে ধাপে ধাপে</strong> সাজানো হয়েছে — যাতে আগের ধাপ না পড়ে পরের ধাপে আটকে যেতে না হয় এবং বর্তমান ও ২০২৬–২৭ উভয় ব্যাচের সকল টপিক <strong>পূর্ণাঙ্গ</strong> থাকে।</li>
 <li><strong>হাইলাইট সংকেত:</strong> <mark class="hl-y">মূল সংজ্ঞা ও গুরুত্বপূর্ণ নিয়ম</mark> এবং <mark class="hl-r">গুরুত্বপূর্ণ সতর্কতা ও সাধারণ ভুল</mark> — ওপরের <strong>রিভিশন ফোকাস</strong> বাটনে ক্লিক করলে কেবল এই জরুরি অংশগুলো ভেসে উঠবে।</li>
 <li>প্রতিটি ধাপের নিচে পরিচ্ছন্ন <strong>প্রশ্নভাণ্ডার ড্রয়ার (▼)</strong> রয়েছে: <strong>ক/খ ও MCQ</strong> নিজে উত্তর যাচাই করার জন্য এবং <strong>পাঞ্জেরী CQ #1–#79 ও ২০২৬ বোর্ড প্রশ্ন</strong> উদ্দীপক-ইঙ্গিত ও ক্লিকেবল রেফারেন্স পিলসহ — যাতে ক্লিক করেই ডান পাশের প্যানে মূল পাতা সরাসরি দেখা যায়।</li>
 </ul>
@@ -2139,7 +2139,7 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
       <tr><td><code>INTEGER</code> / <code>INT</code></td><td>Number (Integer / Long)</td><td>পূর্ণসংখ্যা (<code>Roll</code>, <code>ID</code>, <code>Qty</code>); Access-এ Integer=২ বাইট, Long=৪ বাইট।</td></tr>
       <tr><td><code>REAL</code> / <code>FLOAT</code></td><td>Number (Single / Double)</td><td>দশমিক সংখ্যা (<code>GPA</code>, <code>Marks</code>, <code>Salary</code>); Double=৮ বাইট।</td></tr>
       <tr><td><code>TEXT</code> / <code>VARCHAR(n)</code></td><td>Short Text (Text)</td><td>নাম, ঠিকানা, কোড; Access-এ সর্বোচ্চ <strong>২৫৫ অক্ষর</strong> (<button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 #462</button>)।</td></tr>
-      <tr><td><code>TEXT</code> (দীর্ঘ)</td><td>Long Text (Memo)</td><td>বড় মন্তব্য/বিবরণ; Access-এ সবচেয়ে বড় টাইপ (~<strong>৬৫,৫৩৬ অক্ষর</strong>, <button class="ref-pill mcq" data-ref="mcq_24" onclick="openRef('mcq_24')" type="button">📒 #473</button>)।</td></tr>
+      <tr><td><code>TEXT</code> (দীর্ঘ)</td><td>Long Text (Memo)</td><td>বড় মন্তব্য/বিবরণ; Access-এ টেক্সট টাইপের মধ্যে সবচেয়ে বড় (UI দিয়ে ~<strong>৬৫,৫৩৫ অক্ষর</strong>; OLE Object আরও বড়, <button class="ref-pill mcq" data-ref="mcq_24" onclick="openRef('mcq_24')" type="button">📒 #473</button>)।</td></tr>
       <tr><td><code>INTEGER</code> (Auto Inc.)</td><td>AutoNumber</td><td>প্রতি নতুন রেকর্ডে ১, ২, ৩… নিজেই বাড়ে; Primary Key হিসেবে সেরা (<button class="ref-pill mcq" data-ref="mcq_25" onclick="openRef('mcq_25')" type="button">📒 #494</button>)।</td></tr>
       <tr><td><code>REAL</code> / <code>NUMERIC</code></td><td>Currency</td><td>MS Access-এ মুদ্রার মান রাখতে ব্যবহৃত (৮ বাইট)। <em>বোর্ড CQ নিয়ম:</em> উদ্দীপকে <code>৳</code>, <code>Tk.</code> বা <code>&#36;</code> চিহ্ন থাকলে Currency, না থাকলে Number/REAL ধরুন।</td></tr>
       <tr><td><code>DATE</code> / <code>TIME</code> / <code>TEXT</code></td><td>Date/Time</td><td>জন্মতারিখ, যোগদানের তারিখ, সময় (৮ বাইট; <button class="ref-pill mcq" data-ref="mcq_25" onclick="openRef('mcq_25')" type="button">📒 #500</button>)।</td></tr>
@@ -2225,7 +2225,7 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
 <div class="ch6-item-card">
   <div class="ch6-item-head"><span>১. প্রাইমারি কি (Primary Key)</span><span><button class="ref-pill nctb" data-ref="n_217" onclick="openRef('n_217')" type="button">📗 পৃ. ২১৭</button> <button class="ref-pill tp" data-ref="tpcq_55" onclick="openRef('tpcq_55')" type="button">📕 CQ #55</button></span></div>
   <ul class="ch6-pts">
-    <li><strong>সংজ্ঞা:</strong> <mark class="hl-y">এক বা একাধিক ফিল্ড</mark> যা একটি টেবিলের প্রতিটি রেকর্ডকে অনন্যভাবে (Uniquely) শনাক্ত করে; প্রতিটি টেবিলে <strong>একটিই</strong> Primary Key constraint থাকে।</li>
+    <li><strong>সংজ্ঞা:</strong> <mark class="hl-y">এক বা একাধিক ফিল্ড</mark> যা একটি টেবিলের প্রতিটি রেকর্ডকে অনন্যভাবে (Uniquely) শনাক্ত করে; একটি টেবিলে <strong>সর্বোচ্চ একটিই</strong> Primary Key constraint থাকতে পারে (যা একাধিক কলাম মিলে Composite হতে পারে; SQLite-এ Composite PK কলামে <code>NOT NULL</code> লিখে দেওয়া ভালো)।</li>
     <li><strong>২টি কঠোর শর্ত:</strong> <mark class="hl-r">কখনো ডুপ্লিকেট বা NULL (ফাঁকা) হতে পারবে না</mark>।</li>
     <li><strong>বাস্তব উদাহরণ:</strong> <strong>জাতীয় পরিচয়পত্র (NID)</strong>, <strong>রেজিস্ট্রেশন নম্বর</strong> (ক্লাস বদলে রোল বদলালেও রেজি. বদলায় না), অথবা DBMS-এর <strong>Auto Increment <code>id</code></strong>।</li>
     <li><strong>বোর্ড (খ) নোট:</strong> রিলেশন তৈরির পর Primary Key <strong>সাধারণত পরিবর্তন করা হয় না</strong> — কারণ Child টেবিলের Foreign Key এর ওপর নির্ভরশীল (তবে <code>ON UPDATE CASCADE</code> চালু থাকলে আপডেট সম্ভব)।</li>
@@ -2254,7 +2254,7 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
   <ul class="ch6-pts">
     <li><strong>সংজ্ঞা:</strong> <strong>Parent Table</strong>-এর Primary Key (অথবা <code>UNIQUE</code> Candidate Key) যখন <strong>Child Table</strong>-এ রেফারেন্স ফিল্ড হিসেবে ব্যবহৃত হয়, তখন দ্বিতীয় টেবিলের সেই ফিল্ডটিকে <strong>Foreign Key</strong> বলে।</li>
     <li><strong>ডুপ্লিকেট ও NULL:</strong> এতে <mark class="hl-y">ডুপ্লিকেট মান এবং <code>NULL</code> থাকতে পারে</mark>।</li>
-    <li><strong>Referential Integrity:</strong> Parent টেবিলে নেই এমন মান (যেমন <code>Dept_ID = 105</code>) দিলে DBMS সরাসরি <mark class="hl-r">Reject</mark> করে।</li>
+    <li><strong>Referential Integrity:</strong> Parent টেবিলে নেই এমন মান (যেমন <code>Dept_ID = 105</code>) দিলে DBMS <mark class="hl-r">Reject</mark> করে। <em>(SQLite নোট: ডিফল্টে FK যাচাই বন্ধ থাকে — চালু করতে প্রতি সেশনে <code>PRAGMA foreign_keys = ON;</code> লিখতে হয়।)</em></li>
   </ul>
   <div class="ch6-pair-grid">
     <div class="ch6-mini-tbl">
@@ -2296,7 +2296,7 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
     <tbody>
       <tr><td>১. নিজ টেবিলের প্রতিটি রেকর্ডকে অনন্যভাবে চেনায়।</td><td>১. দুটি টেবিলের মধ্যে সম্পর্ক (Relation) তৈরি করে।</td></tr>
       <tr><td>২. কখনো ডুপ্লিকেট বা <code>NULL</code> হতে পারে না।</td><td>২. ডুপ্লিকেট মান এবং <code>NULL</code> থাকতে পারে।</td></tr>
-      <tr><td>৩. যে টেবিলে থাকে তাকে <strong>Parent Table</strong> বলে।</td><td>৩. যে টেবিলে থাকে তাকে <strong>Child Table</strong> বলে।</td></tr>
+      <tr><td>৩. যে টেবিলের PK / <code>UNIQUE</code> কী-কে অন্য টেবিলের FK রেফারেন্স করে, সেটি <strong>Parent Table</strong>।</td><td>৩. যে টেবিলে Foreign Key থাকে, সেটি <strong>Child Table</strong>।</td></tr>
       <tr><td>৪. একটি টেবিলে কেবল <strong>একটিই</strong> Primary Key থাকে।</td><td>৪. একটি টেবিলে একাধিক Foreign Key থাকতে পারে।</td></tr>
       <tr><td>৫. নিজ টেবিলের নিজস্ব কী।</td><td>৫. অন্য টেবিলের Primary Key থেকে রেফারেন্স নেয়।</td></tr>
       <tr><td>৬. মান পরিবর্তনে Child টেবিলে প্রভাব পড়ে।</td><td>৬. Parent-এ নেই এমন মান এন্ট্রি করতে বাধা দেয় (Data Integrity)।</td></tr>
@@ -2444,7 +2444,7 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
   <div class="ch6-rel-cap"><span class="rc-r">●──&lt;</span> বাম (<code>student_info</code>) ও ডান (<code>club</code>) — দুই দিক থেকেই চিকন লাল তীর খুলে মাঝের <strong>Junction Table</strong>-এ মিলেছে ⇒ <strong>M : M</strong></div>
   <div class="ch6-rel-mob-note">সংযোগ: Roll 2 ──&lt; (Cricket, Football, Debating) এবং Cricket ──&lt; (Roll 1, Roll 2)</div>
   <ul class="ch6-pts" style="margin-top:6px;">
-    <li><strong>লক্ষ করুন:</strong> Roll <code>2</code> (Mosharraf) ৩টি ক্লাবে আছে, আবার <code>Cricket</code> ক্লাবে Roll <code>1</code> ও <code>2</code> দুজনেই আছে।</li>
+    <li><strong>লক্ষ করুন:</strong> Roll <code>2</code> (Mosharraf) ৩টি ক্লাবে আছে, আবার <code>Cricket</code> ক্লাবে Roll <code>1</code> ও <code>2</code> দুজনেই আছে। <em>(বাস্তব নিয়মটি আগে ভাবুন — নমুনা ডেটায় কম সারি থাকলেও নীতিগতভাবে উভয় দিক থেকে একাধিক হলে M:M হবে।)</em></li>
     <li><strong>কলেজ পরীক্ষায় সবচেয়ে বেশি আসা M:M জুটিগুলো:</strong> <code>Salesman + Product → Sales_Info</code> (<button class="ref-pill tp" data-ref="tpcq_33" onclick="openRef('tpcq_33')" type="button">📕 CQ #33</button>), <code>Customer + Product → Order_Details</code> (<button class="ref-pill tp" data-ref="tpcq_35" onclick="openRef('tpcq_35')" type="button">📕 CQ #35</button>, <button class="ref-pill tp" data-ref="tpcq_40" onclick="openRef('tpcq_40')" type="button">📕 CQ #40</button>), <code>Teacher + Course → Joining_Info</code>, <code>Doctor + Patient → Appointment</code> (<button class="ref-pill tp" data-ref="tpcq_54" onclick="openRef('tpcq_54')" type="button">📕 CQ #54</button>)।</li>
   </ul>
 </div>
@@ -2698,7 +2698,7 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
     <li><strong>নির্মাতা ও ভাষা:</strong> ২০০০ সালে <strong>Dr. Richard Hipp</strong> তৈরি করেন; এটি <mark class="hl-y"><strong>C প্রোগ্রামিং ভাষায়</strong></mark> লেখা (চট্টগ্রাম বোর্ড ২০২৬ MCQ #25)।</li>
     <li><strong>ফাইল ও টুল:</strong> ফাইল এক্সটেনশন <code>.db</code>, <code>.sqlite</code>, <code>.sqlite3</code>; ডেস্কটপ GUI টুল হলো <strong>DB Browser for SQLite</strong>।</li>
   </ul>
-  <pre class="ch6-sql" data-no-run="1"><span class="cm">-- টার্মিনালে SQLite চালু, সুন্দর টেবিল ভিউ ও বের হওয়া (NCTB পৃ. ২২৩–২২৫):</span>
+  <pre class="ch6-sql" data-no-run="1"><span class="cm">-- টার্মিনাল শেল ও SQLite dot-command (পাশের -- অংশ শুধু ব্যাখ্যা, টাইপ করবেন না। NCTB পৃ. ২২৩–২২৫):</span>
 sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো ডেটাবেজ খোলা</span>
 .headers on                <span class="cm">-- কলামের নাম দেখাবে</span>
 .mode column               <span class="cm">-- সারি-কলাম গুছিয়ে দেখাবে</span>
@@ -2717,7 +2717,8 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
     <span class="sx-kw">FOREIGN KEY</span> (<span class="sx-ph">col</span>) <span class="sx-kw">REFERENCES</span> <span class="sx-ph">parent_table</span>(<span class="sx-ph">pk_col</span>)
 );</pre></div>
 <div class="sub-label">উদাহরণ: <code>Student</code> ও <code>Result</code> টেবিল তৈরি</div>
-  <pre class="ch6-sql" data-sql-seed="empty" data-sql-hint="CREATE TABLE (PK ও FK)"><span class="kw">CREATE TABLE</span> Student (
+  <pre class="ch6-sql" data-sql-seed="empty" data-sql-hint="CREATE TABLE (PK ও FK)"><span class="kw">PRAGMA</span> foreign_keys = ON;  <span class="cm">-- SQLite-এ FK যাচাই চালু রাখতে</span>
+<span class="kw">CREATE TABLE</span> Student (
   Roll  <span class="kw">INTEGER PRIMARY KEY</span>,
   Name  <span class="kw">VARCHAR</span>(50) <span class="kw">NOT NULL</span>,
   Sub   <span class="kw">VARCHAR</span>(20)
@@ -2739,20 +2740,20 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 <span class="sx-kw">ALTER TABLE</span> <span class="sx-ph">table_name</span> <span class="sx-kw">RENAME COLUMN</span> <span class="sx-ph">old_name</span> <span class="sx-kw">TO</span> <span class="sx-ph">new_name</span>;
 <span class="sx-kw">DROP TABLE</span> <span class="sx-ph">table_name</span>;</pre></div>
 <div class="sub-label">উদাহরণ: <code>Student</code> টেবিলের কাঠামো পরিবর্তন ও মোছা</div>
-<pre class="ch6-sql" data-sql-seed="student_sub" data-sql-hint="ALTER (৪ রূপ) ও DROP"><span class="kw">ALTER TABLE</span> Student <span class="kw">ADD COLUMN</span> Phone <span class="kw">TEXT</span>;           <span class="cm">-- ① নতুন কলাম যোগ (সবচেয়ে বেশি আসে)</span>
+<pre class="ch6-sql" data-sql-seed="student_sub" data-sql-hint="ALTER (৩ রূপ) ও DROP"><span class="kw">ALTER TABLE</span> Student <span class="kw">ADD COLUMN</span> Phone <span class="kw">TEXT</span>;           <span class="cm">-- ① নতুন কলাম যোগ (সবচেয়ে বেশি আসে)</span>
 <span class="kw">ALTER TABLE</span> Student <span class="kw">DROP COLUMN</span> Phone;               <span class="cm">-- ② নির্দিষ্ট কলাম মুছে ফেলা</span>
-<span class="kw">ALTER TABLE</span> Student <span class="kw">ADD</span> Phone <span class="kw">TEXT AFTER</span> Roll;       <span class="cm">-- ③ মাঝে যোগ (MySQL সিনট্যাক্স)</span>
-<span class="kw">ALTER TABLE</span> Student <span class="kw">RENAME COLUMN</span> Sub <span class="kw">TO</span> Dept;       <span class="cm">-- ④ কলামের নাম পরিবর্তন</span>
-<span class="kw">DROP TABLE</span> Student;                                  <span class="cm">-- ⑤ পুরো টেবিল (ডেটা ও কাঠামো) মুছে যায়</span></pre>
+<span class="kw">ALTER TABLE</span> Student <span class="kw">RENAME COLUMN</span> Sub <span class="kw">TO</span> Dept;       <span class="cm">-- ③ কলামের নাম পরিবর্তন</span>
+<span class="kw">DROP TABLE</span> Student;                                  <span class="cm">-- ④ পুরো টেবিল (ডেটা ও কাঠামো) মুছে যায়</span></pre>
+  <div class="ch6-tip-line"><strong>MySQL-এ মাঝে কলাম যোগ (SQLite-এ চলে না):</strong> <code>ALTER TABLE Student ADD Phone TEXT AFTER Roll;</code> (SQLite-এর জন্য নিচের ৪-ধাপ পুনর্গঠন পদ্ধতি দেখুন।)</div>
 </div>
 
 <div class="ch6-trap-card">
   <div class="tr-h">প্রয়োগমূলক কেস: SQLite-এ দুই কলামের মাঝে নতুন কলাম যোগ (রা/কু/চ/ব ২০১৮ CQ #11) <button class="ref-pill tp" data-ref="tpcq_11" onclick="openRef('tpcq_11')" type="button">📕 CQ #11</button></div>
   <mark class="hl-r">SQLite-এ <code>AFTER</code> কাজ করে না</mark> (<code>AFTER</code> শুধু MySQL-এর সিনট্যাক্স; SQLite 3.49-এও এটিকে কলাম টাইপ হিসেবে গিলে নেয়)। তাই মাঝে নতুন <code>Joining_Date</code> কলাম যোগ করতে <strong>৪টি ধাপ</strong> লিখতে হয় <em>(পুরোনো টেবিলে আগে থেকেই থাকা সব কলাম <code>INSERT ... SELECT</code> করে কপি করতে হয়)</em>:
-  <pre class="ch6-sql" data-sql-seed="emp_2col" data-sql-hint="SQLite ৪-ধাপ ALTER" style="margin-top:6px;"><span class="kw">ALTER TABLE</span> Employee <span class="kw">RENAME TO</span> emp_temp;                        <span class="cm">-- ধাপ ১: পুরোনো টেবিল রিনেম</span>
-<span class="kw">CREATE TABLE</span> Employee (ID <span class="kw">INT</span>, Joining_Date <span class="kw">DATE</span>, Name <span class="kw">TEXT</span>);  <span class="cm">-- ধাপ ২: সঠিক ক্রমে নতুন টেবিল</span>
-<span class="kw">INSERT INTO</span> Employee (ID, Name) <span class="kw">SELECT</span> ID, Name <span class="kw">FROM</span> emp_temp;  <span class="cm">-- ধাপ ৩: পুরোনো ডেটা কপি</span>
-<span class="kw">DROP TABLE</span> emp_temp;                                            <span class="cm">-- ধাপ ৪: temp টেবিল মোছা</span></pre>
+  <pre class="ch6-sql" data-sql-seed="emp_2col" data-sql-hint="SQLite ৪-ধাপ ALTER" style="margin-top:6px;"><span class="kw">CREATE TABLE</span> Employee_new (ID <span class="kw">INTEGER PRIMARY KEY</span>, Joining_Date <span class="kw">DATE</span>, Name <span class="kw">TEXT</span>);  <span class="cm">-- ধাপ ১: PK সহ নতুন টেবিল</span>
+<span class="kw">INSERT INTO</span> Employee_new (ID, Name) <span class="kw">SELECT</span> ID, Name <span class="kw">FROM</span> Employee;                  <span class="cm">-- ধাপ ২: পুরোনো ডেটা কপি</span>
+<span class="kw">DROP TABLE</span> Employee;                                                                 <span class="cm">-- ধাপ ৩: পুরোনো টেবিল মোছা</span>
+<span class="kw">ALTER TABLE</span> Employee_new <span class="kw">RENAME TO</span> Employee;                                        <span class="cm">-- ধাপ ৪: নতুন নাম দেওয়া</span></pre>
 </div>
 
 <h3 data-tier="S" id="sub-4-3"><input class="sub-cb" data-sub="sub-4-3" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৪.৩ DML কমান্ড: INSERT, UPDATE ও DELETE (Before → After)</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">গ, ঘ, MCQ</span></span></div></h3>
@@ -2805,6 +2806,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
   </div>
 </div>
 
+<div class="ch6-tip-line" style="margin:6px 0 10px;border-top:none;padding-top:0;"><strong>হিসাবসহ UPDATE (বোর্ড CQ প্যাটার্ন):</strong> সব CSE কর্মীর বেতন ১০% বাড়াতে: <code>UPDATE Employee SET Salary = Salary * 1.10 WHERE Dept = 'CSE';</code></div>
 <div class="ch6-tbl-wrap">
   <table class="ch6-fit">
     <thead><tr><th>কমান্ড</th><th>ক্যাটাগরি</th><th>কী মুছে যায়?</th><th>টেবিলের কাঠামো থাকে?</th></tr></thead>
@@ -2855,7 +2857,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
       <tr><td><code>BETWEEN a AND b</code> <span class="ch6-new-badge" style="margin:0;">নতুন</span></td><td><code>a</code> থেকে <code>b</code> (<strong>দুই প্রান্তসহ</strong>; <code>&gt;= a AND &lt;= b</code>)</td><td><code>WHERE Class BETWEEN 8 AND 9</code></td></tr>
       <tr><td><code>IN (...)</code> / <code>NOT IN</code> <span class="ch6-new-badge" style="margin:0;">নতুন</span></td><td>তালিকার যেকোনো মানের সাথে মিল/অমিল</td><td><code>WHERE Dept IN ('CSE', 'EEE')</code></td></tr>
       <tr><td><code>IS NULL</code> / <code>IS NOT NULL</code> <span class="ch6-new-badge" style="margin:0;">নতুন</span></td><td>ফাঁকা (Null) ঘর খোঁজা (<mark class="hl-r">= NULL কাজ করে না</mark>)</td><td><code>WHERE Dept IS NULL</code></td></tr>
-      <tr><td><code>LIKE</code> ও <code>%</code> ওয়াইল্ডকার্ড</td><td>প্যাটার্ন মিলানো (<code>%</code>=শূন্য বা বেশি অক্ষর, <code>_</code>=ঠিক ১টি অক্ষর)</td><td><code>'R%'</code> (শুরু), <code>'%a'</code> (শেষ), <code>'%an%'</code> (মাঝে)</td></tr>
+      <tr><td><code>LIKE</code> ও <code>%</code> ওয়াইল্ডকার্ড</td><td>প্যাটার্ন মিলানো (SQL: <code>%</code>, <code>_</code>; MS Access: <code>*</code>, <code>?</code>)</td><td><code>'R%'</code> (শুরু), <code>'%a'</code> (শেষ), <code>'%an%'</code> (মাঝে)</td></tr>
       <tr><td><code>%</code> (মডিউলো — জোড়/বিজোড়)</td><td>ভাগশেষ চেক (BAF শাহীন <button class="ref-pill tp" data-ref="tpcq_40" onclick="openRef('tpcq_40')" type="button">📕 CQ #40</button>)</td><td><code>WHERE Pro_id % 2 = 0</code></td></tr>
       <tr><td><code>DISTINCT</code> <span class="ch6-new-badge" style="margin:0;">নতুন</span></td><td>ডুপ্লিকেট বাদ দিয়ে শুধু ইউনিক মান দেখাবে</td><td><code>SELECT DISTINCT Dept FROM Student;</code></td></tr>
     </tbody>
@@ -2973,6 +2975,8 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 
 <details class="predict-box"><summary>🧠 আগে আউটপুট ভাবুন (Predict First): নিচের কুয়েরিটি কয়টি সারি দেখাবে?</summary><div class="predict-body">কুয়েরি: <code>SELECT Name FROM Student WHERE Name LIKE 'R%' AND Dept IS NOT NULL;</code> (উপরের মূল <code>Student</code> টেবিল থেকে দেখুন)<br/><strong>উত্তর:</strong> মাত্র <strong>১টি সারি (<code>Rafiq</code>)</strong>। কারণ <code>'R%'</code> দিয়ে <code>Rafiq</code> ও <code>Rupa</code> দুটোই মেলে, কিন্তু <code>Rupa</code>-এর <code>Dept</code> হলো <code>NULL</code> — তাই <code>IS NOT NULL</code> তাকে বাদ দিয়ে দেয়।</div></details>
 
+<div class="ch6-tip-line" style="margin:6px 0 10px;border-top:none;padding-top:0;"><strong>সর্বোচ্চ GPA-ধারী শিক্ষার্থীর নাম (Subquery CQ):</strong> <code>SELECT Name FROM Student WHERE GPA = (SELECT MAX(GPA) FROM Student);</code> &nbsp;·&nbsp; <em>(শুধু <code>MAX(GPA)</code> লিখলে কেবল সংখ্যা <code>5.00</code> দেখায় — নাম দেখাতে Subquery লাগে।)</em></div>
+
 <!-- Interactive Lab #2 (preserved) -->
 <div class="ch6-lab" id="sqlLab">
   <div class="ch6-lab-head">
@@ -3012,7 +3016,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 <pre class="sx-code"><span class="sx-kw">SELECT</span> * <span class="sx-kw">FROM</span> <span class="sx-ph">table_name</span> <span class="sx-kw">ORDER BY</span> <span class="sx-ph">col1</span> <span class="sx-kw">ASC</span>, <span class="sx-ph">col2</span> <span class="sx-kw">DESC</span>;
 <span class="sx-kw">CREATE INDEX</span> <span class="sx-ph">index_name</span> <span class="sx-kw">ON</span> <span class="sx-ph">table_name</span> (<span class="sx-ph">col_name</span>);</pre></div>
 <div class="sub-label">উদাহরণ: একাধিক কলামে সর্টিং (<code>Class ASC, Roll DESC</code>)</div>
-<pre class="ch6-sql" data-sql-seed="sort_demo" data-sql-hint="ORDER BY (একাধিক কলাম)"><span class="cm">-- SQL ক্লজ লেখার সঠিক ক্রম: SELECT → FROM → WHERE → ORDER BY</span>
+<pre class="ch6-sql" data-sql-seed="sort_demo" data-sql-hint="ORDER BY (একাধিক কলাম)"><span class="cm">-- SQL ক্লজ লেখার সঠিক ক্রম: SELECT → FROM → WHERE → GROUP BY → ORDER BY</span>
 <span class="kw">SELECT</span> Roll, Name, Class <span class="kw">FROM</span> Student <span class="kw">ORDER BY</span> Class <span class="kw">ASC</span>, Roll <span class="kw">DESC</span>;
 <span class="cm">-- অর্থ: আগে Class ছোট→বড় সাজান; Class সমান হলে Roll বড়→ছোট সাজান।</span></pre>
 
@@ -3028,7 +3032,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 </div>
 
 <div class="ch6-pc-grid">
-  <div class="ch6-pc pro"><div class="pc-h">✓ Sorting-এর সুবিধা</div><ul><li>ডেটা সাজানো থাকায় চোখে দেখা ও রিপোর্ট তৈরি সহজ।</li><li>সাজানো আউটপুটে চোখে দেখে খোঁজা ও রিপোর্ট তৈরি সহজ (বাইনারি সার্চ আলাদা অ্যালগরিদম)।</li></ul></div>
+  <div class="ch6-pc pro"><div class="pc-h">✓ Sorting-এর সুবিধা</div><ul><li>সাজানো আউটপুটে সহজে চোখে দেখে খোঁজা ও রিপোর্ট তৈরি করা যায় (বাইনারি সার্চ একটি আলাদা অ্যালগরিদম)।</li></ul></div>
   <div class="ch6-pc con"><div class="pc-h">✗ Sorting-এর অসুবিধা</div><ul><li>নতুন রেকর্ড যোগ করলে আবার নতুন করে সর্ট করতে হয়।</li><li>পুরো ডেটার সাজানো কপি রাখলে বেশি মেমোরি ও সময় লাগে। <em>(নোট: SQL-এর <code>ORDER BY</code> মূল টেবিল স্থায়ীভাবে বদলায় না — কেবল আউটপুট সাজায়।)</em></li></ul></div>
 </div>
 
@@ -3060,7 +3064,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
   <table class="ch6-fit">
     <thead><tr><th>বিষয়</th><th>Sorting (সর্টিং)</th><th>Indexing (ইনডেক্সিং)</th></tr></thead>
     <tbody>
-      <tr><td><strong>মূল টেবিলের ক্রম</strong></td><td>বদলে যায় (নতুন সাজানো কপি তৈরি হয়)।</td><td><strong>অপরিবর্তিত</strong> থাকে (পয়েন্টার আলাদা থাকে)।</td></tr>
+      <tr><td><strong>মূল টেবিলের ক্রম</strong></td><td>সাজানো ফাইল/কপিতে ক্রম বদলাতে পারে; তবে SQL-এর <code>ORDER BY</code> শুধু আউটপুট সাজায় (মূল টেবিল বদলায় না)।</td><td><strong>অপরিবর্তিত</strong> থাকে (পয়েন্টার আলাদা থাকে)।</td></tr>
       <tr><td><strong>আপডেট প্রক্রিয়া</strong></td><td>ডেটা বদলালে বারবার সর্ট করতে হয়।</td><td><strong>স্বয়ংক্রিয়ভাবে</strong> আপডেট হয়।</td></tr>
       <tr><td><strong>খোঁজার গতি</strong></td><td>সাধারণ / মাঝারি দ্রুত।</td><td><strong>অত্যন্ত দ্রুত।</strong></td></tr>
       <tr><td><strong>INSERT/UPDATE গতি</strong></td><td>তুলনামূলক কম প্রভাব পড়ে।</td><td><strong>ধীর হয়</strong> (ইনডেক্স ফাইলও আপডেট করতে হয়)।</td></tr>
@@ -3130,7 +3134,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
   </div>
   <div class="ch6-item-card" style="margin:0;">
     <div class="ch6-item-head"><span>২. Asymmetric Key Cryptography</span><span><button class="ref-pill nctb" data-ref="n_237" onclick="openRef('n_237')" type="button">📗 পৃ. ২৩৭</button> <button class="ref-pill m" data-ref="m_657" onclick="openRef('m_657')" type="button">📘 পৃ. ৬৫৭</button></span></div>
-    <p class="ch6-item-body">প্রতি ব্যবহারকারীর <strong>জোড়া কি</strong> থাকে: <strong>Public Key</strong> (সবাইকে দেওয়া হয় — এনক্রিপ্ট করতে) ও <strong>Private Key</strong> (নিজের কাছে গোপন — ডিক্রিপ্ট করতে)। অপর নাম: <strong>Public Key Cryptography</strong>।</p>
+    <p class="ch6-item-body">প্রতি ব্যবহারকারীর <strong>জোড়া কি</strong> থাকে: <strong>Public Key</strong> (সবাইকে দেওয়া হয় — এনক্রিপ্ট করতে) ও <strong>Private Key</strong> (নিজের কাছে গোপন — ডিক্রিপ্ট করতে)। অপর নাম: <strong>Public Key Cryptography</strong>। উদাহরণ অ্যালগরিদম: <mark class="hl-y"><strong>RSA</strong></mark> (এছাড়া ECC, Diffie-Hellman)।</p>
     <p class="ch6-item-body" style="margin-bottom:0;font-size:0.91em;"><strong>ক–খ–গ উদাহরণ:</strong> <strong>ক</strong> যদি <strong>খ</strong>-এর Public Key দিয়ে এনক্রিপ্ট করে পাঠায়, তবে শুধু <strong>খ</strong> নিজের Private Key দিয়ে পড়তে পারবে — <strong>গ</strong> পারবে না।</p>
   </div>
 </div>
@@ -3296,7 +3300,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
       <tr><td>২. জটিল Relation/JOIN ও <strong>ACID</strong> লেনদেনে সেরা।</td><td>২. বিপুল Big Data ও দ্রুত Scaling-এ সেরা।</td></tr>
       <tr><td>৩. স্ট্রাকচার্ড ডেটায় খোঁজা খুব সহজ।</td><td>৩. জটিল রিলেশনাল কুয়েরি তুলনামূলক কঠিন।</td></tr>
       <tr><td>৪. প্রায় ৫০ বছরের পুরোনো ও সবচেয়ে ব্যবহৃত।</td><td>৪. আধুনিক ওয়েব, ক্লাউড ও সোশ্যাল অ্যাপে দ্রুত বাড়ছে।</td></tr>
-      <tr><td>৫. MySQL, PostgreSQL, SQLite, Oracle।</td><td>৫. <strong>MongoDB</strong>, Cassandra, Redis (Key–Value/Graph)।</td></tr>
+      <tr><td>৫. MySQL, PostgreSQL, SQLite, Oracle।</td><td>৫. <strong>MongoDB</strong> (Document), <strong>Redis</strong> (Key–Value), <strong>Cassandra</strong> (Wide-column), <strong>Neo4j</strong> (Graph)।</td></tr>
     </tbody>
   </table>
 </div>
@@ -4944,6 +4948,8 @@ const MiniSQL = (function () {
           touched.add(key);
           outputs.push({ type: 'msg', level: 'ok', text: `✓ ${key} থেকে মোছা হয়েছে: ${del} সারি` });
         }
+      } else if (/^PRAGMA\b/i.test(stmt)) {
+        outputs.push({ type: 'msg', level: 'ok', text: `✓ ${stmt} (Foreign Key যাচাই সক্রিয়)` });
       } else {
         throw new Error('অসমর্থিত স্টেটমেন্ট: ' + stmt.slice(0, 36));
       }
