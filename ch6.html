@@ -2058,101 +2058,206 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
   <li><strong>নন-রিলেশনাল বা NoSQL ডেটাবেজ <span class="ch6-new-badge">নতুন ২০২৬–২৭</span>:</strong> টেবিল ছাড়া নমনীয় কাঠামোতে বিপুল ও অগোছালো ডেটা (Web Apps, Social Media) দ্রুত পরিচালনা করে — বিস্তারিত <strong>ধাপ ৮</strong>-এ।</li>
 </ul>
 
+<div class="ch6-intro">
+  <span class="ci-k">ডেটাবেজ মডেল বা সংগঠন (Database Models — ৪টি স্ট্রাকচার) <span class="ch6-old-badge">পুরোনো</span></span> <button class="ref-pill tp" data-ref="tpcq_72" onclick="openRef('tpcq_72')" type="button">📕 CQ #72 (ক)</button> <span style="font-size:0.86em;color:var(--muted);">মাহবুব পুরোনো পৃ. ৫১৭</span><br/>
+  ডেটাবেজের ভেতরে ডেটা সংরক্ষণের কাঠামো এবং রেকর্ডগুলো পরস্পরের সাথে কীভাবে সম্পর্কিত থাকবে তার পরিকল্পিত ধারণাকে <strong>ডেটাবেজ মডেল</strong> বলে। নিচে ৪টি মডেল পরপর বিস্তারিত বিবরণ, নিজস্ব চিত্র ও প্রশ্নে চেনার হিন্টসসহ সাজানো হলো:
+</div>
+
 <div class="ch6-item-card">
-  <div class="ch6-item-head"><span>ডেটাবেজ মডেল বা সংগঠন (Database Models — ৪টি স্ট্রাকচার) <span class="ch6-old-badge">পুরোনো</span></span><span>মাহবুব পুরোনো পৃ. ৫১৭</span></div>
-  <p class="ch6-item-body" style="margin-bottom:4px;">ডেটাবেজের ভেতরে ডেটা কীভাবে সাজানো ও পরস্পরের সাথে যুক্ত থাকবে তার কাঠামোকে <strong>ডেটাবেজ মডেল</strong> বলে। পুরোনো সিলেবাসে ৪টি মূল মডেল পড়ানো হয়:</p>
+  <div class="ch6-item-head"><span>১. লিস্ট স্ট্রাকচার মডেল (List Structure / সরল সংগঠন) <span class="ch6-old-badge">পুরোনো</span></span><span>মাহবুব পৃ. ৫১৭</span></div>
   <ul class="ch6-pts">
-    <li><strong>১. লিস্ট স্ট্রাকচার মডেল (List Structure / সরল সংগঠন):</strong> কেবল ১টি ডেটাবেজ শিট বা টেবিল থাকে এবং রেকর্ডগুলো একটি কী-ফিল্ডের ক্রমে সাজানো থাকে। সব রেকর্ড সমান গুরুত্বপূর্ণ; ডেটা খুঁজতে তুলনামূলক বেশি সময় লাগে (ইনডেক্স ব্যবহারে গতি বাড়ে)।</li>
-    <li><strong>২. হায়ারার্কিক্যাল স্ট্রাকচার মডেল (Hierarchical / Tree Structure):</strong> ডেটা গাছের শাখা-প্রশাখার মতো (Parent → Child) সাজানো থাকে। শীর্ষের মূল এনটিটিকে বলে <mark class="hl-y">রুট (Root)</mark>। প্রতিটি Parent-এর একাধিক Child থাকতে পারে, কিন্তু প্রতিটি Child-এর কেবল ১টিই Parent থাকে (<code>1 : M</code>)। উদাহরণ: <code>কলেজ (Root) → বিজ্ঞান / মানবিক / ব্যবসায় → পদার্থ / রসায়ন / জীববিজ্ঞান</code>।</li>
-    <li><strong>৩. নেটওয়ার্ক স্ট্রাকচার মডেল (Network Structure):</strong> ডেটাগুলো <mark class="hl-y">পারস্পরিক লিঙ্কের (Link) মাধ্যমে</mark> গ্রাফের মতো যুক্ত থাকে। এতে একটি Child-এর <strong>একাধিক Parent</strong> থাকতে পারে (<code>M : M</code> সম্ভব) এবং যেকোনো আইটেম থেকে সরাসরি অন্য আইটেমে যাওয়া যায় বলে সার্চিংয়ে সময় কম লাগে।</li>
-    <li><strong>৪. রিলেশনাল ডেটাবেজ মডেল (Relational Model):</strong> বহুল ব্যবহৃত আধুনিক মডেল — একাধিক টেবিল Primary Key ও Foreign Key-এর মাধ্যমে পরস্পর যুক্ত থাকে। <em>(পুরোনো বইয়ে এর দুটি শাখাও উল্লেখ আছে: <strong>মাল্টি-ডাইমেনশনাল মডেল</strong> ও <strong>অবজেক্ট-ওরিয়েন্টেড মডেল</strong>।)</em></li>
+    <li><strong>সংজ্ঞা ও গঠন:</strong> যে ডেটাবেজ <mark class="hl-y">কেবল একটি ডেটাটেবিল</mark> নিয়ে গঠিত এবং রেকর্ডসমূহ কোনো একটি কী-ফিল্ডের অনুক্রমে সাজানো থাকে, তাকে লিস্ট স্ট্রাকচার বা সরল মডেল বলে।</li>
+    <li><strong>বৈশিষ্ট্য:</strong> এ সংগঠনে <strong>সব রেকর্ড সমান গুরুত্বপূর্ণ</strong> — কোনো প্যারেন্ট-চাইল্ড স্তরবিন্যাস বা একাধিক টেবিলের সম্পর্ক নেই।</li>
+    <li><strong>সুবিধা ও সীমাবদ্ধতা:</strong> তৈরি ও বোঝা সহজ; কিন্তু রেকর্ডের ফিল্ডের সাথে একে একে তুলনা করে খুঁজতে হয় বলে <strong>ডেটা অনুসন্ধানে বেশি সময় লাগে</strong> (ইনডেক্স ব্যবহারে সার্চিং গতি কিছুটা বাড়ে)।</li>
   </ul>
-  <div class="ch6-svg-wrap" style="margin:10px 0 8px;">
-    <svg viewBox="0 0 760 158" width="100%" role="img" aria-label="List, Hierarchical, Network এবং Relational ডেটাবেজ মডেল">
-      <defs>
-        <marker id="dm_arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#38bdf8"/></marker>
-      </defs>
-      <!-- Panel 1: List -->
-      <rect x="6" y="8" width="175" height="142" rx="9" fill="rgba(148,163,184,0.06)" stroke="rgba(148,163,184,0.32)"/>
-      <text x="93" y="27" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">১. List Structure</text>
-      <rect x="26" y="40" width="135" height="20" rx="4" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
-      <text x="93" y="54" text-anchor="middle" fill="currentColor" font-size="10">101 | Rahim | Dhaka</text>
-      <rect x="26" y="65" width="135" height="20" rx="4" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
-      <text x="93" y="79" text-anchor="middle" fill="currentColor" font-size="10">102 | Karim | Khulna</text>
-      <rect x="26" y="90" width="135" height="20" rx="4" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
-      <text x="93" y="104" text-anchor="middle" fill="currentColor" font-size="10">103 | Nadia | Rajshahi</text>
-      <text x="93" y="132" text-anchor="middle" fill="#94a3b8" font-size="10">একক ফ্ল্যাট শিট (সরল ক্রম)</text>
-
-      <!-- Panel 2: Hierarchical -->
-      <rect x="195" y="8" width="176" height="142" rx="9" fill="rgba(148,163,184,0.06)" stroke="rgba(148,163,184,0.32)"/>
-      <text x="283" y="27" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">২. Hierarchical (Tree)</text>
-      <rect x="253" y="38" width="60" height="20" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399"/>
-      <text x="283" y="52" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">Root</text>
-      <line x1="270" y1="58" x2="240" y2="75" stroke="#34d399" stroke-width="1.4"/>
-      <line x1="296" y1="58" x2="326" y2="75" stroke="#34d399" stroke-width="1.4"/>
-      <rect x="212" y="75" width="54" height="19" rx="4" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
-      <text x="239" y="88" text-anchor="middle" fill="currentColor" font-size="9.5">বিজ্ঞান</text>
-      <rect x="300" y="75" width="54" height="19" rx="4" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
-      <text x="327" y="88" text-anchor="middle" fill="currentColor" font-size="9.5">ব্যবসায়</text>
-      <line x1="229" y1="94" x2="220" y2="108" stroke="#34d399" stroke-width="1.3"/>
-      <line x1="249" y1="94" x2="262" y2="108" stroke="#34d399" stroke-width="1.3"/>
-      <line x1="327" y1="94" x2="327" y2="108" stroke="#34d399" stroke-width="1.3"/>
-      <circle cx="220" cy="114" r="7" fill="rgba(52,211,153,0.22)" stroke="#34d399"/>
-      <text x="220" y="117" text-anchor="middle" fill="currentColor" font-size="8.5">P</text>
-      <circle cx="262" cy="114" r="7" fill="rgba(52,211,153,0.22)" stroke="#34d399"/>
-      <text x="262" y="117" text-anchor="middle" fill="currentColor" font-size="8.5">C</text>
-      <circle cx="327" cy="114" r="7" fill="rgba(52,211,153,0.22)" stroke="#34d399"/>
-      <text x="327" y="117" text-anchor="middle" fill="currentColor" font-size="8.5">A</text>
-      <text x="283" y="138" text-anchor="middle" fill="#94a3b8" font-size="10">প্রতি Child-এর ১টিই Parent</text>
-
-      <!-- Panel 3: Network -->
-      <rect x="385" y="8" width="176" height="142" rx="9" fill="rgba(148,163,184,0.06)" stroke="rgba(148,163,184,0.32)"/>
-      <text x="473" y="27" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">৩. Network (Links)</text>
-      <rect x="405" y="42" width="52" height="20" rx="4" fill="rgba(251,191,36,0.16)" stroke="#fbbf24"/>
-      <text x="431" y="56" text-anchor="middle" fill="currentColor" font-size="9.5">শিক্ষক ১</text>
-      <rect x="489" y="42" width="52" height="20" rx="4" fill="rgba(251,191,36,0.16)" stroke="#fbbf24"/>
-      <text x="515" y="56" text-anchor="middle" fill="currentColor" font-size="9.5">শিক্ষক ২</text>
-      <line x1="425" y1="62" x2="418" y2="95" stroke="#fbbf24" stroke-width="1.3"/>
-      <line x1="440" y1="62" x2="470" y2="95" stroke="#fbbf24" stroke-width="1.3"/>
-      <line x1="505" y1="62" x2="476" y2="95" stroke="#fbbf24" stroke-width="1.3"/>
-      <line x1="520" y1="62" x2="526" y2="95" stroke="#fbbf24" stroke-width="1.3"/>
-      <rect x="398" y="95" width="44" height="19" rx="4" fill="rgba(251,191,36,0.12)" stroke="#fbbf24"/>
-      <text x="420" y="108" text-anchor="middle" fill="currentColor" font-size="9">ছাত্র A</text>
-      <rect x="451" y="95" width="44" height="19" rx="4" fill="rgba(251,191,36,0.22)" stroke="#fbbf24"/>
-      <text x="473" y="108" text-anchor="middle" fill="currentColor" font-size="9">ছাত্র B</text>
-      <rect x="504" y="95" width="44" height="19" rx="4" fill="rgba(251,191,36,0.12)" stroke="#fbbf24"/>
-      <text x="526" y="108" text-anchor="middle" fill="currentColor" font-size="9">ছাত্র C</text>
-      <text x="473" y="136" text-anchor="middle" fill="#94a3b8" font-size="10">একাধিক Parent সম্ভব (M:M)</text>
-
-      <!-- Panel 4: Relational -->
-      <rect x="575" y="8" width="179" height="142" rx="9" fill="rgba(148,163,184,0.06)" stroke="rgba(148,163,184,0.32)"/>
-      <text x="664" y="27" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">৪. Relational (Tables)</text>
-      <rect x="588" y="45" width="60" height="58" rx="5" fill="rgba(56,189,248,0.13)" stroke="#38bdf8"/>
-      <text x="618" y="60" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700">Student</text>
-      <line x1="588" y1="66" x2="648" y2="66" stroke="#38bdf8" stroke-width="0.9"/>
-      <text x="618" y="79" text-anchor="middle" fill="currentColor" font-size="9">ID (PK)</text>
-      <text x="618" y="93" text-anchor="middle" fill="currentColor" font-size="9">Name</text>
-      <line x1="648" y1="75" x2="679" y2="75" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#dm_arr)"/>
-      <rect x="681" y="45" width="60" height="58" rx="5" fill="rgba(52,211,153,0.13)" stroke="#34d399"/>
-      <text x="711" y="60" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700">Result</text>
-      <line x1="681" y1="66" x2="741" y2="66" stroke="#34d399" stroke-width="0.9"/>
-      <text x="711" y="79" text-anchor="middle" fill="currentColor" font-size="9">ID (FK)</text>
-      <text x="711" y="93" text-anchor="middle" fill="currentColor" font-size="9">GPA</text>
-      <text x="664" y="132" text-anchor="middle" fill="#94a3b8" font-size="10">PK ↔ FK দিয়ে টেবিল সংযোগ</text>
-    </svg>
-    <div class="ch6-fig-cap">চিত্র ১.২ — চারটি ডেটাবেজ মডেল বা সংগঠন (পুরোনো সিলেবাস)</div>
-  </div>
-  <div class="ch6-tbl-wrap">
-    <table class="ch6-fit">
-      <thead><tr><th>মডেল</th><th>কাঠামো</th><th>সম্পর্কের ধরন</th><th>সার্চিং / বৈশিষ্ট্য</th></tr></thead>
+  <div class="ch6-mini-tbl" style="margin:8px 0 4px;">
+    <div class="mt-h"><span>একক ফ্ল্যাট টেবিল (কোনো স্তরবিন্যাস বা আলাদা রিলেশন টেবিল নেই)</span><span>লিস্ট</span></div>
+    <table>
+      <thead><tr><th>Name</th><th>J_date</th><th>Designation</th><th>Address</th></tr></thead>
       <tbody>
-        <tr><td><strong>List</strong></td><td>একক শিট/তালিকা</td><td>সরাসরি রিলেশন নেই</td><td>সরল, তবে খোঁজা ধীরগতির</td></tr>
-        <tr><td><strong>Hierarchical</strong></td><td>গাছের শাখা (Tree / Root)</td><td>1:M (১টি Parent)</td><td>দ্রুত খোঁজা যায়; কাঠামো অনমনীয়</td></tr>
-        <tr><td><strong>Network</strong></td><td>লিঙ্কভিত্তিক গ্রাফ</td><td>M:M (একাধিক Parent)</td><td>সরাসরি সংযোগে খুব দ্রুত, তবে নকশা জটিল</td></tr>
-        <tr><td><strong>Relational</strong></td><td>সারি-কলামযুক্ত টেবিল</td><td>1:1, 1:M, M:M (PK↔FK)</td><td>সবচেয়ে নমনীয় ও আধুনিক (উভয় সিলেবাসে)</td></tr>
+        <tr><td>Javed Ahmed</td><td>5/3/09</td><td>Manager</td><td>Dhaka</td></tr>
+        <tr><td>Tareq Hasan</td><td>2/8/08</td><td>Accountant</td><td>Khulna</td></tr>
+        <tr><td>Rahman</td><td>3/4/08</td><td>Operator</td><td>Comilla</td></tr>
+        <tr><td>Sakib Hasan</td><td>01/2/09</td><td>Officer</td><td>Dhaka</td></tr>
+        <tr><td>Mamun Miah</td><td>12/02/05</td><td>Operator</td><td>Comilla</td></tr>
       </tbody>
     </table>
   </div>
+  <div class="ch6-fig-cap" style="text-align:center;font-size:0.82em;color:var(--muted);margin-bottom:6px;">চিত্র ১.২(ক) — লিস্ট স্ট্রাকচার মডেল (একক শিট / সরল অনুক্রম)</div>
+  <div class="ch6-tip-line"><strong>প্রশ্নে কী হিন্টস থাকলে লিস্ট স্ট্রাকচার হবে?</strong> উদ্দীপকে <strong>মাত্র ১টি একক ফ্ল্যাট টেবিল</strong>, কোনো Parent-Child স্তর বা টেবিল-রিলেশন না থাকা, অথবা <em>“সব রেকর্ড সমান গুরুত্বপূর্ণ / খুঁজতে বেশি সময় লাগে”</em> (যেমন ছোট দোকান, ব্যক্তিগত অ্যাড্রেস বা হাজিরা তালিকা) উল্লেখ থাকলে উত্তর <strong>লিস্ট স্ট্রাকচার মডেল</strong>।</div>
+</div>
+
+<div class="ch6-item-card">
+  <div class="ch6-item-head"><span>২. হায়ারার্কিক্যাল স্ট্রাকচার মডেল (Hierarchical / Tree Structure) <span class="ch6-old-badge">পুরোনো</span></span><span>মাহবুব পৃ. ৫১৭</span></div>
+  <ul class="ch6-pts">
+    <li><strong>সংজ্ঞা ও গঠন:</strong> একাধিক স্তরবিশিষ্ট <strong>শাখা-প্রশাখা বা Tree Structure</strong> ব্যবহার করে ডেটা সাজানো থাকে।</li>
+    <li><strong>রুট ও সম্পর্ক:</strong> শীর্ষ বা টপ এনটিটিকে <mark class="hl-y">রুট (Root)</mark> বলে। প্রতিটি Parent-এর <strong>একাধিক Child</strong> থাকতে পারে, কিন্তু প্রতিটি Child-এর <strong>কেবল ১টিই Parent</strong> থাকে (<code>1 : M</code> সম্পর্ক)।</li>
+    <li><strong>সুবিধা ও সীমাবদ্ধতা:</strong> রুট থেকে শুধু প্রয়োজনীয় শাখায় গিয়ে ডেটা খোঁজা হয় (বাকি শাখায় যেতে হয় না বলে <strong>সময় অনেক কম লাগে</strong>); তবে কাঠামো অনমনীয় এবং <code>M : M</code> সম্পর্ক সরাসরি দেখানো কঠিন।</li>
+  </ul>
+  <div class="ch6-svg-wrap" style="margin:8px 0 4px;">
+    <svg viewBox="0 0 560 202" width="100%" role="img" aria-label="হায়ারার্কিক্যাল বা ট্রি স্ট্রাকচার মডেল">
+      <!-- Root -->
+      <rect x="225" y="10" width="110" height="30" rx="6" fill="rgba(52,211,153,0.20)" stroke="#34d399" stroke-width="1.4"/>
+      <text x="280" y="29" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">কলেজ (Root)</text>
+      <!-- Lines from Root to Level 2 -->
+      <line x1="280" y1="40" x2="280" y2="54" stroke="#34d399" stroke-width="1.5"/>
+      <line x1="95" y1="54" x2="465" y2="54" stroke="#34d399" stroke-width="1.5"/>
+      <line x1="95" y1="54" x2="95" y2="68" stroke="#34d399" stroke-width="1.5"/>
+      <line x1="280" y1="54" x2="280" y2="68" stroke="#34d399" stroke-width="1.5"/>
+      <line x1="465" y1="54" x2="465" y2="68" stroke="#34d399" stroke-width="1.5"/>
+      <!-- Level 2 -->
+      <rect x="40" y="68" width="110" height="28" rx="6" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
+      <text x="95" y="86" text-anchor="middle" fill="currentColor" font-size="12">কলা বিভাগ</text>
+      <rect x="220" y="68" width="120" height="28" rx="6" fill="rgba(52,211,153,0.16)" stroke="#34d399"/>
+      <text x="280" y="86" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">বিজ্ঞান বিভাগ</text>
+      <rect x="410" y="68" width="110" height="28" rx="6" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
+      <text x="465" y="86" text-anchor="middle" fill="currentColor" font-size="12">বাণিজ্য বিভাগ</text>
+      <!-- Lines from Science to Level 3 -->
+      <line x1="280" y1="96" x2="280" y2="110" stroke="#34d399" stroke-width="1.5"/>
+      <line x1="150" y1="110" x2="410" y2="110" stroke="#34d399" stroke-width="1.5"/>
+      <line x1="150" y1="110" x2="150" y2="122" stroke="#34d399" stroke-width="1.5"/>
+      <line x1="280" y1="110" x2="280" y2="122" stroke="#34d399" stroke-width="1.5"/>
+      <line x1="410" y1="110" x2="410" y2="122" stroke="#34d399" stroke-width="1.5"/>
+      <!-- Level 3 -->
+      <rect x="95" y="122" width="110" height="26" rx="5" fill="rgba(56,189,248,0.12)" stroke="#38bdf8"/>
+      <text x="150" y="139" text-anchor="middle" fill="currentColor" font-size="11.5">পদার্থবিজ্ঞান</text>
+      <rect x="235" y="122" width="90" height="26" rx="5" fill="rgba(56,189,248,0.12)" stroke="#38bdf8"/>
+      <text x="280" y="139" text-anchor="middle" fill="currentColor" font-size="11.5">রসায়ন</text>
+      <rect x="355" y="122" width="110" height="26" rx="5" fill="rgba(56,189,248,0.16)" stroke="#38bdf8"/>
+      <text x="410" y="139" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">জীববিজ্ঞান</text>
+      <!-- Lines from Biology to Level 4 -->
+      <line x1="410" y1="148" x2="410" y2="159" stroke="#38bdf8" stroke-width="1.4"/>
+      <line x1="340" y1="159" x2="480" y2="159" stroke="#38bdf8" stroke-width="1.4"/>
+      <line x1="340" y1="159" x2="340" y2="169" stroke="#38bdf8" stroke-width="1.4"/>
+      <line x1="480" y1="159" x2="480" y2="169" stroke="#38bdf8" stroke-width="1.4"/>
+      <!-- Level 4 -->
+      <rect x="288" y="169" width="104" height="24" rx="5" fill="rgba(56,189,248,0.10)" stroke="#38bdf8"/>
+      <text x="340" y="185" text-anchor="middle" fill="currentColor" font-size="11">প্রাণিবিজ্ঞান</text>
+      <rect x="428" y="169" width="104" height="24" rx="5" fill="rgba(56,189,248,0.10)" stroke="#38bdf8"/>
+      <text x="480" y="185" text-anchor="middle" fill="currentColor" font-size="11">উদ্ভিদবিজ্ঞান</text>
+    </svg>
+    <div class="ch6-fig-cap">চিত্র ১.২(খ) — হায়ারার্কিক্যাল মডেল (রুট থেকে শাখা-প্রশাখা; প্রতিটি Child-এর কেবল ১টিই Parent)</div>
+  </div>
+  <div class="ch6-tip-line"><strong>প্রশ্নে কী হিন্টস থাকলে হায়ারার্কিক্যাল হবে?</strong> উদ্দীপকে <strong>গাছের শাখা-প্রশাখা (Tree)</strong>, <strong>টপ / রুট (Root)</strong>, <strong>১টি Parent → একাধিক Child (<code>1:M</code>)</strong>, বা ওপর থেকে নিচে নির্দিষ্ট স্তরবিন্যাস (যেমন কলেজ → বিভাগ → বিষয়, অফিস → শাখা → কর্মী, বা ফোল্ডার ট্রি) থাকলে উত্তর <strong>হায়ারার্কিক্যাল মডেল</strong>।</div>
+</div>
+
+<div class="ch6-item-card">
+  <div class="ch6-item-head"><span>৩. নেটওয়ার্ক স্ট্রাকচার মডেল (Network Structure Model) <span class="ch6-old-badge">পুরোনো</span></span><span>মাহবুব পৃ. ৫১৭</span></div>
+  <ul class="ch6-pts">
+    <li><strong>সংজ্ঞা ও গঠন:</strong> ডেটাগুলো <mark class="hl-y">পারস্পরিক সংযোগ বা লিঙ্কের (Link) মাধ্যমে</mark> গ্রাফের মতো সম্পর্কযুক্ত থাকে এবং অনুসন্ধানের জন্য কী-ফিল্ড ও লিঙ্ক ব্যবহৃত হয়।</li>
+    <li><strong>মূল পার্থক্য (<code>M : M</code>):</strong> এটি <mark class="hl-y">Many-to-Many (M : M) রিলেশনভিত্তিক</mark> — অর্থাৎ একটি Child-এর <strong>একাধিক Parent</strong> থাকতে পারে (হায়ারার্কিক্যালের এক-Parent সীমাবদ্ধতা এখানে থাকে না)।</li>
+    <li><strong>সুবিধা ও সীমাবদ্ধতা:</strong> যেকোনো আইটেম থেকে <strong>সরাসরি অন্য আইটেমে যাওয়া যায়</strong> বলে সার্চিংয়ে সময় খুব কম লাগে এবং দ্রুত সংযোগ সম্ভব; তবে গঠন ও রক্ষণাবেক্ষণ তুলনামূলক জটিল।</li>
+  </ul>
+  <div class="ch6-svg-wrap" style="margin:8px 0 4px;">
+    <svg viewBox="0 0 560 198" width="100%" role="img" aria-label="নেটওয়ার্ক স্ট্রাকচার মডেল">
+      <!-- Top College -->
+      <rect x="235" y="8" width="90" height="27" rx="6" fill="rgba(251,191,36,0.20)" stroke="#fbbf24" stroke-width="1.4"/>
+      <text x="280" y="26" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="700">কলেজ</text>
+      <!-- Lines College -> Dept -->
+      <line x1="280" y1="35" x2="280" y2="47" stroke="#fbbf24" stroke-width="1.4"/>
+      <line x1="100" y1="47" x2="460" y2="47" stroke="#fbbf24" stroke-width="1.4"/>
+      <line x1="100" y1="47" x2="100" y2="57" stroke="#fbbf24" stroke-width="1.4"/>
+      <line x1="280" y1="47" x2="280" y2="57" stroke="#fbbf24" stroke-width="1.4"/>
+      <line x1="460" y1="47" x2="460" y2="57" stroke="#fbbf24" stroke-width="1.4"/>
+      <!-- Depts -->
+      <rect x="52" y="57" width="96" height="25" rx="5" fill="rgba(251,191,36,0.13)" stroke="#fbbf24"/>
+      <text x="100" y="74" text-anchor="middle" fill="currentColor" font-size="11.5">বিভাগ-ক</text>
+      <rect x="232" y="57" width="96" height="25" rx="5" fill="rgba(251,191,36,0.13)" stroke="#fbbf24"/>
+      <text x="280" y="74" text-anchor="middle" fill="currentColor" font-size="11.5">বিভাগ-খ</text>
+      <rect x="412" y="57" width="96" height="25" rx="5" fill="rgba(251,191,36,0.13)" stroke="#fbbf24"/>
+      <text x="460" y="74" text-anchor="middle" fill="currentColor" font-size="11.5">বিভাগ-গ</text>
+      <!-- Dept -> Teachers -->
+      <line x1="80" y1="82" x2="66" y2="104" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="120" y1="82" x2="152" y2="104" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="262" y1="82" x2="240" y2="104" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="298" y1="82" x2="326" y2="104" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="442" y1="82" x2="412" y2="104" stroke="#94a3b8" stroke-width="1.2"/>
+      <line x1="478" y1="82" x2="498" y2="104" stroke="#94a3b8" stroke-width="1.2"/>
+      <!-- Cross-links Teachers and Classes (Many-to-Many) -->
+      <line x1="66" y1="129" x2="132" y2="164" stroke="#ef4444" stroke-width="1.3"/>
+      <line x1="152" y1="129" x2="132" y2="164" stroke="#ef4444" stroke-width="1.3"/>
+      <line x1="152" y1="129" x2="280" y2="164" stroke="#ef4444" stroke-width="1.3"/>
+      <line x1="240" y1="129" x2="132" y2="164" stroke="#ef4444" stroke-width="1.3"/>
+      <line x1="240" y1="129" x2="280" y2="164" stroke="#ef4444" stroke-width="1.3"/>
+      <line x1="326" y1="129" x2="280" y2="164" stroke="#ef4444" stroke-width="1.3"/>
+      <line x1="326" y1="129" x2="428" y2="164" stroke="#ef4444" stroke-width="1.3"/>
+      <line x1="412" y1="129" x2="280" y2="164" stroke="#ef4444" stroke-width="1.3"/>
+      <line x1="412" y1="129" x2="428" y2="164" stroke="#ef4444" stroke-width="1.3"/>
+      <line x1="498" y1="129" x2="428" y2="164" stroke="#ef4444" stroke-width="1.3"/>
+      <!-- Teachers -->
+      <rect x="28" y="104" width="76" height="25" rx="5" fill="rgba(56,189,248,0.13)" stroke="#38bdf8"/>
+      <text x="66" y="121" text-anchor="middle" fill="currentColor" font-size="10.5">শিক্ষক-ক</text>
+      <rect x="114" y="104" width="76" height="25" rx="5" fill="rgba(56,189,248,0.13)" stroke="#38bdf8"/>
+      <text x="152" y="121" text-anchor="middle" fill="currentColor" font-size="10.5">শিক্ষক-খ</text>
+      <rect x="202" y="104" width="76" height="25" rx="5" fill="rgba(56,189,248,0.13)" stroke="#38bdf8"/>
+      <text x="240" y="121" text-anchor="middle" fill="currentColor" font-size="10.5">শিক্ষক-গ</text>
+      <rect x="288" y="104" width="76" height="25" rx="5" fill="rgba(56,189,248,0.13)" stroke="#38bdf8"/>
+      <text x="326" y="121" text-anchor="middle" fill="currentColor" font-size="10.5">শিক্ষক-ঘ</text>
+      <rect x="374" y="104" width="76" height="25" rx="5" fill="rgba(56,189,248,0.13)" stroke="#38bdf8"/>
+      <text x="412" y="121" text-anchor="middle" fill="currentColor" font-size="10.5">শিক্ষক-ঙ</text>
+      <rect x="460" y="104" width="76" height="25" rx="5" fill="rgba(56,189,248,0.13)" stroke="#38bdf8"/>
+      <text x="498" y="121" text-anchor="middle" fill="currentColor" font-size="10.5">শিক্ষক-চ</text>
+      <!-- Classes -->
+      <rect x="82" y="164" width="100" height="26" rx="5" fill="rgba(239,68,68,0.14)" stroke="#ef4444"/>
+      <text x="132" y="181" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">শ্রেণি-১</text>
+      <rect x="230" y="164" width="100" height="26" rx="5" fill="rgba(239,68,68,0.14)" stroke="#ef4444"/>
+      <text x="280" y="181" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">শ্রেণি-২</text>
+      <rect x="378" y="164" width="100" height="26" rx="5" fill="rgba(239,68,68,0.14)" stroke="#ef4444"/>
+      <text x="428" y="181" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">শ্রেণি-৩</text>
+    </svg>
+    <div class="ch6-fig-cap">চিত্র ১.২(গ) — নেটওয়ার্ক মডেল (লাল ক্রস-লিঙ্ক: একই শ্রেণিতে একাধিক শিক্ষক এবং একজন শিক্ষক একাধিক শ্রেণিতে)</div>
+  </div>
+  <div class="ch6-tip-line"><strong>প্রশ্নে কী হিন্টস থাকলে নেটওয়ার্ক মডেল হবে?</strong> উদ্দীপকে <strong>পারস্পরিক ক্রস-সংযোগ (Link)</strong>, <strong>একটি Child-এর একাধিক Parent (<code>M:M</code>)</strong>, অথবা <em>“যেকোনো আইটেম থেকে সরাসরি অন্য আইটেমে দ্রুত যাওয়া যায়”</em> (যেমন একাধিক শিক্ষক একাধিক শ্রেণিতে পড়ান, বা একাধিক বিভাগ যৌথ প্রজেক্টে যুক্ত) থাকলে উত্তর <strong>নেটওয়ার্ক মডেল</strong>।</div>
+</div>
+
+<div class="ch6-item-card">
+  <div class="ch6-item-head"><span>৪. রিলেশনাল ডেটাবেজ মডেল (Relational Database Model)</span><span><button class="ref-pill mcq" data-ref="mcq_22" onclick="openRef('mcq_22')" type="button">📒 MCQ #436</button> মাহবুব পৃ. ৫১৭</span></div>
+  <ul class="ch6-pts">
+    <li><strong>সংজ্ঞা ও প্রবর্তক:</strong> বহুল ব্যবহৃত আধুনিক মডেল — <mark class="hl-y">একাধিক সারি-কলামযুক্ত টেবিল Primary Key ও Foreign Key-এর মাধ্যমে</mark> পরস্পর যুক্ত থাকে। ১৯৭০ সালে বিজ্ঞানী <strong>E. F. Codd</strong> এটি প্রবর্তন করেন (<strong>উভয় সিলেবাসেই প্রধান মডেল</strong>)।</li>
+    <li><strong>সুবিধা:</strong> <code>1:1</code>, <code>1:M</code> ও <code>M:M</code> সব ধরনের সম্পর্ক সহজে তৈরি করা যায়, ডেটা ডুপ্লিকেশন কমে এবং SQL দিয়ে দ্রুত কুয়েরি করা যায়।</li>
+    <li><strong>দুটি উন্নত ধরন <span class="ch6-old-badge">পুরোনো</span>:</strong> পুরোনো বই অনুযায়ী রিলেশনাল ডেটাবেজ মডেলের দুটি শাখা — <strong>১. মাল্টি-ডাইমেনশনাল মডেল</strong> ও <strong>২. অবজেক্ট-ওরিয়েন্টেড মডেল</strong>।</li>
+  </ul>
+  <div class="ch6-rel-viz rel-2" data-rel-mode="2" style="margin-top:8px;">
+    <div class="ch6-mini-tbl">
+      <div class="mt-h"><span><code>Employee</code></span><span class="pk-tag">Emp_ID = PK</span></div>
+      <table>
+        <thead><tr><th>Emp_ID</th><th>Name</th><th>Post</th></tr></thead>
+        <tbody>
+          <tr data-rsrc="101"><td class="pk-cell">101</td><td>Tareq</td><td>Accountant</td></tr>
+          <tr data-rsrc="102"><td class="pk-cell">102</td><td>Hasan</td><td>Peon</td></tr>
+          <tr data-rsrc="103"><td class="pk-cell">103</td><td>Jabbar</td><td>Driver</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ch6-rel-gap"></div>
+    <div class="ch6-mini-tbl">
+      <div class="mt-h"><span><code>Salary</code></span><span class="fk-tag">Emp_ID = FK</span></div>
+      <table>
+        <thead><tr><th>Emp_ID</th><th>Basic</th><th>Medical</th></tr></thead>
+        <tbody>
+          <tr data-rdst="101"><td class="fk-cell">101</td><td>7500</td><td>1500</td></tr>
+          <tr data-rdst="102"><td class="fk-cell">102</td><td>3500</td><td>1000</td></tr>
+          <tr data-rdst="103"><td class="fk-cell">103</td><td>4200</td><td>750</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <svg class="ch6-rel-svg" aria-hidden="true"></svg>
+  </div>
+  <div class="ch6-rel-cap"><span class="rc-r">●───▶</span> চিত্র ১.২(ঘ) — রিলেশনাল মডেল (<code>Emp_ID</code> কমন ফিল্ডে PK ↔ FK সংযোগ)</div>
+  <div class="ch6-rel-mob-note">সংযোগ: Emp_ID 101→101 · 102→102 · 103→103 (PK ↔ FK)</div>
+  <div class="ch6-tip-line"><strong>প্রশ্নে কী হিন্টস থাকলে রিলেশনাল মডেল হবে?</strong> উদ্দীপকে <strong>২ বা ততোধিক সারি-কলামযুক্ত টেবিল</strong>, <strong>Primary Key / Foreign Key</strong>, <strong>কমন ফিল্ড</strong> (বা Junction Table), অথবা <strong>SQL কুয়েরি</strong> থাকলেই উত্তর <strong>রিলেশনাল মডেল</strong>। <em>(পাঞ্জেরী ২০২৬ টেস্ট পেপারে <code>CQ #72 (ক)</code>-তে “ডেটাবেজ মডেল কী?” এসেছে এবং ৩৫+ রিলেশন সৃজনশীলের প্রায় সবগুলোই রিলেশনাল মডেলের ওপর ভিত্তি করে।)</em></div>
+</div>
+
+<div class="ch6-tbl-wrap">
+  <table class="ch6-fit">
+    <thead><tr><th>মডেল</th><th>কাঠামো</th><th>সম্পর্কের ধরন</th><th>সার্চিং / বৈশিষ্ট্য</th></tr></thead>
+    <tbody>
+      <tr><td><strong>List</strong></td><td>একক শিট/তালিকা</td><td>সরাসরি রিলেশন নেই</td><td>সরল, তবে খোঁজা ধীরগতির</td></tr>
+      <tr><td><strong>Hierarchical</strong></td><td>গাছের শাখা (Tree / Root)</td><td>1:M (১টি Parent)</td><td>দ্রুত খোঁজা যায়; কাঠামো অনমনীয়</td></tr>
+      <tr><td><strong>Network</strong></td><td>লিঙ্কভিত্তিক গ্রাফ</td><td>M:M (একাধিক Parent)</td><td>সরাসরি সংযোগে খুব দ্রুত, তবে নকশা জটিল</td></tr>
+      <tr><td><strong>Relational</strong></td><td>সারি-কলামযুক্ত টেবিল</td><td>1:1, 1:M, M:M (PK↔FK)</td><td>সবচেয়ে নমনীয় ও আধুনিক (উভয় সিলেবাসে)</td></tr>
+    </tbody>
+  </table>
 </div>
 
 <h3 data-tier="S" id="sub-1-3"><input class="sub-cb" data-sub="sub-1-3" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">১.৩ DBMS, RDBMS, DBA ও জনপ্রিয় সফটওয়্যার</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">ক, খ, MCQ</span></span></div></h3>
