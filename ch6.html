@@ -1497,6 +1497,16 @@ img, .page-canvas, .ref-page, .pdf-scroll, .page-scroll {
   background: rgba(52,211,153,0.16); color: var(--green);
   border: 1px solid rgba(52,211,153,0.40); margin-left: 6px;
 }
+.ch6-old-badge {
+  display: inline-block; font-size: max(12px, 0.72em); font-weight: 700;
+  padding: 2px 8px; border-radius: 999px; vertical-align: middle;
+  background: rgba(245, 158, 11, 0.14); color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.36); margin-left: 6px;
+}
+html[data-theme="light"] .ch6-old-badge {
+  background: rgba(217, 119, 6, 0.10); color: #b45309;
+  border-color: rgba(217, 119, 6, 0.34);
+}
 .ch6-mcq-badge {
   display: inline-block; font-size: max(12px, 0.72em); font-weight: 700;
   padding: 2px 8px; border-radius: 999px; vertical-align: middle;
@@ -1895,6 +1905,7 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
 <blockquote>
 <p><strong>পড়ার নির্দেশিকা ও বৈশিষ্ট্য:</strong></p>
 <ul>
+<li><strong>ব্যাচ সংকেত:</strong> <span class="ch6-new-badge" style="margin:0;">নতুন ২০২৬–২৭</span> = শুধু নতুন সিলেবাস · <span class="ch6-old-badge" style="margin:0;">পুরোনো</span> = শুধু পুরোনো সিলেবাস (২০১৬–১৯ বোর্ড ও পুরোনো মাহবুব বই) · ব্যাজহীন অংশ = <strong>উভয় ব্যাচের জন্যই আবশ্যিক</strong>।</li>
 <li>প্রতিটি ধাপ <strong>সহজ থেকে কঠিন ক্রমে ধাপে ধাপে</strong> সাজানো হয়েছে — যাতে আগের ধাপ না পড়ে পরের ধাপে আটকে যেতে না হয় এবং বর্তমান ও ২০২৬–২৭ উভয় ব্যাচের সকল টপিক <strong>পূর্ণাঙ্গ</strong> থাকে।</li>
 <li><strong>হাইলাইট সংকেত:</strong> <mark class="hl-y">মূল সংজ্ঞা ও গুরুত্বপূর্ণ নিয়ম</mark> এবং <mark class="hl-r">গুরুত্বপূর্ণ সতর্কতা ও সাধারণ ভুল</mark> — ওপরের <strong>রিভিশন ফোকাস</strong> বাটনে ক্লিক করলে কেবল এই জরুরি অংশগুলো ভেসে উঠবে।</li>
 <li>প্রতিটি ধাপের নিচে পরিচ্ছন্ন <strong>প্রশ্নভাণ্ডার ড্রয়ার (▼)</strong> রয়েছে: <strong>ক/খ ও MCQ</strong> নিজে উত্তর যাচাই করার জন্য এবং <strong>পাঞ্জেরী CQ #1–#79 ও ২০২৬ বোর্ড প্রশ্ন</strong> উদ্দীপক-ইঙ্গিত ও ক্লিকেবল রেফারেন্স পিলসহ — যাতে ক্লিক করেই ডান পাশের প্যানে মূল পাতা সরাসরি দেখা যায়।</li>
@@ -2019,11 +2030,130 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
   </ul></div>
 </div>
 
-<p class="pt-body" style="margin-bottom:2px;"><strong>গঠন অনুযায়ী ডেটাবেজ প্রধানত ২ প্রকার:</strong> <button class="ref-pill nctb" data-ref="n_214" onclick="openRef('n_214')" type="button">📗 পৃ. ২১৪</button> <button class="ref-pill m" data-ref="m_621" onclick="openRef('m_621')" type="button">📘 পৃ. ৬২১</button></p>
+<div class="ch6-item-card">
+  <div class="ch6-item-head"><span>Entity, Entity Set, Attribute, Value ও Field বনাম Record <span class="ch6-old-badge">পুরোনো</span></span><span>মাহবুব পুরোনো পৃ. ৫১৪–৫১৫</span></div>
+  <ul class="ch6-pts">
+    <li><strong>Entity (এনটিটি):</strong> বাস্তব জগতের যেকোনো শনাক্তযোগ্য বস্তু বা ব্যক্তি, যার সম্পর্কে তথ্য রাখা হয় (যেমন একজন কর্মী বা শিক্ষার্থী)।</li>
+    <li><strong>Entity Set (এনটিটি সেট):</strong> একই জাতীয় সব এনটিটির সমষ্টি — অর্থাৎ ডেটাবেজের পুরো <strong>টেবিল</strong>।</li>
+    <li><strong>Attribute (অ্যাট্রিবিউট):</strong> এনটিটির বৈশিষ্ট্য বা গুণ, যা টেবিলের কলাম/ফিল্ড হিসেবে থাকে (যেমন <code>Name, Roll, Dept</code>)।</li>
+    <li><strong>Value (ভ্যালু):</strong> প্রতিটি অ্যাট্রিবিউটে রাখা নির্দিষ্ট মান (যেমন <code>Mizan</code> বা <code>4.85</code>)।</li>
+  </ul>
+  <div class="ch6-tbl-wrap" style="margin-top:8px;">
+    <table class="ch6-even-2">
+      <thead><tr><th>ফিল্ড (Field / Column)</th><th>রেকর্ড (Record / Row / Tuple)</th></tr></thead>
+      <tbody>
+        <tr><td>১. টেবিলের উল্লম্ব কলামকে ফিল্ড বলে।</td><td>১. টেবিলের আনুভূমিক সারিকে রেকর্ড বলে।</td></tr>
+        <tr><td>২. একটি ফিল্ডে কেবল একই ধরনের ডেটা থাকে।</td><td>২. একটি রেকর্ডে বিভিন্ন ধরনের ডেটা থাকে।</td></tr>
+        <tr><td>৩. একা কোনো পূর্ণ তথ্য দেয় না (আংশিক)।</td><td>৩. একজন ব্যক্তি/বস্তুর পূর্ণাঙ্গ তথ্য দেয়।</td></tr>
+        <tr><td>৪. উদাহরণ: <code>Roll</code> বা <code>Phone</code> কলাম।</td><td>৪. উদাহরণ: <code>1 | Mizan | 9 | CSE | 4.85</code>।</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<p class="pt-body" style="margin-bottom:2px;"><strong>গঠন অনুযায়ী ডেটাবেজের শ্রেণিবিভাগ (দুই সিলেবাস পাশাপাশি):</strong> <button class="ref-pill nctb" data-ref="n_214" onclick="openRef('n_214')" type="button">📗 পৃ. ২১৪</button> <button class="ref-pill m" data-ref="m_621" onclick="openRef('m_621')" type="button">📘 পৃ. ৬২১</button></p>
 <ul class="ch6-pts">
-  <li><strong>রিলেশনাল ডেটাবেজ (Relational Database):</strong> সারি-কলামযুক্ত টেবিল ও টেবিলগুলোর মধ্যে সম্পর্কের (Relation) মাধ্যমে ডেটা রাখে (প্রায় ৫০ বছরের পুরোনো ও সবচেয়ে ব্যবহৃত)।</li>
-  <li><strong>নন-রিলেশনাল বা NoSQL ডেটাবেজ:</strong> টেবিল ছাড়া নমনীয় কাঠামোতে বিপুল ও অগোছালো ডেটা (Web Apps, Social Media) দ্রুত পরিচালনা করে — বিস্তারিত <strong>ধাপ ৮</strong>-এ।</li>
+  <li><strong>সাধারণ ডেটাবেজ (General DB) <span class="ch6-old-badge">পুরোনো</span>:</strong> কেবল ১টি টেবিল বা সম্পর্কহীন একাধিক টেবিল নিয়ে গঠিত — একসময়ে মাত্র ১টি টেবিলে কাজ করা যায়।</li>
+  <li><strong>রিলেশনাল ডেটাবেজ (Relational DB):</strong> সারি-কলামযুক্ত একাধিক টেবিল ও সম্পর্কের (PK–FK) মাধ্যমে ডেটা রাখে (প্রায় ৫০ বছরের পুরোনো ও সর্বাধিক ব্যবহৃত — <strong>উভয় সিলেবাসেই আছে</strong>)।</li>
+  <li><strong>নন-রিলেশনাল বা NoSQL ডেটাবেজ <span class="ch6-new-badge">নতুন ২০২৬–২৭</span>:</strong> টেবিল ছাড়া নমনীয় কাঠামোতে বিপুল ও অগোছালো ডেটা (Web Apps, Social Media) দ্রুত পরিচালনা করে — বিস্তারিত <strong>ধাপ ৮</strong>-এ।</li>
 </ul>
+
+<div class="ch6-item-card">
+  <div class="ch6-item-head"><span>ডেটাবেজ মডেল বা সংগঠন (Database Models — ৪টি স্ট্রাকচার) <span class="ch6-old-badge">পুরোনো</span></span><span>মাহবুব পুরোনো পৃ. ৫১৭</span></div>
+  <p class="ch6-item-body" style="margin-bottom:4px;">ডেটাবেজের ভেতরে ডেটা কীভাবে সাজানো ও পরস্পরের সাথে যুক্ত থাকবে তার কাঠামোকে <strong>ডেটাবেজ মডেল</strong> বলে। পুরোনো সিলেবাসে ৪টি মূল মডেল পড়ানো হয়:</p>
+  <ul class="ch6-pts">
+    <li><strong>১. লিস্ট স্ট্রাকচার মডেল (List Structure / সরল সংগঠন):</strong> কেবল ১টি ডেটাবেজ শিট বা টেবিল থাকে এবং রেকর্ডগুলো একটি কী-ফিল্ডের ক্রমে সাজানো থাকে। সব রেকর্ড সমান গুরুত্বপূর্ণ; ডেটা খুঁজতে তুলনামূলক বেশি সময় লাগে (ইনডেক্স ব্যবহারে গতি বাড়ে)।</li>
+    <li><strong>২. হায়ারার্কিক্যাল স্ট্রাকচার মডেল (Hierarchical / Tree Structure):</strong> ডেটা গাছের শাখা-প্রশাখার মতো (Parent → Child) সাজানো থাকে। শীর্ষের মূল এনটিটিকে বলে <mark class="hl-y">রুট (Root)</mark>। প্রতিটি Parent-এর একাধিক Child থাকতে পারে, কিন্তু প্রতিটি Child-এর কেবল ১টিই Parent থাকে (<code>1 : M</code>)। উদাহরণ: <code>কলেজ (Root) → বিজ্ঞান / মানবিক / ব্যবসায় → পদার্থ / রসায়ন / জীববিজ্ঞান</code>।</li>
+    <li><strong>৩. নেটওয়ার্ক স্ট্রাকচার মডেল (Network Structure):</strong> ডেটাগুলো <mark class="hl-y">পারস্পরিক লিঙ্কের (Link) মাধ্যমে</mark> গ্রাফের মতো যুক্ত থাকে। এতে একটি Child-এর <strong>একাধিক Parent</strong> থাকতে পারে (<code>M : M</code> সম্ভব) এবং যেকোনো আইটেম থেকে সরাসরি অন্য আইটেমে যাওয়া যায় বলে সার্চিংয়ে সময় কম লাগে।</li>
+    <li><strong>৪. রিলেশনাল ডেটাবেজ মডেল (Relational Model):</strong> বহুল ব্যবহৃত আধুনিক মডেল — একাধিক টেবিল Primary Key ও Foreign Key-এর মাধ্যমে পরস্পর যুক্ত থাকে। <em>(পুরোনো বইয়ে এর দুটি শাখাও উল্লেখ আছে: <strong>মাল্টি-ডাইমেনশনাল মডেল</strong> ও <strong>অবজেক্ট-ওরিয়েন্টেড মডেল</strong>।)</em></li>
+  </ul>
+  <div class="ch6-svg-wrap" style="margin:10px 0 8px;">
+    <svg viewBox="0 0 760 158" width="100%" role="img" aria-label="List, Hierarchical, Network এবং Relational ডেটাবেজ মডেল">
+      <defs>
+        <marker id="dm_arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#38bdf8"/></marker>
+      </defs>
+      <!-- Panel 1: List -->
+      <rect x="6" y="8" width="175" height="142" rx="9" fill="rgba(148,163,184,0.06)" stroke="rgba(148,163,184,0.32)"/>
+      <text x="93" y="27" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">১. List Structure</text>
+      <rect x="26" y="40" width="135" height="20" rx="4" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
+      <text x="93" y="54" text-anchor="middle" fill="currentColor" font-size="10">101 | Rahim | Dhaka</text>
+      <rect x="26" y="65" width="135" height="20" rx="4" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
+      <text x="93" y="79" text-anchor="middle" fill="currentColor" font-size="10">102 | Karim | Khulna</text>
+      <rect x="26" y="90" width="135" height="20" rx="4" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
+      <text x="93" y="104" text-anchor="middle" fill="currentColor" font-size="10">103 | Nadia | Rajshahi</text>
+      <text x="93" y="132" text-anchor="middle" fill="#94a3b8" font-size="10">একক ফ্ল্যাট শিট (সরল ক্রম)</text>
+
+      <!-- Panel 2: Hierarchical -->
+      <rect x="195" y="8" width="176" height="142" rx="9" fill="rgba(148,163,184,0.06)" stroke="rgba(148,163,184,0.32)"/>
+      <text x="283" y="27" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">২. Hierarchical (Tree)</text>
+      <rect x="253" y="38" width="60" height="20" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34d399"/>
+      <text x="283" y="52" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">Root</text>
+      <line x1="270" y1="58" x2="240" y2="75" stroke="#34d399" stroke-width="1.4"/>
+      <line x1="296" y1="58" x2="326" y2="75" stroke="#34d399" stroke-width="1.4"/>
+      <rect x="212" y="75" width="54" height="19" rx="4" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
+      <text x="239" y="88" text-anchor="middle" fill="currentColor" font-size="9.5">বিজ্ঞান</text>
+      <rect x="300" y="75" width="54" height="19" rx="4" fill="rgba(52,211,153,0.12)" stroke="#34d399"/>
+      <text x="327" y="88" text-anchor="middle" fill="currentColor" font-size="9.5">ব্যবসায়</text>
+      <line x1="229" y1="94" x2="220" y2="108" stroke="#34d399" stroke-width="1.3"/>
+      <line x1="249" y1="94" x2="262" y2="108" stroke="#34d399" stroke-width="1.3"/>
+      <line x1="327" y1="94" x2="327" y2="108" stroke="#34d399" stroke-width="1.3"/>
+      <circle cx="220" cy="114" r="7" fill="rgba(52,211,153,0.22)" stroke="#34d399"/>
+      <text x="220" y="117" text-anchor="middle" fill="currentColor" font-size="8.5">P</text>
+      <circle cx="262" cy="114" r="7" fill="rgba(52,211,153,0.22)" stroke="#34d399"/>
+      <text x="262" y="117" text-anchor="middle" fill="currentColor" font-size="8.5">C</text>
+      <circle cx="327" cy="114" r="7" fill="rgba(52,211,153,0.22)" stroke="#34d399"/>
+      <text x="327" y="117" text-anchor="middle" fill="currentColor" font-size="8.5">A</text>
+      <text x="283" y="138" text-anchor="middle" fill="#94a3b8" font-size="10">প্রতি Child-এর ১টিই Parent</text>
+
+      <!-- Panel 3: Network -->
+      <rect x="385" y="8" width="176" height="142" rx="9" fill="rgba(148,163,184,0.06)" stroke="rgba(148,163,184,0.32)"/>
+      <text x="473" y="27" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="700">৩. Network (Links)</text>
+      <rect x="405" y="42" width="52" height="20" rx="4" fill="rgba(251,191,36,0.16)" stroke="#fbbf24"/>
+      <text x="431" y="56" text-anchor="middle" fill="currentColor" font-size="9.5">শিক্ষক ১</text>
+      <rect x="489" y="42" width="52" height="20" rx="4" fill="rgba(251,191,36,0.16)" stroke="#fbbf24"/>
+      <text x="515" y="56" text-anchor="middle" fill="currentColor" font-size="9.5">শিক্ষক ২</text>
+      <line x1="425" y1="62" x2="418" y2="95" stroke="#fbbf24" stroke-width="1.3"/>
+      <line x1="440" y1="62" x2="470" y2="95" stroke="#fbbf24" stroke-width="1.3"/>
+      <line x1="505" y1="62" x2="476" y2="95" stroke="#fbbf24" stroke-width="1.3"/>
+      <line x1="520" y1="62" x2="526" y2="95" stroke="#fbbf24" stroke-width="1.3"/>
+      <rect x="398" y="95" width="44" height="19" rx="4" fill="rgba(251,191,36,0.12)" stroke="#fbbf24"/>
+      <text x="420" y="108" text-anchor="middle" fill="currentColor" font-size="9">ছাত্র A</text>
+      <rect x="451" y="95" width="44" height="19" rx="4" fill="rgba(251,191,36,0.22)" stroke="#fbbf24"/>
+      <text x="473" y="108" text-anchor="middle" fill="currentColor" font-size="9">ছাত্র B</text>
+      <rect x="504" y="95" width="44" height="19" rx="4" fill="rgba(251,191,36,0.12)" stroke="#fbbf24"/>
+      <text x="526" y="108" text-anchor="middle" fill="currentColor" font-size="9">ছাত্র C</text>
+      <text x="473" y="136" text-anchor="middle" fill="#94a3b8" font-size="10">একাধিক Parent সম্ভব (M:M)</text>
+
+      <!-- Panel 4: Relational -->
+      <rect x="575" y="8" width="179" height="142" rx="9" fill="rgba(148,163,184,0.06)" stroke="rgba(148,163,184,0.32)"/>
+      <text x="664" y="27" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">৪. Relational (Tables)</text>
+      <rect x="588" y="45" width="60" height="58" rx="5" fill="rgba(56,189,248,0.13)" stroke="#38bdf8"/>
+      <text x="618" y="60" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700">Student</text>
+      <line x1="588" y1="66" x2="648" y2="66" stroke="#38bdf8" stroke-width="0.9"/>
+      <text x="618" y="79" text-anchor="middle" fill="currentColor" font-size="9">ID (PK)</text>
+      <text x="618" y="93" text-anchor="middle" fill="currentColor" font-size="9">Name</text>
+      <line x1="648" y1="75" x2="679" y2="75" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#dm_arr)"/>
+      <rect x="681" y="45" width="60" height="58" rx="5" fill="rgba(52,211,153,0.13)" stroke="#34d399"/>
+      <text x="711" y="60" text-anchor="middle" fill="#34d399" font-size="9.5" font-weight="700">Result</text>
+      <line x1="681" y1="66" x2="741" y2="66" stroke="#34d399" stroke-width="0.9"/>
+      <text x="711" y="79" text-anchor="middle" fill="currentColor" font-size="9">ID (FK)</text>
+      <text x="711" y="93" text-anchor="middle" fill="currentColor" font-size="9">GPA</text>
+      <text x="664" y="132" text-anchor="middle" fill="#94a3b8" font-size="10">PK ↔ FK দিয়ে টেবিল সংযোগ</text>
+    </svg>
+    <div class="ch6-fig-cap">চিত্র ১.২ — চারটি ডেটাবেজ মডেল বা সংগঠন (পুরোনো সিলেবাস)</div>
+  </div>
+  <div class="ch6-tbl-wrap">
+    <table class="ch6-fit">
+      <thead><tr><th>মডেল</th><th>কাঠামো</th><th>সম্পর্কের ধরন</th><th>সার্চিং / বৈশিষ্ট্য</th></tr></thead>
+      <tbody>
+        <tr><td><strong>List</strong></td><td>একক শিট/তালিকা</td><td>সরাসরি রিলেশন নেই</td><td>সরল, তবে খোঁজা ধীরগতির</td></tr>
+        <tr><td><strong>Hierarchical</strong></td><td>গাছের শাখা (Tree / Root)</td><td>1:M (১টি Parent)</td><td>দ্রুত খোঁজা যায়; কাঠামো অনমনীয়</td></tr>
+        <tr><td><strong>Network</strong></td><td>লিঙ্কভিত্তিক গ্রাফ</td><td>M:M (একাধিক Parent)</td><td>সরাসরি সংযোগে খুব দ্রুত, তবে নকশা জটিল</td></tr>
+        <tr><td><strong>Relational</strong></td><td>সারি-কলামযুক্ত টেবিল</td><td>1:1, 1:M, M:M (PK↔FK)</td><td>সবচেয়ে নমনীয় ও আধুনিক (উভয় সিলেবাসে)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
 
 <h3 data-tier="S" id="sub-1-3"><input class="sub-cb" data-sub="sub-1-3" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">১.৩ DBMS, RDBMS, DBA ও জনপ্রিয় সফটওয়্যার</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">ক, খ, MCQ</span></span></div></h3>
 
@@ -2078,6 +2208,15 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
       <tr><td><strong>MS Access</strong></td><td>বাণিজ্যিক (MS Office)</td><td>ছোট অফিস/স্কুলে সহজে শেখার জন্য (পুরোনো HSC MCQ-তে বেশি আসে)</td></tr>
     </tbody>
   </table>
+</div>
+
+<div class="ch6-item-card">
+  <div class="ch6-item-head"><span>DBMS-এর ৫ উপাদান, Data Dictionary ও ৩-স্তর ভিউ <span class="ch6-old-badge">পুরোনো</span></span><span>মাহবুব পুরোনো পৃ. ৫১৯–৫২১</span></div>
+  <ul class="ch6-pts">
+    <li><strong>DBMS-এর ৫টি মূল উপাদান:</strong> ① <strong>সফটওয়্যার</strong> (DBMS, OS), ② <strong>হার্ডওয়্যার</strong> (কম্পিউটার, স্টোরেজ), ③ <strong>ডেটা</strong>, ④ <strong>ব্যবহারকারী</strong> (Application Programmer, DBA, End-User), এবং ⑤ <strong>পদ্ধতি (Procedures)</strong> (লগ-ইন, ব্যাকআপ, পরিচালনা নিয়ম)।</li>
+    <li><strong>ডেটা ডিকশনারি (Data Dictionary):</strong> ডেটা সম্পর্কে ডেটা বা <strong>Metadata</strong> — টেবিলের গঠন, ফিল্ডের নাম, ডেটা টাইপ, সাইজ ও নিয়মাবলি এখানে সংরক্ষিত থাকে।</li>
+    <li><strong>DBMS-এর ৩-স্তর ভিউ (Three-Level Architecture):</strong> ① <strong>External / User View</strong> (ব্যবহারকারী ফর্ম/রিপোর্টে যা দেখে), ② <strong>Conceptual / Global View</strong> (পুরো ডেটাবেজের যুক্তিগত গঠন ও রিলেশন), ③ <strong>Internal / Physical View</strong> (হার্ডডিস্কে ডেটা কোথায় ও কীভাবে সংরক্ষিত আছে)।</li>
+  </ul>
 </div>
 
 <div class="ch6-trap-card">
@@ -2166,6 +2305,25 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
     <li><strong>Lookup Wizard (সিলেট ১৯ #6 খ):</strong> ভুল বানান এড়াতে আগে থেকেই সুনির্দিষ্ট মানের তালিকা (যেমন শুধু <code>Science, Arts, Commerce</code>) ঠিক করে দেওয়া হয়।</li>
   </ul>
   </div>
+</div>
+
+<div class="ch6-item-card">
+  <div class="ch6-item-head"><span>MS Access Field Properties ও Number সাইজ <span class="ch6-old-badge">পুরোনো</span></span><span>মাহবুব পুরোনো পৃ. ৫২৬–৫২৭</span></div>
+  <div class="ch6-tbl-wrap">
+    <table class="ch6-even-2">
+      <thead><tr><th>Property</th><th>কাজ</th></tr></thead>
+      <tbody>
+        <tr><td><code>Field Size</code></td><td>ফিল্ডে সর্বোচ্চ কত বড় মান রাখা যাবে তা নির্ধারণ করে।</td></tr>
+        <tr><td><code>Format</code> ও <code>Input Mask</code></td><td>ডেটা কীভাবে প্রদর্শিত হবে (<code>Format</code>) ও কীভাবে ইনপুট নিতে হবে (<code>Input Mask</code>, যেমন ফোন <code>01XXX-XXXXXX</code>)।</td></tr>
+        <tr><td><code>Caption</code> ও <code>Default Value</code></td><td>কলামের প্রদর্শন-নাম (<code>Caption</code>) এবং ফাঁকা রাখলে স্বয়ংক্রিয় মান (<code>Default Value</code>)।</td></tr>
+        <tr><td><code>Validation Rule</code> ও <code>Required</code></td><td>ভুল মান আটকায় (যেমন <code>&gt;=0 AND &lt;=100</code>) এবং <code>Required</code> দিলে ঘরটি ফাঁকা রাখা যায় না।</td></tr>
+        <tr><td><code>Allow Zero Length</code> ও <code>Indexed</code></td><td>ফাঁকা স্ট্রিং <code>""</code> অনুমোদন ও দ্রুত খোঁজার জন্য ইনডেক্স সক্রিয় করা।</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="ch6-pts">
+    <li><strong>Number ফিল্ডের উপ-ধরন ও সাইজ (MCQ):</strong> <code>Byte</code> (১ বাইট, 0–255), <code>Integer</code> (২ বাইট), <code>Long Integer</code> (৪ বাইট), <code>Single</code> (৪ বাইট), <code>Double</code> (৮ বাইট), <code>Decimal</code> (১২ বাইট)।</li>
+  </ul>
 </div>
 
 <h3 data-tier="S" id="sub-2-2"><input class="sub-cb" data-sub="sub-2-2" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">২.২ বোর্ডের ৬টি সাধারণ ডেটা টাইপ সতর্কতা ও CQ (গ) মডেল উত্তর</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">গ, MCQ</span></span></div></h3>
@@ -2356,6 +2514,7 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
   <div class="ch6-rel-cap"><span class="rc-r">●───▶</span> প্রতিটি সারি থেকে ঠিক ১টি চিকন লাল তীর (কোথাও শাখা খোলেনি) ⇒ <strong>1 : 1</strong></div>
   <div class="ch6-rel-mob-note">সংযোগ: Roll 1→1 · Roll 2→2 · Roll 3→3 (উভয় পাশে ইউনিক)</div>
   <p class="ch6-item-body" style="margin-bottom:0;font-size:0.92em;"><strong>লক্ষ করুন:</strong> <code>student_info</code>-তে রোল <code>1</code> একবার, <code>student_contact</code>-এও রোল <code>1</code> একবারই আছে — নিরাপত্তার জন্য সংবেদনশীল তথ্য (বেতন/ঠিকানা) আলাদা টেবিলে রাখতে 1:1 কাজে লাগে।</p>
+  <div class="ch6-tip-line"><strong>প্রশ্নে কী থাকলে 1:1 হবে? (টেস্ট পেপার প্যাটার্ন — ঢা. বো. ১৯ #1, য. বো. ১৯ #7):</strong> দুটি টেবিলেই <strong>কমন ফিল্ড থাকে</strong> (যেমন <code>Roll</code> বা <code>St-Id</code>) এবং <strong>দুই টেবিলেই প্রতিটি মান ঠিক একবার করে</strong> থাকে (ডুপ্লিকেট নেই)। PK/FK লেখা না থাকলেও একটিকে PK ও অন্যটিকে <code>FK + UNIQUE</code> ধরে <strong>1:1</strong> লিখুন।</div>
 </div>
 
 <div class="ch6-item-card">
@@ -2394,6 +2553,7 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
   <div class="ch6-rel-cap"><span class="rc-r">●</span> বাম পাশে চিকন ১টি বিন্দু = <strong>One (1)</strong> · <span class="rc-r">──&lt;</span> ডান পাশে ২টি লাল তীর খুলে গেছে = <strong>Many (M)</strong></div>
   <div class="ch6-rel-mob-note">সংযোগ: Roll 1 ──&lt; (Bangla, English) · Roll 2 ──&lt; (Bangla, English)</div>
   <p class="ch6-item-body" style="margin-bottom:0;font-size:0.92em;"><strong>বাস্তব উদাহরণ:</strong> একজন শিক্ষক → অনেক কোর্স; একজন ক্রেতা → অনেক অর্ডার; একটি বিভাগ → অনেক শিক্ষার্থী (সম্মিলিত বোর্ড ২০২৬ <button class="ref-pill m" data-ref="m_692" onclick="openRef('m_692')" type="button">📘 বোর্ড ২০২৬</button>)।</p>
+  <div class="ch6-tip-line"><strong>প্রশ্নে কী থাকলে 1:M বা M:1 হবে? (ব. বো. ১৯ #8, রাজউক #34):</strong> ① <strong>কমন ফিল্ডসহ:</strong> এক টেবিলে প্রতিটি মান একবার (<code>50001, 50002</code>) এবং অন্য টেবিলে একই মান বারবার (<code>50001, 50001</code>) থাকে — রিপিট টেবিলটিই <strong>Many</strong> (উল্টো দিক থেকে দেখালে <strong>M:1</strong>)। ② <strong>কমন ফিল্ড ছাড়া:</strong> একটি টেবিল অন্যটির অধীন হলে (যেমন <code>Employee + Salary</code>) Parent-এর PK-কে Child-এ নতুন FK কলাম হিসেবে যোগ করে <strong>1:M</strong> করতে হয়।</div>
 </div>
 
 <div class="ch6-item-card">
@@ -2447,6 +2607,7 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
     <li><strong>লক্ষ করুন:</strong> Roll <code>2</code> (Mosharraf) ৩টি ক্লাবে আছে, আবার <code>Cricket</code> ক্লাবে Roll <code>1</code> ও <code>2</code> দুজনেই আছে। <em>(বাস্তব নিয়মটি আগে ভাবুন — নমুনা ডেটায় কম সারি থাকলেও নীতিগতভাবে উভয় দিক থেকে একাধিক হলে M:M হবে।)</em></li>
     <li><strong>কলেজ পরীক্ষায় সবচেয়ে বেশি আসা M:M জুটিগুলো:</strong> <code>Salesman + Product → Sales_Info</code> (<button class="ref-pill tp" data-ref="tpcq_33" onclick="openRef('tpcq_33')" type="button">📕 CQ #33</button>), <code>Customer + Product → Order_Details</code> (<button class="ref-pill tp" data-ref="tpcq_35" onclick="openRef('tpcq_35')" type="button">📕 CQ #35</button>, <button class="ref-pill tp" data-ref="tpcq_40" onclick="openRef('tpcq_40')" type="button">📕 CQ #40</button>), <code>Teacher + Course → Joining_Info</code>, <code>Doctor + Patient → Appointment</code> (<button class="ref-pill tp" data-ref="tpcq_54" onclick="openRef('tpcq_54')" type="button">📕 CQ #54</button>)।</li>
   </ul>
+  <div class="ch6-tip-line"><strong>প্রশ্নে কী থাকলে M:M হবে? (ভিকারুননিসা #33, আইডিয়াল #35, BAF শাহীন #40):</strong> <strong>দুটিই স্বাধীন Master Table</strong> থাকে এবং সাধারণত <strong>সরাসরি কোনো কমন ফিল্ড থাকে না</strong> (যেমন <code>SID</code> বনাম <code>P.ID</code> বা <code>Cu_id</code> বনাম <code>Pro_id</code>)। উত্তর লিখবেন: সরাসরি রিলেশন সম্ভব নয়, তবে মাঝে <strong>৩য় Junction Table</strong> তৈরি করে উভয় PK-কে FK বসালে <strong>1:M + M:1 = M:M</strong> হয় <em>(প্রথম বিকল্প হিসেবে #33/#35-এ Child টেবিলে FK যোগ করে 1:M-ও দেখানো থাকে)</em>।</div>
 </div>
 
 <div class="ch6-svg-wrap">
@@ -2516,6 +2677,14 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
       <tr><td><strong>চেনার উপায়</strong></td><td>দুই টেবিলেই কমন ফিল্ড একবার করে</td><td>একটিতে ইউনিক, অন্যটিতে বারবার</td><td>দুটি আলাদা Master Table, কমন ফিল্ড নেই</td></tr>
     </tbody>
   </table>
+</div>
+
+<div class="ch6-item-card">
+  <div class="ch6-item-head"><span>রিলেশনশিপের ডিগ্রি (Degree of Relationship) <span class="ch6-old-badge">পুরোনো</span></span><span>মাহবুব পুরোনো পৃ. ৫৪৬</span></div>
+  <ul class="ch6-pts">
+    <li><strong>ডিগ্রি কী?</strong> একটি রিলেশনশিপে মোট যতটি এনটিটি বা টেবিল অংশগ্রহণ করে, সেই সংখ্যাকে <strong>Degree of Relationship</strong> বলে।</li>
+    <li><strong>৩ প্রকার:</strong> ① <strong>Unary (ডিগ্রি ১):</strong> ১টি এনটিটি নিজের সাথেই যুক্ত; ② <strong>Binary (ডিগ্রি ২):</strong> ২টি এনটিটির মধ্যে সম্পর্ক (সবচেয়ে প্রচলিত); ③ <strong>Ternary (ডিগ্রি ৩):</strong> ৩টি এনটিটির মধ্যে একত্রে সম্পর্ক।</li>
+  </ul>
 </div>
 
 <div class="ch6-trick-box">
@@ -2692,7 +2861,16 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
 </ul></div>
 
 <div class="ch6-item-card">
-  <div class="ch6-item-head"><span>SQL বনাম SQLite ও দরকারি CLI কমান্ড</span><span><button class="ref-pill nctb" data-ref="n_223" onclick="openRef('n_223')" type="button">📗 পৃ. ২২৩</button> <button class="ref-pill m" data-ref="m_633" onclick="openRef('m_633')" type="button">📘 পৃ. ৬৩৩</button> <button class="ref-pill tp" data-ref="tpcq_79" onclick="openRef('tpcq_79')" type="button">📕 CQ #79</button> <button class="ref-pill m" data-ref="m_695" onclick="openRef('m_695')" type="button">📘 চ. বো. ২০২৬</button></span></div>
+  <div class="ch6-item-head"><span>MS Access কুয়েরির ৫ ধরন, ৩টি কুয়েরি ভাষা ও SQL-এর ৫ বিভাগ <span class="ch6-old-badge">পুরোনো</span></span><span>মাহবুব পুরোনো পৃ. ৫৩০–৫৩৩</span></div>
+  <ul class="ch6-pts">
+    <li><strong>MS Access কুয়েরির ৫ ধরন:</strong> ① <code>Select Query</code> (শর্তসাপেক্ষে ডেটা খোঁজা), ② <code>Parameter Query</code> (ডায়ালগ বক্সে রানটাইম মান নিয়ে খোঁজা), ③ <code>Crosstab Query</code> (সামারি/সারণি আকারে উপস্থাপন), ④ <code>Action Query</code> — ৪ প্রকার: <code>Make Table</code>, <code>Append</code> (নতুন রেকর্ড যোগ — বোর্ড ‘ক’), <code>Delete</code> ও <code>Update</code>, ⑤ <code>Unmatched Query</code> (দুটি টেবিলের অমিল রেকর্ড খোঁজা)।</li>
+    <li><strong>কুয়েরি ল্যাঙ্গুয়েজের ৩ ধরন:</strong> ① <strong><code>QUEL</code></strong> (Tuple Relational Calculus ভিত্তিক), ② <strong><code>QBE</code></strong> (Query By Example — উদাহরণ দিয়ে কুয়েরি), ③ <strong><code>SQL</code></strong> (Structured Query Language)।</li>
+    <li><strong>SQL-এর ৫টি বিভাগ:</strong> <code>DDL</code> (গঠন), <code>DML</code> (ডেটা পরিচালনা), <code>DCL</code> (অনুমতি — <code>GRANT, REVOKE</code>), <code>TCL / TCS</code> (ট্রানজেকশন — <code>COMMIT, ROLLBACK, SAVEPOINT</code>), এবং <code>SCS</code> (সেশন নিয়ন্ত্রণ — <code>ALTER SESSION, SET ROLE</code>)।</li>
+  </ul>
+</div>
+
+<div class="ch6-item-card">
+  <div class="ch6-item-head"><span>SQL বনাম SQLite ও দরকারি CLI কমান্ড <span class="ch6-new-badge">নতুন ২০২৬–২৭</span></span><span><button class="ref-pill nctb" data-ref="n_223" onclick="openRef('n_223')" type="button">📗 পৃ. ২২৩</button> <button class="ref-pill m" data-ref="m_633" onclick="openRef('m_633')" type="button">📘 পৃ. ৬৩৩</button> <button class="ref-pill tp" data-ref="tpcq_79" onclick="openRef('tpcq_79')" type="button">📕 CQ #79</button> <button class="ref-pill m" data-ref="m_695" onclick="openRef('m_695')" type="button">📘 চ. বো. ২০২৬</button></span></div>
   <ul class="ch6-pts">
     <li><strong>মূল পার্থক্য:</strong> <strong>SQL</strong> একটি কুয়েরি ভাষা, আর <strong>SQLite</strong> হলো একটি হালকা, ফ্রি, ওপেন-সোর্স ও সার্ভারলেস <strong>RDBMS সফটওয়্যার</strong>।</li>
     <li><strong>নির্মাতা ও ভাষা:</strong> ২০০০ সালে <strong>Dr. Richard Hipp</strong> তৈরি করেন; এটি <mark class="hl-y"><strong>C প্রোগ্রামিং ভাষায়</strong></mark> লেখা (চট্টগ্রাম বোর্ড ২০২৬ MCQ #25)।</li>
@@ -3058,6 +3236,15 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
   <div class="ch6-pc con"><div class="pc-h">✗ অসুবিধা (NCTB CQ #6 ঘ ও Dhaka Coll. #36)</div><ul><li><strong><code>INSERT</code>, <code>UPDATE</code> ও <code>DELETE</code> ধীর হয়।</strong> কারণ প্রতিবার মূল টেবিলের পাশাপাশি আলাদা <strong>Index File</strong>-ও পুনরায় সাজিয়ে আপডেট করতে হয়।</li><li>অতিরিক্ত ইনডেক্স ফাইল ডিস্ক/মেমোরি জায়গা নেয়।</li></ul></div>
 </div>
 
+<div class="ch6-item-card">
+  <div class="ch6-item-head"><span>ইনডেক্স ফাইলের ৩ প্রকারভেদ <span class="ch6-old-badge">পুরোনো</span></span><span>মাহবুব পুরোনো পৃ. ৫৪৪</span></div>
+  <ul class="ch6-pts">
+    <li><strong>১. Single Index File (<code>.idx</code>):</strong> প্রতিটি ফিল্ডের জন্য আলাদা ১টি করে ইনডেক্স ফাইল তৈরি হয়।</li>
+    <li><strong>২. Compound Index File (<code>.cdx</code>):</strong> একই ফাইলের ভেতরে একাধিক ফিল্ডের ইনডেক্স ট্যাগ একত্রে থাকে।</li>
+    <li><strong>৩. Structural Compound Index File:</strong> মূল টেবিলের একই নামে তৈরি হয় এবং টেবিল খোলার সাথে সাথেই স্বয়ংক্রিয়ভাবে খোলে ও আপডেট হয়।</li>
+  </ul>
+</div>
+
 <h3 data-tier="S" id="sub-6-3"><input class="sub-cb" data-sub="sub-6-3" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৬.৩ Sorting বনাম Indexing তুলনা ও মেমোরি-বিভ্রান্তি সমাধান</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">খ, ঘ, MCQ</span></span></div></h3>
 
 <div class="ch6-tbl-wrap">
@@ -3082,6 +3269,15 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
   <div class="ch6-tip-line"><strong>মনে রাখার উপায়:</strong> প্রশ্নের ভাষা দেখে ঠিক সেই যুক্তিটিই লিখুন। আর মনে রাখুন: <mark class="hl-y">ডেটা বের করতে <strong>Query</strong> অপরিহার্য, আর Query দ্রুত করতে <strong>Indexing</strong> সাহায্য করে</mark> (রাজশাহী ২০১৬ <button class="ref-pill tp" data-ref="tpcq_22" onclick="openRef('tpcq_22')" type="button">📕 CQ #22</button>)।</div>
 </div>
 
+<div class="ch6-item-card">
+  <div class="ch6-item-head"><span>ফরম (Form) ও ফরম্যাটেড রিপোর্ট (Formatted Report — ৬টি অংশ) <span class="ch6-old-badge">পুরোনো</span></span><span>মাহবুব পুরোনো পৃ. ৫৪৯–৫৫০ · CQ #19</span></div>
+  <ul class="ch6-pts">
+    <li><strong>ফরম (Form):</strong> ডেটা এন্ট্রি, প্রদর্শন ও সংশোধনের জন্য সহজ গ্রাফিক্যাল ইউজার ইন্টারফেস (UI)।</li>
+    <li><strong>ফরম্যাটেড রিপোর্ট (Formatted Report):</strong> মার্জিন, হেডার, ফুটারসহ প্রিন্টযোগ্য সারাংশ উপস্থাপনা — এর <strong>৬টি অংশ</strong>:
+      <br/>① <code>Report Header</code> (শুধু ১ম পাতার শুরুতে) · ② <code>Page Header</code> (প্রতি পাতার ওপরে) · ③ <code>Group Header</code> (প্রতি গ্রুপের শুরুতে) · ④ <code>Detail</code> (মূল ডেটা) · ⑤ <code>Page Footer</code> (প্রতি পাতার নিচে) · ⑥ <code>Report Footer</code> (সর্বশেষ পাতার শেষে — মোট/গড়)।</li>
+  </ul>
+</div>
+
 <details class="q-drawer"><summary><span class="qd-arrow">▶</span><span class="qd-title">প্রশ্নভাণ্ডার ৬ — ক, খ, MCQ ও পাঞ্জেরী CQ তালিকা (ক্লিক করে খুলুন)</span><span class="qd-badge">৩ ক্যাটাগরি · ৪ প্রশ্ন · ৪ CQ</span></summary><div class="q-drawer-body"><div class="cat-title"><span>১.</span> জ্ঞানমূলক ও অনুধাবনমূলক (ক ও খ)</div><div class="subcat-blk"><div class="subcat-head">ইনডেক্সিং ও মেমোরি তুলনা</div><div class="qa-row"><div class="qa-top"><span class="qa-q">১. (খ) ইনডেক্সিংয়ের পর INSERT, UPDATE ও DELETE ধীর হয় কেন? (ঢাকা কলেজ #36, NCTB CQ #6 ঘ)</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link" data-ref="tpcq_36" onclick="openRef('tpcq_36')" type="button">#36 ঢাকা কলেজ</button><button class="r-link mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">#445</button></div><div class="qa-ans"><p>প্রতিটি INSERT, UPDATE বা DELETE অপারেশনে শুধু মূল টেবিল নয়, সংশ্লিষ্ট প্রতিটি <strong>Index File</strong>-ও পুনরায় সাজিয়ে আপডেট করতে হয় — তাই তুলনামূলক বেশি সময় লাগে।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">২. (খ) সর্টিং বনাম ইনডেক্সিং মেমোরি প্রশ্নের দুটি দিক (বরিশাল ১৬ #26, দিনাজপুর #59)</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link" data-ref="tpcq_26" onclick="openRef('tpcq_26')" type="button">#26 বরিশাল ১৬</button><button class="r-link" data-ref="tpcq_59" onclick="openRef('tpcq_59')" type="button">#59 দিনাজপুর</button></div><div class="qa-ans"><p>সর্টিং-এ বেশি মেমোরি চাইলে বলুন: পুরো ডেটা টেবিলেরই সাজানো কপি তৈরি হয়। ইনডেক্সিং-এ বেশি মেমোরি চাইলে বলুন: মূল টেবিলের পাশাপাশি আলাদা একটি Index File জমা রাখতে হয়।</p></div></div></div><div class="cat-title"><span>২.</span> বোর্ড ও সাজেশন MCQ অনুশীলন</div><div class="subcat-blk"><div class="subcat-head">Sorting, Indexing ও স্বয়ংক্রিয় আপডেট</div><div class="qa-row"><div class="qa-top"><span class="qa-q">১. ঊর্ধ্ব/নিম্নক্রম, স্বয়ংক্রিয় ইনডেক্স আপডেট ও ডেটা এন্ট্রি সময়</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">#445, #447–448, #466</button><button class="r-link mcq" data-ref="mcq_24" onclick="openRef('mcq_24')" type="button">#478, #484</button><button class="r-link mcq" data-ref="mcq_25" onclick="openRef('mcq_25')" type="button">#489, #492</button></div><div class="qa-ans"><p>ঊর্ধ্ব/নিম্নক্রমে সাজানো = <strong>Sorting</strong> (#447, #489); ইনডেক্সিংয়ে ডেটা এন্ট্রিতে বেশি সময় লাগে ও স্বয়ংক্রিয়ভাবে ইনডেক্স ফাইল আপডেট হয় (#445, #484)।</p></div></div></div><div class="cat-title"><span>৩.</span> সৃজনশীল ক্যাটাগরি (গ ও ঘ)</div><div class="subcat-blk"><div class="subcat-head">Query বনাম Sorting বনাম Indexing ও ORDER BY</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">Query, Sorting ও Indexing-এর ৩-মুখী তুলনা</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_22" onclick="openRef('tpcq_22')" type="button">#22 রাজশাহী ১৬</button><button class="r-link" data-ref="tpcq_37" onclick="openRef('tpcq_37')" type="button">#37 আদমজী</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">ঘ.</span> ডেটা বের করতে Query অপরিহার্য; Sorting-এ বারবার সাজাতে হয়, কিন্তু Indexing স্বয়ংক্রিয়ভাবে আপডেট হয়ে Query দ্রুত করে।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">ORDER BY ASC / DESC ব্যবহার করে সাজানো আউটপুট</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_28" onclick="openRef('tpcq_28')" type="button">#28 কুমিল্লা ক্যাডেট</button><button class="r-link" data-ref="tpcq_55" onclick="openRef('tpcq_55')" type="button">#55 শেরপুর</button><button class="r-link" data-ref="tpcq_73" onclick="openRef('tpcq_73')" type="button">#73 হালিশহর</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> <code>SELECT * FROM Book ORDER BY book_name ASC;</code> বা <code>ORDER BY Price DESC;</code>।</div></div></div></div></div></details>
 
 <div class="dhap-sep"><span>ধাপ ৬ সমাপ্ত</span></div>
@@ -3102,6 +3298,15 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
     <li><strong>অ্যাক্সেস কন্ট্রোল, পাসওয়ার্ড ও পারমিশন (<button class="ref-pill nctb" data-ref="n_236" onclick="openRef('n_236')" type="button">📗 পৃ. ২৩৬</button>):</strong> ব্যবহারকারীকে নির্দিষ্ট টেবিল বা কাজের অনুমতি (যেমন শুধু <code>SELECT</code>, কিন্তু <code>INSERT/UPDATE/DELETE</code> নয়) দেওয়া। <strong>⚠️ সতর্কতা:</strong> <code>Oracle, MySQL, PostgreSQL, SQL Server</code>-এ এই পারমিশন সুবিধা আছে, কিন্তু <strong><code>SQLite</code>-এ নেই।</strong></li>
     <li><strong>আধুনিক সুরক্ষা প্রযুক্তি (<button class="ref-pill m" data-ref="m_654" onclick="openRef('m_654')" type="button">📘 পৃ. ৬৫৪</button>):</strong> <strong>Data Masking</strong> (PII গোপন করা, যেমন <code>017****5678</code>), <strong>Data Erasure</strong>, <strong>Scrambling</strong>, ও <strong>Firewall</strong>।</li>
   </ol>
+</div>
+
+<div class="ch6-item-card">
+  <div class="ch6-item-head"><span>ডেটা সিকিউরিটির ৩টি মূল উপাদান (CIA Triad) <span class="ch6-old-badge">পুরোনো</span></span><span>মাহবুব পুরোনো পৃ. ৫৫৩</span></div>
+  <ul class="ch6-pts">
+    <li><strong>গোপনীয়তা (Confidentiality):</strong> অননুমোদিত ব্যক্তি যেন তথ্য পড়তে না পারে (এনক্রিপশন দিয়ে নিশ্চিত করা হয়)।</li>
+    <li><strong>সত্যতা / অখণ্ডতা (Integrity):</strong> ডেটা যেন পথে বা সিস্টেমে বিকৃত/পরিবর্তিত না হয়।</li>
+    <li><strong>প্রাপ্যতা (Availability):</strong> অনুমোদিত ব্যবহারকারী যেন প্রয়োজনের সময় নির্বিঘ্নে ডেটা অ্যাক্সেস করতে পারেন।</li>
+  </ul>
 </div>
 
 <p class="pt-body" style="margin-bottom:2px;"><strong>হ্যাকারের ৩ ধরন (মাদরাসা ২০১৯ CQ #9 <button class="ref-pill tp" data-ref="tpcq_9" onclick="openRef('tpcq_9')" type="button">📕 CQ #9</button>):</strong></p>
@@ -3194,6 +3399,15 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
       <tr><td>৫. উদাহরণ: <code>DES</code>, <code>3DES</code>, <code>AES</code>।</td><td>৫. প্রাপকের Public Key সবার জন্য উন্মুক্ত।</td></tr>
     </tbody>
   </table>
+</div>
+
+<div class="ch6-item-card">
+  <div class="ch6-item-head"><span>অন্যান্য এনক্রিপশন অ্যালগরিদম ও নিরাপত্তা টুলস <span class="ch6-old-badge">পুরোনো</span></span><span>মাহবুব পুরোনো পৃ. ৫৫৪–৫৫৫</span></div>
+  <ul class="ch6-pts">
+    <li><strong>অ্যালগরিদমসমূহ:</strong> <strong><code>DES</code></strong> (56-bit key), <strong><code>Triple DES (3DES)</code></strong> (DES-এর তিন স্তর), <strong><code>AES / Rijndael</code></strong> (128 / 192 / 256-bit key, 128-bit block), এবং <strong><code>IDEA</code></strong> (International Data Encryption Algorithm — 128-bit key)।</li>
+    <li><strong>ডিজিটাল সিগনেচার (Digital Signature):</strong> ইলেকট্রনিক বার্তার প্রেরকের পরিচয় ও ডেটার অখণ্ডতা যাচাইয়ের ক্রিপ্টোগ্রাফিক পদ্ধতি।</li>
+    <li><strong>ডিজিটাল সার্টিফিকেট ও <code>PKI</code>:</strong> ওয়েবসাইট/ব্যক্তির বৈধতা সনদ (Digital Certificate) এবং পাবলিক কি ও সার্টিফিকেট পরিচালনার পূর্ণাঙ্গ ব্যবস্থা হলো <strong>PKI (Public Key Infrastructure)</strong>।</li>
+  </ul>
 </div>
 
 <div class="ch6-example">
