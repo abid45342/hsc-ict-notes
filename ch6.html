@@ -1723,6 +1723,68 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
   .note-inner blockquote ul { padding-left: 18px !important; margin: 4px 0 !important; }
   .note-inner .doc-sub { font-size: 0.9em !important; line-height: 1.55 !important; }
 }
+
+/* === Per-Block Foldable Live SQL Runner (ch5-c parity) === */
+#noteInner .code-card pre.ch6-sql {
+  margin: 0 !important; border: 0 !important; border-left: 0 !important; border-radius: 0 !important;
+  padding: 11px 13px !important; flex: 1; max-width: 100%; overflow-x: auto;
+  font-size: calc(var(--note-fs) * 0.84) !important; line-height: 1.6 !important;
+  background: var(--code-bg) !important; color: var(--code-text, #e2e8f0) !important;
+  scrollbar-width: thin; scrollbar-color: rgba(148,163,184,0.35) transparent;
+}
+.note-inner .code-card.runner-open .cc-split {
+  grid-template-columns: minmax(0, 1.18fr) minmax(245px, 1fr);
+}
+@container (max-width: 540px) {
+  .note-inner .code-card.runner-open .cc-split { grid-template-columns: 1fr; }
+}
+.code-card.editing pre.ch6-sql { display: none !important; }
+.code-card .cc-ed {
+  font-size: calc(var(--note-fs) * 0.86); line-height: 1.6;
+}
+.ch6-mini-tbl .code-card { margin: 0 0 8px !important; box-shadow: none; }
+.ch6-mini-tbl .code-card .cc-bar { padding: 4px 8px; }
+.ch6-mini-tbl .code-card pre.ch6-sql { padding: 7px 9px !important; font-size: 0.78em !important; }
+.cc-out.is-sql {
+  white-space: normal; font-family: var(--font-head); padding: 8px 9px;
+  overflow: auto; display: block; max-height: 360px;
+  background: rgba(15, 23, 42, 0.72);
+}
+.cc-out.is-sql .cc-sql-lbl { margin: 8px 0 3px; }
+.cc-out.is-sql .cc-sql-lbl:first-child { margin-top: 0; }
+.cc-out.is-sql .cc-sql-msg { margin: 3px 0; }
+.cc-sql-lbl { font-size: 11.5px; color: #94a3b8; font-weight: 700; margin-top: 2px; }
+.cc-sql-msg { font-size: 12px; color: #cbd5e1; line-height: 1.48; }
+.cc-sql-msg.ok { color: #6ee7b7; }
+.cc-sql-msg.warn { color: #fcd34d; }
+.cc-sql-twrap { overflow-x: auto; max-width: 100%; margin-bottom: 6px; flex-shrink: 0; scrollbar-width: thin; scrollbar-color: rgba(148,163,184,0.35) transparent; }
+.cc-sql-tbl {
+  width: auto; min-width: 100%; border-collapse: collapse; font-size: 11.2px;
+  font-family: 'Cascadia Code', Consolas, monospace; color: #e2e8f0;
+}
+.cc-sql-tbl th, .cc-sql-tbl td {
+  border: 1px solid rgba(148, 163, 184, 0.26); padding: 3px 6px;
+  text-align: left; white-space: nowrap;
+}
+.cc-sql-tbl th { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; font-weight: 700; }
+.cc-sql-null { color: #f87171; font-style: italic; }
+
+/* Strict 390px mobile safeguard (prevent horizontal viewport clipping) */
+@media (max-width: 800px) {
+  html, body, .workspace, .note-pane, .note-inner {
+    width: 100% !important; max-width: 100vw !important; min-width: 0 !important;
+    box-sizing: border-box !important; overflow-x: hidden !important;
+  }
+  .topbar { width: 100% !important; max-width: 100vw !important; box-sizing: border-box !important; }
+  .code-card, .ch6-lab, .ch6-tbl-wrap, .ch6-mini-tbl, .ch6-svg-wrap, .ch6-example, .ch6-item-card, .ch6-intro, .ch6-types-box, .ch6-trap-card, .ch6-trick-box, .syntax-box {
+    max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+  }
+  .ch6-tbl-wrap table { min-width: 0 !important; }
+  .ch6-tbl-wrap, .ch6-mini-tbl, .syntax-box pre, pre.ch6-sql { overflow-x: auto !important; }
+  .code-card .cc-bar { flex-wrap: wrap; gap: 5px; }
+  .code-card .cc-hint { max-width: 165px; }
+  .ch6-svg-wrap svg { max-width: 100% !important; height: auto !important; }
+}
 </style>
 </head>
 <body>
@@ -2293,6 +2355,25 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
   ② দুটিই স্বাধীন Master Table হলে (যেমন <code>Customer</code> + <code>Product</code> বা <code>Student</code> + <code>Club</code>) → মাঝে একটি <strong>৩য় Junction Table</strong> তৈরি করুন যাতে উভয় টেবিলের PK দুটি <strong>FK</strong> হিসেবে থাকবে — তৈরি হয়ে যাবে <strong>M:M</strong>।
 </div>
 
+<div class="ch6-example">
+  <div class="ex-h">মডেল CQ (ঘ) সমাধানের নিয়ম — দুটি টেবিল দেখে ধাপে ধাপে রিলেশন নির্ণয়</div>
+  <div class="ch6-pair-grid">
+    <div class="ch6-mini-tbl">
+      <div class="mt-h"><span>Parent টেবিল: <code>Teacher</code></span><span>২ সারি</span></div>
+      <table><thead><tr><th>T_ID (PK)</th><th>Name</th><th>Dept</th></tr></thead><tbody><tr><td class="pk-cell">T01</td><td>Karim</td><td>ICT</td></tr><tr><td class="pk-cell">T02</td><td>Nadia</td><td>CSE</td></tr></tbody></table>
+    </div>
+    <div class="ch6-mini-tbl">
+      <div class="mt-h"><span>Child টেবিল: <code>Course</code></span><span>৩ সারি</span></div>
+      <table><thead><tr><th>C_ID (PK)</th><th>Title</th><th>T_ID (FK)</th></tr></thead><tbody><tr><td>C1</td><td>DBMS</td><td class="fk-cell">T01</td></tr><tr><td>C2</td><td>HTML</td><td class="fk-cell">T01</td></tr><tr><td>C3</td><td>C Prog</td><td class="fk-cell">T02</td></tr></tbody></table>
+    </div>
+  </div>
+  <strong>৪ ধাপে উত্তর লেখার পদ্ধতি:</strong><br/>
+  <strong>ধাপ ১ (কমন ফিল্ড ও টাইপ যাচাই):</strong> উভয় টেবিলে <code>T_ID</code> কমন ফিল্ড এবং দুটির ডেটা টাইপই <code>TEXT</code> (ফিল্ড সাইজও অভিন্ন)।<br/>
+  <strong>ধাপ ২ (PK ও FK চিহ্নিত করা):</strong> <code>Teacher</code> টেবিলে <code>T_ID</code> ইউনিক বলে এটি <strong>Primary Key</strong>; আর <code>Course</code> টেবিলে <code>T01</code> একাধিকবার থাকায় এটি <strong>Foreign Key</strong>।<br/>
+  <strong>ধাপ ৩ (রিলেশনের ধরন ও চিত্র):</strong> ১ জন শিক্ষক একাধিক কোর্স পড়ান বলে এটি <strong>One-to-Many (1:M)</strong> রিলেশন (<code>Teacher [1] ──▶ [M] Course</code>)।<br/>
+  <strong>ধাপ ৪ (প্রয়োজনীয়তা):</strong> শিক্ষকের নাম বা বিভাগ পরিবর্তন করতে হলে শুধু <code>Teacher</code> টেবিলে একবার আপডেট করলেই হয় — এতে ডেটা ডুপ্লিকেশন ও অসংগতি কমে।
+</div>
+
 <!-- Interactive Lab #1 (preserved) -->
 <div class="ch6-lab" id="relLab">
   <div class="ch6-lab-head">
@@ -2390,7 +2471,7 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
 <div class="ch6-item-card">
   <div class="ch6-item-head"><span>SQL বনাম SQLite ও দরকারি CLI কমান্ড</span><span><button class="ref-pill nctb" data-ref="n_223" onclick="openRef('n_223')" type="button">📗 পৃ. ২২৩</button> <button class="ref-pill m" data-ref="m_633" onclick="openRef('m_633')" type="button">📘 পৃ. ৬৩৩</button> <button class="ref-pill tp" data-ref="tpcq_79" onclick="openRef('tpcq_79')" type="button">📕 CQ #79</button> <button class="ref-pill m" data-ref="m_695" onclick="openRef('m_695')" type="button">📘 চ. বো. ২০২৬</button></span></div>
   <p class="ch6-item-body"><strong>SQL</strong> একটি কুয়েরি ভাষা, আর <strong>SQLite</strong> হলো <strong>C প্রোগ্রামিং ভাষায় তৈরি</strong> (চট্টগ্রাম বোর্ড ২০২৬ MCQ #25) ফ্রি, ওপেন-সোর্স, সার্ভারলেস ও হালকা <strong>RDBMS সফটওয়্যার</strong> (২০০০ সালে <strong>Dr. Richard Hipp</strong> তৈরি করেন; ফাইল এক্সটেনশন <code>.db</code>, <code>.sqlite</code>, <code>.sqlite3</code>)। ডেস্কটপে সহজে চালাতে GUI টুল <strong>DB Browser for SQLite</strong> ব্যবহৃত হয়।</p>
-  <pre class="ch6-sql"><span class="cm">-- টার্মিনালে SQLite চালু, সুন্দর টেবিল ভিউ ও বের হওয়া (NCTB পৃ. ২২৩–২২৫):</span>
+  <pre class="ch6-sql" data-no-run="1"><span class="cm">-- টার্মিনালে SQLite চালু, সুন্দর টেবিল ভিউ ও বের হওয়া (NCTB পৃ. ২২৩–২২৫):</span>
 sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো ডেটাবেজ খোলা</span>
 .headers on                <span class="cm">-- কলামের নাম দেখাবে</span>
 .mode column               <span class="cm">-- সারি-কলাম গুছিয়ে দেখাবে</span>
@@ -2409,7 +2490,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
     <span class="sx-kw">FOREIGN KEY</span> (<span class="sx-ph">col</span>) <span class="sx-kw">REFERENCES</span> <span class="sx-ph">parent_table</span>(<span class="sx-ph">pk_col</span>)
 );</pre></div>
 <div class="sub-label">উদাহরণ: <code>Student</code> ও <code>Result</code> টেবিল তৈরি</div>
-  <pre class="ch6-sql"><span class="kw">CREATE TABLE</span> Student (
+  <pre class="ch6-sql" data-sql-seed="empty" data-sql-hint="CREATE TABLE (PK ও FK)"><span class="kw">CREATE TABLE</span> Student (
   Roll  <span class="kw">INTEGER PRIMARY KEY</span>,
   Name  <span class="kw">VARCHAR</span>(50) <span class="kw">NOT NULL</span>,
   Sub   <span class="kw">VARCHAR</span>(20)
@@ -2431,17 +2512,17 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 <span class="sx-kw">ALTER TABLE</span> <span class="sx-ph">table_name</span> <span class="sx-kw">RENAME COLUMN</span> <span class="sx-ph">old_name</span> <span class="sx-kw">TO</span> <span class="sx-ph">new_name</span>;
 <span class="sx-kw">DROP TABLE</span> <span class="sx-ph">table_name</span>;</pre></div>
 <div class="sub-label">উদাহরণ: <code>Student</code> টেবিলের কাঠামো পরিবর্তন ও মোছা</div>
-<pre class="ch6-sql"><span class="kw">ALTER TABLE</span> Student <span class="kw">ADD COLUMN</span> Phone <span class="kw">TEXT</span>;           <span class="cm">-- ① নতুন কলাম যোগ (সবচেয়ে বেশি আসে)</span>
+<pre class="ch6-sql" data-sql-seed="student_sub" data-sql-hint="ALTER (৪ রূপ) ও DROP"><span class="kw">ALTER TABLE</span> Student <span class="kw">ADD COLUMN</span> Phone <span class="kw">TEXT</span>;           <span class="cm">-- ① নতুন কলাম যোগ (সবচেয়ে বেশি আসে)</span>
 <span class="kw">ALTER TABLE</span> Student <span class="kw">DROP COLUMN</span> Phone;               <span class="cm">-- ② নির্দিষ্ট কলাম মুছে ফেলা</span>
-<span class="kw">DROP TABLE</span> Student;                                  <span class="cm">-- ③ পুরো টেবিল (ডেটা ও কাঠামো) মুছে যায়</span>
-<span class="kw">ALTER TABLE</span> Student <span class="kw">ADD</span> Phone <span class="kw">TEXT AFTER</span> Roll;      <span class="cm">-- ④ মাঝে যোগ (MySQL সিনট্যাক্স)</span>
-<span class="kw">ALTER TABLE</span> Student <span class="kw">RENAME COLUMN</span> Sub <span class="kw">TO</span> Dept;       <span class="cm">-- ⑤ কলামের নাম পরিবর্তন</span></pre>
+<span class="kw">ALTER TABLE</span> Student <span class="kw">ADD</span> Phone <span class="kw">TEXT AFTER</span> Roll;       <span class="cm">-- ③ মাঝে যোগ (MySQL সিনট্যাক্স)</span>
+<span class="kw">ALTER TABLE</span> Student <span class="kw">RENAME COLUMN</span> Sub <span class="kw">TO</span> Dept;       <span class="cm">-- ④ কলামের নাম পরিবর্তন</span>
+<span class="kw">DROP TABLE</span> Student;                                  <span class="cm">-- ⑤ পুরো টেবিল (ডেটা ও কাঠামো) মুছে যায়</span></pre>
 </div>
 
 <div class="ch6-trap-card">
   <div class="tr-h">প্রয়োগমূলক কেস: SQLite-এ দুই কলামের মাঝে নতুন কলাম যোগ (রা/কু/চ/ব ২০১৮ CQ #11) <button class="ref-pill tp" data-ref="tpcq_11" onclick="openRef('tpcq_11')" type="button">📕 CQ #11</button></div>
   <mark class="hl-r">SQLite-এ AFTER কাজ করে না</mark>। তাই মাঝে <code>Joining_Date</code> কলাম যোগ করতে <strong>৪টি ধাপ</strong> লিখতে হয়:
-  <pre class="ch6-sql" style="margin-top:6px;"><span class="kw">ALTER TABLE</span> Employee <span class="kw">RENAME TO</span> emp_temp;                        <span class="cm">-- ধাপ ১: পুরোনো টেবিল রিনেম</span>
+  <pre class="ch6-sql" data-sql-seed="emp_2col" data-sql-hint="SQLite ৪-ধাপ ALTER" style="margin-top:6px;"><span class="kw">ALTER TABLE</span> Employee <span class="kw">RENAME TO</span> emp_temp;                        <span class="cm">-- ধাপ ১: পুরোনো টেবিল রিনেম</span>
 <span class="kw">CREATE TABLE</span> Employee (ID <span class="kw">INT</span>, Joining_Date <span class="kw">DATE</span>, Name <span class="kw">TEXT</span>);  <span class="cm">-- ধাপ ২: সঠিক ক্রমে নতুন টেবিল</span>
 <span class="kw">INSERT INTO</span> Employee (ID, Name) <span class="kw">SELECT</span> ID, Name <span class="kw">FROM</span> emp_temp;  <span class="cm">-- ধাপ ৩: পুরোনো ডেটা কপি</span>
 <span class="kw">DROP TABLE</span> emp_temp;                                            <span class="cm">-- ধাপ ৪: temp টেবিল মোছা</span></pre>
@@ -2457,7 +2538,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 <span class="sx-kw">UPDATE</span> <span class="sx-ph">table_name</span> <span class="sx-kw">SET</span> <span class="sx-ph">col</span> = <span class="sx-st">new_value</span> <span class="sx-kw">WHERE</span> <span class="sx-ph">condition</span>;
 <span class="sx-kw">DELETE FROM</span> <span class="sx-ph">table_name</span> <span class="sx-kw">WHERE</span> <span class="sx-ph">condition</span>;</pre></div>
 <div class="sub-label">উদাহরণ: <code>Student</code> টেবিলে রেকর্ড যোগ, পরিবর্তন ও মোছা</div>
-<pre class="ch6-sql"><span class="cm">-- ① একক সারি যোগ (INSERT):</span>
+<pre class="ch6-sql" data-sql-seed="dml_demo" data-sql-hint="INSERT, UPDATE ও DELETE"><span class="cm">-- ① একক সারি যোগ (INSERT):</span>
 <span class="kw">INSERT INTO</span> Student (Roll, Name, Sub) <span class="kw">VALUES</span> (1, <span class="str">'Mizan'</span>, <span class="str">'CSE'</span>);
 
 <span class="cm">-- ② একসাথে একাধিক সারি যোগ:</span>
@@ -2557,17 +2638,42 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 <div class="ch6-pair-grid">
   <div class="ch6-mini-tbl">
     <div class="mt-h"><span>আউটপুট ১: <code>BETWEEN 8 AND 9</code></span><span>৩ সারি</span></div>
-    <pre class="ch6-sql" style="margin:0 0 6px;font-size:0.78em;padding:6px 8px;"><span class="kw">SELECT</span> Name, Class <span class="kw">FROM</span> Student <span class="kw">WHERE</span> Class <span class="kw">BETWEEN</span> 8 <span class="kw">AND</span> 9;</pre>
+    <pre class="ch6-sql" data-sql-hint="BETWEEN 8 AND 9" style="margin:0 0 6px;font-size:0.78em;padding:6px 8px;"><span class="kw">SELECT</span> Name, Class <span class="kw">FROM</span> Student <span class="kw">WHERE</span> Class <span class="kw">BETWEEN</span> 8 <span class="kw">AND</span> 9;</pre>
     <table><thead><tr><th>Name</th><th>Class</th></tr></thead><tbody><tr><td>Mizan</td><td>9</td></tr><tr><td>Anika</td><td>8</td></tr><tr><td>Sakib</td><td>9</td></tr></tbody></table>
   </div>
   <div class="ch6-mini-tbl">
     <div class="mt-h"><span>আউটপুট ২: <code>DISTINCT Dept</code></span><span>৪ সারি (CSE একবার)</span></div>
-    <pre class="ch6-sql" style="margin:0 0 6px;font-size:0.78em;padding:6px 8px;"><span class="kw">SELECT DISTINCT</span> Dept <span class="kw">FROM</span> Student;</pre>
+    <pre class="ch6-sql" data-sql-hint="DISTINCT Dept" style="margin:0 0 6px;font-size:0.78em;padding:6px 8px;"><span class="kw">SELECT DISTINCT</span> Dept <span class="kw">FROM</span> Student;</pre>
     <table><thead><tr><th>Dept</th></tr></thead><tbody><tr><td>CSE</td></tr><tr><td>EEE</td></tr><tr><td><em style="color:var(--red);">NULL</em></td></tr><tr><td>ME</td></tr></tbody></table>
   </div>
 </div>
 
-<p class="pt-body"><strong>সতর্কতা — AND ও OR একসাথে ব্যবহারে বন্ধনী:</strong> <code>WHERE GPA = 5.00 AND Dept = 'CSE' OR Dept = 'EEE'</code> লিখলে SQL আগে <code>AND</code> করবেন — ফলে <code>EEE</code>-এর কম GPA-ও চলে আসবে। তাই সবসময় বন্ধনী দিন: <code>WHERE GPA = 5.00 AND (Dept = 'CSE' OR Dept = 'EEE');</code>। আর <code>SELECT *</code> দিলে সব কলাম, শুধু <code>SELECT Name, GPA</code> দিলে কেবল ওই ২টি কলাম আসবে। <button class="ref-pill nctb" data-ref="n_227" onclick="openRef('n_227')" type="button">📗 পৃ. ২২৭</button> <button class="ref-pill nctb" data-ref="n_229" onclick="openRef('n_229')" type="button">📗 পৃ. ২২৯</button> <button class="ref-pill m" data-ref="m_648" onclick="openRef('m_648')" type="button">📘 পৃ. ৬৪৮</button></p>
+<p class="pt-body"><strong>সতর্কতা — AND ও OR একসাথে ব্যবহারে বন্ধনী:</strong> <code>WHERE GPA = 5.00 AND Dept = 'CSE' OR Dept = 'EEE'</code> লিখলে SQL আগে <code>AND</code> কার্যকর করবে — ফলে <code>EEE</code>-এর কম GPA-ও চলে আসবে। তাই সবসময় বন্ধনী দিন: <code>WHERE GPA = 5.00 AND (Dept = 'CSE' OR Dept = 'EEE');</code>। আর <code>SELECT *</code> দিলে সব কলাম, শুধু <code>SELECT Name, GPA</code> দিলে কেবল ওই ২টি কলাম আসবে। <button class="ref-pill nctb" data-ref="n_227" onclick="openRef('n_227')" type="button">📗 পৃ. ২২৭</button> <button class="ref-pill nctb" data-ref="n_229" onclick="openRef('n_229')" type="button">📗 পৃ. ২২৯</button> <button class="ref-pill m" data-ref="m_648" onclick="openRef('m_648')" type="button">📘 পৃ. ৬৪৮</button></p>
+
+<div class="ch6-intro">
+  <span class="ci-k">SQL কুয়েরি লেখার ৪ ধাপের নিয়ম:</span>
+  ① কী দেখতে চান → <code>SELECT কলাম</code> (সব কলাম হলে <code>*</code>);
+  ② কোন টেবিল থেকে → <code>FROM টেবিল</code>;
+  ③ কোনো শর্ত থাকলে → <code>WHERE শর্ত</code> (টেক্সটে সিঙ্গেল কোট <code>'CSE'</code>, সংখ্যায় কোট নয়, <code>NULL</code>-এ <code>IS NULL</code>);
+  ④ সাজাতে বললে → <code>ORDER BY কলাম ASC/DESC</code>।
+</div>
+
+<div class="sub-label">উদাহরণ: <code>IN</code>, <code>IS NULL</code>, <code>LIKE</code>, যৌগিক <code>AND+(OR)</code> ও <code>%</code> (ডানদিকের <code>▸</code> চাপলে রান ও এডিট করা যাবে)</div>
+<pre class="ch6-sql" data-sql-hint="IN, IS NULL ও LIKE"><span class="cm">-- ১. নির্দিষ্ট তালিকা থেকে খোঁজা (IN):</span>
+<span class="kw">SELECT</span> Roll, Name, Dept <span class="kw">FROM</span> Student <span class="kw">WHERE</span> Dept <span class="kw">IN</span> (<span class="str">'CSE'</span>, <span class="str">'EEE'</span>);
+
+<span class="cm">-- ২. ফাঁকা মান (NULL) খোঁজা (= NULL কাজ করে না):</span>
+<span class="kw">SELECT</span> Roll, Name, Dept <span class="kw">FROM</span> Student <span class="kw">WHERE</span> Dept <span class="kw">IS NULL</span>;
+
+<span class="cm">-- ৩. অক্ষর-প্যাটার্ন খোঁজা (LIKE: 'R%' = R দিয়ে শুরু):</span>
+<span class="kw">SELECT</span> Roll, Name, GPA <span class="kw">FROM</span> Student <span class="kw">WHERE</span> Name <span class="kw">LIKE</span> <span class="str">'R%'</span>;</pre>
+
+<pre class="ch6-sql" data-sql-hint="AND+(OR) ও মডুলাস %"><span class="cm">-- ৪. AND ও OR একসাথে ব্যবহারে বন্ধনী (সিলেট ক্যাডেট CQ #29):</span>
+<span class="kw">SELECT</span> Roll, Name, Dept, GPA <span class="kw">FROM</span> Student
+<span class="kw">WHERE</span> GPA &gt;= 4.80 <span class="kw">AND</span> (Dept = <span class="str">'CSE'</span> <span class="kw">OR</span> Dept = <span class="str">'EEE'</span>);
+
+<span class="cm">-- ৫. জোড় Pro_id বের করা (মডুলাস % — CQ #40):</span>
+<span class="kw">SELECT</span> Pro_id, Name, Price <span class="kw">FROM</span> Product <span class="kw">WHERE</span> Pro_id % 2 = 0;</pre>
 
 <h3 data-tier="S" id="sub-5-2"><input class="sub-cb" data-sub="sub-5-2" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৫.২ ২-টেবিল JOIN, Aggregate Functions, ALIAS ও GROUP BY</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">গ, ঘ</span></span></div></h3>
 
@@ -2579,7 +2685,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 <pre class="sx-code"><span class="sx-kw">SELECT</span> <span class="sx-ph">A.col</span>, <span class="sx-ph">B.col</span> <span class="sx-kw">FROM</span> <span class="sx-ph">table_A</span> A <span class="sx-kw">INNER JOIN</span> <span class="sx-ph">table_B</span> B <span class="sx-kw">ON</span> <span class="sx-ph">A.pk = B.fk</span>;
 <span class="sx-kw">SELECT</span> <span class="sx-ph">col</span>, <span class="sx-kw">MAX</span>(<span class="sx-ph">num_col</span>) <span class="sx-kw">AS</span> <span class="sx-ph">alias_name</span> <span class="sx-kw">FROM</span> <span class="sx-ph">table_name</span> <span class="sx-kw">GROUP BY</span> <span class="sx-ph">col</span>;</pre></div>
 <div class="sub-label">উদাহরণ: <code>Student</code> ও <code>Stipend</code> টেবিল JOIN</div>
-<pre class="ch6-sql"><span class="cm">-- পদ্ধতি ১: Implicit Comma-Join (NCTB পৃ. ২৩২ ও কমার্স কলেজ CQ #72):</span>
+<pre class="ch6-sql" data-sql-hint="২-টেবিল JOIN"><span class="cm">-- পদ্ধতি ১: Implicit Comma-Join (NCTB পৃ. ২৩২ ও কমার্স কলেজ CQ #72):</span>
 <span class="kw">SELECT</span> S.Name, S.Dept, P.Stipend
 <span class="kw">FROM</span> Student S, Stipend P
 <span class="kw">WHERE</span> S.Roll = P.Roll <span class="kw">AND</span> P.Stipend &gt; 30000;
@@ -2603,7 +2709,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 <div class="ch6-item-card">
   <div class="ch6-item-head"><span>২. Aggregate Functions, <code>ALIAS (AS)</code> ও <code>GROUP BY</code></span><span><button class="ref-pill tp" data-ref="tpcq_52" onclick="openRef('tpcq_52')" type="button">📕 আনন্দ মোহন CQ #52</button></span></div>
   <p class="ch6-item-body"><strong>Aggregate Functions</strong> অনেকগুলো সারি থেকে <strong>১টি সারাংশ মান</strong> বের করে: <code>COUNT(*)</code> (কতটি সারি), <code>SUM(col)</code> (যোগফল), <code>AVG(col)</code> (গড়), <code>MAX(col)</code> (সর্বোচ্চ), <code>MIN(col)</code> (সর্বনিম্ন)। <strong><code>AS</code> (ALIAS)</strong> দিয়ে আউটপুট কলামের সুন্দর নাম দেওয়া হয়। আর <strong><code>GROUP BY</code></strong> একই মানের সারিগুলোকে এক দলে (Group) ভাগ করে প্রতিটি দলের জন্য আলাদা মান বের করে।</p>
-  <pre class="ch6-sql"><span class="kw">SELECT</span> Dept, <span class="kw">MAX</span>(Salary) <span class="kw">AS</span> Max_Salary
+  <pre class="ch6-sql" data-sql-hint="GROUP BY ও MAX()"><span class="kw">SELECT</span> Dept, <span class="kw">MAX</span>(Salary) <span class="kw">AS</span> Max_Salary
 <span class="kw">FROM</span> Employee
 <span class="kw">GROUP BY</span> Dept;</pre>
   <div class="ch6-pair-grid">
@@ -2616,6 +2722,14 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
       <table><thead><tr><th>Dept</th><th>Max_Salary</th></tr></thead><tbody><tr><td>CSE</td><td class="fk-cell">55000</td></tr><tr><td>EEE</td><td class="fk-cell">48000</td></tr></tbody></table>
     </div>
   </div>
+
+  <div class="sub-label">উদাহরণ: ৫টি Aggregate Function একসাথে (<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MAX</code>, <code>MIN</code>)</div>
+  <pre class="ch6-sql" data-sql-hint="৫টি Aggregate Function"><span class="kw">SELECT</span> <span class="kw">COUNT</span>(*) <span class="kw">AS</span> Total_Emp,
+       <span class="kw">SUM</span>(Salary) <span class="kw">AS</span> Total_Salary,
+       <span class="kw">AVG</span>(Salary) <span class="kw">AS</span> Avg_Salary,
+       <span class="kw">MAX</span>(Salary) <span class="kw">AS</span> Highest,
+       <span class="kw">MIN</span>(Salary) <span class="kw">AS</span> Lowest
+<span class="kw">FROM</span> Employee;</pre>
 </div>
 
 <details class="predict-box"><summary>🧠 আগে আউটপুট ভাবুন (Predict First): নিচের কুয়েরিটি কয়টি সারি দেখাবে?</summary><div class="predict-body">কুয়েরি: <code>SELECT Name FROM Student WHERE Name LIKE 'R%' AND Dept IS NOT NULL;</code> (উপরের মূল <code>Student</code> টেবিল থেকে দেখুন)<br/><strong>উত্তর:</strong> মাত্র <strong>১টি সারি (<code>Rafiq</code>)</strong>। কারণ <code>'R%'</code> দিয়ে <code>Rafiq</code> ও <code>Rupa</code> দুটোই মেলে, কিন্তু <code>Rupa</code>-এর <code>Dept</code> হলো <code>NULL</code> — তাই <code>IS NOT NULL</code> তাকে বাদ দিয়ে দেয়।</div></details>
@@ -2637,7 +2751,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
     <button class="ch6-chip" type="button" onclick="runSqlPreset('group', this)">GROUP BY MAX</button>
     <button class="ch6-chip" type="button" onclick="runSqlPreset('join', this)">2-Table JOIN</button>
   </div>
-  <pre class="ch6-sql" id="sqlPreview" style="margin:6px 0;"></pre>
+  <pre class="ch6-sql" id="sqlPreview" data-no-run="1" style="margin:6px 0;"></pre>
   <div class="ch6-lab-out" id="sqlOut"></div>
 </div>
 
@@ -2659,7 +2773,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 <pre class="sx-code"><span class="sx-kw">SELECT</span> * <span class="sx-kw">FROM</span> <span class="sx-ph">table_name</span> <span class="sx-kw">ORDER BY</span> <span class="sx-ph">col1</span> <span class="sx-kw">ASC</span>, <span class="sx-ph">col2</span> <span class="sx-kw">DESC</span>;
 <span class="sx-kw">CREATE INDEX</span> <span class="sx-ph">index_name</span> <span class="sx-kw">ON</span> <span class="sx-ph">table_name</span> (<span class="sx-ph">col_name</span>);</pre></div>
 <div class="sub-label">উদাহরণ: একাধিক কলামে সর্টিং (<code>Class ASC, Roll DESC</code>)</div>
-<pre class="ch6-sql"><span class="cm">-- SQL ক্লজ লেখার সঠিক ক্রম: SELECT → FROM → WHERE → ORDER BY</span>
+<pre class="ch6-sql" data-sql-seed="sort_demo" data-sql-hint="ORDER BY (একাধিক কলাম)"><span class="cm">-- SQL ক্লজ লেখার সঠিক ক্রম: SELECT → FROM → WHERE → ORDER BY</span>
 <span class="kw">SELECT</span> Roll, Name, Class <span class="kw">FROM</span> Student <span class="kw">ORDER BY</span> Class <span class="kw">ASC</span>, Roll <span class="kw">DESC</span>;
 <span class="cm">-- অর্থ: আগে Class ছোট→বড় সাজান; Class সমান হলে Roll বড়→ছোট সাজান।</span></pre>
 
@@ -2831,7 +2945,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
   <div class="ex-h">Caesar Cipher (ধাপে ধাপে সমাধান — মাদরাসা ২০১৯ CQ #9 ও মাহবুব পৃ. ৬৫৫)</div>
   প্রতিটি ইংরেজি অক্ষরকে <strong>Key</strong> ঘর ডানে সরালেই এনক্রিপ্ট হয় (Z-এর পর আবার A আসে):<br/>
   <strong>উদাহরণ ১ (+1 shift, মাহবুব পৃ. ৬৫৫):</strong> <code>A→B, Z→A, A→B, D→E</code> ⇒ <code>AZAD → BABE</code>।<br/>
-  <strong>উদাহরণ ২ (+3 shift, CQ #9):</strong> <code>S(+3)→V, I(+3)→L, F(+3)→I, A(+3)→D, T(+3)→W</code> ⇒ <strong><code>SIFAT → VLIDW</code></strong>। (ডিক্রিপ্ট করতে ৩ ঘর বামে যান)
+  <strong>উদাহরণ ২ (+3 shift, CQ #9):</strong> <code>S(+3)→V, I(+3)→L, F(+3)→I, A(+3)→D, T(+3)→W</code> ⇒ <strong><code>SIFAT → VLIDW</code></strong>। <br/><strong>ডিক্রিপ্ট (−3 shift):</strong> <code>V(−3)→S, L(−3)→I, I(−3)→F, D(−3)→A, W(−3)→T</code> ⇒ <strong><code>VLIDW → SIFAT</code></strong>।
 </div>
 
 <!-- Interactive Lab #3 (preserved) -->
@@ -3865,9 +3979,859 @@ function simAcid(crash) {
 }
 
 
+/* === MiniSQL: Offline SQLite Subset Engine for Per-Block Foldable Runners === */
+const MiniSQL = (function () {
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+  function makeDb(seed) {
+    if (seed === 'empty') return {};
+    if (seed === 'student_sub') {
+      return {
+        Student: {
+          cols: ['Roll', 'Name', 'Sub'],
+          rows: [
+            { Roll: 1, Name: 'Mizan', Sub: 'CSE' },
+            { Roll: 2, Name: 'Rana', Sub: 'EEE' }
+          ]
+        }
+      };
+    }
+    if (seed === 'emp_2col') {
+      return {
+        Employee: {
+          cols: ['ID', 'Name'],
+          rows: [
+            { ID: 101, Name: 'Karim' },
+            { ID: 102, Name: 'Nadia' }
+          ]
+        }
+      };
+    }
+    if (seed === 'dml_demo') {
+      return {
+        Student: { cols: ['Roll', 'Name', 'Sub'], rows: [] },
+        Teacher_Table: {
+          cols: ['TeacherID', 'Name', 'Dept'],
+          rows: [
+            { TeacherID: 1, Name: 'Rahim', Dept: 'ICT' },
+            { TeacherID: 2, Name: 'Karim', Dept: 'CSE' }
+          ]
+        }
+      };
+    }
+    if (seed === 'sort_demo') {
+      return {
+        Student: {
+          cols: ['Roll', 'Name', 'Class'],
+          rows: [
+            { Roll: 1, Name: 'Mizan', Class: 9 },
+            { Roll: 3, Name: 'Anika', Class: 8 },
+            { Roll: 5, Name: 'Sakib', Class: 9 }
+          ]
+        }
+      };
+    }
+    return {
+      Student: {
+        cols: ['Roll', 'Name', 'Class', 'Dept', 'GPA'],
+        rows: clone(_STUDENTS)
+      },
+      Stipend: {
+        cols: ['Roll', 'Stipend'],
+        rows: clone(_SAL)
+      },
+      Employee: {
+        cols: ['Emp_ID', 'Name', 'Dept', 'Salary'],
+        rows: [
+          { Emp_ID: 101, Name: 'A', Dept: 'CSE', Salary: 40000 },
+          { Emp_ID: 102, Name: 'B', Dept: 'CSE', Salary: 55000 },
+          { Emp_ID: 103, Name: 'C', Dept: 'EEE', Salary: 48000 }
+        ]
+      },
+      Product: {
+        cols: ['Pro_id', 'Name', 'Price'],
+        rows: [
+          { Pro_id: 101, Name: 'Mouse', Price: 450 },
+          { Pro_id: 102, Name: 'Keyboard', Price: 850 },
+          { Pro_id: 103, Name: 'Webcam', Price: 1800 },
+          { Pro_id: 104, Name: 'SSD', Price: 3200 }
+        ]
+      },
+      Teacher_Table: {
+        cols: ['TeacherID', 'Name', 'Dept'],
+        rows: [
+          { TeacherID: 1, Name: 'Rahim', Dept: 'ICT' },
+          { TeacherID: 2, Name: 'Karim', Dept: 'CSE' }
+        ]
+      }
+    };
+  }
+
+  function stripCommentsAndSplit(sql) {
+    let clean = '';
+    let inStr = false;
+    for (let i = 0; i < sql.length; i++) {
+      const ch = sql[i], nx = sql[i + 1];
+      if (inStr) {
+        clean += ch;
+        if (ch === "'" && nx === "'") { clean += nx; i++; }
+        else if (ch === "'") inStr = false;
+        continue;
+      }
+      if (ch === "'") { inStr = true; clean += ch; continue; }
+      if (ch === '-' && nx === '-') {
+        while (i < sql.length && sql[i] !== '\n') i++;
+        clean += '\n';
+        continue;
+      }
+      if (ch === '/' && nx === '*') {
+        i += 2;
+        while (i < sql.length && !(sql[i] === '*' && sql[i + 1] === '/')) i++;
+        i++;
+        continue;
+      }
+      clean += ch;
+    }
+    const stmts = [];
+    let cur = '';
+    inStr = false;
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i], nx = clean[i + 1];
+      if (inStr) {
+        cur += ch;
+        if (ch === "'" && nx === "'") { cur += nx; i++; }
+        else if (ch === "'") inStr = false;
+        continue;
+      }
+      if (ch === "'") { inStr = true; cur += ch; continue; }
+      if (ch === ';') {
+        const t = cur.trim();
+        if (t) stmts.push(t);
+        cur = '';
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur.trim()) stmts.push(cur.trim());
+    return stmts;
+  }
+
+  function splitTopLevelCommas(str) {
+    const out = [];
+    let cur = '', depth = 0, inStr = false;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i], nx = str[i + 1];
+      if (inStr) {
+        cur += ch;
+        if (ch === "'" && nx === "'") { cur += nx; i++; }
+        else if (ch === "'") inStr = false;
+        continue;
+      }
+      if (ch === "'") { inStr = true; cur += ch; continue; }
+      if (ch === '(') depth++;
+      else if (ch === ')') depth = Math.max(0, depth - 1);
+      if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  function tokenize(str) {
+    const toks = [];
+    let i = 0;
+    while (i < str.length) {
+      const ch = str[i];
+      if (/\s/.test(ch)) { i++; continue; }
+      if (ch === "'") {
+        let s = ''; i++;
+        while (i < str.length) {
+          if (str[i] === "'" && str[i + 1] === "'") { s += "'"; i += 2; }
+          else if (str[i] === "'") { i++; break; }
+          else { s += str[i++]; }
+        }
+        toks.push({ t: 'str', v: s });
+        continue;
+      }
+      const two = str.slice(i, i + 2);
+      if (['<>', '!=', '<=', '>='].includes(two)) {
+        toks.push({ t: 'op', v: two }); i += 2; continue;
+      }
+      if ('(),=<>+-*/%.'.includes(ch)) {
+        toks.push({ t: 'sym', v: ch }); i++; continue;
+      }
+      if (/[0-9]/.test(ch)) {
+        let n = '';
+        while (i < str.length && /[0-9.]/.test(str[i])) n += str[i++];
+        toks.push({ t: 'num', v: Number(n) });
+        continue;
+      }
+      if (/[A-Za-z_]/.test(ch)) {
+        let id = '';
+        while (i < str.length && /[A-Za-z0-9_]/.test(str[i])) id += str[i++];
+        toks.push({ t: 'id', v: id });
+        continue;
+      }
+      throw new Error('অজানা চিহ্ন: ' + ch);
+    }
+    return toks;
+  }
+
+  function findTblKey(db, name) {
+    const low = name.toLowerCase();
+    return Object.keys(db).find(k => k.toLowerCase() === low) || null;
+  }
+
+  function getVal(row, qual, col) {
+    const colLow = col.toLowerCase();
+    if (qual) {
+      const key = (qual + '.' + col).toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(row.__q, key)) return row.__q[key];
+      throw new Error('অজানা কলাম: ' + qual + '.' + col);
+    }
+    const found = Object.keys(row.__flat).find(k => k.toLowerCase() === colLow);
+    if (found !== undefined) return row.__flat[found];
+    throw new Error('অজানা কলাম: ' + col);
+  }
+
+  function likeMatch(val, pat) {
+    if (val === null || val === undefined) return false;
+    const esc = String(pat).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      .replace(/%/g, '.*').replace(/_/g, '.');
+    return new RegExp('^' + esc + '$', 'i').test(String(val));
+  }
+
+  function cmpSql(a, b, op) {
+    if (a === null || b === null || a === undefined || b === undefined) return false;
+    const numA = typeof a === 'number' ? a : (a !== '' && !isNaN(Number(a)) ? Number(a) : NaN);
+    const numB = typeof b === 'number' ? b : (b !== '' && !isNaN(Number(b)) ? Number(b) : NaN);
+    let x = a, y = b;
+    if (!isNaN(numA) && !isNaN(numB)) { x = numA; y = numB; }
+    else { x = String(a).toLowerCase(); y = String(b).toLowerCase(); }
+    if (op === '=') return x === y;
+    if (op === '<>' || op === '!=') return x !== y;
+    if (op === '<') return x < y;
+    if (op === '<=') return x <= y;
+    if (op === '>') return x > y;
+    if (op === '>=') return x >= y;
+    return false;
+  }
+
+  function evalExpr(exprStr, row) {
+    const toks = tokenize(exprStr);
+    let pos = 0;
+    const peek = (k = 0) => toks[pos + k] || null;
+    const isKw = (w, k = 0) => { const tk = peek(k); return tk && tk.t === 'id' && tk.v.toUpperCase() === w; };
+    const eat = () => toks[pos++];
+
+    function parseOr() {
+      let left = parseAnd();
+      while (isKw('OR')) { eat(); const right = parseAnd(); left = Boolean(left) || Boolean(right); }
+      return left;
+    }
+    function parseAnd() {
+      let left = parseNot();
+      while (isKw('AND')) { eat(); const right = parseNot(); left = Boolean(left) && Boolean(right); }
+      return left;
+    }
+    function parseNot() {
+      if (isKw('NOT')) { eat(); return !parseNot(); }
+      return parseCmp();
+    }
+    function parseCmp() {
+      let left = parseAdd();
+      if (isKw('IS')) {
+        eat();
+        let neg = false;
+        if (isKw('NOT')) { eat(); neg = true; }
+        if (!isKw('NULL')) throw new Error('IS-এর পরে NULL অথবা NOT NULL দিন।');
+        eat();
+        const isN = (left === null || left === undefined);
+        return neg ? !isN : isN;
+      }
+      let neg = false;
+      if (isKw('NOT') && (isKw('BETWEEN', 1) || isKw('IN', 1) || isKw('LIKE', 1))) { eat(); neg = true; }
+      if (isKw('BETWEEN')) {
+        eat();
+        const lo = parseAdd();
+        if (!isKw('AND')) throw new Error('BETWEEN-এর সাথে AND প্রয়োজন।');
+        eat();
+        const hi = parseAdd();
+        const ok = cmpSql(left, lo, '>=') && cmpSql(left, hi, '<=');
+        return neg ? !ok : ok;
+      }
+      if (isKw('IN')) {
+        eat();
+        if (!peek() || peek().v !== '(') throw new Error('IN-এর পরে (...) তালিকা দিন।');
+        eat();
+        const vals = [];
+        while (peek() && peek().v !== ')') {
+          vals.push(parseAdd());
+          if (peek() && peek().v === ',') eat();
+        }
+        if (!peek() || peek().v !== ')') throw new Error('IN তালিকায় বন্ধনী ) শেষ হয়নি।');
+        eat();
+        const ok = left !== null && vals.some(v => cmpSql(left, v, '='));
+        return neg ? !ok : ok;
+      }
+      if (isKw('LIKE')) {
+        eat();
+        const pat = parseAdd();
+        const ok = likeMatch(left, pat);
+        return neg ? !ok : ok;
+      }
+      const tk = peek();
+      if (tk && ((tk.t === 'op' && ['<>', '!=', '<=', '>='].includes(tk.v)) || (tk.t === 'sym' && ['=', '<', '>'].includes(tk.v)))) {
+        eat();
+        const right = parseAdd();
+        return cmpSql(left, right, tk.v);
+      }
+      return left;
+    }
+    function parseAdd() {
+      let left = parseMul();
+      while (peek() && peek().t === 'sym' && (peek().v === '+' || peek().v === '-')) {
+        const op = eat().v;
+        const right = parseMul();
+        left = op === '+' ? Number(left) + Number(right) : Number(left) - Number(right);
+      }
+      return left;
+    }
+    function parseMul() {
+      let left = parsePrim();
+      while (peek() && peek().t === 'sym' && ['*', '/', '%'].includes(peek().v)) {
+        const op = eat().v;
+        const right = parsePrim();
+        if (op === '*') left = Number(left) * Number(right);
+        else if (op === '/') left = Number(left) / Number(right);
+        else left = Number(left) % Number(right);
+      }
+      return left;
+    }
+    function parsePrim() {
+      const tk = peek();
+      if (!tk) throw new Error('অসম্পূর্ণ এক্সপ্রেশন।');
+      if (tk.t === 'sym' && tk.v === '-') { eat(); return -Number(parsePrim()); }
+      if (tk.t === 'sym' && tk.v === '(') {
+        eat();
+        const val = parseOr();
+        if (!peek() || peek().v !== ')') throw new Error('বন্ধনী ) মেলেনি।');
+        eat();
+        return val;
+      }
+      if (tk.t === 'num' || tk.t === 'str') { eat(); return tk.v; }
+      if (tk.t === 'id') {
+        eat();
+        if (tk.v.toUpperCase() === 'NULL') return null;
+        if (peek() && peek().t === 'sym' && peek().v === '.') {
+          eat();
+          const c = eat();
+          if (!c || c.t !== 'id') throw new Error('ডটের পরে কলামের নাম প্রয়োজন।');
+          return getVal(row, tk.v, c.v);
+        }
+        return getVal(row, null, tk.v);
+      }
+      throw new Error('অপ্রত্যাশিত টোকেন: ' + tk.v);
+    }
+    return parseOr();
+  }
+
+  function wrapRow(tName, alias, cols, r) {
+    const __q = {}, __flat = {};
+    cols.forEach(c => {
+      const val = Object.prototype.hasOwnProperty.call(r, c) ? r[c] : null;
+      __flat[c] = val;
+      __q[(tName + '.' + c).toLowerCase()] = val;
+      if (alias) __q[(alias + '.' + c).toLowerCase()] = val;
+    });
+    return { __q, __flat };
+  }
+
+  function mergeRows(r1, r2) {
+    const __q = Object.assign({}, r1.__q, r2.__q);
+    const __flat = Object.assign({}, r1.__flat, r2.__flat);
+    return { __q, __flat };
+  }
+
+  function fmtAgg(v) {
+    if (typeof v === 'number' && !Number.isInteger(v)) return Number(v.toFixed(2));
+    return v;
+  }
+
+  function execSelect(db, stmt) {
+    let s = stmt.replace(/^SELECT\s+/i, '').trim();
+    let distinct = false;
+    if (/^DISTINCT\s+/i.test(s)) { distinct = true; s = s.replace(/^DISTINCT\s+/i, '').trim(); }
+
+    const fromIdx = s.search(/\bFROM\b/i);
+    if (fromIdx === -1) throw new Error('SELECT কুয়েরিতে FROM অংশ পাওয়া যায়নি।');
+    const selListStr = s.slice(0, fromIdx).trim();
+    let rest = s.slice(fromIdx + 4).trim();
+
+    // Extract ORDER BY, GROUP BY, WHERE cleanly from end
+    let orderByStr = '', groupByStr = '', whereStr = '';
+    const ordM = rest.match(/\bORDER\s+BY\b([\s\S]*)$/i);
+    if (ordM) { orderByStr = ordM[1].trim(); rest = rest.slice(0, ordM.index).trim(); }
+    const grpM = rest.match(/\bGROUP\s+BY\b([\s\S]*)$/i);
+    if (grpM) { groupByStr = grpM[1].trim(); rest = rest.slice(0, grpM.index).trim(); }
+    const whM = rest.match(/\bWHERE\b([\s\S]*)$/i);
+    if (whM) { whereStr = whM[1].trim(); rest = rest.slice(0, whM.index).trim(); }
+
+    // Parse FROM (single table, comma-join, or INNER JOIN ... ON)
+    let workRows = [];
+    let allFlatCols = [];
+    const joinM = rest.match(/^([A-Za-z_][A-Za-z0-9_]*)(?:\s+(?:AS\s+)?([A-Za-z_][A-Za-z0-9_]*))?\s+(?:INNER\s+|LEFT\s+)?JOIN\s+([A-Za-z_][A-Za-z0-9_]*)(?:\s+(?:AS\s+)?([A-Za-z_][A-Za-z0-9_]*))?\s+ON\s+([\s\S]+)$/i);
+    if (joinM) {
+      const [, t1n, a1, t2n, a2, onCond] = joinM;
+      const k1 = findTblKey(db, t1n), k2 = findTblKey(db, t2n);
+      if (!k1) throw new Error('টেবিল পাওয়া যায়নি: ' + t1n);
+      if (!k2) throw new Error('টেবিল পাওয়া যায়নি: ' + t2n);
+      const t1 = db[k1], t2 = db[k2];
+      allFlatCols = [...t1.cols, ...t2.cols.filter(c => !t1.cols.includes(c))];
+      t1.rows.forEach(r1 => {
+        const w1 = wrapRow(k1, a1 || null, t1.cols, r1);
+        t2.rows.forEach(r2 => {
+          const w2 = wrapRow(k2, a2 || null, t2.cols, r2);
+          const merged = mergeRows(w1, w2);
+          if (evalExpr(onCond, merged)) workRows.push(merged);
+        });
+      });
+    } else {
+      const tblSpecs = splitTopLevelCommas(rest).map(part => {
+        const m = part.match(/^([A-Za-z_][A-Za-z0-9_]*)(?:\s+(?:AS\s+)?([A-Za-z_][A-Za-z0-9_]*))?$/i);
+        if (!m) throw new Error('FROM টেবিল নাম সঠিক নয়: ' + part);
+        const key = findTblKey(db, m[1]);
+        if (!key) throw new Error('টেবিল পাওয়া যায়নি: ' + m[1]);
+        return { key, alias: m[2] || null };
+      });
+      if (!tblSpecs.length) throw new Error('FROM অংশে টেবিলের নাম দিন।');
+      const first = tblSpecs[0];
+      allFlatCols = [...db[first.key].cols];
+      workRows = db[first.key].rows.map(r => wrapRow(first.key, first.alias, db[first.key].cols, r));
+      for (let i = 1; i < tblSpecs.length; i++) {
+        const sp = tblSpecs[i];
+        const nextTbl = db[sp.key];
+        nextTbl.cols.forEach(c => { if (!allFlatCols.includes(c)) allFlatCols.push(c); });
+        const prod = [];
+        workRows.forEach(wr => {
+          nextTbl.rows.forEach(nr => prod.push(mergeRows(wr, wrapRow(sp.key, sp.alias, nextTbl.cols, nr))));
+        });
+        workRows = prod;
+      }
+    }
+
+    if (whereStr) workRows = workRows.filter(r => Boolean(evalExpr(whereStr, r)));
+
+    // Sort helper (before projection so ORDER BY can reference hidden columns)
+    const applyOrder = (items, getRow) => {
+      if (!orderByStr) return items;
+      const specs = splitTopLevelCommas(orderByStr).map(o => {
+        const m = o.match(/^(.+?)(?:\s+(ASC|DESC))?$/i);
+        return { expr: m[1].trim(), dir: (m[2] || 'ASC').toUpperCase() === 'DESC' ? -1 : 1 };
+      });
+      return [...items].sort((a, b) => {
+        for (const sp of specs) {
+          const va = evalExpr(sp.expr, getRow(a));
+          const vb = evalExpr(sp.expr, getRow(b));
+          if (va === vb) continue;
+          if (va === null) return 1;
+          if (vb === null) return -1;
+          const na = Number(va), nb = Number(vb);
+          if (!isNaN(na) && !isNaN(nb)) return (na < nb ? -1 : 1) * sp.dir;
+          return String(va).localeCompare(String(vb)) * sp.dir;
+        }
+        return 0;
+      });
+    };
+
+    const selParts = splitTopLevelCommas(selListStr);
+    const hasAgg = selParts.some(p => /\b(COUNT|SUM|AVG|MAX|MIN)\s*\(/i.test(p));
+
+    const parseSelItem = (p) => {
+      const m = p.match(/^([\s\S]+?)(?:\s+AS\s+([A-Za-z_][A-Za-z0-9_]*))?$/i);
+      const expr = m[1].trim();
+      const alias = m[2] || (expr.includes('.') ? expr.split('.').pop() : expr);
+      const aggM = expr.match(/^(COUNT|SUM|AVG|MAX|MIN)\s*\(\s*(\*|[A-Za-z0-9_.]+)\s*\)$/i);
+      return { expr, alias, agg: aggM ? { fn: aggM[1].toUpperCase(), arg: aggM[2] } : null };
+    };
+
+    function calcAgg(agg, rows) {
+      if (agg.fn === 'COUNT' && agg.arg === '*') return rows.length;
+      const vals = rows.map(r => evalExpr(agg.arg, r)).filter(v => v !== null && v !== undefined);
+      if (agg.fn === 'COUNT') return vals.length;
+      if (!vals.length) return null;
+      const nums = vals.map(Number);
+      if (agg.fn === 'SUM') return fmtAgg(nums.reduce((a, b) => a + b, 0));
+      if (agg.fn === 'AVG') return fmtAgg(nums.reduce((a, b) => a + b, 0) / nums.length);
+      if (agg.fn === 'MAX') return fmtAgg(Math.max(...nums));
+      if (agg.fn === 'MIN') return fmtAgg(Math.min(...nums));
+      return null;
+    }
+
+    let outCols = [], outRows = [];
+    if (groupByStr || hasAgg) {
+      const items = selParts.map(parseSelItem);
+      outCols = items.map(it => it.alias);
+      const groups = new Map();
+      if (groupByStr) {
+        const gExpr = groupByStr;
+        workRows.forEach(r => {
+          const gv = evalExpr(gExpr, r);
+          const key = gv === null ? '__NULL__' : String(gv);
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(r);
+        });
+      } else {
+        groups.set('__ALL__', workRows);
+      }
+      let gArr = Array.from(groups.values()).map(grpRows => {
+        const obj = {};
+        items.forEach(it => {
+          obj[it.alias] = it.agg ? calcAgg(it.agg, grpRows) : (grpRows.length ? evalExpr(it.expr, grpRows[0]) : null);
+        });
+        return { obj, rep: grpRows[0] || { __q: {}, __flat: obj } };
+      });
+      if (orderByStr) {
+        gArr = applyOrder(gArr, g => ({ __q: g.rep.__q, __flat: Object.assign({}, g.rep.__flat, g.obj) }));
+      }
+      outRows = gArr.map(g => g.obj);
+    } else {
+      workRows = applyOrder(workRows, r => r);
+      if (selParts.length === 1 && selParts[0] === '*') {
+        outCols = allFlatCols;
+        outRows = workRows.map(r => {
+          const o = {}; allFlatCols.forEach(c => { o[c] = r.__flat[c] !== undefined ? r.__flat[c] : null; }); return o;
+        });
+      } else {
+        const items = selParts.map(parseSelItem);
+        outCols = items.map(it => it.alias);
+        outRows = workRows.map(r => {
+          const o = {}; items.forEach(it => { o[it.alias] = evalExpr(it.expr, r); }); return o;
+        });
+      }
+    }
+
+    if (distinct) {
+      const seen = new Set();
+      outRows = outRows.filter(r => {
+        const sig = JSON.stringify(outCols.map(c => r[c]));
+        if (seen.has(sig)) return false;
+        seen.add(sig); return true;
+      });
+    }
+    return { type: 'table', cols: outCols, rows: outRows, title: `ফলাফল (${outRows.length} সারি)` };
+  }
+
+  function run(sql, seed) {
+    const db = makeDb(seed || 'full');
+    const stmts = stripCommentsAndSplit(sql);
+    if (!stmts.length) throw new Error('চালানোর মতো কোনো SQL স্টেটমেন্ট পাওয়া যায়নি।');
+    const outputs = [];
+    const touched = new Set();
+    let hasSelect = false;
+
+    for (const stmt of stmts) {
+      if (/^SELECT\b/i.test(stmt)) {
+        hasSelect = true;
+        outputs.push(execSelect(db, stmt));
+      } else if (/^CREATE\s+TABLE\b/i.test(stmt)) {
+        const m = stmt.match(/^CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*\(([\s\S]+)\)$/i);
+        if (!m) throw new Error('CREATE TABLE সিনট্যাক্স সঠিক নয়।');
+        const tName = m[1];
+        const defs = splitTopLevelCommas(m[2]);
+        const cols = [];
+        defs.forEach(d => {
+          if (/^(FOREIGN\s+KEY|PRIMARY\s+KEY|UNIQUE|CHECK|CONSTRAINT)\b/i.test(d)) return;
+          const cm = d.match(/^([A-Za-z_][A-Za-z0-9_]*)\s+/);
+          if (cm) cols.push(cm[1]);
+        });
+        db[tName] = { cols, rows: [] };
+        touched.add(tName);
+        outputs.push({ type: 'msg', level: 'ok', text: `✓ টেবিল তৈরি: ${tName} (${cols.join(', ')})` });
+      } else if (/^ALTER\s+TABLE\b/i.test(stmt)) {
+        const m = stmt.match(/^ALTER\s+TABLE\s+([A-Za-z_][A-Za-z0-9_]*)\s+([\s\S]+)$/i);
+        if (!m) throw new Error('ALTER TABLE সিনট্যাক্স সঠিক নয়।');
+        const key = findTblKey(db, m[1]);
+        if (!key) throw new Error('টেবিল পাওয়া যায়নি: ' + m[1]);
+        const tbl = db[key];
+        const act = m[2].trim();
+        let am;
+        if ((am = act.match(/^ADD\s+(?:COLUMN\s+)?([A-Za-z_][A-Za-z0-9_]*)\s+[A-Za-z0-9()]+(?:\s+AFTER\s+([A-Za-z_][A-Za-z0-9_]*))?$/i))) {
+          const [, col, afterCol] = am;
+          if (afterCol) {
+            const idx = tbl.cols.findIndex(c => c.toLowerCase() === afterCol.toLowerCase());
+            tbl.cols.splice(idx >= 0 ? idx + 1 : tbl.cols.length, 0, col);
+          } else {
+            tbl.cols.push(col);
+          }
+          tbl.rows.forEach(r => { r[col] = null; });
+          touched.add(key);
+          outputs.push({ type: 'msg', level: 'ok', text: `✓ কলাম যোগ: ${key}.${col}${afterCol ? ' (' + afterCol + '-এর পরে)' : ''}` });
+        } else if ((am = act.match(/^DROP\s+(?:COLUMN\s+)?([A-Za-z_][A-Za-z0-9_]*)$/i))) {
+          const idx = tbl.cols.findIndex(c => c.toLowerCase() === am[1].toLowerCase());
+          if (idx >= 0) {
+            const real = tbl.cols[idx];
+            tbl.cols.splice(idx, 1);
+            tbl.rows.forEach(r => { delete r[real]; });
+            touched.add(key);
+            outputs.push({ type: 'msg', level: 'ok', text: `✓ কলাম মোছা: ${key}.${real}` });
+          } else {
+            throw new Error('কলাম পাওয়া যায়নি: ' + am[1]);
+          }
+        } else if ((am = act.match(/^RENAME\s+COLUMN\s+([A-Za-z_][A-Za-z0-9_]*)\s+TO\s+([A-Za-z_][A-Za-z0-9_]*)$/i))) {
+          const idx = tbl.cols.findIndex(c => c.toLowerCase() === am[1].toLowerCase());
+          if (idx < 0) throw new Error('কলাম পাওয়া যায়নি: ' + am[1]);
+          const real = tbl.cols[idx];
+          tbl.cols[idx] = am[2];
+          tbl.rows.forEach(r => { r[am[2]] = r[real]; delete r[real]; });
+          touched.add(key);
+          outputs.push({ type: 'msg', level: 'ok', text: `✓ কলাম রিনেম: ${real} → ${am[2]}` });
+        } else if ((am = act.match(/^RENAME\s+TO\s+([A-Za-z_][A-Za-z0-9_]*)$/i))) {
+          db[am[1]] = tbl; delete db[key];
+          touched.delete(key); touched.add(am[1]);
+          outputs.push({ type: 'msg', level: 'ok', text: `✓ টেবিল রিনেম: ${key} → ${am[1]}` });
+        } else {
+          throw new Error('সমর্থিত নয় এমন ALTER অপারেশন: ' + act);
+        }
+      } else if (/^DROP\s+TABLE\b/i.test(stmt)) {
+        const m = stmt.match(/^DROP\s+TABLE\s+(?:IF\s+EXISTS\s+)?([A-Za-z_][A-Za-z0-9_]*)$/i);
+        if (!m) throw new Error('DROP TABLE সিনট্যাক্স সঠিক নয়।');
+        const key = findTblKey(db, m[1]);
+        if (!key) throw new Error('টেবিল পাওয়া যায়নি: ' + m[1]);
+        delete db[key]; touched.delete(key);
+        outputs.push({ type: 'msg', level: 'warn', text: `✓ টেবিল মোছা হয়েছে: ${key}` });
+      } else if (/^INSERT\s+INTO\b/i.test(stmt)) {
+        const mSel = stmt.match(/^INSERT\s+INTO\s+([A-Za-z_][A-Za-z0-9_]*)(?:\s*\(([^)]+)\))?\s+(SELECT[\s\S]+)$/i);
+        const mVal = stmt.match(/^INSERT\s+INTO\s+([A-Za-z_][A-Za-z0-9_]*)(?:\s*\(([^)]+)\))?\s+VALUES\s+([\s\S]+)$/i);
+        if (mSel) {
+          const key = findTblKey(db, mSel[1]);
+          if (!key) throw new Error('টেবিল পাওয়া যায়নি: ' + mSel[1]);
+          const tbl = db[key];
+          const tCols = mSel[2] ? mSel[2].split(',').map(c => c.trim()) : tbl.cols;
+          const res = execSelect(db, mSel[3]);
+          res.rows.forEach(src => {
+            const nr = {}; tbl.cols.forEach(c => { nr[c] = null; });
+            tCols.forEach((tc, i) => {
+              const real = tbl.cols.find(c => c.toLowerCase() === tc.toLowerCase()) || tc;
+              nr[real] = src[res.cols[i]];
+            });
+            tbl.rows.push(nr);
+          });
+          touched.add(key);
+          outputs.push({ type: 'msg', level: 'ok', text: `✓ ${key}-এ কপি হয়েছে: ${res.rows.length} সারি` });
+        } else if (mVal) {
+          const key = findTblKey(db, mVal[1]);
+          if (!key) throw new Error('টেবিল পাওয়া যায়নি: ' + mVal[1]);
+          const tbl = db[key];
+          const tCols = mVal[2] ? mVal[2].split(',').map(c => c.trim()) : tbl.cols;
+          const tuples = splitTopLevelCommas(mVal[3]);
+          let cnt = 0;
+          tuples.forEach(tup => {
+            const tm = tup.match(/^\(([\s\S]+)\)$/);
+            if (!tm) throw new Error('VALUES ব্র্যাকেট সঠিক নয়: ' + tup);
+            const vals = splitTopLevelCommas(tm[1]);
+            const nr = {}; tbl.cols.forEach(c => { nr[c] = null; });
+            tCols.forEach((tc, i) => {
+              const real = tbl.cols.find(c => c.toLowerCase() === tc.toLowerCase()) || tc;
+              nr[real] = i < vals.length ? evalExpr(vals[i], { __q: {}, __flat: {} }) : null;
+            });
+            tbl.rows.push(nr); cnt++;
+          });
+          touched.add(key);
+          outputs.push({ type: 'msg', level: 'ok', text: `✓ ${key}-এ যোগ হয়েছে: ${cnt} সারি` });
+        } else {
+          throw new Error('INSERT সিনট্যাক্স সঠিক নয়।');
+        }
+      } else if (/^UPDATE\b/i.test(stmt)) {
+        const m = stmt.match(/^UPDATE\s+([A-Za-z_][A-Za-z0-9_]*)\s+SET\s+([\s\S]+?)(?:\s+WHERE\s+([\s\S]+))?$/i);
+        if (!m) throw new Error('UPDATE সিনট্যাক্স সঠিক নয়।');
+        const key = findTblKey(db, m[1]);
+        if (!key) throw new Error('টেবিল পাওয়া যায়নি: ' + m[1]);
+        const tbl = db[key];
+        const assigns = splitTopLevelCommas(m[2]).map(a => {
+          const eq = a.indexOf('=');
+          return { col: a.slice(0, eq).trim(), expr: a.slice(eq + 1).trim() };
+        });
+        let cnt = 0;
+        tbl.rows.forEach(r => {
+          const wr = wrapRow(key, null, tbl.cols, r);
+          if (!m[3] || evalExpr(m[3], wr)) {
+            assigns.forEach(as => {
+              const real = tbl.cols.find(c => c.toLowerCase() === as.col.toLowerCase());
+              if (!real) throw new Error('অজানা কলাম: ' + as.col);
+              r[real] = evalExpr(as.expr, wr);
+            });
+            cnt++;
+          }
+        });
+        touched.add(key);
+        outputs.push({ type: 'msg', level: 'ok', text: `✓ ${key}-এ আপডেট হয়েছে: ${cnt} সারি` });
+      } else if (/^DELETE\s+FROM\b/i.test(stmt)) {
+        const m = stmt.match(/^DELETE\s+FROM\s+([A-Za-z_][A-Za-z0-9_]*)(?:\s+WHERE\s+([\s\S]+))?$/i);
+        if (!m) throw new Error('DELETE সিনট্যাক্স সঠিক নয়।');
+        const key = findTblKey(db, m[1]);
+        if (!key) throw new Error('টেবিল পাওয়া যায়নি: ' + m[1]);
+        const tbl = db[key];
+        const before = tbl.rows.length;
+        if (!m[2]) {
+          tbl.rows = [];
+          touched.add(key);
+          outputs.push({ type: 'msg', level: 'warn', text: `⚠ WHERE ছাড়া DELETE: ${key}-এর সব ${before} সারি মুছে গেছে (কাঠামো অক্ষত)।` });
+        } else {
+          tbl.rows = tbl.rows.filter(r => !evalExpr(m[2], wrapRow(key, null, tbl.cols, r)));
+          const del = before - tbl.rows.length;
+          touched.add(key);
+          outputs.push({ type: 'msg', level: 'ok', text: `✓ ${key} থেকে মোছা হয়েছে: ${del} সারি` });
+        }
+      } else {
+        throw new Error('অসমর্থিত স্টেটমেন্ট: ' + stmt.slice(0, 36));
+      }
+    }
+
+    if (!hasSelect && touched.size) {
+      touched.forEach(tKey => {
+        const tbl = db[tKey];
+        if (tbl && tbl.rows.length) {
+          outputs.push({ type: 'table', cols: tbl.cols, rows: tbl.rows, title: `চূড়ান্ত টেবিল: ${tKey} (${tbl.rows.length} সারি)` });
+        }
+      });
+    }
+    return outputs;
+  }
+
+  return { run };
+})();
+
+function escHtmlSql(v) {
+  return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderSqlOutputs(outEl, outputs) {
+  let html = '';
+  outputs.forEach(item => {
+    if (item.type === 'msg') {
+      html += `<div class="cc-sql-msg ${item.level || ''}">${escHtmlSql(item.text)}</div>`;
+    } else if (item.type === 'table') {
+      html += `<div class="cc-sql-lbl">${escHtmlSql(item.title)}</div>`;
+      if (!item.rows.length) {
+        html += `<div class="cc-sql-msg">(কোনো সারি মেলেনি — 0 সারি)</div>`;
+      } else {
+        html += `<div class="cc-sql-twrap"><table class="cc-sql-tbl"><thead><tr>` +
+          item.cols.map(c => `<th>${escHtmlSql(c)}</th>`).join('') +
+          `</tr></thead><tbody>` +
+          item.rows.map(r => `<tr>` + item.cols.map(c =>
+            r[c] === null || r[c] === undefined
+              ? `<td><span class="cc-sql-null">NULL</span></td>`
+              : `<td>${escHtmlSql(r[c])}</td>`
+          ).join('') + `</tr>`).join('') +
+          `</tbody></table></div>`;
+      }
+    }
+  });
+  outEl.className = 'cc-out is-ok is-sql';
+  outEl.innerHTML = html || '<div class="cc-sql-msg">(কোনো আউটপুট নেই)</div>';
+}
+
+function initSqlRunners(root) {
+  if (!root) return;
+  root.querySelectorAll('pre.ch6-sql').forEach(pre => {
+    if (pre.closest('.code-card') || pre.hasAttribute('data-no-run')) return;
+    const origHtml = pre.innerHTML;
+    const origCode = pre.textContent.replace(/\r\n/g, '\n').trimEnd();
+    const seed = pre.getAttribute('data-sql-seed') || 'full';
+    const hint = pre.getAttribute('data-sql-hint') || 'লাইভ SQLite কুয়েরি';
+
+    const card = document.createElement('div');
+    card.className = 'code-card';
+    card.innerHTML = `<div class="cc-bar">
+      <div class="cc-meta"><span class="cc-lang">SQL</span><span class="cc-hint">${escHtmlSql(hint)}</span></div>
+      <div class="cc-bar-r">
+        <div class="cc-acts">
+          <button type="button" class="cc-btn cc-edit">✎ এডিট</button>
+          <button type="button" class="cc-btn cc-reset" style="display:none">↺ রিসেট</button>
+          <button type="button" class="cc-btn cc-run">▶ Run</button>
+        </div>
+        <button type="button" class="cc-tri" title="রান ও এডিট অপশন খুলুন / ভাঁজ করুন">▸</button>
+      </div>
+    </div>
+    <div class="cc-split">
+      <div class="cc-left"></div>
+      <div class="cc-io">
+        <div class="cc-lbl"><span>Output (পাশে ফলাফল)</span><button type="button" class="cc-fold" title="রানার প্যানেল ভাঁজ করুন">✕ ভাঁজ</button></div>
+        <div class="cc-out is-idle">▶ Run চাপলে ফলাফল দেখাবে</div>
+      </div>
+    </div>`;
+
+    pre.parentNode.insertBefore(card, pre);
+    const left = card.querySelector('.cc-left');
+    left.appendChild(pre);
+
+    const ed = document.createElement('textarea');
+    ed.className = 'cc-ed';
+    ed.spellcheck = false;
+    ed.value = origCode;
+    left.appendChild(ed);
+
+    const btnRun = card.querySelector('.cc-run');
+    const btnEdit = card.querySelector('.cc-edit');
+    const btnReset = card.querySelector('.cc-reset');
+    const btnTri = card.querySelector('.cc-tri');
+    const btnFold = card.querySelector('.cc-fold');
+    const outEl = card.querySelector('.cc-out');
+
+    const setRunnerOpen = open => card.classList.toggle('runner-open', open);
+
+    const doRun = () => {
+      setRunnerOpen(true);
+      const activeCode = (card.classList.contains('editing') || ed.dataset.dirty === '1') ? ed.value : origCode;
+      try {
+        const res = MiniSQL.run(activeCode, seed);
+        renderSqlOutputs(outEl, res);
+      } catch (err) {
+        outEl.className = 'cc-out is-err';
+        outEl.textContent = '⚠️ ত্রুটি: ' + err.message;
+      }
+    };
+
+    btnRun.addEventListener('click', doRun);
+    btnTri.addEventListener('click', () => setRunnerOpen(!card.classList.contains('runner-open')));
+    if (btnFold) btnFold.addEventListener('click', () => setRunnerOpen(false));
+    ed.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); doRun(); } });
+
+    btnEdit.addEventListener('click', () => {
+      const on = card.classList.toggle('editing');
+      btnEdit.classList.toggle('active', on);
+      btnEdit.textContent = on ? '👁 প্রিভিউ' : '✎ এডিট';
+      if (on) {
+        ed.style.height = Math.max(120, Math.min(360, ed.value.split('\n').length * 24 + 28)) + 'px';
+        ed.focus();
+      } else if (ed.dataset.dirty === '1') {
+        pre.textContent = ed.value;
+      }
+    });
+
+    ed.addEventListener('input', () => {
+      ed.dataset.dirty = '1';
+      btnReset.style.display = 'inline-flex';
+    });
+
+    btnReset.addEventListener('click', () => {
+      ed.value = origCode;
+      ed.dataset.dirty = '';
+      pre.innerHTML = origHtml;
+      card.classList.remove('editing');
+      btnEdit.classList.remove('active');
+      btnEdit.textContent = '✎ এডিট';
+      btnReset.style.display = 'none';
+      outEl.className = 'cc-out is-idle';
+      outEl.textContent = '▶ Run চাপলে ফলাফল দেখাবে';
+    });
+  });
+}
+
 (function initPrefs() {
   initLeadCaptions();
   initPortionHeaders();
+  initSqlRunners(document.getElementById('noteInner'));
   const th = localStorage.getItem('ch6_theme') || 'dark';
   document.documentElement.setAttribute('data-theme', th);
   const fs = parseInt(localStorage.getItem('ch6_fs') || '19', 10);
