@@ -3904,7 +3904,7 @@ function extractShortQLabel(titleEl, badgeEl) {
   let cnt = '';
   if (badgeEl) {
     const parts = badgeEl.textContent.split('·').map(s => s.trim()).filter(Boolean);
-    if (parts.length) cnt = parts[parts.length - 1];
+    const qParts = parts.filter(p => /CQ|MCQ|প্রশ্ন|অনলাইন/i.test(p)); cnt = qParts.length ? qParts.join(' · ') : (parts[parts.length - 1] || '');
   }
   return { title: t, cnt };
 }
