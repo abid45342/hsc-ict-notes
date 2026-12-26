@@ -1769,6 +1769,65 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
 .cc-sql-tbl th { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; font-weight: 700; }
 .cc-sql-null { color: #f87171; font-style: italic; }
 
+/* === Clean White-Dot Scannable Bullet Points === */
+#noteInner ul.ch6-pts {
+  margin: 6px 0 8px !important; padding-left: 20px !important;
+  list-style-type: disc !important;
+}
+#noteInner ul.ch6-pts li {
+  margin: 4px 0 !important; line-height: 1.66; color: inherit;
+}
+#noteInner ul.ch6-pts li::marker {
+  color: rgba(241, 245, 249, 0.90); font-size: 0.92em;
+}
+html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
+  color: #334155;
+}
+#noteInner ul.ch6-pts li > strong:first-child {
+  color: var(--cap-fg, var(--blue)); font-weight: 700;
+}
+.ch6-intro ul.ch6-pts, .ch6-item-card ul.ch6-pts, .ch6-trap-card ul.ch6-pts,
+.ch6-trick-box ul.ch6-pts, .ch6-example ul.ch6-pts {
+  margin: 6px 0 2px !important;
+}
+.ch6-tip-line {
+  margin: 7px 0 0; padding-top: 6px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.25);
+  font-size: 0.91em; color: var(--note-text); line-height: 1.6;
+}
+.ch6-tip-line strong { color: var(--cap-fg, var(--blue)); }
+
+/* === Thin Red Row-to-Row Relation Arrows (1 = narrow point, M = fan-out) === */
+.ch6-rel-viz {
+  position: relative; display: grid; align-items: start;
+  margin: 10px 0 4px; width: 100%; box-sizing: border-box;
+}
+.ch6-rel-viz.rel-2 { grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr); }
+.ch6-rel-viz.rel-3 { grid-template-columns: minmax(0, 1.02fr) 26px minmax(0, 1.12fr) 26px minmax(0, 0.96fr); }
+.ch6-rel-viz .ch6-mini-tbl { position: relative; z-index: 2; margin: 0; overflow-x: auto; }
+.ch6-rel-viz .ch6-mini-tbl table { width: 100%; font-size: 0.80em; }
+.ch6-rel-viz .ch6-mini-tbl th, .ch6-rel-viz .ch6-mini-tbl td { padding: 4px 5px; }
+.ch6-rel-viz.rel-3 .ch6-mini-tbl table { font-size: 0.68em; }
+.ch6-rel-viz.rel-3 .ch6-mini-tbl th, .ch6-rel-viz.rel-3 .ch6-mini-tbl td { padding: 3px 4px; white-space: nowrap; }
+.ch6-rel-viz.rel-3 .ch6-mini-tbl .mt-h { font-size: 0.76em; flex-wrap: wrap; gap: 2px; }
+.ch6-rel-gap { min-height: 10px; pointer-events: none; }
+.ch6-rel-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 3; overflow: visible;
+}
+.ch6-rel-cap {
+  font-size: 0.83em; color: var(--muted); margin: 4px 0 8px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px; line-height: 1.5;
+}
+.ch6-rel-cap .rc-r { color: #ef4444; font-weight: 700; font-family: 'Cascadia Code', Consolas, monospace; }
+.ch6-rel-mob-note { display: none; font-size: 0.82em; color: #f87171; margin: 2px 0 6px; font-weight: 600; }
+html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
+@media (max-width: 720px) {
+  .ch6-rel-viz.rel-2, .ch6-rel-viz.rel-3 { grid-template-columns: 1fr !important; gap: 8px; }
+  .ch6-rel-gap, .ch6-rel-svg { display: none !important; }
+  .ch6-rel-mob-note { display: block; }
+}
+
 /* Strict 390px mobile safeguard (prevent horizontal viewport clipping) */
 @media (max-width: 800px) {
   html, body, .workspace, .note-pane, .note-inner {
@@ -1776,7 +1835,7 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
     box-sizing: border-box !important; overflow-x: hidden !important;
   }
   .topbar { width: 100% !important; max-width: 100vw !important; box-sizing: border-box !important; }
-  .code-card, .ch6-lab, .ch6-tbl-wrap, .ch6-mini-tbl, .ch6-svg-wrap, .ch6-example, .ch6-item-card, .ch6-intro, .ch6-types-box, .ch6-trap-card, .ch6-trick-box, .syntax-box {
+  .code-card, .ch6-lab, .ch6-rel-viz, .ch6-tbl-wrap, .ch6-mini-tbl, .ch6-svg-wrap, .ch6-example, .ch6-item-card, .ch6-intro, .ch6-types-box, .ch6-trap-card, .ch6-trick-box, .syntax-box {
     max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
   }
   .ch6-tbl-wrap table { min-width: 0 !important; }
@@ -1848,7 +1907,12 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
 
 <h3 data-tier="S" id="sub-1-1"><input class="sub-cb" data-sub="sub-1-1" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">১.১ বোর্ড পরীক্ষার গুরুত্ব, পরিসংখ্যান ও ২০২৬ নতুন ধারা</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">ক, খ, গ, ঘ, MCQ</span></span></div></h3>
 
-<p class="pt-body">অধ্যায় ৬ শুরু করার আগে জানা দরকার পরীক্ষায় কোন অংশ থেকে বেশি প্রশ্ন আসে। পাঞ্জেরী ২০২৬ টেস্ট পেপারে এই অধ্যায় থেকে মোট <mark class="hl-y">৩৩টি বোর্ড CQ (২০১৬–২০১৯)</mark>, <mark class="hl-y">৭৯টি মুদ্রিত CQ (#1–#79)</mark> এবং <mark class="hl-y">৭৬টি সাজেশন MCQ (#425–#500)</mark> রয়েছে। ২০২৩–২৫ সালের সংক্ষিপ্ত সিলেবাসে অধ্যায়টি ছিল না, তবে <strong>নতুন ২০২৬–২৭ সিলেবাসে</strong> আবার যুক্ত হয়েছে — এবং ২০২৬ সালের সম্মিলিত ও চট্টগ্রাম বোর্ডে ইতোমধ্যে <strong>Null Value, SQLite, Composite Key, UPDATE ও Symmetric/Asymmetric</strong> থেকে সরাসরি প্রশ্ন এসেছে। <button class="ref-pill tp" data-ref="tp_stats" onclick="openRef('tp_stats')" type="button">📕 পরিসংখ্যান</button> <button class="ref-pill nctb" data-ref="n_212" onclick="openRef('n_212')" type="button">📗 NCTB পৃ. ২১২</button> <button class="ref-pill m" data-ref="m_692" onclick="openRef('m_692')" type="button">📘 বোর্ড ২০২৬</button> <button class="ref-pill m" data-ref="m_695" onclick="openRef('m_695')" type="button">📘 চ. বো. ২০২৬</button></p>
+<p class="pt-body" style="margin-bottom:4px;">অধ্যায় ৬ শুরু করার আগে দেখে নিন পরীক্ষায় কোন অংশ থেকে বেশি প্রশ্ন আসে: <button class="ref-pill tp" data-ref="tp_stats" onclick="openRef('tp_stats')" type="button">📕 পরিসংখ্যান</button> <button class="ref-pill nctb" data-ref="n_212" onclick="openRef('n_212')" type="button">📗 NCTB পৃ. ২১২</button> <button class="ref-pill m" data-ref="m_692" onclick="openRef('m_692')" type="button">📘 বোর্ড ২০২৬</button> <button class="ref-pill m" data-ref="m_695" onclick="openRef('m_695')" type="button">📘 চ. বো. ২০২৬</button></p>
+<ul class="ch6-pts">
+  <li><strong>টেস্ট পেপার পরিসংখ্যান:</strong> পাঞ্জেরী ২০২৬-এ মোট <mark class="hl-y">৩৩টি বোর্ড CQ (২০১৬–২০১৯)</mark>, <mark class="hl-y">মোট ৭৯টি সৃজনশীল প্রশ্ন (CQ #1–#79)</mark> এবং <mark class="hl-y">৭৬টি সাজেশন MCQ (#425–#500)</mark> রয়েছে।</li>
+  <li><strong>সিলেবাসে প্রত্যাবর্তন:</strong> ২০২৩–২৫ সালের সংক্ষিপ্ত সিলেবাসে অধ্যায়টি ছিল না, তবে <strong>নতুন ২০২৬–২৭ সিলেবাসে</strong> আবার যুক্ত হয়েছে।</li>
+  <li><strong>২০২৬ বোর্ডের সাম্প্রতিক ধারা:</strong> সম্মিলিত ও চট্টগ্রাম বোর্ডে ইতোমধ্যে <strong>Null Value, SQLite, Composite Key, UPDATE ও Symmetric/Asymmetric</strong> থেকে সরাসরি প্রশ্ন এসেছে।</li>
+</ul>
 
 <div class="ch6-stat-grid">
   <div class="ch6-stat-box"><div class="ch6-stat-num">৩৩টি</div><div class="ch6-stat-lbl">বোর্ড CQ (১৬–১৯)</div></div>
@@ -1875,10 +1939,22 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
 <h3 data-tier="A" id="sub-1-2"><input class="sub-cb" data-sub="sub-1-2" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">১.২ মেমোরি বনাম ফাইল সিস্টেম, ডেটাবেজ ও ডেটা হায়ারার্কি</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">ক, খ, MCQ</span></span></div></h3>
 
 <div class="ch6-intro">
-  <span class="ci-k">কেন ডেটাবেজ দরকার? (RAM → File → Database)</span> ভেবে দেখুন, আপনার কলেজে ২,০০০ শিক্ষার্থীর হাজিরা যদি কাগজের খাতায় রাখা হয়, তাহলে একজন অভিভাবক জানতে চাইলে গত ৩ মাসে তাঁর সন্তান কত দিন এসেছে — খাতা উল্টে গুনতে ঘণ্টার পর ঘণ্টা লেগে যাবে। কম্পিউটারের <strong>RAM</strong>-এ ডেটা রাখলে বিদ্যুৎ গেলেই মুছে যায় (অস্থায়ী)। তাই স্থায়ীভাবে রাখার জন্য <strong>Hard Disk-এ ফাইল (File)</strong> ব্যবহার করা হতো। কিন্তু সাধারণ ফাইল সিস্টেমেও বড় সমস্যা: ঠিকানার ফাইলে যদি পরে <code>Email</code> নামে নতুন একটি তথ্য যোগ করতে চান, তবে ডেটা এন্ট্রি প্রোগ্রাম, সার্চ প্রোগ্রাম — সবগুলো আলাদা করে নতুন করে লিখতে হয়। এই ঝামেলা দূর করতেই <mark class="hl-y">সম্পর্কযুক্ত বিপুল পরিমাণ ডেটাকে সুশৃঙ্খলভাবে সংরক্ষণ, খোঁজা ও ব্যবস্থাপনা</mark> করার জন্য <strong>ডেটাবেজ (Database)</strong> তৈরি করা হয়। <button class="ref-pill nctb" data-ref="n_213" onclick="openRef('n_213')" type="button">📗 পৃ. ২১৩</button> <button class="ref-pill nctb" data-ref="n_214" onclick="openRef('n_214')" type="button">📗 পৃ. ২১৪</button> <button class="ref-pill m" data-ref="m_620" onclick="openRef('m_620')" type="button">📘 পৃ. ৬২০</button>
+  <span class="ci-k">কেন ডেটাবেজ দরকার? (RAM → File → Database)</span> <button class="ref-pill nctb" data-ref="n_213" onclick="openRef('n_213')" type="button">📗 পৃ. ২১৩</button> <button class="ref-pill nctb" data-ref="n_214" onclick="openRef('n_214')" type="button">📗 পৃ. ২১৪</button> <button class="ref-pill m" data-ref="m_620" onclick="openRef('m_620')" type="button">📘 পৃ. ৬২০</button>
+  <ul class="ch6-pts">
+    <li><strong>কাগজের খাতার সীমাবদ্ধতা:</strong> ২,০০০ শিক্ষার্থীর ৩ মাসের হাজিরা খাতা উল্টে গুনতে ঘণ্টার পর ঘণ্টা লেগে যাবে।</li>
+    <li><strong>RAM বনাম ফাইল সিস্টেম:</strong> <strong>RAM</strong> অস্থায়ী (বিদ্যুৎ গেলেই মুছে যায়); আর সাধারণ <strong>Hard Disk ফাইলে</strong> পরে নতুন কলাম (যেমন <code>Email</code>) যোগ করলে ডেটা এন্ট্রি ও সার্চ প্রোগ্রাম — সব নতুন করে লিখতে হয়।</li>
+    <li><strong>ডেটাবেজের সমাধান:</strong> এই ঝামেলা দূর করতেই <mark class="hl-y">সম্পর্কযুক্ত বিপুল পরিমাণ ডেটাকে সুশৃঙ্খলভাবে সংরক্ষণ, খোঁজা ও ব্যবস্থাপনা</mark> করার জন্য <strong>ডেটাবেজ (Database)</strong> তৈরি করা হয়।</li>
+  </ul>
 </div>
 
-<p class="pt-body"><strong>আসল সংজ্ঞা ও সংশ্লিষ্ট শব্দগুলো:</strong> <code>Data</code> অর্থ উপাত্ত (অগোছালো কাঁচামাল, যেমন <code>মিনার</code>, <code>৪.৮৫</code>) এবং <code>Base</code> অর্থ ঘাঁটি বা সংগ্রহ। প্রক্রিয়াজাত অর্থপূর্ণ ফলাফলকে বলে <strong>Information (তথ্য)</strong> (যেমন “মিনারের GPA ৪.৮৫”)। অনেকগুলো সম্পর্কযুক্ত ডেটাবেজের সমষ্টিকে <strong>ডেটা ব্যাংক (Data Bank)</strong> বলে। একটি আধুনিক ডেটাবেজের ৬টি উপাদান বা অবজেক্ট থাকে: <strong>টেবিল, কুয়েরি, ফর্ম, রিপোর্ট, ম্যাক্রো ও মডিউল</strong>। <button class="ref-pill m" data-ref="m_621" onclick="openRef('m_621')" type="button">📘 পৃ. ৬২১</button> <button class="ref-pill m" data-ref="m_622" onclick="openRef('m_622')" type="button">📘 পৃ. ৬২২</button></p>
+<p class="pt-body" style="margin-bottom:2px;"><strong>ধারাবাহিক সম্পর্ক (Data → Information → Database → Data Bank):</strong> <button class="ref-pill m" data-ref="m_621" onclick="openRef('m_621')" type="button">📘 পৃ. ৬২১</button> <button class="ref-pill m" data-ref="m_622" onclick="openRef('m_622')" type="button">📘 পৃ. ৬২২</button></p>
+<ul class="ch6-pts">
+  <li><strong>Data (উপাত্ত):</strong> তথ্যের ক্ষুদ্রতম অগোছালো উপাদান — যেমন আলাদাভাবে <code>80</code>, <code>90</code> বা <code>মিনার</code>। একা এগুলো কোনো পূর্ণ অর্থ দেয় না।</li>
+  <li><strong>Information (তথ্য):</strong> উপরের <strong>Data</strong> প্রক্রিয়াজাত (Processed) হয়ে অর্থপূর্ণ রূপ নিলে তাকে <strong>Information</strong> বলে — যেমন “মিনারের বাংলায় নম্বর <code>80</code> ও ইংরেজিতে <code>90</code>”।</li>
+  <li><strong>Database (ডেটাবেজ):</strong> এমন অনেকগুলো সম্পর্কযুক্ত তথ্য ও রেকর্ড সুশৃঙ্খলভাবে এক জায়গায় সাজিয়ে রাখলে তাকে <strong>Database</strong> বলে।</li>
+  <li><strong>Data Bank (ডেটা ব্যাংক):</strong> একাধিক সম্পর্কযুক্ত ডেটাবেজের সমষ্টিকে <strong>Data Bank</strong> বলে।</li>
+  <li><strong>৬টি অবজেক্ট (MS Access ও মাহবুব ২০২৭):</strong> <strong>টেবিল, কুয়েরি, ফর্ম, রিপোর্ট, ম্যাক্রো ও মডিউল</strong>।</li>
+</ul>
 
 <div class="ch6-tbl-wrap">
   <table class="ch6-even-2">
@@ -1935,10 +2011,19 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
       </tbody>
     </table>
   </div>
-  <p class="ch6-item-body" style="margin-top:8px;margin-bottom:0;"><strong>জরুরি ৩টি MCQ সূত্র ও সতর্কতা:</strong> ① <strong><code>ডেটা (মোট ভ্যালু) = ফিল্ড × রেকর্ড</code></strong> — তবে “৫০ জন শিক্ষক, প্রতিজনের ৪টি ফিল্ড” হলে <strong>রেকর্ডের সংখ্যা ৫০টি</strong> (২০০ নয়। <button class="ref-pill mcq" data-ref="mcq_25" onclick="openRef('mcq_25')" type="button">📒 MCQ #497</button>)। ② প্রতিটি কলামের বা <code>Attribute</code>-এর মানকে বলে <strong>Value</strong> এবং কোনো ফিল্ডের সম্ভাব্য সব বৈধ মানের সীমাকে বলে <strong>Domain</strong>। ③ বোর্ড MCQ-তে <strong>ডেটাবেজের ভিত্তি</strong> জিজ্ঞাসা করলে উত্তর <strong>টেবিল</strong> (<button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 MCQ #441</button>)।</p>
+  <div style="margin-top:8px;"><strong>জরুরি ৩টি MCQ সূত্র ও মনে রাখার উপায়:</strong>
+  <ul class="ch6-pts">
+    <li><strong>রেকর্ড গণনার নিয়ম:</strong> <mark class="hl-y"><code>মোট ঘর (Cell) = ফিল্ড × রেকর্ড</code></mark> (ফাঁকা/<code>NULL</code> বাদে প্রকৃত মান কম হতে পারে) — তবে “৫০ জন শিক্ষক, প্রতিজনের ৪টি ফিল্ড” হলে <mark class="hl-r">রেকর্ডের সংখ্যা ৫০টি</mark> (২০০ নয়। <button class="ref-pill mcq" data-ref="mcq_25" onclick="openRef('mcq_25')" type="button">📒 MCQ #497</button>)।</li>
+    <li><strong>Value ও Domain:</strong> প্রতিটি কলামের বা <code>Attribute</code>-এর মানকে বলে <strong>Value</strong> এবং কোনো ফিল্ডের সম্ভাব্য সব বৈধ মানের সীমাকে বলে <strong>Domain</strong>।</li>
+    <li><strong>ডেটাবেজের ভিত্তি:</strong> বোর্ড MCQ-তে ডেটাবেজের ভিত্তি কী জিজ্ঞাসা করলে উত্তর <mark class="hl-y"><strong>টেবিল</strong></mark> (<button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 MCQ #441</button>)।</li>
+  </ul></div>
 </div>
 
-<p class="pt-body"><strong>গঠন অনুযায়ী ডেটাবেজ প্রধানত ২ প্রকার:</strong> ① <strong>রিলেশনাল ডেটাবেজ (Relational Database):</strong> সারি-কলামযুক্ত টেবিল ও টেবিলগুলোর মধ্যে সম্পর্কের (Relation) মাধ্যমে ডেটা রাখে (প্রায় ৫০ বছরের পুরোনো ও সবচেয়ে ব্যবহৃত)। ② <strong>নন-রিলেশনাল বা NoSQL ডেটাবেজ:</strong> টেবিল ছাড়া নমনীয় কাঠামোতে বিপুল ও অগোছালো ডেটা (Web Apps, Social Media) দ্রুত পরিচালনা করে — এর বিস্তারিত আমরা <strong>ধাপ ৮</strong>-এ শিখব। <button class="ref-pill nctb" data-ref="n_214" onclick="openRef('n_214')" type="button">📗 পৃ. ২১৪</button> <button class="ref-pill m" data-ref="m_621" onclick="openRef('m_621')" type="button">📘 পৃ. ৬২১</button></p>
+<p class="pt-body" style="margin-bottom:2px;"><strong>গঠন অনুযায়ী ডেটাবেজ প্রধানত ২ প্রকার:</strong> <button class="ref-pill nctb" data-ref="n_214" onclick="openRef('n_214')" type="button">📗 পৃ. ২১৪</button> <button class="ref-pill m" data-ref="m_621" onclick="openRef('m_621')" type="button">📘 পৃ. ৬২১</button></p>
+<ul class="ch6-pts">
+  <li><strong>রিলেশনাল ডেটাবেজ (Relational Database):</strong> সারি-কলামযুক্ত টেবিল ও টেবিলগুলোর মধ্যে সম্পর্কের (Relation) মাধ্যমে ডেটা রাখে (প্রায় ৫০ বছরের পুরোনো ও সবচেয়ে ব্যবহৃত)।</li>
+  <li><strong>নন-রিলেশনাল বা NoSQL ডেটাবেজ:</strong> টেবিল ছাড়া নমনীয় কাঠামোতে বিপুল ও অগোছালো ডেটা (Web Apps, Social Media) দ্রুত পরিচালনা করে — বিস্তারিত <strong>ধাপ ৮</strong>-এ।</li>
+</ul>
 
 <h3 data-tier="S" id="sub-1-3"><input class="sub-cb" data-sub="sub-1-3" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">১.৩ DBMS, RDBMS, DBA ও জনপ্রিয় সফটওয়্যার</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">ক, খ, MCQ</span></span></div></h3>
 
@@ -1965,8 +2050,20 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
 <div class="ch6-item-card">
   <div class="ch6-item-head"><span>RDBMS কী, জনক E. F. Codd এবং ৬টি মূল বৈশিষ্ট্য</span><span><button class="ref-pill nctb" data-ref="n_233" onclick="openRef('n_233')" type="button">📗 NCTB পৃ. ২৩৩</button> <button class="ref-pill m" data-ref="m_658" onclick="openRef('m_658')" type="button">📘 পৃ. ৬৫৮</button></span></div>
   <p class="ch6-item-body"><strong>RDBMS (Relational DBMS):</strong> যে সফটওয়্যার একাধিক টেবিলের মধ্যে <mark class="hl-y">কমন ফিল্ডের মাধ্যমে সম্পর্ক (Relation)</mark> তৈরি করে ডেটা পরিচালনা করে। এর প্রবর্তক বিজ্ঞানী <strong>ড. এডগার ফ্রাঙ্ক কড (E. F. Codd, ১৯৭০)</strong> (<button class="ref-pill mcq" data-ref="mcq_22" onclick="openRef('mcq_22')" type="button">📒 MCQ #436</button>)।</p>
-  <p class="ch6-item-body"><strong>RDBMS-এর ৬টি মূল বৈশিষ্ট্য (NCTB পৃ. ২৩৩):</strong> ① সব কাজ শুধু টেবিল ও রিলেশনের মাধ্যমে হয়, প্রতিটি ঘরে ১টি করে মান থাকে; ② টেবিলের নাম, Primary Key ও কলামের নাম দিয়ে যেকোনো মান অনন্যভাবে পাওয়া যায়; ③ একসাথে এক বা একাধিক সারি Insert/Update/Delete করা যায় (Set-level); ④ <strong>Physical Independence</strong> (ডিস্কে কীভাবে রাখা আছে তা বদলালেও ব্যবহারকারীর অসুবিধা হয় না); ⑤ <strong>Logical Independence</strong> (ভেতরের গঠন বদলালেও অ্যাপের ইন্টারফেস ভাঙে না); ⑥ <strong>Distribution Independence</strong> (ডেটা ভিন্ন কম্পিউটারে ছড়িয়ে থাকলেও এক জায়গায় মনে হয়)।</p>
-  <p class="ch6-item-body" style="margin-bottom:0;"><strong>Front-End বনাম Back-End (<button class="ref-pill m" data-ref="m_658" onclick="openRef('m_658')" type="button">📘 পৃ. ৬৫৮</button>):</strong> ব্যবহারকারী যেটি দেখে (GUI, ফর্ম, <strong>রিপোর্ট</strong>, কুয়েরি স্ক্রিন) তা <strong>Front-End</strong> (<button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 MCQ #459</button>), আর পেছনে যে ডেটাবেজ ইঞ্জিন সংরক্ষণ, কুয়েরি অপটিমাইজেশন, নিরাপত্তা ও রিকভারি করে তা <strong>Back-End</strong>।</p>
+  <div style="margin:6px 0;"><strong>RDBMS-এর ৬টি মূল বৈশিষ্ট্য (NCTB পৃ. ২৩৩):</strong>
+  <ul class="ch6-pts">
+    <li><strong>টেবিলভিত্তিক ও পারমাণবিক মান:</strong> সব কাজ শুধু টেবিল ও রিলেশনের মাধ্যমে হয়, প্রতিটি ঘরে ১টি করে মান থাকে।</li>
+    <li><strong>অনন্য প্রবেশাধিকার:</strong> টেবিলের নাম, Primary Key ও কলামের নাম দিয়ে যেকোনো মান অনন্যভাবে পাওয়া যায়।</li>
+    <li><strong>Set-level অপারেশন:</strong> একসাথে এক বা একাধিক সারি Insert/Update/Delete করা যায়।</li>
+    <li><strong>Physical Independence:</strong> ডিস্কে ফাইল সংরক্ষণের কৌশল বদলালেও ব্যবহারকারীর কুয়েরি বদলাতে হয় না।</li>
+    <li><strong>Logical Independence:</strong> টেবিলের যুক্তিগত গঠনে পরিবর্তন (যেমন নতুন কলাম যোগ) আনলেও বিদ্যমান অ্যাপের ভিউ ভাঙে না।</li>
+    <li><strong>Distribution Independence:</strong> ডেটা ভিন্ন কম্পিউটারে ছড়িয়ে থাকলেও এক জায়গায় মনে হয়।</li>
+  </ul></div>
+  <div style="margin:4px 0 0;"><strong>Front-End বনাম Back-End:</strong> <button class="ref-pill m" data-ref="m_658" onclick="openRef('m_658')" type="button">📘 পৃ. ৬৫৮</button>
+  <ul class="ch6-pts">
+    <li><strong>Front-End:</strong> ব্যবহারকারী যেটি সরাসরি দেখে (GUI, ফর্ম, <strong>রিপোর্ট</strong>, কুয়েরি স্ক্রিন — <button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 MCQ #459</button>)।</li>
+    <li><strong>Back-End:</strong> পেছনের ডেটাবেজ ইঞ্জিন — যা সংরক্ষণ, কুয়েরি অপটিমাইজেশন, নিরাপত্তা ও রিকভারি পরিচালনা করে।</li>
+  </ul></div>
 </div>
 
 <div class="ch6-tbl-wrap">
@@ -1988,7 +2085,13 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
   <mark class="hl-r">MS Excel একটি স্প্রেডশিট সফটওয়্যার — এটি RDBMS নয়</mark>। পরীক্ষায় “কোনটি ডেটাবেজ সফটওয়্যার?” বা “কোনটি RDBMS?” এলে MS Access, MySQL, Oracle, SQLite বেছে নিন — Excel, Word বা PowerPoint নয়। <button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 MCQ #444</button>
 </div>
 
-<p class="pt-body"><strong>DBA এবং ডেটাবেজের ৩টি ব্যবহারিক ধরন (সংক্ষিপ্ত ক/খ নোট):</strong> <strong>DBA (Database Administrator)</strong> হলেন ডেটাবেজের সর্বোচ্চ কর্তা — তিনি ডিজাইন, নিরাপত্তা, অ্যাক্সেস পারমিশন, ব্যাকআপ ও পারফরম্যান্স তদারকি করেন (ঢাকা ২০১৭ CQ #13)। এছাড়া আর্কিটেকচার অনুযায়ী ডেটাবেজ হতে পারে: <strong>Client-Server DB</strong> (কেন্দ্রীয় সার্ভারে থাকে, ক্লায়েন্টরা অ্যাক্সেস করে), <strong>Distributed DB</strong> (ভিন্ন শহরের একাধিক সার্ভারে ভাগ হয়ে থাকে), এবং <strong>Web-Enabled DB</strong> (ইন্টারনেটে ব্রাউজার দিয়ে ঘরে বসে বিশ্ববিদ্যালয়ের ভর্তি ফরম পূরণ বা হোটেল বুকিং — মাদরাসা ২০১৯ CQ #9)। <button class="ref-pill tp" data-ref="tpcq_9" onclick="openRef('tpcq_9')" type="button">📕 CQ #9</button></p>
+<p class="pt-body" style="margin-bottom:2px;"><strong>DBA এবং ডেটাবেজের ৩টি ব্যবহারিক ধরন (সংক্ষিপ্ত ক/খ নোট):</strong> <button class="ref-pill tp" data-ref="tpcq_9" onclick="openRef('tpcq_9')" type="button">📕 CQ #9</button></p>
+<ul class="ch6-pts">
+  <li><strong>DBA (Database Administrator):</strong> ডেটাবেজের সর্বোচ্চ কর্তা — ডিজাইন, নিরাপত্তা, অ্যাক্সেস পারমিশন, ব্যাকআপ ও পারফরম্যান্স তদারকি করেন (ঢাকা ২০১৭ CQ #13)।</li>
+  <li><strong>Client-Server DB:</strong> ডেটা কেন্দ্রীয় সার্ভারে থাকে, ক্লায়েন্টরা নেটওয়ার্কে অ্যাক্সেস করে।</li>
+  <li><strong>Distributed DB:</strong> ভিন্ন শহরের একাধিক সার্ভারে ডেটা ভাগ হয়ে থাকে।</li>
+  <li><strong>Web-Enabled DB:</strong> ইন্টারনেটে ব্রাউজার দিয়ে ঘরে বসে বিশ্ববিদ্যালয়ের ভর্তি ফরম পূরণ বা হোটেল বুকিং (মাদরাসা ২০১৯ CQ #9)।</li>
+</ul>
 
 <h3 data-tier="A" id="sub-1-4"><input class="sub-cb" data-sub="sub-1-4" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">১.৪ কর্পোরেট ডেটাবেজ (ERP) ও সরকারি প্রতিষ্ঠানে ডেটাবেজ</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">ক, খ, গ</span></span></div></h3>
 
@@ -1996,12 +2099,21 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
   <div class="ch6-item-card" style="margin:0;">
     <div class="ch6-item-head"><span>কর্পোরেট ডেটাবেজ ও ERP</span><span><button class="ref-pill nctb" data-ref="n_234" onclick="openRef('n_234')" type="button">📗 পৃ. ২৩৪</button> <button class="ref-pill m" data-ref="m_659" onclick="openRef('m_659')" type="button">📘 পৃ. ৬৫৯</button></span></div>
     <p class="ch6-item-body">বড় বাণিজ্যিক ও আর্থিক প্রতিষ্ঠান (ব্যাংক, বিমা, টেলিকম, ই-কমার্স) নেটওয়ার্কের মাধ্যমে প্রধান অফিস ও সব শাখার তথ্য সমন্বয়ের জন্য যে বিশেষায়িত ডেটাবেজ ব্যবহার করে, তাকে <strong>কর্পোরেট ডেটাবেজ</strong> বলে।</p>
-    <p class="ch6-item-body" style="margin-bottom:0;"><strong>ERP (Enterprise Resource Planning)-এর ৪ মডিউল:</strong> ① <strong>Accounts</strong> (আর্থিক হিসাব), ② <strong>Inventory</strong> (পণ্য মজুদ), ③ <strong>Payroll</strong> (কর্মীর বেতন-ভাতা), ④ <strong>CRM</strong> (গ্রাহক সম্পর্ক)।<br/><em>প্রধান চ্যালেঞ্জ:</em> ভিন্ন শহর/দেশের অফিসগুলোকে এক সিস্টেমে যুক্ত করা এবং ডেটা নিরাপত্তা বজায় রাখা।</p>
+    <div style="margin:4px 0 0;"><strong>ERP (Enterprise Resource Planning)-এর ৪ মডিউল:</strong>
+  <ul class="ch6-pts">
+    <li><strong>Accounts:</strong> আর্থিক হিসাব · <strong>Inventory:</strong> পণ্য মজুদ · <strong>Payroll:</strong> কর্মীর বেতন-ভাতা · <strong>CRM:</strong> গ্রাহক সম্পর্ক।</li>
+    <li><strong>প্রধান চ্যালেঞ্জ:</strong> ভিন্ন শহর/দেশের অফিসগুলোকে এক সিস্টেমে যুক্ত করা এবং ডেটা নিরাপত্তা বজায় রাখা।</li>
+  </ul></div>
   </div>
   <div class="ch6-item-card" style="margin:0;">
     <div class="ch6-item-head"><span>সরকারি প্রতিষ্ঠানে ডেটাবেজ</span><span><button class="ref-pill m" data-ref="m_660" onclick="openRef('m_660')" type="button">📘 পৃ. ৬৬০</button> <button class="ref-pill tp" data-ref="tpcq_36" onclick="openRef('tpcq_36')" type="button">📕 CQ #36</button></span></div>
     <p class="ch6-item-body">সরকারি দপ্তরের মধ্যে সমন্বয়হীনতা থাকলে নাগরিকদের বারবার একই তথ্য দিতে হয়। সমন্বিত ডেটাবেজ তৈরি করলে দক্ষতা, স্বচ্ছতা ও জবাবদিহিতা বাড়ে (<button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 MCQ #442</button>)।</p>
-    <p class="ch6-item-body" style="margin-bottom:0;"><strong>৪ বাস্তব ক্ষেত্র:</strong> ① <strong>NID ও পাসপোর্ট সমন্বয়</strong> (NID হলো <em>Relational DB</em>: <code>NID_No PK, Name, DOB, Blood_Group</code> — পুনরায় তথ্য/আঙুলের ছাপ নেওয়া লাগে না); ② <strong>শিক্ষাবোর্ড ও বিশ্ববিদ্যালয় ভর্তি</strong>; ③ <strong>স্বাস্থ্যখাতে ডেটা-ভিত্তিক সিদ্ধান্ত</strong> (মহামারি শনাক্ত); ④ <strong>কৃষি, ভূমি ও সমাজসেবা জরিপ</strong>।<br/><em>চ্যালেঞ্জ:</em> নিরাপত্তা, দক্ষ জনবল ও আন্তঃদপ্তর সমন্বয়।</p>
+    <div style="margin:4px 0 0;"><strong>৪ বাস্তব ক্ষেত্র:</strong>
+  <ul class="ch6-pts">
+    <li><strong>NID ও পাসপোর্ট সমন্বয়:</strong> NID ডেটাবেজটি একটি <em>Relational DB</em> হিসেবে তৈরি (<code>NID_No PK, Name, DOB, Blood_Group</code>) — পুনরায় তথ্য/আঙুলের ছাপ নেওয়া লাগে না।</li>
+    <li><strong>শিক্ষাবোর্ড ও বিশ্ববিদ্যালয় ভর্তি</strong> এবং <strong>স্বাস্থ্যখাতে ডেটা-ভিত্তিক সিদ্ধান্ত</strong> (মহামারি শনাক্ত)।</li>
+    <li><strong>কৃষি, ভূমি ও সমাজসেবা জরিপ</strong> (<em>চ্যালেঞ্জ:</em> নিরাপত্তা, দক্ষ জনবল ও আন্তঃদপ্তর সমন্বয়)।</li>
+  </ul></div>
   </div>
 </div>
 
@@ -2029,9 +2141,9 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
       <tr><td><code>TEXT</code> / <code>VARCHAR(n)</code></td><td>Short Text (Text)</td><td>নাম, ঠিকানা, কোড; Access-এ সর্বোচ্চ <strong>২৫৫ অক্ষর</strong> (<button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 #462</button>)।</td></tr>
       <tr><td><code>TEXT</code> (দীর্ঘ)</td><td>Long Text (Memo)</td><td>বড় মন্তব্য/বিবরণ; Access-এ সবচেয়ে বড় টাইপ (~<strong>৬৫,৫৩৬ অক্ষর</strong>, <button class="ref-pill mcq" data-ref="mcq_24" onclick="openRef('mcq_24')" type="button">📒 #473</button>)।</td></tr>
       <tr><td><code>INTEGER</code> (Auto Inc.)</td><td>AutoNumber</td><td>প্রতি নতুন রেকর্ডে ১, ২, ৩… নিজেই বাড়ে; Primary Key হিসেবে সেরা (<button class="ref-pill mcq" data-ref="mcq_25" onclick="openRef('mcq_25')" type="button">📒 #494</button>)।</td></tr>
-      <tr><td><code>REAL</code> / <code>NUMERIC</code></td><td>Currency</td><td><code>৳</code>, <code>Tk.</code>, <code>&#36;</code> বা <code>/-</code> চিহ্নযুক্ত টাকা-পয়সা (৮ বাইট); চিহ্ন না থাকলে Number।</td></tr>
+      <tr><td><code>REAL</code> / <code>NUMERIC</code></td><td>Currency</td><td>MS Access-এ মুদ্রার মান রাখতে ব্যবহৃত (৮ বাইট)। <em>বোর্ড CQ নিয়ম:</em> উদ্দীপকে <code>৳</code>, <code>Tk.</code> বা <code>&#36;</code> চিহ্ন থাকলে Currency, না থাকলে Number/REAL ধরুন।</td></tr>
       <tr><td><code>DATE</code> / <code>TIME</code> / <code>TEXT</code></td><td>Date/Time</td><td>জন্মতারিখ, যোগদানের তারিখ, সময় (৮ বাইট; <button class="ref-pill mcq" data-ref="mcq_25" onclick="openRef('mcq_25')" type="button">📒 #500</button>)।</td></tr>
-      <tr><td><code>INTEGER</code> (0/1)</td><td>Yes/No (Boolean)</td><td>সত্য/মিথ্যা, হ্যাঁ/না; প্রকৃত সাইজ <strong>১ বিট</strong> (<em>MCQ #454-এর অপশনে ১ বাইট উত্তর নেয়।</em> <button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 #454</button>)।</td></tr>
+      <tr><td><code>INTEGER</code> (0/1)</td><td>Yes/No (Boolean)</td><td>সত্য/মিথ্যা বা হ্যাঁ/না। <strong>SQLite-এ</strong> <code>INTEGER (0/1)</code>; <strong>MS Access-এ</strong> <code>Yes/No</code> ১ বাইট (যৌক্তিক মান ১ বিট; <button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 #454</button>-এ ১ বাইট)।</td></tr>
       <tr><td><code>BLOB</code></td><td>OLE Object / Attachment</td><td>ছবি, অডিও, ভিডিও, PDF ফাইল (CQ #3, #8, #59; <button class="ref-pill mcq" data-ref="mcq_22" onclick="openRef('mcq_22')" type="button">📒 #437</button>)।</td></tr>
       <tr><td><code>TEXT</code></td><td>Hyperlink</td><td>ওয়েবসাইট বা ই-মেইল ঠিকানা (<button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 #461</button>)।</td></tr>
       <tr><td><code>TEXT</code> (ড্রপডাউন)</td><td>Lookup Wizard</td><td>নির্দিষ্ট তালিকা থেকে মান বাছাই (যেমন বিভাগ: Science/Arts/Commerce)।</td></tr>
@@ -2042,11 +2154,17 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
 <div class="ch6-pair-grid">
   <div class="ch6-item-card" style="margin:0;">
     <div class="ch6-item-head"><span><code>CHAR(n)</code> বনাম <code>VARCHAR(n)</code> পার্থক্য</span><span><button class="ref-pill m" data-ref="m_637" onclick="openRef('m_637')" type="button">📘 পৃ. ৬৩৭</button></span></div>
-    <p class="ch6-item-body" style="margin-bottom:0;"><strong><code>CHAR(10)</code> (Fixed):</strong> আপনি <code>'Ali'</code> (৩ অক্ষর) রাখলেও এটি পুরো ১০ অক্ষরের জায়গা দখল করে রাখে (ফলে <code>Gender</code> বা <code>Blood_Group</code>-এর মতো নির্দিষ্ট দৈর্ঘ্যে ভালো)।<br/><strong><code>VARCHAR(50)</code> (Variable):</strong> <code>'Rahim'</code> রাখলে শুধু ৫ অক্ষরের জায়গা নেয় — তাই <code>Name</code>, <code>Address</code> ও <code>Email</code>-এ মেমোরি বাঁচে।</p>
+    <ul class="ch6-pts">
+    <li><strong><code>CHAR(10)</code> (Fixed):</strong> <code>'Ali'</code> (৩ অক্ষর) রাখলেও পুরো ১০ অক্ষরের জায়গা দখল করে — তাই <code>Gender</code> বা <code>Blood_Group</code>-এর মতো নির্দিষ্ট দৈর্ঘ্যে ভালো।</li>
+    <li><strong><code>VARCHAR(50)</code> (Variable):</strong> স্ট্যান্ডার্ড SQL/MySQL-এ <code>'Rahim'</code> রাখলে শুধু ৫ অক্ষরের জায়গা নেয় (মেমোরি বাঁচে)। <em>(SQLite নোট: SQLite-এ CHAR/VARCHAR উভয়ই TEXT affinity — দৈর্ঘ্যের কঠোর সীমা আরোপ করে না।)</em></li>
+  </ul>
   </div>
   <div class="ch6-item-card" style="margin:0;">
     <div class="ch6-item-head"><span>SQLite DB Browser ৪ চেকবক্স ও Lookup</span><span><button class="ref-pill m" data-ref="m_636" onclick="openRef('m_636')" type="button">📘 পৃ. ৬৩৬</button></span></div>
-    <p class="ch6-item-body" style="margin-bottom:0;"><strong>SQLite-এ টেবিল বানানোর সময় ৪টি শর্ত:</strong> <code>NN</code> (Not Null — ফাঁকা থাকবে না), <code>PK</code> (Primary Key — অনন্য), <code>AI</code> (Auto Increment — নিজেই বাড়বে), <code>U</code> (Unique — ডুপ্লিকেট নয়)।<br/><strong>Lookup Wizard (সিলেট ১৯ #6 খ):</strong> ভুল বানান এড়াতে আগে থেকেই সুনির্দিষ্ট মানের তালিকা (যেমন শুধু <code>Science, Arts, Commerce</code>) ঠিক করে দেওয়া হয়।</p>
+    <ul class="ch6-pts">
+    <li><strong>DB Browser for SQLite-এর ৪টি চেকবক্স চিহ্ন:</strong> <code>NN</code> (Not Null — ফাঁকা থাকবে না), <code>PK</code> (Primary Key — অনন্য), <code>AI</code> (Auto Increment — নিজেই বাড়বে), <code>U</code> (Unique — ডুপ্লিকেট নয়)।</li>
+    <li><strong>Lookup Wizard (সিলেট ১৯ #6 খ):</strong> ভুল বানান এড়াতে আগে থেকেই সুনির্দিষ্ট মানের তালিকা (যেমন শুধু <code>Science, Arts, Commerce</code>) ঠিক করে দেওয়া হয়।</li>
+  </ul>
   </div>
 </div>
 
@@ -2066,15 +2184,24 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
 
 <div class="ch6-example">
   <div class="ex-h">মডেল CQ (গ) — একটি টেবিলের সব ফিল্ডের ডেটা টাইপ কীভাবে লিখবেন?</div>
-  উদ্দীপকের টেবিল: <code>Emp_ID (E-101) | Name (Rana) | Mobile (01712345678) | Join_Date (12-05-2023) | Fee (2500.00) | Photo | Active (Yes)</code><br/>
-  <strong>সঠিক উত্তর কাঠামো:</strong> <code>Emp_ID</code> → <code>TEXT/VARCHAR</code> (অক্ষর+হাইফেন আছে); <code>Name</code> → <code>TEXT/Short Text</code>; <code>Mobile</code> → <code>TEXT/VARCHAR</code> (শুরুর <code>0</code> রক্ষায় ও গাণিতিক কাজ নেই); <code>Join_Date</code> → <code>DATE/Date-Time</code>; <code>Fee</code> → <code>REAL/Number</code> (মুদ্রা চিহ্ন নেই); <code>Photo</code> → <code>BLOB/OLE Object</code>; <code>Active</code> → <code>Yes/No (INTEGER 0/1)</code>।
+  উদ্দীপকের টেবিল: <code>Emp_ID (E-101) | Name (Rana) | Mobile (01712345678) | Join_Date (12-05-2023) | Fee (2500.00) | Photo | Active (Yes)</code>
+  <ul class="ch6-pts">
+    <li><strong><code>Emp_ID</code></strong> → <code>TEXT / VARCHAR</code> (অক্ষর + হাইফেন আছে) · <strong><code>Name</code></strong> → <code>TEXT / Short Text</code></li>
+    <li><strong><code>Mobile</code></strong> → <mark class="hl-y"><code>TEXT / VARCHAR</code></mark> (শুরুর <code>0</code> রক্ষায় ও গাণিতিক কাজ নেই)</li>
+    <li><strong><code>Join_Date</code></strong> → <code>DATE / Date-Time</code> · <strong><code>Fee</code></strong> → <mark class="hl-r"><code>REAL / Number</code></mark> (<code>৳/$/Tk.</code> চিহ্ন নেই)</li>
+    <li><strong><code>Photo</code></strong> → <code>BLOB / OLE Object</code> · <strong><code>Active</code></strong> → <code>Yes/No (INTEGER 0/1)</code></li>
+  </ul>
 </div>
 
 <h3 data-tier="A" id="sub-2-3"><input class="sub-cb" data-sub="sub-2-3" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">২.৩ Null Value ও NOT NULL কী? (০ বা ফাঁকা স্পেস নয়)</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">ক, খ, MCQ</span></span></div></h3>
 
 <div class="ch6-item-card">
   <div class="ch6-item-head"><span><code>NULL</code> মানে “মান অজানা বা দেওয়া হয়নি”</span><span><button class="ref-pill nctb" data-ref="n_216" onclick="openRef('n_216')" type="button">📗 পৃ. ২১৬</button> <button class="ref-pill tp" data-ref="tpcq_78" onclick="openRef('tpcq_78')" type="button">📕 CQ #78</button> <button class="ref-pill m" data-ref="m_695" onclick="openRef('m_695')" type="button">📘 চ. বো. ২০২৬</button></span></div>
-  <p class="ch6-item-body">কোনো রেকর্ডের একটি নির্দিষ্ট ফিল্ডে যদি মান <strong>অজানা বা অনুপস্থিত</strong> থাকে, তবে সেখানে <mark class="hl-y"><code>NULL</code></mark> রাখা হয়। মনে রাখুন: <strong><code>NULL</code> মানে শূন্য (<code>0</code>) নয়, আবার ফাঁকা স্ট্রিং (<code>""</code> বা স্পেস)-ও নয়।</strong> (বিপরীতে <strong><code>NOT NULL</code></strong> অর্থ ফিল্ডটি কখনো ফাঁকা রাখা যাবে না — যেমন <code>Primary Key</code>। <button class="ref-pill m" data-ref="m_625" onclick="openRef('m_625')" type="button">📘 পৃ. ৬২৫</button>)</p>
+  <ul class="ch6-pts">
+    <li><strong><code>NULL</code> কী:</strong> কোনো রেকর্ডের নির্দিষ্ট ফিল্ডে মান <strong>অজানা বা অনুপস্থিত</strong> থাকলে সেখানে <mark class="hl-y"><code>NULL</code></mark> রাখা হয়। <button class="ref-pill m" data-ref="m_625" onclick="openRef('m_625')" type="button">📘 পৃ. ৬২৫</button></li>
+    <li><strong>বোর্ড MCQ সতর্কতা:</strong> <mark class="hl-r"><code>NULL</code> মানে শূন্য (<code>0</code>) নয়, আবার ফাঁকা স্ট্রিং (<code>""</code> বা স্পেস)-ও নয়</mark>।</li>
+    <li><strong><code>NOT NULL</code>:</strong> ফিল্ডটি কখনো ফাঁকা রাখা যাবে না — যেমন <code>Primary Key</code> কলাম।</li>
+  </ul>
   <ul style="margin:0;padding-left:20px;line-height:1.72;">
     <li><strong>উদাহরণ ১ (ফোন নম্বর নেই):</strong> একজন শিক্ষার্থীর ফোন নম্বর জানা না থাকলে → <code>NULL</code>।</li>
     <li><strong>উদাহরণ ২ (মাসিক পারিবারিক আয়):</strong> কেউ আয় না জানালে <code>0</code> লেখা ভুল (<code>0</code> মানে আয় শূন্য টাকা), তাই <code>NULL</code>।</li>
@@ -2097,8 +2224,12 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
 
 <div class="ch6-item-card">
   <div class="ch6-item-head"><span>১. প্রাইমারি কি (Primary Key)</span><span><button class="ref-pill nctb" data-ref="n_217" onclick="openRef('n_217')" type="button">📗 পৃ. ২১৭</button> <button class="ref-pill tp" data-ref="tpcq_55" onclick="openRef('tpcq_55')" type="button">📕 CQ #55</button></span></div>
-  <p class="ch6-item-body">যে ফিল্ড একটি টেবিলের প্রতিটি রেকর্ডকে <mark class="hl-y">অনন্যভাবে (Uniquely) শনাক্ত</mark> করে। এর ২টি কঠোর শর্ত: <mark class="hl-r">কখনো ডুপ্লিকেট বা NULL (ফাঁকা) হতে পারবে না</mark>। একটি টেবিলে <strong>একটিই</strong> Primary Key থাকে (তবে একাধিক কলাম মিলে Composite হতে পারে)।</p>
-  <p class="ch6-item-body" style="margin-bottom:0;"><strong>বাস্তব উদাহরণ:</strong> <strong>জাতীয় পরিচয়পত্র (NID)</strong>, <strong>রেজিস্ট্রেশন নম্বর</strong> (ক্লাস বদলে রোল বদলালেও রেজি. বদলায় না), অথবা DBMS-এর <strong>Auto Increment <code>id</code></strong>। (<em>বোর্ড খ:</em> রিলেশন তৈরির পর Primary Key পরিবর্তন করা যায় না, কারণ অন্য টেবিলের Foreign Key এর ওপর নির্ভরশীল থাকে)।</p>
+  <ul class="ch6-pts">
+    <li><strong>সংজ্ঞা:</strong> <mark class="hl-y">এক বা একাধিক ফিল্ড</mark> যা একটি টেবিলের প্রতিটি রেকর্ডকে অনন্যভাবে (Uniquely) শনাক্ত করে; প্রতিটি টেবিলে <strong>একটিই</strong> Primary Key constraint থাকে।</li>
+    <li><strong>২টি কঠোর শর্ত:</strong> <mark class="hl-r">কখনো ডুপ্লিকেট বা NULL (ফাঁকা) হতে পারবে না</mark>।</li>
+    <li><strong>বাস্তব উদাহরণ:</strong> <strong>জাতীয় পরিচয়পত্র (NID)</strong>, <strong>রেজিস্ট্রেশন নম্বর</strong> (ক্লাস বদলে রোল বদলালেও রেজি. বদলায় না), অথবা DBMS-এর <strong>Auto Increment <code>id</code></strong>।</li>
+    <li><strong>বোর্ড (খ) নোট:</strong> রিলেশন তৈরির পর Primary Key <strong>সাধারণত পরিবর্তন করা হয় না</strong> — কারণ Child টেবিলের Foreign Key এর ওপর নির্ভরশীল (তবে <code>ON UPDATE CASCADE</code> চালু থাকলে আপডেট সম্ভব)।</li>
+  </ul>
 </div>
 
 <div class="ch6-item-card">
@@ -2120,7 +2251,11 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
 
 <div class="ch6-item-card">
   <div class="ch6-item-head"><span>৩. ফরেন কি (Foreign Key) <span class="ch6-new-badge" style="margin:0;">নতুন ২০২৬–২৭</span></span><span><button class="ref-pill nctb" data-ref="n_218" onclick="openRef('n_218')" type="button">📗 NCTB পৃ. ২১৮</button></span></div>
-  <p class="ch6-item-body">একটি টেবিলের (<strong>Parent Table</strong>) Primary Key যখন অন্য টেবিলে (<strong>Child Table</strong>) সম্পর্ক তৈরির জন্য রেফারেন্স ফিল্ড হিসেবে ব্যবহৃত হয়, তখন দ্বিতীয় টেবিলের সেই ফিল্ডটিকে <strong>Foreign Key</strong> বলে। এখানে <strong>ডুপ্লিকেট মান ও <code>NULL</code> থাকতে পারে</strong> — কিন্তু Parent টেবিলে নেই এমন মান (যেমন <code>Dept_ID = 105</code>) দিলে DBMS সরাসরি <mark class="hl-r">Reject</mark> করে। এটাই <strong>Data Integrity / Referential Integrity</strong>।</p>
+  <ul class="ch6-pts">
+    <li><strong>সংজ্ঞা:</strong> <strong>Parent Table</strong>-এর Primary Key (অথবা <code>UNIQUE</code> Candidate Key) যখন <strong>Child Table</strong>-এ রেফারেন্স ফিল্ড হিসেবে ব্যবহৃত হয়, তখন দ্বিতীয় টেবিলের সেই ফিল্ডটিকে <strong>Foreign Key</strong> বলে।</li>
+    <li><strong>ডুপ্লিকেট ও NULL:</strong> এতে <mark class="hl-y">ডুপ্লিকেট মান এবং <code>NULL</code> থাকতে পারে</mark>।</li>
+    <li><strong>Referential Integrity:</strong> Parent টেবিলে নেই এমন মান (যেমন <code>Dept_ID = 105</code>) দিলে DBMS সরাসরি <mark class="hl-r">Reject</mark> করে।</li>
+  </ul>
   <div class="ch6-pair-grid">
     <div class="ch6-mini-tbl">
       <div class="mt-h"><span><code>Department</code> (Parent Table)</span><span class="pk-tag">Dept_ID = PK</span></div>
@@ -2148,7 +2283,12 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
   </div>
 </div>
 
-<p class="pt-body"><strong>সংক্ষিপ্ত MCQ ও ভর্তি নোট:</strong> কোনো টেবিলে Primary Key হওয়ার যোগ্য একাধিক ফিল্ড থাকলে (যেমন <code>Roll</code> ও <code>Reg_No</code> — <button class="ref-pill mcq" data-ref="mcq_25" onclick="openRef('mcq_25')" type="button">📒 MCQ #496</button>) সেগুলোকে <strong>Candidate Key</strong> বলে। এর মধ্যে একটিকে Primary Key বেছে নিলে বাকিগুলোকে বলে <strong>Alternate Key</strong> (<button class="ref-pill m" data-ref="m_626" onclick="openRef('m_626')" type="button">📘 পৃ. ৬২৬</button>)। যে টেবিলে Primary Key থাকে তা <strong>Strong Entity Set</strong>, আর না থাকলে <strong>Weak Entity Set</strong>।</p>
+<p class="pt-body" style="margin-bottom:2px;"><strong>সংক্ষিপ্ত MCQ ও ভর্তি নোট (অন্যান্য Key):</strong> <button class="ref-pill mcq" data-ref="mcq_25" onclick="openRef('mcq_25')" type="button">📒 MCQ #496</button> <button class="ref-pill m" data-ref="m_626" onclick="openRef('m_626')" type="button">📘 পৃ. ৬২৬</button></p>
+<ul class="ch6-pts">
+  <li><strong>Candidate Key:</strong> একটি টেবিলে Primary Key হওয়ার যোগ্য একাধিক ফিল্ড (যেমন <code>Roll</code> ও <code>Reg_No</code>)।</li>
+  <li><strong>Alternate Key:</strong> Candidate Key-এর মধ্য থেকে ১টিকে Primary Key বেছে নেওয়ার পর বাকিগুলো।</li>
+  <li><strong>Strong বনাম Weak Entity Set:</strong> Primary Key থাকলে <strong>Strong</strong>, না থাকলে <strong>Weak Entity Set</strong>।</li>
+</ul>
 
 <div class="ch6-tbl-wrap">
   <table class="ch6-even-2">
@@ -2175,109 +2315,138 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
   <ol>
     <li><strong>কমন ফিল্ড:</strong> দুটি টেবিলে অন্তত ১টি সাধারণ (Common) ফিল্ড থাকতে হবে।</li>
     <li><strong>একই ডেটা টাইপ ও সাইজ:</strong> কমন ফিল্ড দুটির ডেটা টাইপ ও ফিল্ড সাইজ হুবহু এক হতে হবে (যেমন দুটোই <code>INTEGER</code>)।</li>
-    <li><strong>প্রাইমারি কি:</strong> অন্তত একটি টেবিলে কমন ফিল্ডটিকে <strong>Primary Key</strong> হিসেবে নির্ধারণ করতে হবে।</li>
+    <li><strong>প্রাইমারি কি / ইউনিক:</strong> অন্তত একটি টেবিলে কমন ফিল্ডটিকে <strong>Primary Key</strong> (বা <code>UNIQUE</code>) হিসেবে নির্ধারণ করতে হবে।</li>
   </ol>
+  <div class="ch6-tip-line"><strong>বিভ্রান্তি নিরসন (কমন ফিল্ড না থাকলে কী করবেন?):</strong> রিলেশন <em>কার্যকর করতে</em> কমন ফিল্ড লাগবেই। তাই যেসব টেস্ট পেপার প্রশ্নে শুরুতে কমন ফিল্ড নেই, সেখানে সরাসরি রিলেশন হয় না — নিচের <strong>কেস A</strong> (নতুন FK যোগ) বা <strong>কেস B</strong> (Junction Table) দিয়ে আগে কমন ফিল্ড তৈরি করতে হয়।</div>
 </div>
 
 <div class="ch6-item-card">
   <div class="ch6-item-head"><span>১. One-to-One (1 : 1) রিলেশন</span><span><button class="ref-pill nctb" data-ref="n_219" onclick="openRef('n_219')" type="button">📗 পৃ. ২১৯</button> <button class="ref-pill nctb" data-ref="n_220" onclick="openRef('n_220')" type="button">📗 পৃ. ২২০</button></span></div>
-  <p class="ch6-item-body"><strong>এটা কী?</strong> প্রথম টেবিলের <strong>একটি</strong> রেকর্ডের সাথে দ্বিতীয় টেবিলের <strong>ঠিক একটিই</strong> রেকর্ডের সম্পর্ক। সাধারণত উভয় টেবিলেই কমন ফিল্ডটি ইউনিক (Primary Key) হয়। <em>বাস্তব উদাহরণ:</em> একজন নাগরিক ↔ একটি NID নম্বর; একজন শিক্ষার্থীর ব্যক্তিগত তথ্য ↔ তার যোগাযোগের তথ্য।</p>
-  <div class="ch6-pair-grid">
+  <ul class="ch6-pts">
+    <li><strong>সংজ্ঞা:</strong> প্রথম টেবিলের <strong>একটি</strong> রেকর্ডের সাথে দ্বিতীয় টেবিলের <strong>ঠিক একটিই</strong> রেকর্ডের সম্পর্ক।</li>
+    <li><strong>কী কাঠামো:</strong> উভয় টেবিলেই কমন ফিল্ডটি <mark class="hl-y">ইউনিক (Parent-এ PK এবং Child-এ FK + UNIQUE)</mark> হতে হবে — Child-এ <code>UNIQUE</code> না দিলে <code>1:M</code> হয়ে যেতে পারে।</li>
+    <li><strong>বাস্তব উদাহরণ:</strong> একজন নাগরিক ↔ একটি NID নম্বর; একজন শিক্ষার্থীর ব্যক্তিগত তথ্য ↔ তার যোগাযোগের তথ্য।</li>
+  </ul>
+  <div class="ch6-rel-viz rel-2" data-rel-mode="2">
     <div class="ch6-mini-tbl">
       <div class="mt-h"><span><code>student_info</code></span><span class="pk-tag">Roll = PK</span></div>
       <table>
-        <thead><tr><th>Roll</th><th>Name</th><th>Class</th></tr></thead>
+        <thead><tr><th>Roll</th><th>Name</th><th>Cls</th></tr></thead>
         <tbody>
-          <tr><td class="pk-cell">1</td><td>Mizanur Rahman</td><td>6</td></tr>
-          <tr><td class="pk-cell">2</td><td>Mosharraf Hossain</td><td>7</td></tr>
-          <tr><td class="pk-cell">3</td><td>Subir Kumar</td><td>6</td></tr>
+          <tr data-rsrc="1"><td class="pk-cell">1</td><td>Mizanur</td><td>6</td></tr>
+          <tr data-rsrc="2"><td class="pk-cell">2</td><td>Mosharraf</td><td>7</td></tr>
+          <tr data-rsrc="3"><td class="pk-cell">3</td><td>Subir</td><td>6</td></tr>
         </tbody>
       </table>
     </div>
+    <div class="ch6-rel-gap"></div>
     <div class="ch6-mini-tbl">
-      <div class="mt-h"><span><code>student_contact</code></span><span class="fk-tag">Roll = FK (ইউনিক)</span></div>
+      <div class="mt-h"><span><code>student_contact</code></span><span class="fk-tag">Roll = FK + UNIQUE</span></div>
       <table>
-        <thead><tr><th>ID (PK)</th><th>Roll</th><th>Phone</th><th>Address</th></tr></thead>
+        <thead><tr><th>ID</th><th>Roll</th><th>Phone</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td class="fk-cell">1</td><td>012345678</td><td>Adabor, Dhaka</td></tr>
-          <tr><td>2</td><td class="fk-cell">2</td><td>012345543</td><td>Uttara, Dhaka</td></tr>
-          <tr><td>3</td><td class="fk-cell">3</td><td>014343678</td><td>Mymensingh</td></tr>
+          <tr data-rdst="1"><td>1</td><td class="fk-cell">1</td><td>012345678</td></tr>
+          <tr data-rdst="2"><td>2</td><td class="fk-cell">2</td><td>012345543</td></tr>
+          <tr data-rdst="3"><td>3</td><td class="fk-cell">3</td><td>014343678</td></tr>
         </tbody>
       </table>
     </div>
+    <svg class="ch6-rel-svg" aria-hidden="true"></svg>
   </div>
-  <p class="ch6-item-body" style="margin-bottom:0;font-size:0.92em;"><strong>লক্ষ করুন:</strong> <code>student_info</code>-তে রোল <code>1</code> একবার, <code>student_contact</code>-এও রোল <code>1</code> একবারই আছে (তাই <strong>1 : 1</strong>)। নিরাপত্তার জন্য সংবেদনশীল তথ্য (বেতন/ঠিকানা) আলাদা টেবিলে রাখতে 1:1 কাজে লাগে।</p>
+  <div class="ch6-rel-cap"><span class="rc-r">●───▶</span> প্রতিটি সারি থেকে ঠিক ১টি চিকন লাল তীর (কোথাও শাখা খোলেনি) ⇒ <strong>1 : 1</strong></div>
+  <div class="ch6-rel-mob-note">সংযোগ: Roll 1→1 · Roll 2→2 · Roll 3→3 (উভয় পাশে ইউনিক)</div>
+  <p class="ch6-item-body" style="margin-bottom:0;font-size:0.92em;"><strong>লক্ষ করুন:</strong> <code>student_info</code>-তে রোল <code>1</code> একবার, <code>student_contact</code>-এও রোল <code>1</code> একবারই আছে — নিরাপত্তার জন্য সংবেদনশীল তথ্য (বেতন/ঠিকানা) আলাদা টেবিলে রাখতে 1:1 কাজে লাগে।</p>
 </div>
 
 <div class="ch6-item-card">
   <div class="ch6-item-head"><span>২. One-to-Many (1 : M) রিলেশন — সবচেয়ে বেশি আসে।</span><span><button class="ref-pill nctb" data-ref="n_220" onclick="openRef('n_220')" type="button">📗 পৃ. ২২০</button> <button class="ref-pill m" data-ref="m_629" onclick="openRef('m_629')" type="button">📘 পৃ. ৬২৯</button></span></div>
-  <p class="ch6-item-body"><strong>এটা কী?</strong> প্রথম টেবিলের (Parent) <strong>একটি</strong> রেকর্ডের সাথে দ্বিতীয় টেবিলের (Child) <strong>একাধিক</strong> রেকর্ডের সম্পর্ক — কিন্তু Child-এর প্রতিটি রেকর্ড কেবল একটি Parent-এর সাথে যুক্ত থাকে। এখানে Parent-এ <strong>PK</strong> এবং Child-এ <strong>FK</strong> থাকে। <em>নোট:</em> উল্টো দিক থেকে (<code>result</code> → <code>student_info</code>) দেখলে একেই <strong>Many-to-One (M : 1)</strong> বলে (আলাদা ৪র্থ ধরন নয়)।</p>
-  <div class="ch6-pair-grid">
+  <ul class="ch6-pts">
+    <li><strong>সংজ্ঞা:</strong> প্রথম টেবিলের (Parent) <strong>একটি</strong> রেকর্ডের সাথে দ্বিতীয় টেবিলের (Child) <strong>একাধিক</strong> রেকর্ডের সম্পর্ক — কিন্তু Child-এর প্রতিটি রেকর্ড কেবল একটি Parent-এর সাথে যুক্ত থাকে।</li>
+    <li><strong>কী কাঠামো:</strong> Parent টেবিলে <mark class="hl-y">Primary Key (PK)</mark> এবং Child টেবিলে <mark class="hl-y">Foreign Key (FK — ডুপ্লিকেট মানসহ)</mark> থাকে।</li>
+    <li><strong>বিপরীত দিকের নাম:</strong> উল্টো দিক থেকে (<code>result</code> → <code>student_info</code>) দেখলে একেই <strong>Many-to-One (M : 1)</strong> বলে (এটি আলাদা ৪র্থ ধরন নয়)।</li>
+  </ul>
+  <div class="ch6-rel-viz rel-2" data-rel-mode="2">
     <div class="ch6-mini-tbl">
-      <div class="mt-h"><span><code>student_info</code> (Parent · 1)</span><span class="pk-tag">Roll = PK</span></div>
+      <div class="mt-h"><span><code>student_info</code> (1)</span><span class="pk-tag">Roll = PK</span></div>
       <table>
-        <thead><tr><th>Roll</th><th>Name</th><th>Class</th></tr></thead>
+        <thead><tr><th>Roll</th><th>Name</th><th>Cls</th></tr></thead>
         <tbody>
-          <tr><td class="pk-cell">1</td><td>Mizanur Rahman</td><td>6</td></tr>
-          <tr><td class="pk-cell">2</td><td>Mosharraf Hossain</td><td>7</td></tr>
+          <tr data-rsrc="1"><td class="pk-cell">1</td><td>Mizanur</td><td>6</td></tr>
+          <tr data-rsrc="2"><td class="pk-cell">2</td><td>Mosharraf</td><td>7</td></tr>
         </tbody>
       </table>
     </div>
+    <div class="ch6-rel-gap"></div>
     <div class="ch6-mini-tbl">
-      <div class="mt-h"><span><code>result</code> (Child · M)</span><span class="fk-tag">Roll = FK (ডুপ্লিকেট)</span></div>
+      <div class="mt-h"><span><code>result</code> (M)</span><span class="fk-tag">Roll = FK (রিপিট)</span></div>
       <table>
-        <thead><tr><th>ID (PK)</th><th>Roll</th><th>Subject</th><th>Marks</th></tr></thead>
+        <thead><tr><th>ID</th><th>Roll</th><th>Subject</th><th>Marks</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td class="fk-cell">1</td><td>Bangla</td><td>70</td></tr>
-          <tr><td>2</td><td class="fk-cell">1</td><td>English</td><td>76</td></tr>
-          <tr><td>3</td><td class="fk-cell">2</td><td>Bangla</td><td>68</td></tr>
-          <tr><td>4</td><td class="fk-cell">2</td><td>English</td><td>81</td></tr>
+          <tr data-rdst="1"><td>1</td><td class="fk-cell">1</td><td>Bangla</td><td>70</td></tr>
+          <tr data-rdst="1"><td>2</td><td class="fk-cell">1</td><td>English</td><td>76</td></tr>
+          <tr data-rdst="2"><td>3</td><td class="fk-cell">2</td><td>Bangla</td><td>68</td></tr>
+          <tr data-rdst="2"><td>4</td><td class="fk-cell">2</td><td>English</td><td>81</td></tr>
         </tbody>
       </table>
     </div>
+    <svg class="ch6-rel-svg" aria-hidden="true"></svg>
   </div>
-  <p class="ch6-item-body" style="margin-bottom:0;font-size:0.92em;"><strong>লক্ষ করুন:</strong> একজন ছাত্র (Roll <code>1</code>) একাধিক বিষয়ে (Bangla, English) পরীক্ষা দিয়েছে। বাস্তব উদাহরণ: একজন শিক্ষক → অনেক কোর্স; একজন ক্রেতা → অনেক অর্ডার; একটি বিভাগ → অনেক শিক্ষার্থী (সম্মিলিত বোর্ড ২০২৬ <button class="ref-pill m" data-ref="m_692" onclick="openRef('m_692')" type="button">📘 বোর্ড ২০২৬</button>)।</p>
+  <div class="ch6-rel-cap"><span class="rc-r">●</span> বাম পাশে চিকন ১টি বিন্দু = <strong>One (1)</strong> · <span class="rc-r">──&lt;</span> ডান পাশে ২টি লাল তীর খুলে গেছে = <strong>Many (M)</strong></div>
+  <div class="ch6-rel-mob-note">সংযোগ: Roll 1 ──&lt; (Bangla, English) · Roll 2 ──&lt; (Bangla, English)</div>
+  <p class="ch6-item-body" style="margin-bottom:0;font-size:0.92em;"><strong>বাস্তব উদাহরণ:</strong> একজন শিক্ষক → অনেক কোর্স; একজন ক্রেতা → অনেক অর্ডার; একটি বিভাগ → অনেক শিক্ষার্থী (সম্মিলিত বোর্ড ২০২৬ <button class="ref-pill m" data-ref="m_692" onclick="openRef('m_692')" type="button">📘 বোর্ড ২০২৬</button>)।</p>
 </div>
 
 <div class="ch6-item-card">
   <div class="ch6-item-head"><span>৩. Many-to-Many (M : M) রিলেশন ও Junction Table</span><span><button class="ref-pill nctb" data-ref="n_221" onclick="openRef('n_221')" type="button">📗 পৃ. ২২১</button> <button class="ref-pill nctb" data-ref="n_222" onclick="openRef('n_222')" type="button">📗 পৃ. ২২২</button> <button class="ref-pill m" data-ref="m_630" onclick="openRef('m_630')" type="button">📘 পৃ. ৬৩০</button> <button class="ref-pill m" data-ref="m_631" onclick="openRef('m_631')" type="button">📘 পৃ. ৬৩১</button></span></div>
-  <p class="ch6-item-body"><strong>এটা কী ও সমস্যা কোথায়?</strong> প্রথম টেবিলের একটি রেকর্ডের সাথে দ্বিতীয় টেবিলের অনেক রেকর্ড, <strong>এবং</strong> দ্বিতীয় টেবিলের একটি রেকর্ডের সাথেও প্রথম টেবিলের অনেক রেকর্ড যুক্ত থাকে (যেমন: <strong>একজন শিক্ষার্থী</strong> একাধিক ক্লাবে যোগ দিতে পারে, আবার <strong>একটি ক্লাবেও</strong> অনেক শিক্ষার্থী থাকে)।<br/>এই দুটি মূল টেবিলের মধ্যে সরাসরি কোনো কমন ফিল্ড থাকে না — তাই <strong>মাঝে ৩য় একটি সংযোগকারী টেবিল বা জাংশন টেবিল (Junction Table)</strong> তৈরি করতে হয়। Junction Table-এ উভয় মূল টেবিলের Primary Key দুটি <strong>Foreign Key</strong> হিসেবে বসে (ফলে দুটি <code>1 : M</code> মিলে একটি <code>M : M</code> তৈরি হয়)।</p>
-  <div class="ch6-pair-grid">
+  <ul class="ch6-pts">
+    <li><strong>সংজ্ঞা:</strong> প্রথম টেবিলের একটি রেকর্ডের সাথে দ্বিতীয় টেবিলের অনেক রেকর্ড, <strong>এবং</strong> দ্বিতীয় টেবিলের একটি রেকর্ডের সাথেও প্রথম টেবিলের অনেক রেকর্ড যুক্ত থাকে (যেমন: <strong>একজন শিক্ষার্থী</strong> একাধিক ক্লাবে যোগ দিতে পারে, আবার <strong>একটি ক্লাবেও</strong> অনেক শিক্ষার্থী থাকে)।</li>
+    <li><strong>মূল সমস্যা:</strong> <mark class="hl-r">এই দুটি মূল টেবিলের মধ্যে সরাসরি কোনো কমন ফিল্ড থাকে না</mark> — তাই সরাসরি রিলেশন তৈরি করা যায় না।</li>
+    <li><strong>সমাধান:</strong> <mark class="hl-y">মাঝে ৩য় একটি সংযোগকারী টেবিল বা জাংশন টেবিল (Junction Table)</mark> তৈরি করতে হয়। এখানে উভয় মূল টেবিলের Primary Key দুটি <strong>Foreign Key</strong> হিসেবে বসে (ফলে দুটি <code>1 : M</code> মিলে একটি <code>M : M</code> তৈরি হয়; আর <code>Roll + Club_Name</code> মিলে <strong>Composite PK</strong> হতে পারে)।</li>
+  </ul>
+  <div class="ch6-rel-viz rel-3" data-rel-mode="3">
     <div class="ch6-mini-tbl">
-      <div class="mt-h"><span>১. <code>student_info</code> (1)</span><span class="pk-tag">Roll = PK</span></div>
+      <div class="mt-h"><span>১. <code>student_info</code></span><span class="pk-tag">PK</span></div>
       <table>
         <thead><tr><th>Roll</th><th>Name</th></tr></thead>
         <tbody>
-          <tr><td class="pk-cell">1</td><td>Mizan</td></tr>
-          <tr><td class="pk-cell">2</td><td>Mosharraf</td></tr>
+          <tr data-rl="1"><td class="pk-cell">1</td><td>Mizan</td></tr>
+          <tr data-rl="2"><td class="pk-cell">2</td><td>Mosharraf</td></tr>
         </tbody>
       </table>
     </div>
+    <div class="ch6-rel-gap"></div>
     <div class="ch6-mini-tbl" style="border-color:var(--green);">
-      <div class="mt-h"><span>২. <code>student_club</code> (Junction Table)</span><span class="fk-tag">FK + FK</span></div>
+      <div class="mt-h"><span>২. <code>student_club</code> (Junction)</span><span class="fk-tag">FK+FK</span></div>
       <table>
-        <thead><tr><th>Roll (FK)</th><th>Club_Name (FK)</th></tr></thead>
+        <thead><tr><th>Roll</th><th>Club_Name</th></tr></thead>
         <tbody>
-          <tr><td class="fk-cell">1</td><td class="fk-cell">Cricket Club</td></tr>
-          <tr><td class="fk-cell">2</td><td class="fk-cell">Cricket Club</td></tr>
-          <tr><td class="fk-cell">2</td><td class="fk-cell">Football Club</td></tr>
-          <tr><td class="fk-cell">2</td><td class="fk-cell">Debating Club</td></tr>
+          <tr data-rml="1" data-rmr="Cricket"><td class="fk-cell">1</td><td class="fk-cell">Cricket</td></tr>
+          <tr data-rml="2" data-rmr="Cricket"><td class="fk-cell">2</td><td class="fk-cell">Cricket</td></tr>
+          <tr data-rml="2" data-rmr="Football"><td class="fk-cell">2</td><td class="fk-cell">Football</td></tr>
+          <tr data-rml="2" data-rmr="Debating"><td class="fk-cell">2</td><td class="fk-cell">Debating</td></tr>
         </tbody>
       </table>
     </div>
+    <div class="ch6-rel-gap"></div>
     <div class="ch6-mini-tbl">
-      <div class="mt-h"><span>৩. <code>club</code> (1)</span><span class="pk-tag">Club_Name = PK</span></div>
+      <div class="mt-h"><span>৩. <code>club</code></span><span class="pk-tag">PK</span></div>
       <table>
-        <thead><tr><th>Club_Name</th><th>Moderator</th></tr></thead>
+        <thead><tr><th>Club_Name</th><th>Mod.</th></tr></thead>
         <tbody>
-          <tr><td class="pk-cell">Cricket Club</td><td>Mr. Ruhul Amin</td></tr>
-          <tr><td class="pk-cell">Football Club</td><td>Mr. Shahidul</td></tr>
-          <tr><td class="pk-cell">Debating Club</td><td>Mr. Sumon</td></tr>
+          <tr data-rr="Cricket"><td class="pk-cell">Cricket</td><td>Ruhul</td></tr>
+          <tr data-rr="Football"><td class="pk-cell">Football</td><td>Shahidul</td></tr>
+          <tr data-rr="Debating"><td class="pk-cell">Debating</td><td>Sumon</td></tr>
         </tbody>
       </table>
     </div>
+    <svg class="ch6-rel-svg" aria-hidden="true"></svg>
   </div>
-  <p class="ch6-item-body" style="margin-top:8px;margin-bottom:0;font-size:0.92em;"><strong>লক্ষ করুন:</strong> Roll <code>2</code> (Mosharraf) ৩টি ক্লাবে আছে, আবার <code>Cricket Club</code>-এ Roll <code>1</code> ও <code>2</code> দুজনেই আছে। <strong>কলেজ পরীক্ষায় সবচেয়ে বেশি আসা M:M জুটিগুলো:</strong> <code>Salesman + Product → Sales_Info</code> (<button class="ref-pill tp" data-ref="tpcq_33" onclick="openRef('tpcq_33')" type="button">📕 CQ #33</button>), <code>Customer + Product → Order_Details</code> (<button class="ref-pill tp" data-ref="tpcq_35" onclick="openRef('tpcq_35')" type="button">📕 CQ #35</button>, <button class="ref-pill tp" data-ref="tpcq_40" onclick="openRef('tpcq_40')" type="button">📕 CQ #40</button>), <code>Teacher + Course → Joining_Info</code>, <code>Doctor + Patient → Appointment</code> (<button class="ref-pill tp" data-ref="tpcq_54" onclick="openRef('tpcq_54')" type="button">📕 CQ #54</button>)।</p>
+  <div class="ch6-rel-cap"><span class="rc-r">●──&lt;</span> বাম (<code>student_info</code>) ও ডান (<code>club</code>) — দুই দিক থেকেই চিকন লাল তীর খুলে মাঝের <strong>Junction Table</strong>-এ মিলেছে ⇒ <strong>M : M</strong></div>
+  <div class="ch6-rel-mob-note">সংযোগ: Roll 2 ──&lt; (Cricket, Football, Debating) এবং Cricket ──&lt; (Roll 1, Roll 2)</div>
+  <ul class="ch6-pts" style="margin-top:6px;">
+    <li><strong>লক্ষ করুন:</strong> Roll <code>2</code> (Mosharraf) ৩টি ক্লাবে আছে, আবার <code>Cricket</code> ক্লাবে Roll <code>1</code> ও <code>2</code> দুজনেই আছে।</li>
+    <li><strong>কলেজ পরীক্ষায় সবচেয়ে বেশি আসা M:M জুটিগুলো:</strong> <code>Salesman + Product → Sales_Info</code> (<button class="ref-pill tp" data-ref="tpcq_33" onclick="openRef('tpcq_33')" type="button">📕 CQ #33</button>), <code>Customer + Product → Order_Details</code> (<button class="ref-pill tp" data-ref="tpcq_35" onclick="openRef('tpcq_35')" type="button">📕 CQ #35</button>, <button class="ref-pill tp" data-ref="tpcq_40" onclick="openRef('tpcq_40')" type="button">📕 CQ #40</button>), <code>Teacher + Course → Joining_Info</code>, <code>Doctor + Patient → Appointment</code> (<button class="ref-pill tp" data-ref="tpcq_54" onclick="openRef('tpcq_54')" type="button">📕 CQ #54</button>)।</li>
+  </ul>
 </div>
 
 <div class="ch6-svg-wrap">
@@ -2350,28 +2519,74 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
 </div>
 
 <div class="ch6-trick-box">
-  <div class="tk-h">মূল নিয়ম: দুটি টেবিলে কমন ফিল্ড না থাকলে করণীয়</div>
-  ① একটি টেবিলকে আরেকটির অধীনে সাজানো গেলে (যেমন <code>Employee</code> ও <code>Salary</code>) → Parent-এর <strong>Primary Key</strong>-কে Child টেবিলে <strong>Foreign Key</strong> হিসেবে যোগ করে <strong>1:1 বা 1:M</strong> তৈরি করুন।<br/>
-  ② দুটিই স্বাধীন Master Table হলে (যেমন <code>Customer</code> + <code>Product</code> বা <code>Student</code> + <code>Club</code>) → মাঝে একটি <strong>৩য় Junction Table</strong> তৈরি করুন যাতে উভয় টেবিলের PK দুটি <strong>FK</strong> হিসেবে থাকবে — তৈরি হয়ে যাবে <strong>M:M</strong>।
+  <div class="tk-h">হাতে-কলমে সমাধান: দুটি টেবিলে কমন ফিল্ড না থাকলে কী করবেন?</div>
+  <ul class="ch6-pts">
+    <li><strong>কেস A — একটি টেবিল আরেকটির অধীনে সাজানো গেলে (<code>Employee</code> ও <code>Salary</code>):</strong> <mark class="hl-y">Parent-এর Primary Key-কে Child টেবিলে নতুন Foreign Key কলাম হিসেবে যোগ করে</mark> <strong>1:M</strong> (আর ওই FK-তে <code>UNIQUE</code> দিলে <strong>1:1</strong>) তৈরি করুন। যেমন নিচে শুরুতে কমন ফিল্ড নেই, তাই <code>Salary</code> টেবিলে <strong><code>Emp_ID (FK)</code></strong> যোগ করা হয়েছে:</li>
+  </ul>
+  <div class="ch6-rel-viz rel-2" data-rel-mode="2" style="margin-top:6px;">
+    <div class="ch6-mini-tbl">
+      <div class="mt-h"><span><code>Employee</code> (Parent · 1)</span><span class="pk-tag">PK</span></div>
+      <table>
+        <thead><tr><th>Emp_ID</th><th>Name</th></tr></thead>
+        <tbody>
+          <tr data-rsrc="E1"><td class="pk-cell">E1</td><td>Karim</td></tr>
+          <tr data-rsrc="E2"><td class="pk-cell">E2</td><td>Nadia</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ch6-rel-gap"></div>
+    <div class="ch6-mini-tbl">
+      <div class="mt-h"><span><code>Salary</code> (Child · M)</span><span class="fk-tag">নতুন FK যোগ</span></div>
+      <table>
+        <thead><tr><th>Pay_ID</th><th>Basic</th><th>Emp_ID (FK)</th></tr></thead>
+        <tbody>
+          <tr data-rdst="E1"><td>P1</td><td>30000</td><td class="fk-cell">E1</td></tr>
+          <tr data-rdst="E1"><td>P2</td><td>32000</td><td class="fk-cell">E1</td></tr>
+          <tr data-rdst="E2"><td>P3</td><td>45000</td><td class="fk-cell">E2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <svg class="ch6-rel-svg" aria-hidden="true"></svg>
+  </div>
+  <div class="ch6-rel-cap"><span class="rc-r">●──&lt;</span> আগে কমন ফিল্ড ছিল না; <code>Salary</code>-তে <code>Emp_ID (FK)</code> যোগ করায় <strong>1 : M</strong> তৈরি হলো।</div>
+  <ul class="ch6-pts">
+    <li><strong>কেস B — দুটিই স্বাধীন Master Table হলে (<code>Customer</code> + <code>Product</code> বা <code>Student</code> + <code>Club</code>):</strong> উপরের ৩-টেবিল উদাহরণের মতো মাঝে একটি <mark class="hl-y">৩য় Junction Table</mark> তৈরি করুন — উভয় টেবিলের PK দুটি <strong>FK</strong> হিসেবে থাকবে (এবং একসাথে <strong>Composite PK</strong> হতে পারে), তৈরি হবে <strong>M:M</strong>।</li>
+  </ul>
+</div>
+
+<div class="ch6-intro">
+  <span class="ci-k">টেস্ট পেপারের রিলেশন CQ দ্রুত চেনার ৪টি সহজ নিয়ম:</span>
+  <ul class="ch6-pts">
+    <li><strong>ডুপ্লিকেট চেক (<code>1:1</code> বনাম <code>1:M</code>):</strong> কমন ফিল্ডের মান দুই টেবিলেই একবার করে থাকলে <strong>1:1</strong>; এক টেবিলে ইউনিক ও অন্যটিতে পুনরাবৃত্তি হলে <strong>1:M</strong> (পুনরাবৃত্তির পাশটিই <strong>Many</strong>)।</li>
+    <li><strong>প্রাইমারি/ফরেন কি লেখা না থাকলেও:</strong> মানগুলো মিলিয়ে দেখুন — <mark class="hl-y">কলামের নাম ভিন্ন হলেও</mark> (যেমন <code>Roll</code> বনাম <code>St_Roll</code>) মান ও ডেটা টাইপ এক হলে <code>Foreign Key</code> constraint দিয়ে রিলেশন স্থাপন করা যায়।</li>
+    <li><strong>কমন ফিল্ড একদম না থাকলে:</strong> উপরের <strong>কেস A</strong> (নতুন FK কলাম যোগ) অথবা <strong>কেস B</strong> (Junction Table) দেখে সমাধান লিখুন।</li>
+    <li><strong>তীর দেখে মনে রাখার উপায়:</strong> লাল তীরের চিকন বিন্দু (<span style="color:#ef4444;font-weight:700;">●</span>) = <strong>One (1)</strong>, আর শাখা খুলে যাওয়া প্রান্ত (<span style="color:#ef4444;font-weight:700;">──&lt;</span>) = <strong>Many (M)</strong>।</li>
+  </ul>
 </div>
 
 <div class="ch6-example">
   <div class="ex-h">মডেল CQ (ঘ) সমাধানের নিয়ম — দুটি টেবিল দেখে ধাপে ধাপে রিলেশন নির্ণয়</div>
-  <div class="ch6-pair-grid">
+  <div class="ch6-rel-viz rel-2" data-rel-mode="2">
     <div class="ch6-mini-tbl">
-      <div class="mt-h"><span>Parent টেবিল: <code>Teacher</code></span><span>২ সারি</span></div>
-      <table><thead><tr><th>T_ID (PK)</th><th>Name</th><th>Dept</th></tr></thead><tbody><tr><td class="pk-cell">T01</td><td>Karim</td><td>ICT</td></tr><tr><td class="pk-cell">T02</td><td>Nadia</td><td>CSE</td></tr></tbody></table>
+      <div class="mt-h"><span>Parent: <code>Teacher</code></span><span class="pk-tag">PK</span></div>
+      <table><thead><tr><th>T_ID</th><th>Name</th><th>Dept</th></tr></thead><tbody><tr data-rsrc="T01"><td class="pk-cell">T01</td><td>Karim</td><td>ICT</td></tr><tr data-rsrc="T02"><td class="pk-cell">T02</td><td>Nadia</td><td>CSE</td></tr></tbody></table>
     </div>
+    <div class="ch6-rel-gap"></div>
     <div class="ch6-mini-tbl">
-      <div class="mt-h"><span>Child টেবিল: <code>Course</code></span><span>৩ সারি</span></div>
-      <table><thead><tr><th>C_ID (PK)</th><th>Title</th><th>T_ID (FK)</th></tr></thead><tbody><tr><td>C1</td><td>DBMS</td><td class="fk-cell">T01</td></tr><tr><td>C2</td><td>HTML</td><td class="fk-cell">T01</td></tr><tr><td>C3</td><td>C Prog</td><td class="fk-cell">T02</td></tr></tbody></table>
+      <div class="mt-h"><span>Child: <code>Course</code></span><span class="fk-tag">FK</span></div>
+      <table><thead><tr><th>C_ID</th><th>Title</th><th>T_ID (FK)</th></tr></thead><tbody><tr data-rdst="T01"><td>C1</td><td>DBMS</td><td class="fk-cell">T01</td></tr><tr data-rdst="T01"><td>C2</td><td>HTML</td><td class="fk-cell">T01</td></tr><tr data-rdst="T02"><td>C3</td><td>C Prog</td><td class="fk-cell">T02</td></tr></tbody></table>
     </div>
+    <svg class="ch6-rel-svg" aria-hidden="true"></svg>
   </div>
-  <strong>৪ ধাপে উত্তর লেখার পদ্ধতি:</strong><br/>
-  <strong>ধাপ ১ (কমন ফিল্ড ও টাইপ যাচাই):</strong> উভয় টেবিলে <code>T_ID</code> কমন ফিল্ড এবং দুটির ডেটা টাইপই <code>TEXT</code> (ফিল্ড সাইজও অভিন্ন)।<br/>
-  <strong>ধাপ ২ (PK ও FK চিহ্নিত করা):</strong> <code>Teacher</code> টেবিলে <code>T_ID</code> ইউনিক বলে এটি <strong>Primary Key</strong>; আর <code>Course</code> টেবিলে <code>T01</code> একাধিকবার থাকায় এটি <strong>Foreign Key</strong>।<br/>
-  <strong>ধাপ ৩ (রিলেশনের ধরন ও চিত্র):</strong> ১ জন শিক্ষক একাধিক কোর্স পড়ান বলে এটি <strong>One-to-Many (1:M)</strong> রিলেশন (<code>Teacher [1] ──▶ [M] Course</code>)।<br/>
-  <strong>ধাপ ৪ (প্রয়োজনীয়তা):</strong> শিক্ষকের নাম বা বিভাগ পরিবর্তন করতে হলে শুধু <code>Teacher</code> টেবিলে একবার আপডেট করলেই হয় — এতে ডেটা ডুপ্লিকেশন ও অসংগতি কমে।
+  <div class="ch6-rel-cap"><span class="rc-r">●</span> <code>T01</code> (বামে ১ বিন্দু = <strong>One</strong>) থেকে <span class="rc-r">──&lt;</span> ডানে ২টি কোর্সে (<code>DBMS, HTML</code>) লাল তীর খুলেছে = <strong>Many (1 : M)</strong></div>
+  <div class="ch6-rel-mob-note">সংযোগ: T01 ──&lt; (DBMS, HTML) · T02 → (C Prog)</div>
+  <strong>৪ ধাপে উত্তর লেখার পদ্ধতি:</strong>
+  <ul class="ch6-pts">
+    <li><strong>ধাপ ১ (কমন ফিল্ড ও টাইপ যাচাই):</strong> উভয় টেবিলে <code>T_ID</code> কমন ফিল্ড এবং দুটির ডেটা টাইপই <code>TEXT</code> (ফিল্ড সাইজও অভিন্ন)।</li>
+    <li><strong>ধাপ ২ (PK ও FK চিহ্নিত করা):</strong> <code>Teacher</code> টেবিলে <code>T_ID</code> ইউনিক বলে এটি <strong>Primary Key</strong>; আর <code>Course</code> টেবিলে <code>T01</code> একাধিকবার থাকায় এটি <strong>Foreign Key</strong>।</li>
+    <li><strong>ধাপ ৩ (রিলেশনের ধরন ও চিত্র):</strong> ১ জন শিক্ষক একাধিক কোর্স পড়ান বলে এটি <strong>One-to-Many (1:M)</strong> রিলেশন (<code>Teacher [1] ──▶ [M] Course</code>)।</li>
+    <li><strong>ধাপ ৪ (প্রয়োজনীয়তা):</strong> শিক্ষকের নাম বা বিভাগ পরিবর্তন করতে হলে শুধু <code>Teacher</code> টেবিলে একবার আপডেট করলেই হয় — এতে ডেটা ডুপ্লিকেশন ও অসংগতি কমে।</li>
+  </ul>
 </div>
 
 <!-- Interactive Lab #1 (preserved) -->
@@ -2392,7 +2607,11 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
 
 <h3 data-tier="B" id="sub-3-3"><input class="sub-cb" data-sub="sub-3-3" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৩.৩ E-R মডেল ও E-R ডায়াগ্রাম (৪টি প্রতীক)</span><span class="h3-badges"><span class="tier-tag tier-b">মাঝারি গুরুত্ব (Tier B)</span><span class="qtype-tag">খ, ঘ, MCQ</span></span></div></h3>
 
-<p class="pt-body"><strong>E-R Model (Entity-Relationship Model):</strong> ডেটাবেজ তৈরির আগে টেবিল (<strong>Entity Set</strong>), ফিল্ড (<strong>Attribute</strong>) ও সম্পর্ক (<strong>Relationship</strong>) ছবি এঁকে নকশা করার পদ্ধতি (যশোর ২০১৯ CQ #7 এবং কলেজ CQ #74-এ সরাসরি এসেছে)। ৪টি প্রতীক মনে রাখুন: ① <strong>আয়তক্ষেত্র</strong> = Entity Set, ② <strong>উপবৃত্ত (Oval)</strong> = Attribute/Field, ③ <strong>রম্বস (Diamond)</strong> = Relationship, ④ <strong>সরলরেখা</strong> = সংযোগ। <button class="ref-pill m" data-ref="m_627" onclick="openRef('m_627')" type="button">📘 মাহবুব পৃ. ৬২৭</button></p>
+<p class="pt-body" style="margin-bottom:2px;"><strong>E-R Model (Entity-Relationship Model):</strong> ডেটাবেজ তৈরির আগে টেবিল, ফিল্ড ও সম্পর্ক ছবি এঁকে নকশা করার পদ্ধতি (যশোর ২০১৯ CQ #7 ও কলেজ CQ #74)। ৪টি প্রতীক: <button class="ref-pill m" data-ref="m_627" onclick="openRef('m_627')" type="button">📘 মাহবুব পৃ. ৬২৭</button></p>
+<ul class="ch6-pts">
+  <li><strong>আয়তক্ষেত্র (Rectangle)</strong> = Entity Set (টেবিল) · <strong>উপবৃত্ত (Oval)</strong> = Attribute (ফিল্ড)।</li>
+  <li><strong>রম্বস (Diamond)</strong> = Relationship (সম্পর্ক) · <strong>সরলরেখা (Line)</strong> = সংযোগ।</li>
+</ul>
 
 <div class="ch6-svg-wrap">
   <svg viewBox="0 0 680 135" width="660" height="135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="E-R ডায়াগ্রাম উদাহরণ">
@@ -2466,11 +2685,19 @@ html[data-theme="light"] .r-link.nctb { color: #047857; background: rgba(16,185,
   </table>
 </div>
 
-<p class="pt-body"><strong>⚠️ ২টি ক্লাসিক MCQ নোট:</strong> ① HSC ICT সিলেবাসে <strong><code>SELECT</code>-কে DML</strong> হিসেবে ধরা হয় (<button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 MCQ #439</button>) — যদিও কিছু উচ্চতর বইয়ে এটি DQL। (অন্য দুটি সংক্ষিপ্ত ক্যাটাগরি: <code>DCL = GRANT/REVOKE</code> ও <code>TCL = COMMIT/ROLLBACK</code>)। ② MS Access-এর ৪টি কুয়েরি ধরন: <code>Select</code>, <code>Parameter</code>, <code>Crosstab</code>, <strong><code>Action</code></strong> (<code>UPDATE/DELETE/INSERT</code> হলো Action Query — <button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 MCQ #460</button>)।</p>
+<div style="margin:6px 0;"><strong>২টি জরুরি MCQ নোট:</strong>
+<ul class="ch6-pts">
+  <li><strong><code>SELECT</code> কোন ক্যাটাগরি?</strong> HSC ICT সিলেবাসে <mark class="hl-y"><code>SELECT</code>-কে DML</mark> হিসেবে ধরা হয় (<button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 MCQ #439</button>) — যদিও কিছু উচ্চতর বইয়ে এটি DQL (অন্য দুটি: <code>DCL = GRANT/REVOKE</code>, <code>TCL = COMMIT/ROLLBACK</code>)।</li>
+  <li><strong>MS Access-এর ৪টি কুয়েরি ধরন:</strong> <code>Select</code>, <code>Parameter</code>, <code>Crosstab</code>, <strong><code>Action</code></strong> (<code>UPDATE/DELETE/INSERT</code> হলো Action Query — <button class="ref-pill mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">📒 MCQ #460</button>)।</li>
+</ul></div>
 
 <div class="ch6-item-card">
   <div class="ch6-item-head"><span>SQL বনাম SQLite ও দরকারি CLI কমান্ড</span><span><button class="ref-pill nctb" data-ref="n_223" onclick="openRef('n_223')" type="button">📗 পৃ. ২২৩</button> <button class="ref-pill m" data-ref="m_633" onclick="openRef('m_633')" type="button">📘 পৃ. ৬৩৩</button> <button class="ref-pill tp" data-ref="tpcq_79" onclick="openRef('tpcq_79')" type="button">📕 CQ #79</button> <button class="ref-pill m" data-ref="m_695" onclick="openRef('m_695')" type="button">📘 চ. বো. ২০২৬</button></span></div>
-  <p class="ch6-item-body"><strong>SQL</strong> একটি কুয়েরি ভাষা, আর <strong>SQLite</strong> হলো <strong>C প্রোগ্রামিং ভাষায় তৈরি</strong> (চট্টগ্রাম বোর্ড ২০২৬ MCQ #25) ফ্রি, ওপেন-সোর্স, সার্ভারলেস ও হালকা <strong>RDBMS সফটওয়্যার</strong> (২০০০ সালে <strong>Dr. Richard Hipp</strong> তৈরি করেন; ফাইল এক্সটেনশন <code>.db</code>, <code>.sqlite</code>, <code>.sqlite3</code>)। ডেস্কটপে সহজে চালাতে GUI টুল <strong>DB Browser for SQLite</strong> ব্যবহৃত হয়।</p>
+  <ul class="ch6-pts">
+    <li><strong>মূল পার্থক্য:</strong> <strong>SQL</strong> একটি কুয়েরি ভাষা, আর <strong>SQLite</strong> হলো একটি হালকা, ফ্রি, ওপেন-সোর্স ও সার্ভারলেস <strong>RDBMS সফটওয়্যার</strong>।</li>
+    <li><strong>নির্মাতা ও ভাষা:</strong> ২০০০ সালে <strong>Dr. Richard Hipp</strong> তৈরি করেন; এটি <mark class="hl-y"><strong>C প্রোগ্রামিং ভাষায়</strong></mark> লেখা (চট্টগ্রাম বোর্ড ২০২৬ MCQ #25)।</li>
+    <li><strong>ফাইল ও টুল:</strong> ফাইল এক্সটেনশন <code>.db</code>, <code>.sqlite</code>, <code>.sqlite3</code>; ডেস্কটপ GUI টুল হলো <strong>DB Browser for SQLite</strong>।</li>
+  </ul>
   <pre class="ch6-sql" data-no-run="1"><span class="cm">-- টার্মিনালে SQLite চালু, সুন্দর টেবিল ভিউ ও বের হওয়া (NCTB পৃ. ২২৩–২২৫):</span>
 sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো ডেটাবেজ খোলা</span>
 .headers on                <span class="cm">-- কলামের নাম দেখাবে</span>
@@ -2521,7 +2748,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 
 <div class="ch6-trap-card">
   <div class="tr-h">প্রয়োগমূলক কেস: SQLite-এ দুই কলামের মাঝে নতুন কলাম যোগ (রা/কু/চ/ব ২০১৮ CQ #11) <button class="ref-pill tp" data-ref="tpcq_11" onclick="openRef('tpcq_11')" type="button">📕 CQ #11</button></div>
-  <mark class="hl-r">SQLite-এ AFTER কাজ করে না</mark>। তাই মাঝে <code>Joining_Date</code> কলাম যোগ করতে <strong>৪টি ধাপ</strong> লিখতে হয়:
+  <mark class="hl-r">SQLite-এ <code>AFTER</code> কাজ করে না</mark> (<code>AFTER</code> শুধু MySQL-এর সিনট্যাক্স; SQLite 3.49-এও এটিকে কলাম টাইপ হিসেবে গিলে নেয়)। তাই মাঝে নতুন <code>Joining_Date</code> কলাম যোগ করতে <strong>৪টি ধাপ</strong> লিখতে হয় <em>(পুরোনো টেবিলে আগে থেকেই থাকা সব কলাম <code>INSERT ... SELECT</code> করে কপি করতে হয়)</em>:
   <pre class="ch6-sql" data-sql-seed="emp_2col" data-sql-hint="SQLite ৪-ধাপ ALTER" style="margin-top:6px;"><span class="kw">ALTER TABLE</span> Employee <span class="kw">RENAME TO</span> emp_temp;                        <span class="cm">-- ধাপ ১: পুরোনো টেবিল রিনেম</span>
 <span class="kw">CREATE TABLE</span> Employee (ID <span class="kw">INT</span>, Joining_Date <span class="kw">DATE</span>, Name <span class="kw">TEXT</span>);  <span class="cm">-- ধাপ ২: সঠিক ক্রমে নতুন টেবিল</span>
 <span class="kw">INSERT INTO</span> Employee (ID, Name) <span class="kw">SELECT</span> ID, Name <span class="kw">FROM</span> emp_temp;  <span class="cm">-- ধাপ ৩: পুরোনো ডেটা কপি</span>
@@ -2584,7 +2811,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
     <tbody>
       <tr><td><code>DELETE FROM tbl WHERE ...</code></td><td>DML</td><td>শুধু শর্ত মেলা সারিগুলো</td><td>হ্যাঁ ✓</td></tr>
       <tr><td><code>DELETE FROM tbl;</code></td><td>DML</td><td>টেবিলের <strong>সব</strong> সারি</td><td>হ্যাঁ ✓</td></tr>
-      <tr><td><code>TRUNCATE TABLE tbl;</code></td><td>DDL</td><td>সব সারি দ্রুত মুছে যায়</td><td>হ্যাঁ ✓</td></tr>
+      <tr><td><code>TRUNCATE TABLE tbl;</code></td><td>DDL <em>(MySQL/PG)</em></td><td>সব সারি দ্রুত মুছে যায় <em>(SQLite-এ নেই)</em></td><td>হ্যাঁ ✓</td></tr>
       <tr><td><code>DROP TABLE tbl;</code></td><td>DDL</td><td>সব সারি <strong>+ টেবিলের কাঠামোও মুছে যায়</strong></td><td>না ✗</td></tr>
     </tbody>
   </table>
@@ -2628,7 +2855,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
       <tr><td><code>BETWEEN a AND b</code> <span class="ch6-new-badge" style="margin:0;">নতুন</span></td><td><code>a</code> থেকে <code>b</code> (<strong>দুই প্রান্তসহ</strong>; <code>&gt;= a AND &lt;= b</code>)</td><td><code>WHERE Class BETWEEN 8 AND 9</code></td></tr>
       <tr><td><code>IN (...)</code> / <code>NOT IN</code> <span class="ch6-new-badge" style="margin:0;">নতুন</span></td><td>তালিকার যেকোনো মানের সাথে মিল/অমিল</td><td><code>WHERE Dept IN ('CSE', 'EEE')</code></td></tr>
       <tr><td><code>IS NULL</code> / <code>IS NOT NULL</code> <span class="ch6-new-badge" style="margin:0;">নতুন</span></td><td>ফাঁকা (Null) ঘর খোঁজা (<mark class="hl-r">= NULL কাজ করে না</mark>)</td><td><code>WHERE Dept IS NULL</code></td></tr>
-      <tr><td><code>LIKE</code> ও <code>%</code> ওয়াইল্ডকার্ড</td><td>প্যাটার্ন মিলানো (<code>%</code>=যেকোনো অংশ, <code>_</code>=১ অক্ষর)</td><td><code>'R%'</code> (শুরু), <code>'%a'</code> (শেষ), <code>'%an%'</code> (মাঝে)</td></tr>
+      <tr><td><code>LIKE</code> ও <code>%</code> ওয়াইল্ডকার্ড</td><td>প্যাটার্ন মিলানো (<code>%</code>=শূন্য বা বেশি অক্ষর, <code>_</code>=ঠিক ১টি অক্ষর)</td><td><code>'R%'</code> (শুরু), <code>'%a'</code> (শেষ), <code>'%an%'</code> (মাঝে)</td></tr>
       <tr><td><code>%</code> (মডিউলো — জোড়/বিজোড়)</td><td>ভাগশেষ চেক (BAF শাহীন <button class="ref-pill tp" data-ref="tpcq_40" onclick="openRef('tpcq_40')" type="button">📕 CQ #40</button>)</td><td><code>WHERE Pro_id % 2 = 0</code></td></tr>
       <tr><td><code>DISTINCT</code> <span class="ch6-new-badge" style="margin:0;">নতুন</span></td><td>ডুপ্লিকেট বাদ দিয়ে শুধু ইউনিক মান দেখাবে</td><td><code>SELECT DISTINCT Dept FROM Student;</code></td></tr>
     </tbody>
@@ -2648,14 +2875,21 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
   </div>
 </div>
 
-<p class="pt-body"><strong>সতর্কতা — AND ও OR একসাথে ব্যবহারে বন্ধনী:</strong> <code>WHERE GPA = 5.00 AND Dept = 'CSE' OR Dept = 'EEE'</code> লিখলে SQL আগে <code>AND</code> কার্যকর করবে — ফলে <code>EEE</code>-এর কম GPA-ও চলে আসবে। তাই সবসময় বন্ধনী দিন: <code>WHERE GPA = 5.00 AND (Dept = 'CSE' OR Dept = 'EEE');</code>। আর <code>SELECT *</code> দিলে সব কলাম, শুধু <code>SELECT Name, GPA</code> দিলে কেবল ওই ২টি কলাম আসবে। <button class="ref-pill nctb" data-ref="n_227" onclick="openRef('n_227')" type="button">📗 পৃ. ২২৭</button> <button class="ref-pill nctb" data-ref="n_229" onclick="openRef('n_229')" type="button">📗 পৃ. ২২৯</button> <button class="ref-pill m" data-ref="m_648" onclick="openRef('m_648')" type="button">📘 পৃ. ৬৪৮</button></p>
+<div style="margin:8px 0;"><strong>টেস্ট পেপার সতর্কতা (WHERE ও SELECT):</strong> <button class="ref-pill nctb" data-ref="n_227" onclick="openRef('n_227')" type="button">📗 পৃ. ২২৭</button> <button class="ref-pill nctb" data-ref="n_229" onclick="openRef('n_229')" type="button">📗 পৃ. ২২৯</button> <button class="ref-pill m" data-ref="m_648" onclick="openRef('m_648')" type="button">📘 পৃ. ৬৪৮</button>
+<ul class="ch6-pts">
+  <li><strong><code>AND</code> ও <code>OR</code> একসাথে থাকলে বন্ধনী দিন:</strong> <code>WHERE GPA = 5.00 AND Dept = 'CSE' OR Dept = 'EEE'</code> লিখলে SQL আগে <code>AND</code> কার্যকর করবে — ফলে <code>EEE</code>-এর কম GPA-ও চলে আসবে। সঠিক রূপ: <mark class="hl-y"><code>WHERE GPA = 5.00 AND (Dept = 'CSE' OR Dept = 'EEE');</code></mark></li>
+  <li><strong><code>= NULL</code> কাজ করে না:</strong> ফাঁকা মান খুঁজতে সবসময় <mark class="hl-r"><code>IS NULL</code> বা <code>IS NOT NULL</code></mark> লিখতে হবে।</li>
+  <li><strong>কলাম নির্বাচন:</strong> <code>SELECT *</code> দিলে সব কলাম, শুধু <code>SELECT Name, GPA</code> দিলে কেবল ওই ২টি কলাম আসবে।</li>
+</ul></div>
 
 <div class="ch6-intro">
   <span class="ci-k">SQL কুয়েরি লেখার ৪ ধাপের নিয়ম:</span>
-  ① কী দেখতে চান → <code>SELECT কলাম</code> (সব কলাম হলে <code>*</code>);
-  ② কোন টেবিল থেকে → <code>FROM টেবিল</code>;
-  ③ কোনো শর্ত থাকলে → <code>WHERE শর্ত</code> (টেক্সটে সিঙ্গেল কোট <code>'CSE'</code>, সংখ্যায় কোট নয়, <code>NULL</code>-এ <code>IS NULL</code>);
-  ④ সাজাতে বললে → <code>ORDER BY কলাম ASC/DESC</code>।
+  <ul class="ch6-pts">
+    <li><strong>ধাপ ১ (কী দেখতে চান):</strong> <code>SELECT কলাম</code> (সব কলাম চাইলে <code>SELECT *</code>)।</li>
+    <li><strong>ধাপ ২ (কোন টেবিল থেকে):</strong> <code>FROM টেবিল</code>।</li>
+    <li><strong>ধাপ ৩ (কোনো শর্ত থাকলে):</strong> <code>WHERE শর্ত</code> (টেক্সটে সিঙ্গেল কোট <code>'CSE'</code>, সংখ্যায় কোট নয়, ফাঁকা মানে <code>IS NULL</code>)।</li>
+    <li><strong>ধাপ ৪ (সাজাতে বললে):</strong> <code>ORDER BY কলাম ASC / DESC</code> (সবসময় সবার শেষে বসে)।</li>
+  </ul>
 </div>
 
 <div class="sub-label">উদাহরণ: <code>IN</code>, <code>IS NULL</code>, <code>LIKE</code>, যৌগিক <code>AND+(OR)</code> ও <code>%</code> (ডানদিকের <code>▸</code> চাপলে রান ও এডিট করা যাবে)</div>
@@ -2708,7 +2942,12 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 
 <div class="ch6-item-card">
   <div class="ch6-item-head"><span>২. Aggregate Functions, <code>ALIAS (AS)</code> ও <code>GROUP BY</code></span><span><button class="ref-pill tp" data-ref="tpcq_52" onclick="openRef('tpcq_52')" type="button">📕 আনন্দ মোহন CQ #52</button></span></div>
-  <p class="ch6-item-body"><strong>Aggregate Functions</strong> অনেকগুলো সারি থেকে <strong>১টি সারাংশ মান</strong> বের করে: <code>COUNT(*)</code> (কতটি সারি), <code>SUM(col)</code> (যোগফল), <code>AVG(col)</code> (গড়), <code>MAX(col)</code> (সর্বোচ্চ), <code>MIN(col)</code> (সর্বনিম্ন)। <strong><code>AS</code> (ALIAS)</strong> দিয়ে আউটপুট কলামের সুন্দর নাম দেওয়া হয়। আর <strong><code>GROUP BY</code></strong> একই মানের সারিগুলোকে এক দলে (Group) ভাগ করে প্রতিটি দলের জন্য আলাদা মান বের করে।</p>
+  <ul class="ch6-pts">
+    <li><strong>Aggregate Functions:</strong> অনেকগুলো সারি থেকে <strong>১টি সারাংশ মান</strong> বের করে — <code>COUNT(*)</code> (সারির সংখ্যা), <code>SUM(col)</code> (যোগফল), <code>AVG(col)</code> (গড়), <code>MAX(col)</code> (সর্বোচ্চ), <code>MIN(col)</code> (সর্বনিম্ন)।</li>
+    <li><strong><code>AS</code> (ALIAS):</strong> আউটপুট কলামের সুন্দর/অর্থপূর্ণ নাম দিতে ব্যবহৃত হয়।</li>
+    <li><strong><code>COUNT(*)</code> বনাম <code>COUNT(col)</code> (MCQ):</strong> <code>COUNT(*)</code> সব সারি (<code>NULL</code> সহ) গোনে, কিন্তু <code>COUNT(Dept)</code> ফাঁকা <code>NULL</code> মানগুলো বাদ দিয়ে গোনে।</li>
+    <li><strong><code>GROUP BY</code>:</strong> একই মানের সারিগুলোকে এক দলে (Group) ভাগ করে প্রতিটি দলের জন্য আলাদা সারাংশ মান বের করে।</li>
+  </ul>
   <pre class="ch6-sql" data-sql-hint="GROUP BY ও MAX()"><span class="kw">SELECT</span> Dept, <span class="kw">MAX</span>(Salary) <span class="kw">AS</span> Max_Salary
 <span class="kw">FROM</span> Employee
 <span class="kw">GROUP BY</span> Dept;</pre>
@@ -2789,8 +3028,8 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 </div>
 
 <div class="ch6-pc-grid">
-  <div class="ch6-pc pro"><div class="pc-h">✓ Sorting-এর সুবিধা</div><ul><li>ডেটা সাজানো থাকায় চোখে দেখা ও রিপোর্ট তৈরি সহজ।</li><li>কম ডেটায় সহজেই খোঁজা যায় (বাইনারি সার্চের মতো)।</li></ul></div>
-  <div class="ch6-pc con"><div class="pc-h">✗ Sorting-এর অসুবিধা</div><ul><li>নতুন রেকর্ড যোগ করলে আবার নতুন করে সর্ট করতে হয়।</li><li>পুরো ডেটার সাজানো কপি রাখতে বেশি মেমোরি ও সময় লাগে।</li></ul></div>
+  <div class="ch6-pc pro"><div class="pc-h">✓ Sorting-এর সুবিধা</div><ul><li>ডেটা সাজানো থাকায় চোখে দেখা ও রিপোর্ট তৈরি সহজ।</li><li>সাজানো আউটপুটে চোখে দেখে খোঁজা ও রিপোর্ট তৈরি সহজ (বাইনারি সার্চ আলাদা অ্যালগরিদম)।</li></ul></div>
+  <div class="ch6-pc con"><div class="pc-h">✗ Sorting-এর অসুবিধা</div><ul><li>নতুন রেকর্ড যোগ করলে আবার নতুন করে সর্ট করতে হয়।</li><li>পুরো ডেটার সাজানো কপি রাখলে বেশি মেমোরি ও সময় লাগে। <em>(নোট: SQL-এর <code>ORDER BY</code> মূল টেবিল স্থায়ীভাবে বদলায় না — কেবল আউটপুট সাজায়।)</em></li></ul></div>
 </div>
 
 <h3 data-tier="S" id="sub-6-2"><input class="sub-cb" data-sub="sub-6-2" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৬.২ Indexing কী, কীভাবে কাজ করে ও INSERT ধীর হওয়ার কারণ</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">ক, খ, ঘ, MCQ</span></span></div></h3>
@@ -2832,9 +3071,11 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 
 <div class="ch6-trap-card">
   <div class="tr-h">⚠️ মেমোরি তুলনা সংক্রান্ত দুটি ভিন্ন প্রশ্ন ও সঠিক উত্তর</div>
-  <strong>১. বরিশাল বোর্ড ২০১৬ (#26):</strong> <em>“ইনডেক্সিং-এর তুলনায় সর্টিং-এ বেশি মেমোরি লাগে কেন?”</em> → কারণ সর্টিং-এ পুরো ডেটা টেবিলেরই <strong>সম্পূর্ণ সাজানো কপি</strong> রাখা হয়, কিন্তু ইনডেক্সে কেবল কী-ফিল্ড ও ছোট পয়েন্টার থাকে। <button class="ref-pill tp" data-ref="tpcq_26" onclick="openRef('tpcq_26')" type="button">📕 CQ #26</button><br/>
-  <strong>২. দিনাজপুর সরকারি কলেজ (#59):</strong> <em>“সর্টিং-এর তুলনায় ইনডেক্সিং-এ বেশি মেমোরি লাগে কেন?”</em> → কারণ ইনডেক্সিং-এ মূল টেবিলের পাশাপাশি <strong>অতিরিক্ত আলাদা ইনডেক্স ফাইল</strong> সংরক্ষণ করতে হয়। <button class="ref-pill tp" data-ref="tpcq_59" onclick="openRef('tpcq_59')" type="button">📕 CQ #59</button><br/>
-  <em>(তাই প্রশ্নের ভাষা দেখে ঠিক সেই যুক্তিটিই লিখবেন — এবং মনে রাখুন: ডেটা বের করতে <strong>Query</strong> অপরিহার্য, আর Query দ্রুত করতে <strong>Indexing</strong> সাহায্য করে — রাজশাহী ২০১৬ <button class="ref-pill tp" data-ref="tpcq_22" onclick="openRef('tpcq_22')" type="button">📕 CQ #22</button>)</em>
+  <ul class="ch6-pts">
+    <li><strong>বরিশাল বোর্ড ২০১৬ (#26) — সর্টিং-এ বেশি মেমোরি কেন?</strong> কারণ সর্টিং-এ পুরো ডেটা টেবিলেরই <strong>সম্পূর্ণ সাজানো কপি</strong> রাখা হয়, কিন্তু ইনডেক্সে কেবল কী-ফিল্ড ও ছোট পয়েন্টার থাকে। <button class="ref-pill tp" data-ref="tpcq_26" onclick="openRef('tpcq_26')" type="button">📕 CQ #26</button></li>
+    <li><strong>দিনাজপুর সরকারি কলেজ (#59) — ইনডেক্সিং-এ বেশি মেমোরি কেন?</strong> কারণ ইনডেক্সিং-এ মূল টেবিলের পাশাপাশি <strong>অতিরিক্ত আলাদা ইনডেক্স ফাইল</strong> সংরক্ষণ করতে হয়। <button class="ref-pill tp" data-ref="tpcq_59" onclick="openRef('tpcq_59')" type="button">📕 CQ #59</button></li>
+  </ul>
+  <div class="ch6-tip-line"><strong>মনে রাখার উপায়:</strong> প্রশ্নের ভাষা দেখে ঠিক সেই যুক্তিটিই লিখুন। আর মনে রাখুন: <mark class="hl-y">ডেটা বের করতে <strong>Query</strong> অপরিহার্য, আর Query দ্রুত করতে <strong>Indexing</strong> সাহায্য করে</mark> (রাজশাহী ২০১৬ <button class="ref-pill tp" data-ref="tpcq_22" onclick="openRef('tpcq_22')" type="button">📕 CQ #22</button>)।</div>
 </div>
 
 <details class="q-drawer"><summary><span class="qd-arrow">▶</span><span class="qd-title">প্রশ্নভাণ্ডার ৬ — ক, খ, MCQ ও পাঞ্জেরী CQ তালিকা (ক্লিক করে খুলুন)</span><span class="qd-badge">৩ ক্যাটাগরি · ৪ প্রশ্ন · ৪ CQ</span></summary><div class="q-drawer-body"><div class="cat-title"><span>১.</span> জ্ঞানমূলক ও অনুধাবনমূলক (ক ও খ)</div><div class="subcat-blk"><div class="subcat-head">ইনডেক্সিং ও মেমোরি তুলনা</div><div class="qa-row"><div class="qa-top"><span class="qa-q">১. (খ) ইনডেক্সিংয়ের পর INSERT, UPDATE ও DELETE ধীর হয় কেন? (ঢাকা কলেজ #36, NCTB CQ #6 ঘ)</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link" data-ref="tpcq_36" onclick="openRef('tpcq_36')" type="button">#36 ঢাকা কলেজ</button><button class="r-link mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">#445</button></div><div class="qa-ans"><p>প্রতিটি INSERT, UPDATE বা DELETE অপারেশনে শুধু মূল টেবিল নয়, সংশ্লিষ্ট প্রতিটি <strong>Index File</strong>-ও পুনরায় সাজিয়ে আপডেট করতে হয় — তাই তুলনামূলক বেশি সময় লাগে।</p></div></div><div class="qa-row"><div class="qa-top"><span class="qa-q">২. (খ) সর্টিং বনাম ইনডেক্সিং মেমোরি প্রশ্নের দুটি দিক (বরিশাল ১৬ #26, দিনাজপুর #59)</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link" data-ref="tpcq_26" onclick="openRef('tpcq_26')" type="button">#26 বরিশাল ১৬</button><button class="r-link" data-ref="tpcq_59" onclick="openRef('tpcq_59')" type="button">#59 দিনাজপুর</button></div><div class="qa-ans"><p>সর্টিং-এ বেশি মেমোরি চাইলে বলুন: পুরো ডেটা টেবিলেরই সাজানো কপি তৈরি হয়। ইনডেক্সিং-এ বেশি মেমোরি চাইলে বলুন: মূল টেবিলের পাশাপাশি আলাদা একটি Index File জমা রাখতে হয়।</p></div></div></div><div class="cat-title"><span>২.</span> বোর্ড ও সাজেশন MCQ অনুশীলন</div><div class="subcat-blk"><div class="subcat-head">Sorting, Indexing ও স্বয়ংক্রিয় আপডেট</div><div class="qa-row"><div class="qa-top"><span class="qa-q">১. ঊর্ধ্ব/নিম্নক্রম, স্বয়ংক্রিয় ইনডেক্স আপডেট ও ডেটা এন্ট্রি সময়</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="mcq_23" onclick="openRef('mcq_23')" type="button">#445, #447–448, #466</button><button class="r-link mcq" data-ref="mcq_24" onclick="openRef('mcq_24')" type="button">#478, #484</button><button class="r-link mcq" data-ref="mcq_25" onclick="openRef('mcq_25')" type="button">#489, #492</button></div><div class="qa-ans"><p>ঊর্ধ্ব/নিম্নক্রমে সাজানো = <strong>Sorting</strong> (#447, #489); ইনডেক্সিংয়ে ডেটা এন্ট্রিতে বেশি সময় লাগে ও স্বয়ংক্রিয়ভাবে ইনডেক্স ফাইল আপডেট হয় (#445, #484)।</p></div></div></div><div class="cat-title"><span>৩.</span> সৃজনশীল ক্যাটাগরি (গ ও ঘ)</div><div class="subcat-blk"><div class="subcat-head">Query বনাম Sorting বনাম Indexing ও ORDER BY</div><div class="cq-item"><div class="cq-head"><span class="cq-stem">Query, Sorting ও Indexing-এর ৩-মুখী তুলনা</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_22" onclick="openRef('tpcq_22')" type="button">#22 রাজশাহী ১৬</button><button class="r-link" data-ref="tpcq_37" onclick="openRef('tpcq_37')" type="button">#37 আদমজী</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">ঘ.</span> ডেটা বের করতে Query অপরিহার্য; Sorting-এ বারবার সাজাতে হয়, কিন্তু Indexing স্বয়ংক্রিয়ভাবে আপডেট হয়ে Query দ্রুত করে।</div></div></div><div class="cq-item"><div class="cq-head"><span class="cq-stem">ORDER BY ASC / DESC ব্যবহার করে সাজানো আউটপুট</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_28" onclick="openRef('tpcq_28')" type="button">#28 কুমিল্লা ক্যাডেট</button><button class="r-link" data-ref="tpcq_55" onclick="openRef('tpcq_55')" type="button">#55 শেরপুর</button><button class="r-link" data-ref="tpcq_73" onclick="openRef('tpcq_73')" type="button">#73 হালিশহর</button></span></div><div class="cq-sub"><div class="cq-line"><span class="p-tag">গ.</span> <code>SELECT * FROM Book ORDER BY book_name ASC;</code> বা <code>ORDER BY Price DESC;</code>।</div></div></div></div></div></details>
@@ -2859,7 +3100,12 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
   </ol>
 </div>
 
-<p class="pt-body"><strong>হ্যাকারের ৩ ধরন (মাদরাসা ২০১৯ CQ #9 <button class="ref-pill tp" data-ref="tpcq_9" onclick="openRef('tpcq_9')" type="button">📕 CQ #9</button>):</strong> ① <strong>White Hat</strong> (নৈতিক/নিরাপত্তা রক্ষাকারী হ্যাকার), ② <strong>Black Hat</strong> (ক্ষতিকারক উদ্দেশ্যে অনুপ্রবেশকারী), ③ <strong>Grey Hat</strong> (অনুমতি ছাড়া ঢোকে, কিন্তু সাধারণত ক্ষতি না করে কর্তৃপক্ষকে দুর্বলতা জানিয়ে সতর্ক করে)।</p>
+<p class="pt-body" style="margin-bottom:2px;"><strong>হ্যাকারের ৩ ধরন (মাদরাসা ২০১৯ CQ #9 <button class="ref-pill tp" data-ref="tpcq_9" onclick="openRef('tpcq_9')" type="button">📕 CQ #9</button>):</strong></p>
+<ul class="ch6-pts">
+  <li><strong>White Hat:</strong> নৈতিক / নিরাপত্তা রক্ষাকারী হ্যাকার (অনুমতি নিয়ে দুর্বলতা খুঁজে ঠিক করেন)।</li>
+  <li><strong>Black Hat:</strong> ক্ষতিকারক উদ্দেশ্যে অবৈধ অনুপ্রবেশকারী।</li>
+  <li><strong>Grey Hat:</strong> অনুমতি ছাড়া ঢোকে, কিন্তু সাধারণত ক্ষতি না করে কর্তৃপক্ষকে দুর্বলতা জানিয়ে সতর্ক করে।</li>
+</ul>
 
 <h3 data-tier="S" id="sub-7-2"><input class="sub-cb" data-sub="sub-7-2" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৭.২ এনক্রিপশন, ক্রিপ্টোগ্রাফি ও ৪টি উপাদান</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">ক, খ, MCQ</span></span></div></h3>
 
@@ -2867,7 +3113,12 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
   <span class="ci-k">ডেটা এনক্রিপশন কী?</span> অননুমোদিত ব্যক্তি যেন তথ্য পড়তে না পারে, সেজন্য পাঠযোগ্য মূল ডেটা (<strong>Plaintext</strong>)-কে অপাঠযোগ্য গোপন সংকেতে (<strong>Ciphertext</strong>) রূপান্তর করাকে <mark class="hl-y">এনক্রিপশন (Encryption)</mark> এবং উল্টো প্রক্রিয়াকে <strong>ডিক্রিপশন (Decryption)</strong> বলে। এ নিয়ে গবেষণার বিজ্ঞানকে বলে <strong>ক্রিপ্টোগ্রাফি (Cryptography)</strong> — রোমান সম্রাট <strong>জুলিয়াস সিজার</strong> এবং ১ম ও ২য় বিশ্বযুদ্ধে এটি ব্যাপক ব্যবহৃত হয়। <button class="ref-pill nctb" data-ref="n_236" onclick="openRef('n_236')" type="button">📗 পৃ. ২৩৬</button> <button class="ref-pill m" data-ref="m_655" onclick="openRef('m_655')" type="button">📘 পৃ. ৬৫৫</button>
 </div>
 
-<p class="pt-body"><strong>এনক্রিপশনের ৪টি মূল উপাদান (<button class="ref-pill mcq" data-ref="mcq_24" onclick="openRef('mcq_24')" type="button">📒 MCQ #464</button>):</strong> ① <strong>Plaintext</strong> (মূল পাঠযোগ্য ডেটা — #438), ② <strong>Ciphertext</strong> (গোপন কোডেড ডেটা — বোর্ড ‘ক’-তে সবচেয়ে বেশি আসে), ③ <strong>Encryption Algorithm</strong> (রূপান্তরের নিয়ম/সূত্র), ④ <strong>Key</strong> (গোপন চাবি)। <em>(MCQ সতর্কতা: <strong>Parity Bit</strong> এনক্রিপশনের অংশ নয়)</em>। <strong>ব্যবহার:</strong> ব্যাংক লেনদেন, ক্রেডিট কার্ড/ই-কমার্স, সামরিক ও কূটনৈতিক তথ্য, ই-মেইল ও Identity Theft রোধ।</p>
+<p class="pt-body" style="margin-bottom:2px;"><strong>এনক্রিপশনের ৪টি মূল উপাদান:</strong> <button class="ref-pill mcq" data-ref="mcq_24" onclick="openRef('mcq_24')" type="button">📒 MCQ #464</button></p>
+<ul class="ch6-pts">
+  <li><strong>Plaintext:</strong> মূল পাঠযোগ্য ডেটা (#438) · <strong>Ciphertext:</strong> গোপন কোডেড ডেটা (বোর্ড ‘ক’-তে সবচেয়ে বেশি আসে)।</li>
+  <li><strong>Encryption Algorithm:</strong> রূপান্তরের নিয়ম/সূত্র · <strong>Key:</strong> গোপন চাবি (<mark class="hl-r"><strong>Parity Bit</strong> এনক্রিপশনের অংশ নয়</mark>)।</li>
+  <li><strong>প্রধান ব্যবহার:</strong> ব্যাংক লেনদেন, ক্রেডিট কার্ড/ই-কমার্স, সামরিক ও কূটনৈতিক তথ্য, ই-মেইল ও Identity Theft রোধ।</li>
+</ul>
 
 <h3 data-tier="S" id="sub-7-3"><input class="sub-cb" data-sub="sub-7-3" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৭.৩ Symmetric বনাম Asymmetric এনক্রিপশন ও Caesar Cipher</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">গ, ঘ, MCQ</span></span></div></h3>
 
@@ -2922,7 +3173,7 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
       <text x="385" y="39" text-anchor="middle" fill="#34d399" font-size="10">Private Key</text>
       <rect x="424" y="30" width="118" height="28" rx="6" fill="rgba(52,211,153,0.16)" stroke="#34d399"/>
       <text x="483" y="48" text-anchor="middle" fill="#34d399" font-size="11.5" font-weight="700">Plaintext</text>
-      <text x="630" y="48" text-anchor="middle" fill="#94a3b8" font-size="11">অধিক নিরাপদ।</text>
+      <text x="630" y="48" text-anchor="middle" fill="#94a3b8" font-size="11">কি-বিতরণ নিরাপদ (ধীরগতি)</text>
     </g>
   </svg>
   <div class="ch6-fig-cap">চিত্র ৭.১ — Symmetric (একই গোপন কি) বনাম Asymmetric (Public ও Private Key জোড়া)</div>
@@ -2943,9 +3194,12 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 
 <div class="ch6-example">
   <div class="ex-h">Caesar Cipher (ধাপে ধাপে সমাধান — মাদরাসা ২০১৯ CQ #9 ও মাহবুব পৃ. ৬৫৫)</div>
-  প্রতিটি ইংরেজি অক্ষরকে <strong>Key</strong> ঘর ডানে সরালেই এনক্রিপ্ট হয় (Z-এর পর আবার A আসে):<br/>
-  <strong>উদাহরণ ১ (+1 shift, মাহবুব পৃ. ৬৫৫):</strong> <code>A→B, Z→A, A→B, D→E</code> ⇒ <code>AZAD → BABE</code>।<br/>
-  <strong>উদাহরণ ২ (+3 shift, CQ #9):</strong> <code>S(+3)→V, I(+3)→L, F(+3)→I, A(+3)→D, T(+3)→W</code> ⇒ <strong><code>SIFAT → VLIDW</code></strong>। <br/><strong>ডিক্রিপ্ট (−3 shift):</strong> <code>V(−3)→S, L(−3)→I, I(−3)→F, D(−3)→A, W(−3)→T</code> ⇒ <strong><code>VLIDW → SIFAT</code></strong>।
+  প্রতিটি ইংরেজি অক্ষরকে <strong>Key</strong> ঘর ডানে সরালেই এনক্রিপ্ট হয় (<code>Z</code>-এর পর আবার <code>A</code> আসে):
+  <ul class="ch6-pts">
+    <li><strong>উদাহরণ ১ (+1 shift, মাহবুব পৃ. ৬৫৫):</strong> <code>A→B, Z→A, A→B, D→E</code> ⇒ <code>AZAD → BABE</code>।</li>
+    <li><strong>উদাহরণ ২ (+3 shift, CQ #9):</strong> <code>S(+3)→V, I(+3)→L, F(+3)→I, A(+3)→D, T(+3)→W</code> ⇒ <strong><code>SIFAT → VLIDW</code></strong>।</li>
+    <li><strong>ডিক্রিপ্ট (−3 shift):</strong> <code>V(−3)→S, L(−3)→I, I(−3)→F, D(−3)→A, W(−3)→T</code> ⇒ <mark class="hl-y"><strong><code>VLIDW → SIFAT</code></strong></mark>।</li>
+  </ul>
 </div>
 
 <!-- Interactive Lab #3 (preserved) -->
@@ -2971,10 +3225,14 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 <h3 data-tier="A" id="sub-8-1"><input class="sub-cb" data-sub="sub-8-1" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body"><span class="h3-main">৮.১ ট্রানজেকশন (COMMIT / ROLLBACK) ও ACID প্রপার্টি <span class="ch6-new-badge">নতুন ২০২৬–২৭</span></span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">ক, খ, গ</span></span></div></h3>
 
 <div class="ch6-intro">
-  <span class="ci-k">ট্রানজেকশন কী?</span> এক বা একাধিক ডেটাবেজ অপারেশন (<code>INSERT, UPDATE, DELETE</code>) মিলে তৈরি একটি <strong>অবিভাজ্য যৌক্তিক কাজ (Logical Unit of Work)</strong>। এর মূল নীতি হলো <mark class="hl-y">“All or Nothing”</mark> — হয় সবগুলো ধাপ সফলভাবে স্থায়ী হবে (<strong><code>COMMIT</code></strong>), নাহলে কোনোটিই হবে না এবং ডেটাবেজ আগের অবস্থায় ফিরে যাবে (<strong><code>ROLLBACK</code></strong>)। <button class="ref-pill nctb" data-ref="n_237" onclick="openRef('n_237')" type="button">📗 NCTB পৃ. ২৩৭</button> <button class="ref-pill m" data-ref="m_660" onclick="openRef('m_660')" type="button">📘 পৃ. ৬৬০</button>
+  <span class="ci-k">ট্রানজেকশন কী?</span> এক বা একাধিক ডেটাবেজ অপারেশন (<code>INSERT, UPDATE, DELETE</code>) মিলে তৈরি একটি <strong>অবিভাজ্য যৌক্তিক কাজ (Logical Unit of Work)</strong>। এর মূল নীতি হলো <mark class="hl-y">“All or Nothing”</mark> — হয় সবগুলো ধাপ সফলভাবে স্থায়ী হবে (<strong><code>COMMIT</code></strong>), নাহলে অসম্পূর্ণ ট্রানজেকশনটি বাতিল হয়ে আগের অবস্থায় ফিরে যাবে (<strong><code>ROLLBACK</code></strong>); সফলভাবে <code>COMMIT</code> হওয়া তথ্য স্থায়ী থাকে। <button class="ref-pill nctb" data-ref="n_237" onclick="openRef('n_237')" type="button">📗 NCTB পৃ. ২৩৭</button> <button class="ref-pill m" data-ref="m_660" onclick="openRef('m_660')" type="button">📘 পৃ. ৬৬০</button>
 </div>
 
-<p class="pt-body"><strong>বাস্তব উদাহরণ (রহিম → করিম ১০,০০০ টাকা ব্যাংক ট্রান্সফার):</strong> এতে ২টি ধাপ আছে — ① রহিমের অ্যাকাউন্ট থেকে ১০,০০০৳ কমানো, ② করিমের অ্যাকাউন্টে ১০,০০০৳ যোগ করা। ট্রানজেকশন কন্ট্রোল না থাকলে যে ৪টি বিপদ ঘটে: <strong>আংশিক পরিবর্তন</strong> (রহিমের টাকা কেটে গেল, করিম পেল না), <strong>ডেটা অসামঞ্জস্যতা</strong>, <strong>ভুল একাধিক আপডেট</strong> ও <strong>ক্র্যাশে ডেটা হারানো</strong>।</p>
+<p class="pt-body" style="margin-bottom:2px;"><strong>বাস্তব উদাহরণ (রহিম → করিম ১০,০০০ টাকা ব্যাংক ট্রান্সফার):</strong></p>
+<ul class="ch6-pts">
+  <li><strong>২টি অবিভাজ্য ধাপ:</strong> ① রহিমের অ্যাকাউন্ট থেকে ১০,০০০৳ কমানো, ② করিমের অ্যাকাউন্টে ১০,০০০৳ যোগ করা (<mark class="hl-y">হয় দুটোই সফল, নয়তো কোনোটিই নয়</mark>)।</li>
+  <li><strong>ট্রানজেকশন কন্ট্রোল না থাকলে ৪টি ঝুঁকি:</strong> <strong>আংশিক পরিবর্তন</strong> (রহিমের টাকা কেটে গেল, করিম পেল না), <strong>ডেটা অসামঞ্জস্যতা</strong>, <strong>ভুল একাধিক আপডেট</strong> ও <strong>ক্র্যাশে ডেটা হারানো</strong>।</li>
+</ul>
 
 <div class="ch6-tbl-wrap">
   <table class="ch6-fit">
@@ -3022,7 +3280,11 @@ sqlite3 school.db          <span class="cm">-- নতুন/পুরোনো �
 
 <div class="ch6-item-card">
   <div class="ch6-item-head"><span>NoSQL (Not Only SQL) কী ও Amazon Prime Day উদাহরণ</span><span><button class="ref-pill nctb" data-ref="n_240" onclick="openRef('n_240')" type="button">📗 NCTB পৃ. ২৪০</button> <button class="ref-pill m" data-ref="m_661" onclick="openRef('m_661')" type="button">📘 পৃ. ৬৬১</button></span></div>
-  <p class="ch6-item-body">বিপুল Big Data-তে RDBMS-এর জটিল টেবিল ও রিলেশন স্কেল করা কঠিন (বেশি মেমোরি/CPU লাগে)। <strong>NoSQL</strong>-এর ২টি মূল শক্তি: ① <strong>জটিল রিলেশন ছাড়া সহজ কাঠামো</strong> — যেমন <strong>Key–Value</strong> (বারকোড = Key, বিবরণ = Value), <strong>Document (JSON — <code>MongoDB</code>)</strong> ও <strong>Graph</strong>; ② <mark class="hl-y">Schemaless</mark> (পূর্বনির্ধারিত ফিক্সড কলাম ছাড়াই নতুন ফিল্ড যোগ করা যায়)। <em>কেস স্টাডি:</em> ২০১৯ সালের <strong>Amazon Prime Day</strong>-তে Amazon-এর NoSQL প্রতি সেকেন্ডে <strong>৪.৫ কোটি (45 Million)</strong> রিকোয়েস্ট সামলেছে।</p>
+  <ul class="ch6-pts">
+    <li><strong>কেন NoSQL দরকার?</strong> বিপুল Big Data-তে RDBMS-এর জটিল টেবিল ও রিলেশন স্কেল করা কঠিন (বেশি মেমোরি/CPU লাগে)।</li>
+    <li><strong>২টি মূল শক্তি:</strong> ① জটিল রিলেশন ছাড়া সহজ কাঠামো — <strong>Key–Value</strong> (বারকোড = Key, বিবরণ = Value), <strong>Document (JSON — <code>MongoDB</code>)</strong> ও <strong>Graph</strong>; ② <mark class="hl-y">Flexible Schema (Schemaless)</mark> (ফিক্সড কলাম ছাড়াই নমনীয় কাঠামোতে নতুন ফিল্ড যোগ করা যায়)।</li>
+    <li><strong>কেস স্টাডি:</strong> ২০১৯ সালের <strong>Amazon Prime Day</strong>-তে Amazon-এর NoSQL প্রতি সেকেন্ডে <strong>৪.৫ কোটি (45 Million)</strong> রিকোয়েস্ট সামলেছে।</li>
+  </ul>
   <p class="ch6-item-body" style="margin-bottom:0;font-size:0.92em;"><em>ভারসাম্যপূর্ণ সিদ্ধান্ত:</em> RDBMS অপ্রয়োজনীয় হয়ে যায়নি — জটিল কুয়েরি ও ACID-এ SQL সেরা, আর বিশাল স্কেলেবিলিটিতে NoSQL সেরা। তাই দুটোই নিজ নিজ ক্ষেত্রে টিকে থাকবে।</p>
 </div>
 
@@ -3103,7 +3365,7 @@ function applyFont(px, save=true) {
   document.documentElement.style.setProperty('--note-fs', px + 'px');
   document.getElementById('fsLbl').textContent = px + 'px';
   if (save) localStorage.setItem('ch6_fs', String(px));
-  
+  requestAnimationFrame(drawRelArrows);
 }
 function changeFont(delta) {
   const cur = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--note-fs')) || 19;
@@ -3797,14 +4059,14 @@ function renderHLBoxes() {
     if (!drag) return;
     const pct = Math.max(28, Math.min(74, (e.clientX / window.innerWidth) * 100));
     note.style.width = pct + '%';
-    drawLoopArrows();
+    drawRelArrows();
   });
   window.addEventListener('mouseup', () => { if (drag) { drag = false; res.classList.remove('dragging'); document.body.style.userSelect = ''; } });
-  res.addEventListener('dblclick', () => { note.style.width = '54%'; drawLoopArrows(); });
+  res.addEventListener('dblclick', () => { note.style.width = '54%'; drawRelArrows(); });
 })();
 function initLeadCaptions() {
   document.querySelectorAll('#noteInner li').forEach(li => {
-    if (li.closest('.fc-lab-body') || li.closest('.widget-card')) return;
+    if (li.closest('.fc-lab-body') || li.closest('.widget-card') || li.closest('.ch6-pts')) return;
     // Find first non-empty node (skip leading whitespace text)
     let first = li.firstChild;
     while (first && first.nodeType === 3 && !first.textContent.trim()) first = first.nextSibling;
@@ -4828,10 +5090,78 @@ function initSqlRunners(root) {
   });
 }
 
+
+/* === Dynamic Thin Red Row-to-Row Relation Arrows (1 = narrow point, M = fan-out) === */
+function drawRelArrows() {
+  document.querySelectorAll('.ch6-rel-viz').forEach((viz, idx) => {
+    const svg = viz.querySelector('.ch6-rel-svg');
+    if (!svg) return;
+    const box = viz.getBoundingClientRect();
+    if (box.width < 460 || getComputedStyle(svg).display === 'none') {
+      svg.innerHTML = '';
+      return;
+    }
+    svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
+    svg.setAttribute('width', box.width);
+    svg.setAttribute('height', box.height);
+    const mid = `rel-arr-${idx}`;
+    const parts = [
+      `<defs><marker id="${mid}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L7,4 L0,7 z" fill="#ef4444"/></marker></defs>`
+    ];
+    const drawnDots = new Set();
+    const connect = (trA, trB, dir) => {
+      const rA = trA.getBoundingClientRect();
+      const rB = trB.getBoundingClientRect();
+      if (!rA.height || !rB.height) return;
+      const y1 = rA.top + rA.height / 2 - box.top;
+      const y2 = rB.top + rB.height / 2 - box.top;
+      const x1 = dir === 'ltr' ? rA.right - box.left : rA.left - box.left;
+      const x2 = dir === 'ltr' ? rB.left - box.left - 1 : rB.right - box.left + 1;
+      const cx1 = x1 + (x2 - x1) * 0.46;
+      const cx2 = x2 - (x2 - x1) * 0.46;
+      const dotKey = `${Math.round(x1)},${Math.round(y1)}`;
+      if (!drawnDots.has(dotKey)) {
+        drawnDots.add(dotKey);
+        parts.push(`<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="2.6" fill="#ef4444"/>`);
+      }
+      parts.push(`<path d="M${x1.toFixed(1)},${y1.toFixed(1)} C${cx1.toFixed(1)},${y1.toFixed(1)} ${cx2.toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" stroke="#ef4444" stroke-width="1.45" fill="none" stroke-linecap="round" marker-end="url(#${mid})"/>`);
+    };
+    const mode = viz.getAttribute('data-rel-mode');
+    if (mode === '2') {
+      const dsts = Array.from(viz.querySelectorAll('tr[data-rdst]'));
+      viz.querySelectorAll('tr[data-rsrc]').forEach(src => {
+        const key = src.getAttribute('data-rsrc');
+        dsts.filter(d => d.getAttribute('data-rdst') === key).forEach(d => connect(src, d, 'ltr'));
+      });
+    } else if (mode === '3') {
+      const mLeft = Array.from(viz.querySelectorAll('tr[data-rml]'));
+      viz.querySelectorAll('tr[data-rl]').forEach(src => {
+        const key = src.getAttribute('data-rl');
+        mLeft.filter(d => d.getAttribute('data-rml') === key).forEach(d => connect(src, d, 'ltr'));
+      });
+      const mRight = Array.from(viz.querySelectorAll('tr[data-rmr]'));
+      viz.querySelectorAll('tr[data-rr]').forEach(src => {
+        const key = src.getAttribute('data-rr');
+        mRight.filter(d => d.getAttribute('data-rmr') === key).forEach(d => connect(src, d, 'rtl'));
+      });
+    }
+    svg.innerHTML = parts.join('');
+  });
+}
+
 (function initPrefs() {
   initLeadCaptions();
   initPortionHeaders();
   initSqlRunners(document.getElementById('noteInner'));
+  requestAnimationFrame(drawRelArrows);
+  setTimeout(drawRelArrows, 280);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawRelArrows);
+  window.addEventListener('resize', drawRelArrows);
+  if (window.ResizeObserver) {
+    const _relRO = new ResizeObserver(() => requestAnimationFrame(drawRelArrows));
+    const _np = document.getElementById('notePane');
+    if (_np) _relRO.observe(_np);
+  }
   const th = localStorage.getItem('ch6_theme') || 'dark';
   document.documentElement.setAttribute('data-theme', th);
   const fs = parseInt(localStorage.getItem('ch6_fs') || '19', 10);
