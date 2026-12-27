@@ -6,6 +6,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>এইচএসসি আইসিটি — অধ্যায় ৩: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস (Split Reader)</title>
 <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script>
 window.MathJax = {
   tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
@@ -54,6 +55,23 @@ window.MathJax = {
   --quote-bg: rgba(96, 165, 250, 0.045);
   --shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
 }
+html[lang="en"] {
+  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-head: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html[lang="en"] .note-inner {
+  font-size: calc(var(--note-fs) * 0.88);
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+}
+html[lang="en"] .gh-home-pill,
+html[lang="en"] svg .tt { font-family: var(--font-head); }
+html[lang="en"] .topbar .btn { padding: 5px 8px; font-size: 12px; }
+html[lang="en"] .topbar .search-box { width: 132px; font-size: 12px; padding: 5px 8px; }
+html[lang="en"] .tb-title { font-size: 14.5px; }
+html[lang="en"] .fs-grp button { padding: 5px 6px; font-size: 12px; }
 html[data-theme="light"] {
   --bg: #ffffff;
   --panel: #f8fafc;
@@ -4034,7 +4052,7 @@ function runConvLab() {
   const intBox = document.getElementById('convIntDetail');
   const fracBox = document.getElementById('convFracDetail');
   if (!parsed) {
-    sumBox.innerHTML = `<span class="warn-pill">${tr(`বেজ ${sb}-এ অবৈধ অঙ্ক রয়েছে (বৈধ অঙ্ক: ${'0123456789ABCDEF'.slice(0, sb)})।`, `Invalid digit for base ${sb} (valid digits: ${'0123456789ABCDEF'.slice(0, sb)}).`)}</span>`;
+    sumBox.innerHTML = `<span class="warn-pill">${tr(`বেজ ${sb}-এ অবৈধ অঙ্ক রয়েছে (বৈধ অঙ্ক: ${'0123456789ABCDEF'.slice(0, sb)})।`, `Wrong digit for base ${sb} (allowed digits: ${'0123456789ABCDEF'.slice(0, sb)}).`)}</span>`;
     intBox.innerHTML = ''; fracBox.innerHTML = ''; return;
   }
   const intRes = db === 10 ? String(parsed.intVal) : parsed.intVal.toString(db).toUpperCase();
@@ -4124,7 +4142,7 @@ function runArithLab() {
   const pb = parseInBase(document.getElementById('arithB').value, b);
   const op = document.getElementById('arithOp').value;
   const out = document.getElementById('arithResult');
-  if (!pa || !pb) { out.innerHTML = `<span class="warn-pill">${tr(`বেজ ${b}-এ অবৈধ অঙ্ক।`, `Invalid digit for base ${b}.`)}</span>`; return; }
+  if (!pa || !pb) { out.innerHTML = `<span class="warn-pill">${tr(`বেজ ${b}-এ অবৈধ অঙ্ক।`, `Wrong digit for base ${b}.`)}</span>`; return; }
   const val = op === '+' ? pa.total + pb.total : pa.total - pb.total;
   const sign = val < 0 ? '-' : '';
   const absV = Math.abs(val);
@@ -4172,7 +4190,7 @@ function runTwosLab() {
   const bits = mode === 'auto' ? (need16 ? 16 : 8) : parseInt(mode, 10);
   const overflowWarn = (bits === 8 && need16)
     ? `<div class="warn-pill">${tr(`⚠️ সতর্কতা: রেঞ্জ [-128, +127] অতিক্রম করেছে (${Math.min(a,b,sum)} থেকে ${Math.max(a,b,sum)}) — ৮-বিটে ওভারফ্লো/চিহ্ন-বিট ভুল হবে! পরীক্ষায় অবশ্যই <b>১৬-বিট রেজিস্টার</b> ব্যবহার করতে হবে।`, `⚠️ Warning: Range [-128, +127] exceeded (${Math.min(a,b,sum)} to ${Math.max(a,b,sum)}) — overflow/sign-bit error in 8-bit. Use a <b>16-bit register</b>.`)}</div>`
-    : (need16 && mode === 'auto' ? `<div class="warn-pill">${tr('ℹ️ +127 এর বড় বা −128 এর ছোট সংখ্যা থাকায় স্বয়ংক্রিয়ভাবে <b>১৬-বিট রেজিস্টার</b> নির্বাচিত হয়েছে (সীমা: −32,768 থেকে +32,767)।', 'ℹ️ Value exceeds +127 or is below −128, so a <b>16-bit register</b> was automatically selected (range: −32,768 to +32,767).')}</div>` : '');
+    : (need16 && mode === 'auto' ? `<div class="warn-pill">${tr('ℹ️ +127 এর বড় বা −128 এর ছোট সংখ্যা থাকায় স্বয়ংক্রিয়ভাবে <b>১৬-বিট রেজিস্টার</b> নির্বাচিত হয়েছে (সীমা: −32,768 থেকে +32,767)।', 'ℹ️ Value is above +127 or below −128, so a <b>16-bit register</b> was picked automatically (range: −32,768 to +32,767).')}</div>` : '');
 
   const binA = toTwosReg(a, bits);
   const binB = toTwosReg(b, bits);
@@ -4194,7 +4212,7 @@ function runTwosLab() {
   if (isNegRes) {
     const rev1 = flipBitsStr(resBin);
     const rev2 = ((parseInt(rev1, 2) + 1) % (1 << bits)).toString(2).padStart(bits, '0');
-    postHtml = `<p style="margin:4px 0;">${tr(`সর্ববামের চিহ্ন বিট <code>1</code> হওয়ায় ফলাফল <b>ঋণাত্মক</b>। প্রকৃত মান পেতে ফলাফলটির পুনরায় ২-এর পরিপূরক করি:<br>১-এর পরিপূরক: <code>${rev1}</code> &rarr; +1 = <code>${rev2}</code> = <b>${parseInt(rev2, 2)}</b> &there4; নির্ণেয় মান = <b>${sum}</b>`, `Since the leftmost sign bit is <code>1</code>, the result is <b>negative</b>. Take 2's complement again to get the magnitude:<br>1's complement: <code>${rev1}</code> &rarr; +1 = <code>${rev2}</code> = <b>${parseInt(rev2, 2)}</b> &there4; Final value = <b>${sum}</b>`)}</p>`;
+    postHtml = `<p style="margin:4px 0;">${tr(`সর্ববামের চিহ্ন বিট <code>1</code> হওয়ায় ফলাফল <b>ঋণাত্মক</b>। প্রকৃত মান পেতে ফলাফলটির পুনরায় ২-এর পরিপূরক করি:<br>১-এর পরিপূরক: <code>${rev1}</code> &rarr; +1 = <code>${rev2}</code> = <b>${parseInt(rev2, 2)}</b> &there4; নির্ণেয় মান = <b>${sum}</b>`, `Since the leftmost sign bit is <code>1</code>, the result is <b>negative</b>. Take 2's complement again to get the real value:<br>1's complement: <code>${rev1}</code> &rarr; +1 = <code>${rev2}</code> = <b>${parseInt(rev2, 2)}</b> &there4; Answer = <b>${sum}</b>`)}</p>`;
   } else {
     postHtml = `<p style="margin:4px 0;">${tr(`সর্ববামের চিহ্ন বিট <code>0</code> হওয়ায় ফলাফল <b>ধনাত্মক</b>: <code>${resBin}</code> = <b>+${sum}</b>${hasCarry ? ' (বামের অতিরিক্ত ১ ক্যারি বিট বর্জনীয়)' : ''}।`, `Since the leftmost sign bit is <code>0</code>, the result is <b>positive</b>: <code>${resBin}</code> = <b>+${sum}</b>${hasCarry ? ' (extra carry bit 1 on the left is discarded)' : ''}.`)}</p>`;
   }
@@ -4315,7 +4333,7 @@ function runBoolLab() {
   tbl += '</tbody></table></div>';
   const sop = minterms.length ? minterms.join(' + ') : '0';
   const matchBanner = R
-    ? `<div class="cnt-box ${allMatch ? 'ok' : 'warn'}" style="margin-top:8px;"><b>${tr('তুলনা:', 'Comparison:')}</b> ${allMatch ? tr('✅ বাম ও ডান সমীকরণ শতভাগ সমতুল্য (সব ' + rows + ' সারিতে মিলে গেছে)!', '✅ LHS and RHS are 100% equivalent (matched in all ' + rows + ' rows).') : tr('❌ বাম ও ডান সমীকরণ সমান নয়!', '❌ LHS and RHS are NOT equivalent.')}</div>`
+    ? `<div class="cnt-box ${allMatch ? 'ok' : 'warn'}" style="margin-top:8px;"><b>${tr('তুলনা:', 'Comparison:')}</b> ${allMatch ? tr('✅ বাম ও ডান সমীকরণ শতভাগ সমতুল্য (সব ' + rows + ' সারিতে মিলে গেছে)!', '✅ LHS and RHS are 100% the same (matched in all ' + rows + ' rows).') : tr('❌ বাম ও ডান সমীকরণ সমান নয়!', '❌ LHS and RHS are NOT the same.')}</div>`
     : '';
   out.innerHTML = `${matchBanner}<div class="lab-box" style="margin-top:8px;"><div class="lab-box-h">${tr(`মিনটার্ম SOP রূপ (${minterms.length}টি সারি = 1)`, `Minterm SOP Form (${minterms.length} rows = 1)`)}</div><code>${sop}</code></div>${tbl}`;
 }
@@ -4412,7 +4430,7 @@ function applyRegStepData(dArr) {
     regState.pulse = 1;
     regState.q = [...dArr];
     regState.snaps.push(regState.q.join(''));
-    regState.history.push({ p: 1, inBit: regState.data, q: [...regState.q], note: { bn: '১ম ক্লকে ৪টি D-FF-এ একসাথে সব বিট লোড!', en: 'All 4 bits loaded simultaneously into 4 D-FFs on 1st clock pulse' } });
+    regState.history.push({ p: 1, inBit: regState.data, q: [...regState.q], note: { bn: '১ম ক্লকে ৪টি D-FF-এ একসাথে সব বিট লোড!', en: 'All 4 bits loaded together into 4 D-FFs on the 1st clock pulse' } });
   } else if (regState.mode === 'SISO_R') {
     regState.pulse += 1;
     const bitIn = dArr[4 - regState.pulse];
@@ -4459,7 +4477,7 @@ function renderRegLab(packets = [], clkActive = false) {
   const boxW = 136, boxH = 136, gap = 48;
   const startX = 94, y0 = mode === 'PIPO' ? 84 : 58;
   const clkBusY = y0 + boxH + 56;
-  const uiFont = "'Segoe UI', 'Nirmala UI', sans-serif";
+  const uiFont = isEN() ? "'Inter', 'Segoe UI', system-ui, sans-serif" : "'Segoe UI', 'Nirmala UI', sans-serif";
   const monoFont = "'Cascadia Code', Consolas, 'Segoe UI', monospace";
 
   let els = `<defs>
@@ -4698,7 +4716,7 @@ function renderCounterLab(packets = [], clkActive = false) {
   const boxW = bits === 4 ? 142 : 168, boxH = 136, gap = bits === 4 ? 46 : 64, startX = 82, y0 = 38;
   const svgW = startX + bits * boxW + (bits - 1) * gap + 40;
   const svgH = ff === 'D' ? 236 : 216;
-  const uiFont = "'Segoe UI', 'Nirmala UI', sans-serif";
+  const uiFont = isEN() ? "'Inter', 'Segoe UI', system-ui, sans-serif" : "'Segoe UI', 'Nirmala UI', sans-serif";
   const monoFont = "'Cascadia Code', Consolas, 'Segoe UI', monospace";
 
   let els = `<defs>
@@ -4763,13 +4781,13 @@ function renderCounterLab(packets = [], clkActive = false) {
   const revHdrs = Array.from({length: bits}, (_, i) => `Q<sub>${bits - 1 - i}</sub>`).join(' ');
 
   let explanation = anim
-    ? tr('ক্লক পালস তার বেয়ে ফ্লিপ-ফ্লপ টগল ট্রিগার করছে...', 'Clock pulse propagating along wire to trigger flip-flop toggles...')
+    ? tr('ক্লক পালস তার বেয়ে ফ্লিপ-ফ্লপ টগল ট্রিগার করছে...', 'Clock pulse moving along the wire to toggle flip-flops...')
     : (pulse === 0
       ? tr('শুরুতে সব ফ্লিপ-ফ্লপ Reset অবস্থায় <code>0</code> রয়েছে।', 'Initially all flip-flops are in Reset state <code>0</code>.')
       : tr(`${pulse} নম্বর ক্লক পালসে FF₀ (LSB) টগল করে Q₀=${q[0]} হয়েছে। `, `On clock pulse ${pulse}, FF₀ (LSB) toggled to Q₀=${q[0]}. `) +
         (toggled.slice(1).some(Boolean)
           ? tr(`আগের ফ্লিপ-ফ্লপ 1→0 (Falling) হওয়ায় পরের ${(toggled.map((v, i) => v && i > 0 ? 'FF' + i : '').filter(Boolean)).join(', ')} ও টগল করেছে!`, `Because the previous flip-flop fell 1→0, ${(toggled.map((v, i) => v && i > 0 ? 'FF' + i : '').filter(Boolean)).join(', ')} also toggled.`)
-          : tr('বাকি ফ্লিপ-ফ্লপগুলোতে 0→1 রাইজিং এজ যাওয়ায় সেগুলো টগল করেনি (Hold)।', 'The remaining flip-flops received a 0→1 rising edge and stayed in Hold.')));
+          : tr('বাকি ফ্লিপ-ফ্লপগুলোতে 0→1 রাইজিং এজ যাওয়ায় সেগুলো টগল করেনি (Hold)।', 'The other flip-flops got a 0→1 rising edge and stayed in Hold.')));
 
   let histHtml = `<div class="tbl-wrap compact" style="margin-top:8px;"><table><thead><tr><th>${tr('পালস', 'Pulse')}</th><th>${tr('সার্কিট ক্রম (বাম→ডান: Q₀..Qₙ)', 'Circuit Order (Left→Right: Q₀..Qₙ)')}</th><th>${tr('উল্টে আসল ক্রম (MSB→LSB)', 'Reversed Actual Order (MSB→LSB)')}</th><th>${tr('দশমিক মান', 'Decimal Value')}</th></tr></thead><tbody>`;
   history.forEach((hq, pIdx) => {
