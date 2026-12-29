@@ -1096,6 +1096,42 @@ html[data-theme="light"] .qa-btn:hover { color: #ffffff; }
 #notePageJump button:hover { opacity: 0.9; }
 @media print { #notePageJump { display: none !important; } }
 
+
+/* === LAB 2 SQL PREVIEW (MULTI-LINE SYNTAX HIGHLIGHT — via Gemini web) === */
+#sqlPreview.ch6-sql {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  border-left: 4px solid #3b82f6 !important;
+  border-radius: 10px !important;
+  padding: 14px 16px !important;
+  margin: 8px 0 !important;
+  font: 500 13.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+  overflow-x: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: #334155 #0f172a;
+}
+#sqlPreview.ch6-sql::-webkit-scrollbar { height: 8px; width: 8px; }
+#sqlPreview.ch6-sql::-webkit-scrollbar-track { background: #0f172a; border-radius: 0 0 10px 10px; }
+#sqlPreview.ch6-sql::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+#sqlPreview.ch6-sql::-webkit-scrollbar-thumb:hover { background: #475569; }
+#sqlPreview.ch6-sql .kw { color: #60a5fa; font-weight: 700; }
+#sqlPreview.ch6-sql .fn { color: #c084fc; font-weight: 600; }
+#sqlPreview.ch6-sql .str { color: #86efac; }
+#sqlPreview.ch6-sql .num { color: #fbbf24; }
+html[data-theme="light"] #sqlPreview.ch6-sql {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+  border-left-color: #2563eb !important;
+}
+html[data-theme="light"] #sqlPreview.ch6-sql .kw { color: #0369a1; }
+html[data-theme="light"] #sqlPreview.ch6-sql .fn { color: #7e22ce; }
+html[data-theme="light"] #sqlPreview.ch6-sql .str { color: #047857; }
+html[data-theme="light"] #sqlPreview.ch6-sql .num { color: #b45309; }
+
 </style>
 
 <style id="gh-public-guard">
@@ -4729,6 +4765,35 @@ function _mkTable(rows) {
     rows.map(r => '<tr>' + cols.map(c => `<td>${r[c] === null ? '<em style="color:var(--red);">NULL</em>' : r[c]}</td>`).join('') + '</tr>').join('') +
     '</tbody></table></div>';
 }
+const SQL_HTML = {
+  all: `<span class="kw">SELECT</span> *
+<span class="kw">FROM</span> Student;`,
+  between: `<span class="kw">SELECT</span> Roll, Name, Class
+<span class="kw">FROM</span> Student
+<span class="kw">WHERE</span> Class <span class="kw">BETWEEN</span> <span class="num">8</span> <span class="kw">AND</span> <span class="num">9</span>;`,
+  in: `<span class="kw">SELECT</span> Roll, Name, Dept
+<span class="kw">FROM</span> Student
+<span class="kw">WHERE</span> Dept <span class="kw">IN</span> (<span class="str">'CSE'</span>, <span class="str">'EEE'</span>);`,
+  null: `<span class="kw">SELECT</span> Roll, Name, Dept
+<span class="kw">FROM</span> Student
+<span class="kw">WHERE</span> Dept <span class="kw">IS NULL</span>;`,
+  like: `<span class="kw">SELECT</span> Roll, Name, GPA
+<span class="kw">FROM</span> Student
+<span class="kw">WHERE</span> Name <span class="kw">LIKE</span> <span class="str">'R%'</span>;`,
+  distinct: `<span class="kw">SELECT DISTINCT</span> Dept
+<span class="kw">FROM</span> Student;`,
+  order: `<span class="kw">SELECT</span> Roll, Name, GPA
+<span class="kw">FROM</span> Student
+<span class="kw">ORDER BY</span> GPA <span class="kw">DESC</span>;`,
+  group: `<span class="kw">SELECT</span> Dept, <span class="fn">MAX</span>(GPA) <span class="kw">AS</span> Max_GPA
+<span class="kw">FROM</span> Student
+<span class="kw">WHERE</span> Dept <span class="kw">IS NOT NULL</span>
+<span class="kw">GROUP BY</span> Dept;`,
+  join: `<span class="kw">SELECT</span> S.Name, S.Dept, P.Stipend
+<span class="kw">FROM</span> Student S, Stipend P
+<span class="kw">WHERE</span> S.Roll = P.Roll
+  <span class="kw">AND</span> P.Stipend &gt; <span class="num">30000</span>;`
+};
 function runSqlPreset(mode, btn) {
   lastSqlMode = mode;
   if (btn) { btn.parentElement.querySelectorAll('.ch6-chip').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
@@ -4778,7 +4843,7 @@ function runSqlPreset(mode, btn) {
       return { Name: s.Name, Dept: s.Dept, Stipend: p.Stipend };
     });
   }
-  pre.textContent = q;
+  if (SQL_HTML[mode]) pre.innerHTML = SQL_HTML[mode]; else pre.textContent = q;
   out.innerHTML = tr('<strong>আউটপুট টেবিল (' + rows.length + ' সারি):</strong>', '<strong>Output Table (' + rows.length + ' rows):</strong>') + _mkTable(rows);
 }
 
