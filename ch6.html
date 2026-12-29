@@ -4713,11 +4713,11 @@ function runSqlPreset(mode, btn) {
   if (inBox) {
     if (mode === 'join') {
       inBox.innerHTML = `<div class="ch6-pair-grid" style="margin:0;">
-        <div class="ch6-mini-tbl"><div class="mt-h"><span>${tr('ইনপুট: <code>Student</code> টেবিল', 'Input: <code>Student</code> table')}</span></div>${renderMiniTable(_STUDENTS)}</div>
-        <div class="ch6-mini-tbl"><div class="mt-h"><span>${tr('ইনপুট: <code>Stipend</code> টেবিল', 'Input: <code>Stipend</code> table')}</span></div>${renderMiniTable(_SAL)}</div>
+        <div class="ch6-mini-tbl"><div class="mt-h"><span>${tr('ইনপুট: <code>Student</code> টেবিল', 'Input: <code>Student</code> table')}</span></div>${_mkTable(_STUDENTS)}</div>
+        <div class="ch6-mini-tbl"><div class="mt-h"><span>${tr('ইনপুট: <code>Stipend</code> টেবিল', 'Input: <code>Stipend</code> table')}</span></div>${_mkTable(_SAL)}</div>
       </div>`;
     } else {
-      inBox.innerHTML = `<div class="ch6-mini-tbl"><div class="mt-h"><span>${tr('ইনপুট: <code>Student</code> টেবিল (' + _STUDENTS.length + ' সারি)', 'Input: <code>Student</code> table (' + _STUDENTS.length + ' rows)')}</span></div>${renderMiniTable(_STUDENTS)}</div>`;
+      inBox.innerHTML = `<div class="ch6-mini-tbl"><div class="mt-h"><span>${tr('ইনপুট: <code>Student</code> টেবিল (' + _STUDENTS.length + ' সারি)', 'Input: <code>Student</code> table (' + _STUDENTS.length + ' rows)')}</span></div>${_mkTable(_STUDENTS)}</div>`;
     }
   }
   let q = '', rows = [];
