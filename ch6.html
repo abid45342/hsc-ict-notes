@@ -1132,6 +1132,76 @@ html[data-theme="light"] #sqlPreview.ch6-sql .fn { color: #7e22ce; }
 html[data-theme="light"] #sqlPreview.ch6-sql .str { color: #047857; }
 html[data-theme="light"] #sqlPreview.ch6-sql .num { color: #b45309; }
 
+
+/* === SEPARATE SQL COMMAND CARDS (Syntax -> Input -> Code -> Output — via Gemini web Task/Neon) === */
+.sql-cmd-list { display: flex; flex-direction: column; gap: 16px; margin: 10px 0 6px; }
+.sql-cmd-card {
+  background: var(--panel-2, #111827); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+}
+.sql-cmd-head {
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+.sql-cmd-num {
+  width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font: 700 12px ui-monospace, Consolas, monospace;
+  color: #60a5fa; background: rgba(96,165,250,0.14); border: 1px solid rgba(96,165,250,0.35);
+}
+.sql-cmd-num.danger { color: #fca5a5; background: rgba(239,68,68,0.13); border-color: rgba(248,113,113,0.45); }
+.sql-cmd-title { font: 700 13.5px ui-monospace, Consolas, monospace; color: var(--text); }
+.sql-cmd-sub { font-size: 12.5px; color: var(--muted); }
+.sql-cmd-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 11px; }
+.sql-step-lbl {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px;
+}
+.sql-step-lbl .idx {
+  font: 700 11px ui-monospace, Consolas, monospace;
+  color: #60a5fa; background: rgba(96,165,250,0.12); padding: 1px 6px; border-radius: 5px; margin-right: 4px;
+}
+.sql-pill { font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; border: 1px solid transparent; }
+.sql-pill.add { background: rgba(34,197,94,0.14); border-color: rgba(74,222,128,0.45); color: #86efac; }
+.sql-pill.del { background: rgba(239,68,68,0.13); border-color: rgba(248,113,113,0.45); color: #fca5a5; }
+.sql-pill.ren { background: rgba(96,165,250,0.14); border-color: rgba(96,165,250,0.45); color: #93c5fd; }
+.sql-pill.mod { background: rgba(192,132,252,0.15); border-color: rgba(192,132,252,0.45); color: #d8b4fe; }
+pre.sql-c {
+  background: #0d1526; color: #e2e8f0; border: 1px solid var(--border);
+  border-left: 3px solid #3b82f6; border-radius: 8px; padding: 9px 12px; margin: 0;
+  font: 500 13px/1.55 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-x: auto;
+}
+pre.sql-c .kw { color: #60a5fa; font-weight: 700; }
+pre.sql-c .ty { color: #c084fc; font-weight: 600; }
+pre.sql-c .st { color: #86efac; }
+pre.sql-c .nu { color: #fbbf24; }
+pre.sql-c .ph { color: #94a3b8; font-style: italic; }
+html[data-theme="light"] pre.sql-c { background: #f1f5f9; color: #0f172a; border-left-color: #2563eb; }
+html[data-theme="light"] pre.sql-c .kw { color: #0369a1; }
+html[data-theme="light"] pre.sql-c .ty { color: #7e22ce; }
+html[data-theme="light"] pre.sql-c .st { color: #047857; }
+html[data-theme="light"] pre.sql-c .nu { color: #b45309; }
+.sql-mini-tw { border: 1px solid var(--border); border-radius: 8px; overflow-x: auto; background: var(--bg); }
+.sql-mini-tw table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.sql-mini-tw th, .sql-mini-tw td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+.sql-mini-tw tr:last-child td { border-bottom: none; }
+.sql-mini-tw th { background: rgba(15,23,42,0.55); font-family: ui-monospace, Consolas, monospace; color: var(--text); }
+html[data-theme="light"] .sql-mini-tw th { background: #e2e8f0; }
+.sql-mini-tw .hl-add { background: rgba(34,197,94,0.14); color: #86efac; }
+.sql-mini-tw .hl-del { background: rgba(239,68,68,0.13); color: #fca5a5; text-decoration: line-through; }
+.sql-mini-tw .hl-ren { background: rgba(96,165,250,0.14); color: #93c5fd; }
+.sql-mini-tw .hl-mod { background: rgba(192,132,252,0.15); color: #d8b4fe; }
+html[data-theme="light"] .sql-mini-tw .hl-add { color: #166534; }
+html[data-theme="light"] .sql-mini-tw .hl-del { color: #991b1b; }
+html[data-theme="light"] .sql-mini-tw .hl-ren { color: #1e40af; }
+html[data-theme="light"] .sql-mini-tw .hl-mod { color: #6b21a8; }
+.sql-del-box {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+  background: rgba(239,68,68,0.12); border: 1px solid rgba(248,113,113,0.45); border-radius: 8px;
+  font-size: 12.5px; color: #fca5a5;
+}
+html[data-theme="light"] .sql-del-box { color: #991b1b; }
+
 </style>
 
 <style id="gh-public-guard">
@@ -3075,17 +3145,81 @@ sqlite3 school.db          <span class="cm" data-i18n="k0546">-- নতুন/�
 
 <div class="ch6-item-card">
   <div class="ch6-item-head" data-i18n="k0556"><span>২. <code>ALTER TABLE</code> (৫টি রূপ) ও <code>DROP TABLE</code></span><span><button class="ref-pill tp" data-ref="tpcq_37" onclick="openRef('tpcq_37')" type="button">📕 CQ #37</button> <button class="ref-pill tp" data-ref="tpcq_54" onclick="openRef('tpcq_54')" type="button">📕 CQ #54</button></span></div>
-  <div class="syntax-box">
-<div class="sx-head" data-i18n="k0557"><span>সিনট্যাক্স — ALTER TABLE ও DROP TABLE</span><span>ধাপ ৪.২ (২)</span></div>
-<pre class="sx-code"><span class="sx-kw">ALTER TABLE</span> <span class="sx-ph">table_name</span> <span class="sx-kw">ADD COLUMN</span> <span class="sx-ph">col_name</span> <span class="sx-st">data_type</span>;
-<span class="sx-kw">ALTER TABLE</span> <span class="sx-ph">table_name</span> <span class="sx-kw">DROP COLUMN</span> <span class="sx-ph">col_name</span>;
-<span class="sx-kw">ALTER TABLE</span> <span class="sx-ph">table_name</span> <span class="sx-kw">RENAME COLUMN</span> <span class="sx-ph">old_name</span> <span class="sx-kw">TO</span> <span class="sx-ph">new_name</span>;
-<span class="sx-kw">DROP TABLE</span> <span class="sx-ph">table_name</span>;</pre></div>
-<div class="sub-label" data-i18n="k0558">উদাহরণ: <code>Student</code> টেবিলের কাঠামো পরিবর্তন ও মোছা</div>
-<pre class="ch6-sql" data-sql-seed="student_sub" data-sql-hint="ALTER (৩ রূপ) ও DROP" data-i18n-attr="a023"><span class="kw">ALTER TABLE</span> Student <span class="kw">ADD COLUMN</span> Phone <span class="kw">TEXT</span>;           <span class="cm" data-i18n="k0559">-- ① নতুন কলাম যোগ (সবচেয়ে বেশি আসে)</span>
-<span class="kw">ALTER TABLE</span> Student <span class="kw">DROP COLUMN</span> Phone;               <span class="cm" data-i18n="k0560">-- ② নির্দিষ্ট কলাম মুছে ফেলা</span>
-<span class="kw">ALTER TABLE</span> Student <span class="kw">RENAME COLUMN</span> Sub <span class="kw">TO</span> Dept;       <span class="cm" data-i18n="k0561">-- ③ কলামের নাম পরিবর্তন</span>
-<span class="kw">DROP TABLE</span> Student;                                  <span class="cm" data-i18n="k0562">-- ④ পুরো টেবিল (ডেটা ও কাঠামো) মুছে যায়</span></pre>
+  <div class="sql-cmd-list">
+  <div class="sql-cmd-card">
+    <div class="sql-cmd-head"><span class="sql-cmd-num">01</span><div><div class="sql-cmd-title">ALTER TABLE — ADD COLUMN</div><div class="sql-cmd-sub">টেবিলে নতুন কলাম যোগ করা (Phone VARCHAR(15))</div></div></div>
+    <div class="sql-cmd-body">
+      <div><div class="sql-step-lbl"><span><span class="idx">1</span>Syntax</span></div>
+        <pre class="sql-c"><span class="kw">ALTER TABLE</span> <span class="ph">table_name</span>
+<span class="kw">ADD COLUMN</span> <span class="ph">col_name</span> <span class="ty">data_type</span>;</pre></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">2</span>Input Table (Student)</span></div>
+        <div class="sql-mini-tw"><table><thead><tr><th>Roll</th><th>Name</th><th>GPA</th></tr></thead><tbody><tr><td>101</td><td>Rafi</td><td>4.85</td></tr><tr><td>102</td><td>Mim</td><td>5.00</td></tr></tbody></table></div></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">3</span>SQL Code</span></div>
+        <pre class="sql-c"><span class="kw">ALTER TABLE</span> Student
+<span class="kw">ADD COLUMN</span> Phone <span class="ty">VARCHAR</span>(<span class="nu">15</span>);</pre></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">4</span>Output Table</span><span class="sql-pill add">+ Added: Phone</span></div>
+        <div class="sql-mini-tw"><table><thead><tr><th>Roll</th><th>Name</th><th>GPA</th><th class="hl-add">Phone</th></tr></thead><tbody><tr><td>101</td><td>Rafi</td><td>4.85</td><td class="hl-add"><em>NULL</em></td></tr><tr><td>102</td><td>Mim</td><td>5.00</td><td class="hl-add"><em>NULL</em></td></tr></tbody></table></div></div>
+    </div>
+  </div>
+  <div class="sql-cmd-card">
+    <div class="sql-cmd-head"><span class="sql-cmd-num">02</span><div><div class="sql-cmd-title">ALTER TABLE — DROP COLUMN</div><div class="sql-cmd-sub">টেবিল থেকে নির্দিষ্ট কলাম মুছে ফেলা (GPA)</div></div></div>
+    <div class="sql-cmd-body">
+      <div><div class="sql-step-lbl"><span><span class="idx">1</span>Syntax</span></div>
+        <pre class="sql-c"><span class="kw">ALTER TABLE</span> <span class="ph">table_name</span>
+<span class="kw">DROP COLUMN</span> <span class="ph">col_name</span>;</pre></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">2</span>Input Table (Student)</span><span class="sql-pill del">Target: GPA</span></div>
+        <div class="sql-mini-tw"><table><thead><tr><th>Roll</th><th>Name</th><th class="hl-del">GPA</th></tr></thead><tbody><tr><td>101</td><td>Rafi</td><td class="hl-del">4.85</td></tr><tr><td>102</td><td>Mim</td><td class="hl-del">5.00</td></tr></tbody></table></div></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">3</span>SQL Code</span></div>
+        <pre class="sql-c"><span class="kw">ALTER TABLE</span> Student
+<span class="kw">DROP COLUMN</span> GPA;</pre></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">4</span>Output Table</span><span class="sql-pill del">− Removed: GPA</span></div>
+        <div class="sql-mini-tw"><table><thead><tr><th>Roll</th><th>Name</th></tr></thead><tbody><tr><td>101</td><td>Rafi</td></tr><tr><td>102</td><td>Mim</td></tr></tbody></table></div></div>
+    </div>
+  </div>
+  <div class="sql-cmd-card">
+    <div class="sql-cmd-head"><span class="sql-cmd-num">03</span><div><div class="sql-cmd-title">ALTER TABLE — RENAME COLUMN</div><div class="sql-cmd-sub">কলামের নাম পরিবর্তন করা (Name → Student_Name)</div></div></div>
+    <div class="sql-cmd-body">
+      <div><div class="sql-step-lbl"><span><span class="idx">1</span>Syntax</span></div>
+        <pre class="sql-c"><span class="kw">ALTER TABLE</span> <span class="ph">table_name</span>
+<span class="kw">RENAME COLUMN</span> <span class="ph">old_name</span> <span class="kw">TO</span> <span class="ph">new_name</span>;</pre></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">2</span>Input Table (Student)</span></div>
+        <div class="sql-mini-tw"><table><thead><tr><th>Roll</th><th class="hl-ren">Name</th><th>GPA</th></tr></thead><tbody><tr><td>101</td><td class="hl-ren">Rafi</td><td>4.85</td></tr><tr><td>102</td><td class="hl-ren">Mim</td><td>5.00</td></tr></tbody></table></div></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">3</span>SQL Code</span></div>
+        <pre class="sql-c"><span class="kw">ALTER TABLE</span> Student
+<span class="kw">RENAME COLUMN</span> Name <span class="kw">TO</span> Student_Name;</pre></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">4</span>Output Table</span><span class="sql-pill ren">Renamed: Name → Student_Name</span></div>
+        <div class="sql-mini-tw"><table><thead><tr><th>Roll</th><th class="hl-ren">Student_Name</th><th>GPA</th></tr></thead><tbody><tr><td>101</td><td class="hl-ren">Rafi</td><td>4.85</td></tr><tr><td>102</td><td class="hl-ren">Mim</td><td>5.00</td></tr></tbody></table></div></div>
+    </div>
+  </div>
+  <div class="sql-cmd-card">
+    <div class="sql-cmd-head"><span class="sql-cmd-num">04</span><div><div class="sql-cmd-title">ALTER TABLE — MODIFY / ALTER COLUMN</div><div class="sql-cmd-sub">কলামের ডেটা টাইপ বা সাইজ পরিবর্তন (DECIMAL(3,2) → DECIMAL(4,2))</div></div></div>
+    <div class="sql-cmd-body">
+      <div><div class="sql-step-lbl"><span><span class="idx">1</span>Syntax</span></div>
+        <pre class="sql-c"><span class="kw">ALTER TABLE</span> <span class="ph">table_name</span>
+<span class="kw">MODIFY</span> <span class="ph">col_name</span> <span class="ty">new_data_type</span>;</pre></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">2</span>Input Table (Student)</span></div>
+        <div class="sql-mini-tw"><table><thead><tr><th>Roll</th><th>Name</th><th class="hl-mod">GPA (3,2)</th></tr></thead><tbody><tr><td>101</td><td>Rafi</td><td class="hl-mod">4.85</td></tr><tr><td>102</td><td>Mim</td><td class="hl-mod">5.00</td></tr></tbody></table></div></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">3</span>SQL Code</span></div>
+        <pre class="sql-c"><span class="kw">ALTER TABLE</span> Student
+<span class="kw">MODIFY</span> GPA <span class="ty">DECIMAL</span>(<span class="nu">4</span>, <span class="nu">2</span>);</pre></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">4</span>Output Table</span><span class="sql-pill mod">Modified: DECIMAL(3,2) → DECIMAL(4,2)</span></div>
+        <div class="sql-mini-tw"><table><thead><tr><th>Roll</th><th>Name</th><th class="hl-mod">GPA (4,2)</th></tr></thead><tbody><tr><td>101</td><td>Rafi</td><td class="hl-mod">4.85</td></tr><tr><td>102</td><td>Mim</td><td class="hl-mod">5.00</td></tr></tbody></table></div></div>
+    </div>
+  </div>
+  <div class="sql-cmd-card">
+    <div class="sql-cmd-head"><span class="sql-cmd-num danger">05</span><div><div class="sql-cmd-title">DROP TABLE</div><div class="sql-cmd-sub">সম্পূর্ণ টেবিল (গঠন ও সব ডেটাসহ) স্থায়ীভাবে মুছে ফেলা</div></div></div>
+    <div class="sql-cmd-body">
+      <div><div class="sql-step-lbl"><span><span class="idx">1</span>Syntax</span></div>
+        <pre class="sql-c"><span class="kw">DROP TABLE</span> <span class="ph">table_name</span>;</pre></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">2</span>Input Table (Student)</span></div>
+        <div class="sql-mini-tw"><table><thead><tr><th>Roll</th><th>Name</th><th>GPA</th></tr></thead><tbody><tr><td>101</td><td>Rafi</td><td>4.85</td></tr><tr><td>102</td><td>Mim</td><td>5.00</td></tr></tbody></table></div></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">3</span>SQL Code</span></div>
+        <pre class="sql-c"><span class="kw">DROP TABLE</span> Student;</pre></div>
+      <div><div class="sql-step-lbl"><span><span class="idx">4</span>Result</span><span class="sql-pill del">Table Deleted</span></div>
+        <div class="sql-del-box"><strong>✕ Table Deleted:</strong> <span>Student টেবিলের গঠন (Schema) ও সব রেকর্ড স্থায়ীভাবে মুছে গেছে। <code>ERROR 1146: Table 'Student' doesn't exist</code></span></div></div>
+    </div>
+  </div>
+</div>
   <div class="ch6-tip-line" data-i18n="k0563"><strong>MySQL-এ মাঝে কলাম যোগ (SQLite-এ চলে না):</strong> <code>ALTER TABLE Student ADD Phone TEXT AFTER Roll;</code> (SQLite-এর জন্য নিচের ৪-ধাপ পুনর্গঠন পদ্ধতি দেখুন।)</div>
 </div>
 
