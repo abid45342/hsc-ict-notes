@@ -1071,6 +1071,31 @@ html[data-theme="light"] .qa-btn:hover { color: #ffffff; }
 .wc-tab-grp { width: 100%; font-family: var(--font-head); font-size: calc(var(--note-fs) * 0.92); font-weight: 700; color: var(--muted); padding: 4px 2px 1px; border-top: 1px dashed var(--border-soft); margin-top: 4px; }
 .wc-tab-grp:first-child { border-top: 0; margin-top: 0; }
 .opt-tag { font-family: var(--font-head); font-size: 12px; font-weight: 600; color: var(--muted); background: var(--panel-2); border: 1px dashed var(--border); padding: 1.5px 8px; border-radius: 999px; white-space: nowrap; }
+
+/* === DIRECT PAGE JUMP PILL === */
+#notePageJump {
+  position: fixed; bottom: 14px; left: 16px; z-index: 95;
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 10px;
+  font-size: 12px; color: var(--muted);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+}
+#notePageJump input {
+  width: 44px; padding: 2px 5px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--bg);
+  color: var(--text); font-size: 12px; text-align: center;
+  outline: none;
+}
+#notePageJump input:focus { border-color: var(--accent); }
+#notePageJump button {
+  background: var(--accent); color: #fff; border: none;
+  border-radius: 6px; padding: 2px 7px; font-size: 11px;
+  cursor: pointer; font-weight: 600;
+}
+#notePageJump button:hover { opacity: 0.9; }
+@media print { #notePageJump { display: none !important; } }
+
 </style>
 
 <style id="gh-public-guard">
@@ -6381,8 +6406,44 @@ function drawRelArrows() {
     });
   };
 })();
+
+window.jumpToNotePage = function() {
+  const inp = document.getElementById('npjInput');
+  if (!inp) return;
+  const footers = document.querySelectorAll('.in-page-num');
+  if (!footers.length) return;
+  const max = footers.length;
+  let n = parseInt(inp.value, 10);
+  if (isNaN(n) || n < 1) n = 1;
+  if (n > max) n = max;
+  inp.value = String(n);
+  const target = document.querySelector('.in-page-num[data-pg-i="' + n + '"]') || footers[n - 1];
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    target.style.transition = 'background 0.3s';
+    target.style.background = 'rgba(59, 130, 246, 0.18)';
+    setTimeout(() => { target.style.background = ''; }, 900);
+  }
+};
+window.syncNotePageJump = function() {
+  const tot = document.querySelectorAll('.in-page-num').length;
+  const inp = document.getElementById('npjInput');
+  const totEl = document.getElementById('npjTot');
+  const lbl = document.getElementById('npjLbl');
+  if (inp && tot) inp.max = String(tot);
+  if (totEl && tot) totEl.textContent = '/ ' + (typeof tr === 'function' ? tr(bn(tot), String(tot)) : tot);
+  if (lbl) lbl.textContent = (typeof tr === 'function' ? tr('পৃ.', 'p.') : 'p.');
+};
+setTimeout(window.syncNotePageJump, 300);
+
 </script>
 
 
+<div id="notePageJump" aria-label="Go to page">
+  <span id="npjLbl">পৃ.</span>
+  <input id="npjInput" type="number" min="1" max="25" placeholder="1" onkeydown="if(event.key==='Enter') jumpToNotePage()" />
+  <span id="npjTot">/ 25</span>
+  <button type="button" onclick="jumpToNotePage()" title="Jump to page">↵</button>
+</div>
 </body>
 </html>
