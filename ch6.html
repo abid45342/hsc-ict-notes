@@ -3281,6 +3281,7 @@ sqlite3 school.db          <span class="cm" data-i18n="k0546">-- নতুন/�
     <button class="ch6-chip" type="button" onclick="runSqlPreset('group', this)">GROUP BY MAX</button>
     <button class="ch6-chip" type="button" onclick="runSqlPreset('join', this)">2-Table JOIN</button>
   </div>
+  <div id="sqlIn" style="margin:6px 0 4px;"></div>
   <pre class="ch6-sql" id="sqlPreview" data-no-run="1" style="margin:6px 0;"></pre>
   <div class="ch6-lab-out" id="sqlOut"></div>
 </div>
@@ -4708,6 +4709,17 @@ function runSqlPreset(mode, btn) {
   if (btn) { btn.parentElement.querySelectorAll('.ch6-chip').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
   const pre = document.getElementById('sqlPreview');
   const out = document.getElementById('sqlOut');
+  const inBox = document.getElementById('sqlIn');
+  if (inBox) {
+    if (mode === 'join') {
+      inBox.innerHTML = `<div class="ch6-pair-grid" style="margin:0;">
+        <div class="ch6-mini-tbl"><div class="mt-h"><span>${tr('ইনপুট: <code>Student</code> টেবিল', 'Input: <code>Student</code> table')}</span></div>${renderMiniTable(_STUDENTS)}</div>
+        <div class="ch6-mini-tbl"><div class="mt-h"><span>${tr('ইনপুট: <code>Stipend</code> টেবিল', 'Input: <code>Stipend</code> table')}</span></div>${renderMiniTable(_SAL)}</div>
+      </div>`;
+    } else {
+      inBox.innerHTML = `<div class="ch6-mini-tbl"><div class="mt-h"><span>${tr('ইনপুট: <code>Student</code> টেবিল (' + _STUDENTS.length + ' সারি)', 'Input: <code>Student</code> table (' + _STUDENTS.length + ' rows)')}</span></div>${renderMiniTable(_STUDENTS)}</div>`;
+    }
+  }
   let q = '', rows = [];
   if (mode === 'all') {
     q = 'SELECT * FROM Student;';
