@@ -1074,7 +1074,7 @@ html[data-theme="light"] .qa-btn:hover { color: #ffffff; }
 
 /* === DIRECT PAGE JUMP PILL === */
 #notePageJump {
-  position: fixed; bottom: 14px; left: 16px; z-index: 95;
+  position: fixed; bottom: 14px; left: 118px; z-index: 95;
   display: inline-flex; align-items: center; gap: 5px;
   background: var(--panel); border: 1px solid var(--border);
   border-radius: 999px; padding: 4px 10px;
@@ -6431,7 +6431,8 @@ window.syncNotePageJump = function() {
   const totEl = document.getElementById('npjTot');
   const lbl = document.getElementById('npjLbl');
   if (inp && tot) inp.max = String(tot);
-  if (totEl && tot) totEl.textContent = '/ ' + (typeof tr === 'function' ? tr(bn(tot), String(tot)) : tot);
+  const _toBn = x => String(x).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  if (totEl && tot) totEl.textContent = '/ ' + (typeof tr === 'function' ? tr(_toBn(tot), String(tot)) : tot);
   if (lbl) lbl.textContent = (typeof tr === 'function' ? tr('পৃ.', 'p.') : 'p.');
 };
 setTimeout(window.syncNotePageJump, 300);
