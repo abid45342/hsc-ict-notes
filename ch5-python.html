@@ -1657,13 +1657,46 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 }
 #noteInner ul.ch6-pts.topic-lead {
   margin: 6px 0 10px !important;
-  padding: 8px 14px 8px 30px !important;
-  border-left: 3px solid var(--blue);
-  background: rgba(56, 189, 248, 0.05);
-  border-radius: 0 8px 8px 0;
+  padding-left: 20px !important;
+  border-left: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
 }
-html[data-theme="light"] #noteInner ul.ch6-pts.topic-lead {
-  background: rgba(2, 132, 199, 0.05);
+/* === Exact ch4.html / ch6.html visual parity: inline blue-label white-dot bullets & calm blockquotes === */
+#noteInner li.has-cap {
+  margin: 5px 0 !important;
+}
+#noteInner li.has-cap .lead-cap {
+  display: inline !important;
+  border-left: none !important;
+  padding-left: 0 !important;
+  margin: 0 5px 0 0 !important;
+  color: var(--cap-fg, var(--blue)) !important;
+  font-size: 1em !important;
+  font-weight: 700 !important;
+}
+#noteInner li.has-cap .cap-body {
+  display: inline !important;
+  padding-left: 0 !important;
+  line-height: 1.66 !important;
+}
+#noteInner blockquote {
+  margin: 10px 0 !important;
+  padding: 10px 14px !important;
+  border: none !important;
+  border-left: 3px solid var(--border) !important;
+  background: var(--quote-bg) !important;
+  border-radius: 0 9px 9px 0 !important;
+}
+#noteInner blockquote.is-trap {
+  border: none !important;
+  border-left: 3px solid var(--red) !important;
+  background: var(--quote-bg) !important;
+  border-radius: 0 9px 9px 0 !important;
+}
+#noteInner blockquote ul {
+  margin: 4px 0 !important;
+  padding-left: 18px !important;
 }
 </style>
 </head>
