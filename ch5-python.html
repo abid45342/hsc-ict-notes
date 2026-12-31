@@ -1557,152 +1557,10 @@ html[data-theme="light"] {
 #noteArea.clean-mode .qtype-tag { display: none !important; }
 
 </style>
-<script id="gh-pw-boot">
-(function(){
-  try{var t=localStorage.getItem('ch5py_theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}
-  try{
-    if(sessionStorage.getItem('hsc_ict_unlock_v1')!=='d56d3c346e3c885660d3990873afcaacc1bbfecf60d4a4ec56a80e925895fb49'){
-      document.documentElement.classList.add('gh-pw-locked');
-    }
-  }catch(e){
-    document.documentElement.classList.add('gh-pw-locked');
-  }
-})();
-</script>
-<style id="gh-pw-gate-css">
-html.gh-pw-locked body > *:not(#ghPwGate){ display: none !important; }
-html.gh-pw-locked, html.gh-pw-locked body{ overflow: hidden !important; height: 100vh !important; }
-#ghPwGate{
-  position: fixed; inset: 0; z-index: 99999;
-  display: none; align-items: center; justify-content: center; padding: 18px;
-  background: var(--bg, #0b1120); color: var(--text, #f1f5f9);
-  font-family: 'Kalpurush', 'Nirmala UI', system-ui, sans-serif;
-}
-html.gh-pw-locked #ghPwGate{ display: flex; }
-.gh-pw-card{
-  width: 100%; max-width: 410px; background: var(--panel, #191c22);
-  border: 1px solid var(--border, #2b323e); border-radius: 16px;
-  padding: 26px 24px 22px; box-shadow: 0 22px 54px rgba(0,0,0,0.45);
-}
-.gh-pw-pill{
-  display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px;
-  border-radius: 999px; margin-bottom: 10px;
-  background: rgba(251,191,36,0.14); color: #fbbf24; border: 1px solid rgba(251,191,36,0.34);
-}
-html[data-theme="light"] .gh-pw-pill{ color: #b45309; background: #fef3c7; border-color: #fde68a; }
-.gh-pw-card h2{ margin: 0 0 6px; font-size: 20px; color: var(--text, #f8fafc); line-height: 1.35; }
-.gh-pw-card p{ margin: 0 0 16px; font-size: 14px; color: var(--muted, #94a3b8); }
-.gh-pw-row{ position: relative; display: flex; align-items: center; }
-.gh-pw-inp{
-  width: 100%; padding: 11px 42px 11px 13px; border-radius: 10px;
-  border: 1px solid var(--border, #2b323e); background: var(--bg, #121418);
-  color: var(--text, #f8fafc); font-family: ui-monospace, Consolas, monospace;
-  font-size: 16px; letter-spacing: 0.14em; outline: none;
-}
-.gh-pw-inp:focus{ border-color: var(--accent, #60a5fa); }
-.gh-pw-eye{
-  position: absolute; right: 8px; background: transparent; border: 0; cursor: pointer;
-  color: var(--muted, #94a3b8); font-size: 16px; padding: 4px 6px;
-}
-.gh-pw-err{ min-height: 20px; margin: 8px 0 12px; font-size: 13.5px; color: #f87171; font-weight: 600; }
-html[data-theme="light"] .gh-pw-err{ color: #dc2626; }
-.gh-pw-btns{ display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.gh-pw-home{
-  text-decoration: none; font-size: 13.5px; font-weight: 700; color: var(--muted, #94a3b8);
-  padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border, #2b323e);
-}
-.gh-pw-home:hover{ color: var(--accent, #60a5fa); border-color: var(--accent, #60a5fa); }
-.gh-pw-submit{
-  padding: 9px 18px; border-radius: 9px; border: 0; cursor: pointer;
-  background: var(--accent, #60a5fa); color: #0b1120; font-family: inherit;
-  font-size: 14.5px; font-weight: 700;
-}
-html[data-theme="light"] .gh-pw-submit{ color: #ffffff; }
-.gh-pw-nav{
-  position: fixed; bottom: 14px; left: 14px; z-index: 9999;
-  display: inline-flex; align-items: center; gap: 6px;
-}
-.gh-pw-nav .gh-home-pill{ position: static !important; bottom: auto !important; left: auto !important; }
-.gh-lock-pill{
-  display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
-  padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-  font-family: 'Kalpurush', 'Noto Sans Bengali', system-ui, sans-serif;
-  background: rgba(15, 23, 42, 0.90); color: #fbbf24;
-  border: 1px solid rgba(251, 191, 36, 0.42);
-  backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-  transition: transform .15s, border-color .15s;
-}
-.gh-lock-pill:hover{ transform: translateY(-1px); border-color: #fbbf24; }
-@media (max-width: 800px){
-  .gh-pw-nav{ bottom: 10px; left: 10px; gap: 5px; }
-  .gh-pw-nav .gh-home-pill, .gh-lock-pill{ padding: 5px 9px; font-size: 12px; }
-}
-
-/* === Pure-text white-dot bullet list (ch6 parity) === */
-#noteInner ul.ch6-pts {
-  margin: 6px 0 8px !important; padding-left: 20px !important;
-  list-style-type: disc !important;
-}
-#noteInner ul.ch6-pts li {
-  margin: 4px 0 !important; line-height: 1.66; color: inherit;
-}
-#noteInner ul.ch6-pts li::marker {
-  color: rgba(241, 245, 249, 0.90); font-size: 0.92em;
-}
-html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
-  color: #334155;
-}
-#noteInner ul.ch6-pts li > strong:first-child {
-  color: var(--cap-fg, var(--blue)); font-weight: 700;
-}
-#noteInner ul.ch6-pts.topic-lead {
-  margin: 6px 0 10px !important;
-  padding-left: 20px !important;
-  border-left: none !important;
-  background: transparent !important;
-  border-radius: 0 !important;
-}
-/* === Exact ch4.html / ch6.html visual parity: inline blue-label white-dot bullets & calm blockquotes === */
-#noteInner li.has-cap {
-  margin: 5px 0 !important;
-}
-#noteInner li.has-cap .lead-cap {
-  display: inline !important;
-  border-left: none !important;
-  padding-left: 0 !important;
-  margin: 0 5px 0 0 !important;
-  color: var(--cap-fg, var(--blue)) !important;
-  font-size: 1em !important;
-  font-weight: 700 !important;
-}
-#noteInner li.has-cap .cap-body {
-  display: inline !important;
-  padding-left: 0 !important;
-  line-height: 1.66 !important;
-}
-#noteInner blockquote {
-  margin: 10px 0 !important;
-  padding: 10px 14px !important;
-  border: none !important;
-  border-left: 3px solid var(--border) !important;
-  background: var(--quote-bg) !important;
-  border-radius: 0 9px 9px 0 !important;
-}
-#noteInner blockquote.is-trap {
-  border: none !important;
-  border-left: 3px solid var(--red) !important;
-  background: var(--quote-bg) !important;
-  border-radius: 0 9px 9px 0 !important;
-}
-#noteInner blockquote ul {
-  margin: 4px 0 !important;
-  padding-left: 18px !important;
-}
-</style>
 <style id="parity-npj-pts-css">
 /* === PARITY UPDATE: DIRECT PAGE JUMP PILL & WHITE-DOT BULLETS === */
 #notePageJump {
-  position: fixed; bottom: 14px; left: 192px; z-index: 95;
+  position: fixed; bottom: 14px; left: 118px; z-index: 95;
   display: inline-flex; align-items: center; gap: 5px;
   background: var(--panel); border: 1px solid var(--border);
   border-radius: 999px; padding: 4px 10px;
@@ -1763,110 +1621,26 @@ html[data-theme="light"] #noteInner ul.air-sub li::marker {
   font-weight: 700;
 }
 </style>
+<style id="gh-home-pill-css">
+.gh-home-pill {
+  position: fixed; bottom: 14px; left: 14px; z-index: 9999;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+  font-family: 'Kalpurush', 'Noto Sans Bengali', system-ui, sans-serif;
+  background: rgba(15, 23, 42, 0.90); color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.42); text-decoration: none;
+  backdrop-filter: blur(8px); box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+  transition: transform .15s, border-color .15s;
+}
+.gh-home-pill:hover { transform: translateY(-1px); border-color: #38bdf8; color: #7dd3fc; }
+@media (max-width: 800px) {
+  .gh-home-pill { bottom: 10px; left: 10px; padding: 5px 10px; font-size: 12px; }
+}
+@media print { .gh-home-pill { display: none !important; } }
+</style>
 </head>
 <body>
-<div aria-labelledby="ghPwTitle" aria-modal="true" id="ghPwGate" role="dialog">
-<form autocomplete="off" class="gh-pw-card" id="ghPwForm">
-<span class="gh-pw-pill">🔒 পাসওয়ার্ড সংরক্ষিত অধ্যায়</span>
-<h2 id="ghPwTitle">অধ্যায় ৫ (নতুন) — Python প্রোগ্রামিং</h2>
-<p>এই অনলাইন নোট ও Split Reader খুলতে পাসওয়ার্ড দিন।</p>
-<div class="gh-pw-row">
-<input autocomplete="off" class="gh-pw-inp" id="ghPwInput" inputmode="numeric" placeholder="পাসওয়ার্ড..." type="password"/>
-<button class="gh-pw-eye" id="ghPwEye" title="পাসওয়ার্ড দেখুন / লুকান" type="button">👁</button>
-</div>
-<div class="gh-pw-err" id="ghPwErr"></div>
-<div class="gh-pw-btns">
-<a class="gh-pw-home" href="./">🏠 সব অধ্যায়</a>
-<button class="gh-pw-submit" type="submit">আনলক করুন</button>
-</div>
-</form>
-</div>
-<script id="gh-pw-gate-js">
-(function(){
-  var K='hsc_ict_unlock_v1', H='d56d3c346e3c885660d3990873afcaacc1bbfecf60d4a4ec56a80e925895fb49', P='hsc-ict-unlock-v1:';
-  function _sha256(s){
-  var b;
-  if(typeof TextEncoder!=='undefined'){b=new TextEncoder().encode(s);}
-  else{var u=unescape(encodeURIComponent(s));b=new Uint8Array(u.length);for(var i=0;i<u.length;i++)b[i]=u.charCodeAt(i);}
-  var K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298];
-  var H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
-  var l=b.length,bitLen=l*8,padLen=((l+9+63)&~63),m=new Uint8Array(padLen);
-  m.set(b);m[l]=128;
-  var hi=Math.floor(bitLen/4294967296),lo=bitLen>>>0;
-  m[padLen-8]=(hi>>>24)&255;m[padLen-7]=(hi>>>16)&255;m[padLen-6]=(hi>>>8)&255;m[padLen-5]=hi&255;
-  m[padLen-4]=(lo>>>24)&255;m[padLen-3]=(lo>>>16)&255;m[padLen-2]=(lo>>>8)&255;m[padLen-1]=lo&255;
-  var w=new Int32Array(64);
-  for(var off=0;off<padLen;off+=64){
-    for(var i=0;i<16;i++)w[i]=(m[off+i*4]<<24)|(m[off+i*4+1]<<16)|(m[off+i*4+2]<<8)|m[off+i*4+3];
-    for(var i=16;i<64;i++){
-      var s0=((w[i-15]>>>7)|(w[i-15]<<25))^((w[i-15]>>>18)|(w[i-15]<<14))^(w[i-15]>>>3);
-      var s1=((w[i-2]>>>17)|(w[i-2]<<15))^((w[i-2]>>>19)|(w[i-2]<<13))^(w[i-2]>>>10);
-      w[i]=(w[i-16]+s0+w[i-7]+s1)|0;
-    }
-    var a=H[0],c=H[1],d=H[2],e=H[3],f=H[4],g=H[5],h=H[6],j=H[7];
-    for(var i=0;i<64;i++){
-      var S1=((f>>>6)|(f<<26))^((f>>>11)|(f<<21))^((f>>>25)|(f<<7));
-      var ch=(f&g)^((~f)&h),t1=(j+S1+ch+K[i]+w[i])|0;
-      var S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10));
-      var maj=(a&c)^(a&d)^(c&d),t2=(S0+maj)|0;
-      j=h;h=g;g=f;f=(e+t1)|0;e=d;d=c;c=a;a=(t1+t2)|0;
-    }
-    H[0]=(H[0]+a)|0;H[1]=(H[1]+c)|0;H[2]=(H[2]+d)|0;H[3]=(H[3]+e)|0;
-    H[4]=(H[4]+f)|0;H[5]=(H[5]+g)|0;H[6]=(H[6]+h)|0;H[7]=(H[7]+j)|0;
-  }
-  var out='';for(var i=0;i<8;i++)out+=(H[i]>>>0).toString(16).padStart(8,'0');return out;
-}
-  var gate=document.getElementById('ghPwGate'), form=document.getElementById('ghPwForm'),
-      inp=document.getElementById('ghPwInput'), err=document.getElementById('ghPwErr'),
-      eye=document.getElementById('ghPwEye');
-  function reveal(){
-    document.documentElement.classList.remove('gh-pw-locked');
-    if(gate) gate.style.display='none';
-    requestAnimationFrame(function(){
-      try{
-        if(typeof drawLoopArrows==='function'){ setTimeout(drawLoopArrows, 60); }
-        if(typeof updateActiveToc==='function'){ updateActiveToc({ autoScroll: false, forceCenter: false }); }
-        if(typeof loadPage==='function' && typeof state!=='undefined' && state.page){
-          var rt=document.getElementById('refTitle');
-          loadPage(state.book, state.page, state.activeBoxes||[], state.focusY!=null?state.focusY:null, rt?rt.textContent:undefined);
-        }
-        if(window.MathJax && MathJax.typesetPromise){ MathJax.typesetPromise().catch(function(){}); }
-      }catch(_){}
-    });
-  }
-  window.ghRelockNote = function(){
-    try{ sessionStorage.removeItem(K); }catch(_){}
-    document.documentElement.classList.add('gh-pw-locked');
-    if(gate) gate.style.display='flex';
-    if(inp){ inp.value=''; inp.type='password'; setTimeout(function(){ inp.focus(); }, 30); }
-    if(err) err.textContent='';
-  };
-  if(document.documentElement.classList.contains('gh-pw-locked') && inp){
-    setTimeout(function(){ inp.focus(); }, 40);
-  }
-  if(eye && inp){
-    eye.addEventListener('click', function(){
-      inp.type = inp.type === 'password' ? 'text' : 'password';
-      inp.focus();
-    });
-  }
-  if(form){
-    form.addEventListener('submit', function(e){
-      e.preventDefault();
-      var val=(inp.value||'').trim();
-      if(_sha256(P+val)===H){
-        try{ sessionStorage.setItem(K, H); }catch(_){}
-        err.textContent='';
-        reveal();
-      }else{
-        err.textContent='ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।';
-        inp.select();
-      }
-    });
-  }
-})();
-</script>
-<div class="gh-pw-nav" data-i18n="k0000"><a class="gh-home-pill" data-i18n-attr="a000" href="./" title="সব অধ্যায়ের সূচিপত্রে ফিরে যান">🏠 সব অধ্যায়</a><button class="gh-lock-pill" data-i18n-attr="a001" id="ghLockBtn" onclick="ghRelockNote()" title="পাসওয়ার্ড দিয়ে পুনরায় লক করুন" type="button">🔒 লক</button></div>
+<a class="gh-home-pill" data-i18n="k0000" data-i18n-attr="a000" href="./" title="সব অধ্যায়ের সূচিপত্রে ফিরে যান">🏠 সব অধ্যায়</a>
 <header class="topbar">
 <div class="tb-left" data-i18n="k0001">
 <button class="btn" id="tocBtn" onclick="toggleToc()" type="button">☰ সূচিপত্র</button>

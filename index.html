@@ -114,53 +114,12 @@
     .author-col { border-left: 0; border-top: 1px solid var(--border); padding-left: 0; padding-top: 14px; width: 100%; }
   }
   .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .pw-relock-btn { border-color: rgba(251,191,36,0.45); color: var(--amber); }
-  .pw-relock-btn:hover { border-color: var(--amber); color: var(--amber); }
-  .type-badge.pw-locked {
-    background: var(--amber-soft); color: var(--amber); border-color: rgba(251,191,36,0.34);
-  }
-  .pw-backdrop {
-    position: fixed; inset: 0; z-index: 200;
-    background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(6px);
-    display: none; align-items: center; justify-content: center; padding: 16px;
-  }
-  .pw-backdrop.open { display: flex; }
-  .pw-modal {
-    width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 24px 22px 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-  }
-  .pw-modal h3 { margin: 0 0 6px; font-size: 19px; color: var(--text); display: flex; align-items: center; gap: 8px; }
-  .pw-modal-sub { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
-  .pw-field { position: relative; display: flex; align-items: center; }
-  .pw-input {
-    width: 100%; padding: 11px 42px 11px 13px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    font-family: 'JetBrains Mono', monospace; font-size: 16px; letter-spacing: 0.14em; outline: none;
-  }
-  .pw-input:focus { border-color: var(--accent); }
-  .pw-eye {
-    position: absolute; right: 8px; background: transparent; border: 0; cursor: pointer;
-    color: var(--muted); font-size: 16px; padding: 4px 6px;
-  }
-  .pw-err { min-height: 20px; margin: 8px 0 12px; font-size: 13.5px; color: #f87171; font-weight: 600; }
-  html[data-theme="light"] .pw-err { color: #dc2626; }
-  .pw-actions { display: flex; justify-content: flex-end; gap: 10px; }
-  .pw-btn {
-    padding: 9px 16px; border-radius: 9px; border: 1px solid var(--border);
-    background: var(--surface); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
-  }
-  .pw-btn.primary { background: var(--accent); color: #0b1120; border-color: var(--accent); }
-  html[data-theme="light"] .pw-btn.primary { color: #ffffff; }
-  .pw-btn:hover { opacity: 0.92; }
-  @keyframes pwShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
-  .pw-shake { animation: pwShake .26s ease; }
 </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">📘 HSC ICT — ডিজিটাল নোট ও Split Reader</div>
     <div class="top-actions">
-      <button class="theme-btn pw-relock-btn" id="relockBtn" type="button" style="display:none;" title="অধ্যায় ৪ ও ৫ (নতুন) আবার লক করুন">🔒 লক করুন</button>
       <button class="theme-btn" id="themeToggle" type="button">🌙 ডার্ক / ☀️ লাইট</button>
     </div>
   </header>
@@ -206,16 +165,16 @@
         <div class="card-foot"><span>Split Reader খুলুন</span><span>→</span></div>
       </a>
 
-      <a class="card" href="./ch4.html" data-pw-guard="1" data-pw-title="অধ্যায় ৪ — ওয়েব ডিজাইন পরিচিতি এবং HTML" data-badge-open="Split Reader" data-badge-lock="🔒 পাসওয়ার্ড · Split Reader">
+      <a class="card" href="./ch4.html">
         <div>
           <div class="card-top">
             <span class="ch-pill">অধ্যায় ৪</span>
-            <span class="type-badge pw-locked">🔒 পাসওয়ার্ড · Split Reader</span>
+            <span class="type-badge">Split Reader</span>
           </div>
           <h2>ওয়েব ডিজাইন পরিচিতি এবং HTML</h2>
           <p>ওয়েবসাইট কাঠামো, IP/Domain/URL, সব HTML ট্যাগ, টেবিল, হাইপারলিংক, ফর্ম ও পাঞ্জেরী CQ/MCQ পেজ হাইলাইটসহ।</p>
         </div>
-        <div class="card-foot"><span>Split Reader খুলুন</span><span class="pw-foot-ico">🔒</span></div>
+        <div class="card-foot"><span>Split Reader খুলুন</span><span>→</span></div>
       </a>
 
       <a class="card" href="./ch5-c.html">
@@ -230,16 +189,16 @@
         <div class="card-foot"><span>Split Reader খুলুন</span><span>→</span></div>
       </a>
 
-      <a class="card" href="./ch5-python.html" data-pw-guard="1" data-pw-title="অধ্যায় ৫ (নতুন) — Python প্রোগ্রামিং" data-badge-open="Split Reader + ৪ ল্যাব" data-badge-lock="🔒 পাসওয়ার্ড · Split Reader + ৪ ল্যাব">
+      <a class="card" href="./ch5-python.html">
         <div>
           <div class="card-top">
             <span class="ch-pill">অধ্যায় ৫ (নতুন)</span>
-            <span class="type-badge pw-locked">🔒 পাসওয়ার্ড · Split Reader + ৪ ল্যাব</span>
+            <span class="type-badge">Split Reader + ৪ ল্যাব</span>
           </div>
           <h2>প্রোগ্রামিং ভাষা — Python প্রোগ্রামিং</h2>
           <p>নতুন সিলেবাস ২০২৬–২৭ অনুযায়ী পাইথন সিনট্যাক্স, ডেটা টাইপ, কন্ডিশন, লুপ ও ফাংশন — মূল বইয়ের পাতাসহ।</p>
         </div>
-        <div class="card-foot"><span>Split Reader খুলুন</span><span class="pw-foot-ico">🔒</span></div>
+        <div class="card-foot"><span>Split Reader খুলুন</span><span>→</span></div>
       </a>
 
       <a class="card" href="./ch6.html">
@@ -270,138 +229,6 @@
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && ['p','s'].includes((e.key||'').toLowerCase())) e.preventDefault();
     });
-  </script>
-  <div class="pw-backdrop" id="pwModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="pwModalTitle">
-    <form class="pw-modal" id="pwModalForm" autocomplete="off">
-      <h3 id="pwModalTitle">🔒 পাসওয়ার্ড দিন</h3>
-      <p class="pw-modal-sub" id="pwModalSub">অধ্যায়টি খুলতে পাসওয়ার্ড লিখুন।</p>
-      <div class="pw-field">
-        <input class="pw-input" id="pwInput" type="password" inputmode="numeric" placeholder="পাসওয়ার্ড..." autocomplete="off" />
-        <button class="pw-eye" id="pwEyeBtn" type="button" title="পাসওয়ার্ড দেখুন / লুকান">👁</button>
-      </div>
-      <div class="pw-err" id="pwErr"></div>
-      <div class="pw-actions">
-        <button class="pw-btn" id="pwCancelBtn" type="button">বাতিল</button>
-        <button class="pw-btn primary" type="submit">খুলুন</button>
-      </div>
-    </form>
-  </div>
-
-  <script id="hub-pw-js">
-  (function(){
-    const K = 'hsc_ict_unlock_v1';
-    const H = 'd56d3c346e3c885660d3990873afcaacc1bbfecf60d4a4ec56a80e925895fb49';
-    const P = 'hsc-ict-unlock-v1:';
-    function _sha256(s){
-  var b;
-  if(typeof TextEncoder!=='undefined'){b=new TextEncoder().encode(s);}
-  else{var u=unescape(encodeURIComponent(s));b=new Uint8Array(u.length);for(var i=0;i<u.length;i++)b[i]=u.charCodeAt(i);}
-  var K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298];
-  var H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
-  var l=b.length,bitLen=l*8,padLen=((l+9+63)&~63),m=new Uint8Array(padLen);
-  m.set(b);m[l]=128;
-  var hi=Math.floor(bitLen/4294967296),lo=bitLen>>>0;
-  m[padLen-8]=(hi>>>24)&255;m[padLen-7]=(hi>>>16)&255;m[padLen-6]=(hi>>>8)&255;m[padLen-5]=hi&255;
-  m[padLen-4]=(lo>>>24)&255;m[padLen-3]=(lo>>>16)&255;m[padLen-2]=(lo>>>8)&255;m[padLen-1]=lo&255;
-  var w=new Int32Array(64);
-  for(var off=0;off<padLen;off+=64){
-    for(var i=0;i<16;i++)w[i]=(m[off+i*4]<<24)|(m[off+i*4+1]<<16)|(m[off+i*4+2]<<8)|m[off+i*4+3];
-    for(var i=16;i<64;i++){
-      var s0=((w[i-15]>>>7)|(w[i-15]<<25))^((w[i-15]>>>18)|(w[i-15]<<14))^(w[i-15]>>>3);
-      var s1=((w[i-2]>>>17)|(w[i-2]<<15))^((w[i-2]>>>19)|(w[i-2]<<13))^(w[i-2]>>>10);
-      w[i]=(w[i-16]+s0+w[i-7]+s1)|0;
-    }
-    var a=H[0],c=H[1],d=H[2],e=H[3],f=H[4],g=H[5],h=H[6],j=H[7];
-    for(var i=0;i<64;i++){
-      var S1=((f>>>6)|(f<<26))^((f>>>11)|(f<<21))^((f>>>25)|(f<<7));
-      var ch=(f&g)^((~f)&h),t1=(j+S1+ch+K[i]+w[i])|0;
-      var S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10));
-      var maj=(a&c)^(a&d)^(c&d),t2=(S0+maj)|0;
-      j=h;h=g;g=f;f=(e+t1)|0;e=d;d=c;c=a;a=(t1+t2)|0;
-    }
-    H[0]=(H[0]+a)|0;H[1]=(H[1]+c)|0;H[2]=(H[2]+d)|0;H[3]=(H[3]+e)|0;
-    H[4]=(H[4]+f)|0;H[5]=(H[5]+g)|0;H[6]=(H[6]+h)|0;H[7]=(H[7]+j)|0;
-  }
-  var out='';for(var i=0;i<8;i++)out+=(H[i]>>>0).toString(16).padStart(8,'0');return out;
-}
-    function isUnlocked(){ try { return sessionStorage.getItem(K) === H; } catch(e){ return false; } }
-    function syncCards(){
-      const open = isUnlocked();
-      const relock = document.getElementById('relockBtn');
-      if (relock) relock.style.display = open ? 'inline-flex' : 'none';
-      document.querySelectorAll('a.card[data-pw-guard="1"]').forEach(card => {
-        const b = card.querySelector('.type-badge');
-        const ico = card.querySelector('.pw-foot-ico');
-        if (b) {
-          b.classList.toggle('pw-locked', !open);
-          b.textContent = open ? ('🔓 ' + card.dataset.badgeOpen) : card.dataset.badgeLock;
-        }
-        if (ico) ico.textContent = open ? '→' : '🔒';
-      });
-    }
-    let pendingHref = null;
-    const backdrop = document.getElementById('pwModalBackdrop');
-    const modal = document.getElementById('pwModalForm');
-    const inp = document.getElementById('pwInput');
-    const err = document.getElementById('pwErr');
-    const sub = document.getElementById('pwModalSub');
-    const eye = document.getElementById('pwEyeBtn');
-    const cancel = document.getElementById('pwCancelBtn');
-    const relock = document.getElementById('relockBtn');
-
-    function openModal(href, title){
-      pendingHref = href;
-      sub.textContent = (title ? title + ' — ' : '') + 'খুলতে পাসওয়ার্ড দিন।';
-      inp.value = '';
-      inp.type = 'password';
-      err.textContent = '';
-      backdrop.classList.add('open');
-      setTimeout(() => inp.focus(), 30);
-    }
-    function closeModal(){
-      backdrop.classList.remove('open');
-      pendingHref = null;
-    }
-    document.querySelectorAll('a.card[data-pw-guard="1"]').forEach(card => {
-      card.addEventListener('click', e => {
-        if (isUnlocked()) return;
-        e.preventDefault();
-        openModal(card.getAttribute('href'), card.dataset.pwTitle || '');
-      });
-    });
-    eye.addEventListener('click', () => {
-      inp.type = inp.type === 'password' ? 'text' : 'password';
-      inp.focus();
-    });
-    cancel.addEventListener('click', closeModal);
-    backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && backdrop.classList.contains('open')) closeModal(); });
-    modal.addEventListener('submit', e => {
-      e.preventDefault();
-      const val = (inp.value || '').trim();
-      if (_sha256(P + val) === H) {
-        try { sessionStorage.setItem(K, H); } catch(_){}
-        const target = pendingHref;
-        closeModal();
-        syncCards();
-        if (target) window.location.href = target;
-      } else {
-        err.textContent = 'ভুল পাসওয়ার্ড! সঠিক পাসওয়ার্ড দিন।';
-        modal.classList.remove('pw-shake');
-        void modal.offsetWidth;
-        modal.classList.add('pw-shake');
-        inp.select();
-      }
-    });
-    if (relock) {
-      relock.addEventListener('click', () => {
-        try { sessionStorage.removeItem(K); } catch(_){}
-        syncCards();
-      });
-    }
-    window.addEventListener('pageshow', syncCards);
-    syncCards();
-  })();
   </script>
 </body>
 </html>
