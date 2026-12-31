@@ -1526,7 +1526,9 @@ html[data-theme="light"] .q-sum-box {
   gap: 8px;
   margin: 8px 0 10px;
 }
+@media print { .gh-home-pill { display: none !important; } }
 @media (max-width: 800px) {
+  .gh-home-pill { bottom: 10px; left: 10px; padding: 5px 10px; font-size: 12px; }
   #noteArea { width: 100% !important; }
   .v-code-card, .v-rule-card { padding: 11px 12px; }
   .v-kv li {
@@ -5195,6 +5197,7 @@ function initLeadCaptions() {
   });
 })();
 </script>
+<a class="gh-home-pill" data-i18n="k1736" data-i18n-attr="a13" href="./" title="সব অধ্যায়ের সূচিপত্রে ফিরে যান">🏠 সব অধ্যায়</a>
 <div id="notePageJump" aria-label="Go to page">
   <span id="npjLbl">পৃ.</span>
   <input id="npjInput" type="number" min="1" max="1" placeholder="1" onkeydown="if(event.key==='Enter') jumpToNotePage()" />
@@ -5254,23 +5257,62 @@ window.jumpToNotePage = function() {
 };
 window.positionNotePageJump = function() {
   const npj = document.getElementById('notePageJump');
-  if (!npj) return;
+  const pill = document.querySelector('.gh-home-pill');
   const toc = document.getElementById('tocDrawer');
   const tocOpen = toc && getComputedStyle(toc).display !== 'none' && toc.getBoundingClientRect().width > 20;
-  let baseLeft = window.innerWidth <= 800 ? 10 : 14;
-  if (tocOpen && window.innerWidth > 800) {
-    baseLeft = Math.round(toc.getBoundingClientRect().right + 14);
+  const edge = window.innerWidth <= 800 ? 10 : 14;
+  let baseLeft = (tocOpen && window.innerWidth > 800)
+    ? Math.round(toc.getBoundingClientRect().right + 14)
+    : edge;
+  if (pill) {
+    pill.style.left = baseLeft + 'px';
+    const pcs = getComputedStyle(pill);
+    const pr = pill.getBoundingClientRect();
+    if (pcs.display !== 'none' && pcs.visibility !== 'hidden' && pr.width > 10) {
+      baseLeft = Math.round(pr.right + 8);
+    }
   }
-  const nav = document.querySelector('.gh-pw-nav') || document.querySelector('.gh-home-pill');
-  if (nav) {
-    const cs = getComputedStyle(nav);
-    const r = nav.getBoundingClientRect();
+  const pw = document.querySelector('.gh-pw-nav');
+  if (pw) {
+    const cs = getComputedStyle(pw);
+    const r = pw.getBoundingClientRect();
     if (cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 10 && r.bottom > window.innerHeight - 80) {
       baseLeft = Math.max(baseLeft, Math.round(r.right + 8));
     }
   }
-  npj.style.left = baseLeft + 'px';
+  if (npj) npj.style.left = baseLeft + 'px';
 };
+if (window.__BN_HTML && !window.__BN_HTML.k1736) window.__BN_HTML.k1736 = '🏠 সব অধ্যায়';
+if (window.__BN_ATTRS && !window.__BN_ATTRS.a13) window.__BN_ATTRS.a13 = { title: 'সব অধ্যায়ের সূচিপত্রে ফিরে যান' };
+if (typeof applyLang === 'function' && !window._ch3LangPosWrapped) {
+  const _origApplyLang = applyLang;
+  window._ch3LangPosWrapped = true;
+  applyLang = async function() {
+    const res = await _origApplyLang.apply(this, arguments);
+    setTimeout(window.positionNotePageJump, 40);
+    setTimeout(window.positionNotePageJump, 260);
+    return res;
+  };
+}
+if (typeof setLang === 'function' && !window._ch3SetLangPosWrapped) {
+  const _origSetLang = setLang;
+  window._ch3LangPosWrapped = true;
+  setLang = function() {
+    const res = _origSetLang.apply(this, arguments);
+    setTimeout(window.positionNotePageJump, 40);
+    setTimeout(window.positionNotePageJump, 260);
+    return res;
+  };
+}
+if (window.MutationObserver && !window._ch3PillObs) {
+  const _pillEl = document.querySelector('.gh-home-pill');
+  if (_pillEl) {
+    window._ch3PillObs = new MutationObserver(() => {
+      setTimeout(window.positionNotePageJump, 20);
+    });
+    window._ch3PillObs.observe(_pillEl, { childList: true, characterData: true, subtree: true });
+  }
+}
 if (typeof toggleToc === 'function') {
   const _origToggleToc = toggleToc;
   toggleToc = function() {
