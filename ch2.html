@@ -1872,6 +1872,70 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
   border-radius: 0 9px 9px 0 !important;
 }
 </style>
+<style id="parity-npj-pts-css">
+/* === PARITY UPDATE: DIRECT PAGE JUMP PILL & WHITE-DOT BULLETS === */
+#notePageJump {
+  position: fixed; bottom: 14px; left: 118px; z-index: 95;
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 10px;
+  font-size: 12px; color: var(--muted);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+}
+#notePageJump input {
+  width: 44px; padding: 2px 5px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--bg);
+  color: var(--text); font-size: 12px; text-align: center;
+  outline: none;
+}
+#notePageJump input:focus { border-color: var(--accent); }
+#notePageJump button {
+  background: var(--accent); color: #0b1118; border: none;
+  border-radius: 6px; padding: 2px 7px; font-size: 11px;
+  cursor: pointer; font-weight: 700;
+}
+html[data-theme="light"] #notePageJump button { color: #ffffff; }
+#notePageJump button:hover { opacity: 0.9; }
+@media (max-width: 800px) {
+  #notePageJump { bottom: 10px; left: 110px; padding: 3px 8px; gap: 4px; font-size: 11.5px; }
+  #notePageJump input { width: 38px; padding: 2px 3px; font-size: 11.5px; }
+}
+@media print { #notePageJump { display: none !important; } }
+
+#tocList { padding-bottom: 74px !important; }
+
+/* White-dot bullet list parity (.ch6-pts + .air-sub) */
+#noteInner ul.ch6-pts,
+#noteInner ul.air-sub {
+  margin: 6px 0 8px !important;
+  padding-left: 20px !important;
+  list-style-type: disc !important;
+}
+#noteInner ul.ch6-pts li,
+#noteInner ul.air-sub li {
+  margin: 4px 0 !important;
+  line-height: 1.66;
+  color: inherit;
+  border-left: none !important;
+  padding-left: 0 !important;
+  background: transparent !important;
+}
+#noteInner ul.ch6-pts li::marker,
+#noteInner ul.air-sub li::marker {
+  color: rgba(241, 245, 249, 0.90);
+  font-size: 0.92em;
+}
+html[data-theme="light"] #noteInner ul.ch6-pts li::marker,
+html[data-theme="light"] #noteInner ul.air-sub li::marker {
+  color: #334155;
+}
+#noteInner ul.ch6-pts li > strong:first-child,
+#noteInner ul.air-sub li > strong:first-child,
+#noteInner ul.air-sub li > .sub-k:first-child {
+  color: var(--cap-fg, var(--blue));
+  font-weight: 700;
+}
+</style>
 </head>
 <body>
 <a class="gh-home-pill" data-i18n="k0000" data-i18n-attr="a000" href="./" title="সব অধ্যায়ের সূচিপত্রে ফিরে যান">🏠 সব অধ্যায়</a>
@@ -2133,16 +2197,16 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 <div class="ch2-item-head" data-i18n="k0139"><span>১. প্যারালাল ট্রান্সমিশন (Parallel Transmission)</span><button class="ref-pill m" data-ref="m_101" onclick="openRef('m_101')" type="button">📘 পৃ. ৯৯</button></div>
 <p class="ch2-item-body" data-i18n="k0140">যে পদ্ধতিতে কাছাকাছি অবস্থিত ডিভাইসের মধ্যে <mark class="hl-y">একাধিক তারে একই সাথে একটি ক্যারেক্টারের সবগুলো বিট</mark> (যেমন: ৮ বিট = ৮টি তার) সমান্তরালভাবে পাঠানো হয়, তাকে <strong>প্যারালাল ট্রান্সমিশন</strong> বলে। ভাবো ৮ লেনের হাইওয়ের মতো — ৮টি গাড়ি পাশাপাশি একসাথে যায়। <em>n</em> সংখ্যক বিট পাঠাতে <em>n</em> সংখ্যক তার লাগে (একে <strong>কম্পিউটার বাস</strong>ও বলে)।</p>
 <div class="ch2-pc-grid">
-<div class="ch2-pc pro"><div class="pc-h" data-i18n="k0141">✓ সুবিধা ও ব্যবহার</div><ul><li data-i18n="k0142">একসাথে সব বিট যায় বলে গতি খুব বেশি।</li><li data-i18n="k0143">কম্পিউটারের ভেতরের অংশ ও পুরোনো প্রিন্টার পোর্টে ব্যবহৃত হয়।</li></ul></div>
-<div class="ch2-pc con"><div class="pc-h" data-i18n="k0144">✗ অসুবিধা</div><ul><li data-i18n="k0145"><mark class="hl-r">অনেক তার লাগে, তাই ব্যয়বহুল</mark>।</li><li data-i18n="k0146">বেশি দূরত্বে সিগন্যালের সময় গড়মিল হয় বলে <mark class="hl-r">দূরপাল্লায় অচল</mark>।</li></ul></div>
+<div class="ch2-pc pro"><div class="pc-h" data-i18n="k0141">✓ সুবিধা ও ব্যবহার</div><ul class="ch6-pts"><li data-i18n="k0142">একসাথে সব বিট যায় বলে গতি খুব বেশি।</li><li data-i18n="k0143">কম্পিউটারের ভেতরের অংশ ও পুরোনো প্রিন্টার পোর্টে ব্যবহৃত হয়।</li></ul></div>
+<div class="ch2-pc con"><div class="pc-h" data-i18n="k0144">✗ অসুবিধা</div><ul class="ch6-pts"><li data-i18n="k0145"><mark class="hl-r">অনেক তার লাগে, তাই ব্যয়বহুল</mark>।</li><li data-i18n="k0146">বেশি দূরত্বে সিগন্যালের সময় গড়মিল হয় বলে <mark class="hl-r">দূরপাল্লায় অচল</mark>।</li></ul></div>
 </div>
 </div>
 <div class="ch2-item-card">
 <div class="ch2-item-head" data-i18n="k0147"><span>২. সিরিয়াল ট্রান্সমিশন (Serial Transmission)</span><button class="ref-pill m" data-ref="m_101" onclick="openRef('m_101')" type="button">📘 পৃ. ৯৯</button></div>
 <p class="ch2-item-body" data-i18n="k0148">যে পদ্ধতিতে <mark class="hl-y">একটি মাত্র তার বা চ্যানেল দিয়ে একটির পর একটি বিট</mark> ধারাবাহিকভাবে পাঠানো হয়, তাকে <strong>সিরিয়াল ট্রান্সমিশন</strong> বলে। ভাবো এক লেনের রাস্তার মতো — গাড়িগুলো লাইন ধরে একে একে যায়।</p>
 <div class="ch2-pc-grid">
-<div class="ch2-pc pro"><div class="pc-h" data-i18n="k0149">✓ সুবিধা ও ব্যবহার</div><ul><li data-i18n="k0150"><mark class="hl-y">মাত্র ১টি তার লাগে — সাশ্রয়ী ও নির্ভরযোগ্য</mark>।</li><li data-i18n="k0151">দূরবর্তী স্থান, USB, ইন্টারনেট ও টেলিযোগাযোগে ব্যবহৃত।</li></ul></div>
-<div class="ch2-pc con"><div class="pc-h" data-i18n="k0152">✗ অসুবিধা</div><ul><li data-i18n="k0153">একবারে ১ বিট যায় বলে প্যারালালের তুলনায় গতি কিছুটা কম।</li><li data-i18n="k0154">বিটগুলো কখন শুরু ও শেষ হলো তা মেলানো (সিনক্রোনাইজেশন) জরুরি।</li></ul></div>
+<div class="ch2-pc pro"><div class="pc-h" data-i18n="k0149">✓ সুবিধা ও ব্যবহার</div><ul class="ch6-pts"><li data-i18n="k0150"><mark class="hl-y">মাত্র ১টি তার লাগে — সাশ্রয়ী ও নির্ভরযোগ্য</mark>।</li><li data-i18n="k0151">দূরবর্তী স্থান, USB, ইন্টারনেট ও টেলিযোগাযোগে ব্যবহৃত।</li></ul></div>
+<div class="ch2-pc con"><div class="pc-h" data-i18n="k0152">✗ অসুবিধা</div><ul class="ch6-pts"><li data-i18n="k0153">একবারে ১ বিট যায় বলে প্যারালালের তুলনায় গতি কিছুটা কম।</li><li data-i18n="k0154">বিটগুলো কখন শুরু ও শেষ হলো তা মেলানো (সিনক্রোনাইজেশন) জরুরি।</li></ul></div>
 </div>
 </div>
 <div class="ch2-tbl-wrap">
@@ -2172,16 +2236,16 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 <div class="ch2-item-head" data-i18n="k0176"><span>ক. অ্যাসিনক্রোনাস ট্রান্সমিশন (Asynchronous / Start–Stop)</span><button class="ref-pill m" data-ref="m_102" onclick="openRef('m_102')" type="button">📘 পৃ. ১০১</button></div>
 <p class="ch2-item-body" data-i18n="k0177">এখানে প্রেরক যখন খুশি <mark class="hl-y">একটি করে ক্যারেক্টার (৮ বিট)</mark> পাঠায় — দুটি ক্যারেক্টারের মাঝের বিরতি সমান নাও হতে পারে। প্রাপককে বোঝানোর জন্য প্রতিটি ক্যারেক্টারের শুরুতে <strong>১টি Start বিট</strong> ও শেষে <strong>১ বা ২টি Stop বিট</strong> যোগ করা হয়। <strong>উদাহরণ:</strong> কিবোর্ড থেকে কম্পিউটারে টাইপ করা (কখন কোন বোতাম চাপবে তার কোনো ঠিক সময় নেই!)।</p>
 <div class="ch2-pc-grid">
-<div class="ch2-pc pro"><div class="pc-h" data-i18n="k0178">✓ সুবিধা</div><ul><li data-i18n="k0179">প্রাইমারি স্টোরেজ (RAM/বাফার) লাগে না।</li><li data-i18n="k0180">কম ডেটা পাঠানোর জন্য সহজ ও সাশ্রয়ী।</li></ul></div>
-<div class="ch2-pc con"><div class="pc-h" data-i18n="k0181">✗ অসুবিধা</div><ul><li data-i18n="k0182">অতিরিক্ত Start/Stop বিটের কারণে দক্ষতা কম ($\approx 72.73\%$)।</li><li data-i18n="k0183">বেশি ডেটা পাঠাতে সময় বেশি লাগে।</li></ul></div>
+<div class="ch2-pc pro"><div class="pc-h" data-i18n="k0178">✓ সুবিধা</div><ul class="ch6-pts"><li data-i18n="k0179">প্রাইমারি স্টোরেজ (RAM/বাফার) লাগে না।</li><li data-i18n="k0180">কম ডেটা পাঠানোর জন্য সহজ ও সাশ্রয়ী।</li></ul></div>
+<div class="ch2-pc con"><div class="pc-h" data-i18n="k0181">✗ অসুবিধা</div><ul class="ch6-pts"><li data-i18n="k0182">অতিরিক্ত Start/Stop বিটের কারণে দক্ষতা কম ($\approx 72.73\%$)।</li><li data-i18n="k0183">বেশি ডেটা পাঠাতে সময় বেশি লাগে।</li></ul></div>
 </div>
 </div>
 <div class="ch2-item-card">
 <div class="ch2-item-head" data-i18n="k0184"><span>খ. সিনক্রোনাস ট্রান্সমিশন (Synchronous — ব্লক/প্যাকেট)</span><button class="ref-pill m" data-ref="m_104" onclick="openRef('m_104')" type="button">📘 পৃ. ১০২</button></div>
 <p class="ch2-item-body" data-i18n="k0185">এখানে ডেটা প্রথমে প্রাইমারি স্টোরেজে জমিয়ে <mark class="hl-y">ব্লক বা প্যাকেট আকারে</mark> (যেমন: ৮০–১৩২ বাইট) বিরতিহীনভাবে পাঠানো হয়। প্রতি ব্লকের শুরুতে <strong>Header</strong> ও শেষে <strong>Trailer</strong> থাকে (Start/Stop বিট লাগে না)। <strong>উদাহরণ:</strong> বড় ফাইল ট্রান্সফার, সার্ভার থেকে সার্ভারে ডেটা আদান-প্রদান।</p>
 <div class="ch2-pc-grid">
-<div class="ch2-pc pro"><div class="pc-h" data-i18n="k0186">✓ সুবিধা</div><ul><li data-i18n="k0187">দক্ষতা অনেক বেশি ($\approx 95.24\%$) এবং গতি দ্রুত।</li><li data-i18n="k0188">বড় ডেটা স্থানান্তরে সময় কম লাগে।</li></ul></div>
-<div class="ch2-pc con"><div class="pc-h" data-i18n="k0189">✗ অসুবিধা</div><ul><li data-i18n="k0190">প্রাইমারি স্টোরেজ ডিভাইস লাগে — <mark class="hl-r">তাই তুলনামূলক ব্যয়বহুল</mark>।</li><li data-i18n="k0191">সিস্টেম তৈরি ও সমন্বয় করা জটিল।</li></ul></div>
+<div class="ch2-pc pro"><div class="pc-h" data-i18n="k0186">✓ সুবিধা</div><ul class="ch6-pts"><li data-i18n="k0187">দক্ষতা অনেক বেশি ($\approx 95.24\%$) এবং গতি দ্রুত।</li><li data-i18n="k0188">বড় ডেটা স্থানান্তরে সময় কম লাগে।</li></ul></div>
+<div class="ch2-pc con"><div class="pc-h" data-i18n="k0189">✗ অসুবিধা</div><ul class="ch6-pts"><li data-i18n="k0190">প্রাইমারি স্টোরেজ ডিভাইস লাগে — <mark class="hl-r">তাই তুলনামূলক ব্যয়বহুল</mark>।</li><li data-i18n="k0191">সিস্টেম তৈরি ও সমন্বয় করা জটিল।</li></ul></div>
 </div>
 </div>
 <div class="ch2-item-card">
@@ -2791,6 +2855,8 @@ function syncDynamicLabels() {
     liveBtn.textContent = tr('🎙 লাইভ ভয়েস চালু (১ ক্লিকে মুখে প্রশ্ন-উত্তর)', '🎙 Start Live Voice (1-click Q&A)');
   }
   if (typeof window.updateAiCtx === 'function') window.updateAiCtx();
+  if (typeof window.updatePageFooters === 'function') window.updatePageFooters();
+  if (typeof window.syncNotePageJump === 'function') window.syncNotePageJump();
 }
 async function applyLang(lang, save) {
   if (lang === 'en') {
@@ -3555,7 +3621,7 @@ function renderHLBoxes() {
 })();
 function initLeadCaptions() {
   document.querySelectorAll('#noteInner li').forEach(li => {
-    if (li.closest('.fc-lab-body') || li.closest('.widget-card')) return;
+    if (li.closest('.fc-lab-body') || li.closest('.widget-card') || li.closest('.ch6-pts') || li.closest('.air-sub')) return;
     // Find first non-empty node (skip leading whitespace text)
     let first = li.firstChild;
     while (first && first.nodeType === 3 && !first.textContent.trim()) first = first.nextSibling;
@@ -4327,35 +4393,92 @@ function updateMeshLab() {
   }
 })();
 </script>
+<div id="notePageJump" aria-label="Go to page">
+  <span id="npjLbl">পৃ.</span>
+  <input id="npjInput" type="number" min="1" max="1" placeholder="1" onkeydown="if(event.key==='Enter') jumpToNotePage()" />
+  <span id="npjTot">/ 1</span>
+  <button type="button" onclick="jumpToNotePage()" title="Jump to page">↵</button>
+</div>
 <script id="in-page-num-js">
 (function(){
   const note = document.getElementById('noteArea');
   if (!note) return;
   const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-  const h3s = Array.from(note.querySelectorAll('h3'));
-  const total = h3s.length;
-  h3s.forEach((h, i) => {
-    let cur = h.nextElementSibling;
-    let last = h;
-    while (cur && cur.tagName !== 'H3' && cur.tagName !== 'H2' && !cur.classList.contains('dhap-sep')) {
-      last = cur;
-      cur = cur.nextElementSibling;
-    }
-    const p = document.createElement('div');
-    p.className = 'in-page-num';
-    p.dataset.pgI = String(i + 1); p.dataset.pgT = String(total);
-    p.textContent = tr(`— পৃষ্ঠা ${bn(i + 1)} / ${bn(total)} —`, `— Page ${i + 1} / ${total} —`);
-    if (last && last.parentNode) {
-      last.parentNode.insertBefore(p, last.nextSibling);
-    }
-  });
+  const _tr = (b, e) => (typeof tr === 'function' ? tr(b, e) : b);
+  if (!document.querySelector('.in-page-num')) {
+    const h3s = Array.from(note.querySelectorAll('h3'));
+    const total = h3s.length;
+    h3s.forEach((h, i) => {
+      let cur = h.nextElementSibling;
+      let last = h;
+      while (cur && cur.tagName !== 'H3' && cur.tagName !== 'H2' && !cur.classList.contains('dhap-sep')) {
+        last = cur;
+        cur = cur.nextElementSibling;
+      }
+      const p = document.createElement('div');
+      p.className = 'in-page-num';
+      p.dataset.pgI = String(i + 1); p.dataset.pgT = String(total);
+      p.textContent = _tr(`— পৃষ্ঠা ${bn(i + 1)} / ${bn(total)} —`, `— Page ${i + 1} / ${total} —`);
+      if (last && last.parentNode) {
+        last.parentNode.insertBefore(p, last.nextSibling);
+      }
+    });
+  }
   window.updatePageFooters = function() {
     document.querySelectorAll('.in-page-num').forEach(p => {
       const a = p.dataset.pgI, b = p.dataset.pgT;
-      if (a && b) p.textContent = tr(`— পৃষ্ঠা ${bn(a)} / ${bn(b)} —`, `— Page ${a} / ${b} —`);
+      if (a && b) p.textContent = _tr(`— পৃষ্ঠা ${bn(a)} / ${bn(b)} —`, `— Page ${a} / ${b} —`);
     });
   };
 })();
+
+window.jumpToNotePage = function() {
+  const inp = document.getElementById('npjInput');
+  if (!inp) return;
+  const footers = document.querySelectorAll('.in-page-num');
+  if (!footers.length) return;
+  const max = footers.length;
+  let n = parseInt(inp.value, 10);
+  if (isNaN(n) || n < 1) n = 1;
+  if (n > max) n = max;
+  inp.value = String(n);
+  const target = document.querySelector('.in-page-num[data-pg-i="' + n + '"]') || footers[n - 1];
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    target.style.transition = 'background 0.3s';
+    target.style.background = 'rgba(59, 130, 246, 0.18)';
+    setTimeout(() => { target.style.background = ''; }, 900);
+  }
+};
+window.positionNotePageJump = function() {
+  const npj = document.getElementById('notePageJump');
+  if (!npj) return;
+  const nav = document.querySelector('.gh-pw-nav') || document.querySelector('.gh-home-pill');
+  if (nav) {
+    const cs = getComputedStyle(nav);
+    const r = nav.getBoundingClientRect();
+    if (cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 10 && r.bottom > window.innerHeight - 80) {
+      npj.style.left = Math.round(r.right + 8) + 'px';
+      return;
+    }
+  }
+  npj.style.left = (window.innerWidth <= 800 ? 10 : 14) + 'px';
+};
+window.syncNotePageJump = function() {
+  const tot = document.querySelectorAll('.in-page-num').length;
+  const inp = document.getElementById('npjInput');
+  const totEl = document.getElementById('npjTot');
+  const lbl = document.getElementById('npjLbl');
+  if (inp && tot) inp.max = String(tot);
+  const _toBn = x => String(x).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  const _tr = (b, e) => (typeof tr === 'function' ? tr(b, e) : b);
+  if (totEl && tot) totEl.textContent = '/ ' + _tr(_toBn(tot), String(tot));
+  if (lbl) lbl.textContent = _tr('পৃ.', 'p.');
+  window.positionNotePageJump();
+};
+window.addEventListener('resize', window.positionNotePageJump);
+setTimeout(window.syncNotePageJump, 250);
+setTimeout(window.syncNotePageJump, 900);
 </script>
 </body>
 </html>

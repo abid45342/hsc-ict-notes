@@ -1699,6 +1699,70 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
   padding-left: 18px !important;
 }
 </style>
+<style id="parity-npj-pts-css">
+/* === PARITY UPDATE: DIRECT PAGE JUMP PILL & WHITE-DOT BULLETS === */
+#notePageJump {
+  position: fixed; bottom: 14px; left: 192px; z-index: 95;
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 10px;
+  font-size: 12px; color: var(--muted);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+}
+#notePageJump input {
+  width: 44px; padding: 2px 5px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--bg);
+  color: var(--text); font-size: 12px; text-align: center;
+  outline: none;
+}
+#notePageJump input:focus { border-color: var(--accent); }
+#notePageJump button {
+  background: var(--accent); color: #0b1118; border: none;
+  border-radius: 6px; padding: 2px 7px; font-size: 11px;
+  cursor: pointer; font-weight: 700;
+}
+html[data-theme="light"] #notePageJump button { color: #ffffff; }
+#notePageJump button:hover { opacity: 0.9; }
+@media (max-width: 800px) {
+  #notePageJump { bottom: 10px; left: 110px; padding: 3px 8px; gap: 4px; font-size: 11.5px; }
+  #notePageJump input { width: 38px; padding: 2px 3px; font-size: 11.5px; }
+}
+@media print { #notePageJump { display: none !important; } }
+
+#tocList { padding-bottom: 74px !important; }
+
+/* White-dot bullet list parity (.ch6-pts + .air-sub) */
+#noteInner ul.ch6-pts,
+#noteInner ul.air-sub {
+  margin: 6px 0 8px !important;
+  padding-left: 20px !important;
+  list-style-type: disc !important;
+}
+#noteInner ul.ch6-pts li,
+#noteInner ul.air-sub li {
+  margin: 4px 0 !important;
+  line-height: 1.66;
+  color: inherit;
+  border-left: none !important;
+  padding-left: 0 !important;
+  background: transparent !important;
+}
+#noteInner ul.ch6-pts li::marker,
+#noteInner ul.air-sub li::marker {
+  color: rgba(241, 245, 249, 0.90);
+  font-size: 0.92em;
+}
+html[data-theme="light"] #noteInner ul.ch6-pts li::marker,
+html[data-theme="light"] #noteInner ul.air-sub li::marker {
+  color: #334155;
+}
+#noteInner ul.ch6-pts li > strong:first-child,
+#noteInner ul.air-sub li > strong:first-child,
+#noteInner ul.air-sub li > .sub-k:first-child {
+  color: var(--cap-fg, var(--blue));
+  font-weight: 700;
+}
+</style>
 </head>
 <body>
 <div aria-labelledby="ghPwTitle" aria-modal="true" id="ghPwGate" role="dialog">
@@ -1847,7 +1911,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 <p class="doc-sub" data-i18n="k0013">এনসিটিবি ২০২৬–২৭ মূল বই (পৃ. ১৬২–২১১), মাহবুবুর রহমান ২০২৭ (পৃ. ৪৯৬–৬১৯), ২টি YouTube লেকচার (Rakib ও Emon) ও পাঞ্জেরী ২০২৬ টেস্ট পেপার <span class="ref-group">(#1–#162 CQ, #340–#424 ও ২০২৫ বোর্ড MCQ)</span>-এর সমন্বিত সংস্করণ</p>
 <blockquote>
 <p data-i18n="k0014"><strong>পড়ার নির্দেশিকা ও বৈশিষ্ট্য:</strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0015">প্রতিটি ধাপ <strong>একেবারে শূন্য থেকে পূর্বশর্ত মেনে (Zero Forward-Dependency)</strong> সাজানো হয়েছে — যাতে আগের ধাপ না পড়ে পরের ধাপে আটকে যেতে না হয় এবং নতুন ২০২৭ Python সিলেবাসের সকল টপিক <strong>পূর্ণাঙ্গ থাকে</strong>।</li>
 <li data-i18n="k0016"><strong>হাইলাইট সংকেত:</strong> <mark class="hl-y">মূল সংজ্ঞা ও গুরুত্বপূর্ণ নিয়ম</mark> এবং <mark class="hl-r">গুরুত্বপূর্ণ সতর্কতা ও সাধারণ ভুল</mark> — ওপরের <b>রিভিশন ফোকাস</b> বাটনে ক্লিক করলে কেবল এই জরুরি অংশগুলো ভেসে উঠবে।</li>
 <li data-i18n="k0017">প্রতিটি টপিকের নিচে পরিচ্ছন্ন <strong>প্রশ্নভাণ্ডার ড্রয়ার (▼)</strong> রয়েছে: <strong>ক/খ ও MCQ</strong> নিজে উত্তর যাচাই করার জন্য এবং <strong>পাঞ্জেরী CQ #1–#162</strong> বোর্ড-কলেজ তালিকা ও ক্লিকেবল রেফারেন্স পিলসহ — যাতে ক্লিক করলেই ডান পাশের ৪-বই প্যানে (এনসিটিবি / মাহবুব ২০২৭ / পাঞ্জেরী CQ / পাঞ্জেরী MCQ) সরাসরি দেখা যায়।</li>
@@ -1858,7 +1922,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 <hr/>
 <h2 data-i18n="k0019" id="১-অধ্যায়-পরিচিতি-রিসোর্স-সারসংক্ষেপ-ও-গুরুত্ব-স্তর">অধ্যায় পরিচিতি, রিসোর্স সারসংক্ষেপ ও গুরুত্ব স্তর</h2>
 <h3 id="১-১-পরীক্ষার-নম্বর-বণ্টন-ও-নতুন-২০২৭-সিলেবাসে-যা-বদলেছে"><input class="sub-cb" data-i18n-attr="a008" data-sub="py-sub-1" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k0020"><span class="h3-main">০.১ পরীক্ষার নম্বর বণ্টন ও নতুন ২০২৭ সিলেবাসে যা বদলেছে</span></div></h3>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0021"><strong>নতুন সিলেবাসের মূল পরিবর্তন:</strong> ২০২৫–২৬ পর্যন্ত পঞ্চম অধ্যায়ে <strong>C ভাষা</strong> পড়ানো হতো (<code>#include</code>, <code>stdio.h</code>, <code>scanf</code>, <code>printf</code>, <code>do-while</code>, <code>Array</code>)। <strong>২০২৬–২৭ এনসিটিবি মূল বই</strong> ও <strong>মাহবুব ২০২৭ সংস্করণে</strong> সি ভাষা বাদ দিয়ে <strong>১০০% Python</strong>, <strong>Computational Thinking</strong>, <strong>IPO চার্ট</strong>, <strong>Dry Run / Trace Table</strong>, <strong>Data Structures (<code>List</code>, <code>Tuple</code>, <code>String</code>, <code>Dictionary</code>, <code>Set</code>)</strong>, <strong>Function (<code>Contract</code>, <code>Scope</code>, <code>Decomposition</code>)</strong> এবং <strong>File Handling (<code>.txt</code>, <code>.csv</code>, <code>csv.DictReader</code>)</strong> যুক্ত করা হয়েছে।</li>
 <li data-i18n="k0022"><strong>পরীক্ষার নম্বর বণ্টন (২০১৬–২৫ বোর্ড ট্রেন্ড অনুযায়ী):</strong> সাধারণ বোর্ডে পঞ্চম অধ্যায় থেকে <strong>১টি CQ নিশ্চিত ও অধিকাংশ বোর্ডে ২টি CQ (২০/৫০ নম্বর)</strong> এবং <strong>৫–৬টি MCQ</strong> আসে (বিগত বোর্ড পরীক্ষায় মোট <strong>৯১টি মুদ্রিত CQ</strong> ও <strong>৮৬+ গুরুত্বপূর্ণ বোর্ড MCQ</strong> এই অধ্যায় থেকে এসেছে)।</li>
 <li data-i18n="k0023"><strong>সর্বাধিক কমন ২টি CQ কাঠামো (নতুন পাইথন সিলেবাসে):</strong></li>
@@ -1943,7 +2007,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 <ul class="ch6-pts"><li data-i18n="k2423"><strong>মূল সমস্যা:</strong> <mark class="hl-r">কম্পিউটার সরাসরি বাংলা বা ইংরেজি বোঝে না; সে বোঝে কেবল <code>0</code> ও <code>1</code></mark> (বাইনারি সংকেত)।</li><li data-i18n="k2424"><strong>সমাধান:</strong> মানুষের ভাষায় লেখা নির্দেশনাকে কম্পিউটারের বোধগম্য ভাষায় অনুবাদ করার পুরো প্রক্রিয়াই হলো <mark class="hl-y">প্রোগ্রাম, প্রজন্ম ও অনুবাদক</mark>।</li></ul>
 </blockquote>
 <h3 data-tier="B" id="২-১-প্রোগ্রাম-ও-প্রোগ্রামিং-ভাষা-কী-মাঝারি-tier-b-ক-খ"><input class="sub-cb" data-i18n-attr="a011" data-sub="py-sub-4" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k0066"><span class="h3-main">১.১ প্রোগ্রাম ও প্রোগ্রামিং ভাষা কী?</span><span class="h3-badges"><span class="tier-tag tier-b">মাঝারি (Tier B)</span><span class="qtype-tag">ক, খ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2345"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> অধ্যায় পরিচিতিতে পরীক্ষার নম্বর বণ্টন ও গুরুত্ব জানার পর এখন প্রোগ্রামিংয়ের মূল ভিত্তি দিয়ে শুরু করা হচ্ছে।</li><li data-i18n="k2346"><strong>সংজ্ঞা:</strong> কম্পিউটার দিয়ে কোনো সমস্যা সমাধানের জন্য সুশৃঙ্খলভাবে সাজানো নির্দেশনার সমষ্টিকে <mark class="hl-y">প্রোগ্রাম</mark> এবং তা লেখার নির্দিষ্ট নিয়ম ও শব্দভান্ডারকে <mark class="hl-y">প্রোগ্রামিং ভাষা</mark> বলে।</li><li data-i18n="k2347"><strong>বাস্তব উদাহরণ:</strong> রান্নার রেসিপির ধাপগুলো হলো প্রোগ্রাম, আর রেসিপিটি যে বাংলা বা ইংরেজি ভাষায় লেখা তা হলো প্রোগ্রামিং ভাষা।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0067"><strong><mark class="hl-y">সহজ ব্যাখ্যা:</mark></strong> কম্পিউটার দিয়ে কোনো সমস্যা সমাধানের জন্য ধারাবাহিকভাবে সাজানো নির্দেশনার সমষ্টিকে <strong>প্রোগ্রাম (Program)</strong> বলে। আর যে নির্দিষ্ট শব্দ, বর্ণ, অঙ্ক ও নিয়ম মেনে এই প্রোগ্রাম লেখা হয়, তাকে <strong>প্রোগ্রামিং ভাষা (Programming Language)</strong> এবং প্রোগ্রাম লেখার কৌশলকে <strong>প্রোগ্রামিং (Programming)</strong> বলে।</li>
 <li data-i18n="k0068"><strong>বইয়ে যেভাবে দেওয়া আছে (মূল পাঠ):</strong></li>
 <li data-i18n="k0069"><strong>এনসিটিবি ২০২৬–২৭ (<button class="ref-pill m" data-ref="p002" onclick="openRef('p002', this)" type="button">📘 পৃ. ১৬২</button>):</strong> <em>"কোনো সমস্যা সমাধানের জন্য কম্পিউটারকে যে ধারাবাহিক নির্দেশাবলি প্রদান করা হয় তাকে প্রোগ্রাম (Program) বলে। প্রোগ্রাম তৈরির প্রক্রিয়াকে বলা হয় প্রোগ্রামিং। আর যেসব নিয়ম, প্রতীক বা ভাষার মাধ্যমে এই নির্দেশাবলি লেখা হয়, তাকে প্রোগ্রামিং ভাষা বলে।"</em></li>
@@ -1951,13 +2015,13 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 </ul>
 <blockquote>
 <p data-i18n="k0071"><strong><mark class="hl-y">স্ট্যাটাস ও পরীক্ষা ফোকাস (২.১):</mark></strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0072"><strong>প্রায়োগিক দিক:</strong> <code>প্রোগ্রাম কী?</code> ও <code>প্রোগ্রামিং ভাষা কী?</code> সরাসরি <code>ক</code>-এ আসে (<code>২+</code> বোর্ড ও কলেজ প্রশ্ন)। প্রোগ্রামিংয়ের ৪টি উদ্দেশ্য হলো সমস্যা সমাধান, অটোমেশন, প্রযুক্তিগত উদ্ভাবন (AI/Data Science) ও সৃজনশীলতা।</li>
 </ul>
 </blockquote>
 <hr/>
 <h3 data-tier="A" id="২-২-প্রোগ্রামিং-ভাষার-৫-প্রজন্ম-1gl-5gl-উচ্চ-গুরুত্ব-tier-a-ক-খ-গ-mcq"><input class="sub-cb" data-i18n-attr="a012" data-sub="py-sub-5" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k0073"><span class="h3-main">১.২ প্রোগ্রামিং ভাষার ৫ প্রজন্ম (<code>1GL–5GL</code>)</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">ক, খ, গ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2348"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> প্রোগ্রামিং ভাষা কী তা জানার পর এবার সময়ের সাথে এই ভাষার পাঁচটি প্রজন্মের বিবর্তন দেখা যাক।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0074"><strong>সহজ ব্যাখ্যা ও বাস্তব উপমা (<code>Waiter</code> ও ভাষার বিবর্তন):</strong> প্রথম প্রজন্মের কম্পিউটারের সাথে কথা বলা ছিল শুধু <strong>০ ও ১</strong>-এর সুইচ টিপে কথা বলার মতো (অসম্ভব কঠিন)। দ্বিতীয় প্রজন্মে এল সংক্ষিপ্ত ইংরেজি সংকেত (<code>ADD</code>, <code>SUB</code>)। তৃতীয় প্রজন্মে মানুষের ইংরেজি ভাষার কাছাকাছি কোড লেখা শুরু হলো (<code>Python</code>, <code>C</code>, <code>Java</code>)। চতুর্থ প্রজন্মে ধাপ না লিখে শুধু কী ফল চাই তা বলা হয় (<code>SQL</code>)। আর পঞ্চম প্রজন্মে বুদ্ধিমান কম্পিউটার নিজেই যুক্তি খাটিয়ে সমাধান বের করে (<code>Prolog</code>)।</li>
 </ul>
 <div class="tbl-wrap compact"><table>
@@ -2008,7 +2072,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 </tr>
 </tbody>
 </table></div>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0101"><strong>মেশিন ভাষা বনাম অ্যাসেম্বলি ভাষা ও উচ্চস্তরের ভাষা (মাহবুব <button class="ref-pill m27" data-ref="p004" onclick="openRef('p004', this)" type="button">📗 পৃ. ৪৯৯</button>):</strong></li>
 <li data-i18n="k0102"><strong>উচ্চস্তরের ভাষায় লেখা প্রোগ্রাম = সোর্স প্রোগ্রাম (Source Program)</strong>, এবং মেশিন ভাষায় রূপান্তরিত প্রোগ্রাম = <strong>অবজেক্ট প্রোগ্রাম (Object Program)</strong>।</li>
 <li data-i18n="k0103"><strong>মধ্যস্তরের ভাষা:</strong> <code>C</code> ভাষাকে অনেক সময় <strong>Middle-Level Language</strong> বলা হয় (নিম্নস্তর + উচ্চস্তরের বৈশিষ্ট্য থাকায়)।</li>
@@ -2023,7 +2087,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 </ul>
 <blockquote class="is-trap">
 <p data-i18n="k0108"><strong><mark class="hl-r">স্ট্যাটাস ও পরীক্ষা ফোকাস (২.২):</mark></strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0109"><strong>অবশ্যপাঠ্য (<code>Tier S/A</code>):</strong> <code>Mnemonic কী?</code> (<code>ক</code> প্রশ্ন ৫+ বার), কোন ভাষায় <strong>অনুবাদক লাগে না</strong> (<code>1GL</code>/মেশিন ভাষা — <code>MCQ</code>), <strong><code>4GL</code></strong> উদাহরণ (<code>SQL</code> — প্রায় প্রতি বোর্ডে আসে), <strong><code>C</code></strong> = <code>Middle-level</code>, আর <strong>"উদ্দীপকের ভাষাটি মেশিন ভাষা থেকে কতটুকু সুবিধাজনক?"</strong> প্রশ্নে পোর্টেবিলিটি, ডিবাগিং ও ইংরেজি সাদৃশ্য লিখতে হয়।</li>
 <li data-i18n="k0110"><strong>⚠️ পরীক্ষার সতর্কতা:</strong> অ্যাসেম্বলি ভাষা মানুষের কিছুটা বোধগম্য হলেও এটি <strong>যন্ত্রনির্ভর (Machine Dependent)</strong> — <mark class="hl-r">এক প্রসেসরের অ্যাসেম্বলি কোড অন্য আর্কিটেকচারের প্রসেসরে সরাসরি চলে না</mark>।</li>
 </ul>
@@ -2031,7 +2095,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 <hr/>
 <details class="q-drawer"><summary data-i18n="k0111"><span class="qd-arrow">▶</span><span class="qd-title">প্রশ্নভাণ্ডার ১.২ — ভাষার প্রজন্ম (1GL–5GL): ক, খ, MCQ ও পাঞ্জেরী CQ তালিকা</span><span class="qd-badge">৩ ক্যাটাগরি · ১৫ প্রশ্ন · ৪২ CQ</span></summary><div class="q-drawer-body"><div class="cat-title" data-i18n="k0112"><span>১.</span> জ্ঞানমূলক ও অনুধাবনমূলক (ক ও খ)</div><div class="subcat-blk"><div class="subcat-head" data-i18n="k0113">মেশিন ভাষা, মেমোরি ও অ্যাসেম্বলি ভাষা (1GL–2GL)</div><div class="qa-row"><div class="qa-top" data-i18n="k0114"><span class="qa-q">১. প্রোগ্রাম, প্রোগ্রামের ভাষা, মেশিন ভাষা ও নিম্নস্তরের ভাষা কী?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k0115"><button class="r-link" data-ref="tpcq_12" onclick="openRef('tpcq_12')" type="button">#12 ক</button><button class="r-link" data-ref="tpcq_13" onclick="openRef('tpcq_13')" type="button">#13 ক</button><button class="r-link" data-ref="tpcq_19" onclick="openRef('tpcq_19')" type="button">#19 ক</button><button class="r-link" data-ref="tpcq_24" onclick="openRef('tpcq_24')" type="button">#24 ক</button><button class="r-link" data-ref="tpcq_30" onclick="openRef('tpcq_30')" type="button">#30 ক</button><button class="r-link" data-ref="tpcq_89" onclick="openRef('tpcq_89')" type="button">#89 ক</button><button class="r-link" data-ref="tpcq_103" onclick="openRef('tpcq_103')" type="button">#103 ক</button><button class="r-link" data-ref="tpcq_136" onclick="openRef('tpcq_136')" type="button">#136 ক</button></div><div class="qa-ans"><p data-i18n="k0116">কোনো সমস্যা সমাধানের জন্য কম্পিউটারের ভাষায় ধারাবাহিকভাবে লিখিত কমান্ড বা নির্দেশের সমষ্টিকে <b>প্রোগ্রাম</b> বলে। সরাসরি <code>0</code> ও <code>1</code> (হাই/লো ভোল্টেজ) দিয়ে লেখা কম্পিউটারের নিজস্ব ভাষাই মেশিন ভাষা বা নিম্নস্তরের ভাষা।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k0117"><span class="qa-q">২. ‘শব্দ ছাড়াই শুধু ০ ও ১ দিয়ে লেখা ভাষা’ বলতে কী বোঝায়?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k0118"><button class="r-link" data-ref="tpcq_16" onclick="openRef('tpcq_16')" type="button">#16 খ</button><button class="r-link" data-ref="tpcq_104" onclick="openRef('tpcq_104')" type="button">#104 খ</button></div><div class="qa-ans"><p data-i18n="k0119">এটি মেশিন ভাষা (<code>0, 1</code>), যা হাই/লো ভোল্টেজ (<code>1/0</code>) ভিত্তিক কম্পিউটারের নিজস্ব ভাষা। এটি অনুবাদক ছাড়াই সরাসরি ও অতি দ্রুত নির্বাহ হয়।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k0120"><span class="qa-q">৩. অ্যাসেম্বলি ভাষা, নেমোনিক ও অপকোড কী এবং এটি মেশিন ভাষা থেকে উন্নত কেন?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k0121"><button class="r-link" data-ref="tpcq_29" onclick="openRef('tpcq_29')" type="button">#29 ক</button><button class="r-link" data-ref="tpcq_87" onclick="openRef('tpcq_87')" type="button">#87 ক</button><button class="r-link" data-ref="tpcq_117" onclick="openRef('tpcq_117')" type="button">#117 ক</button><button class="r-link" data-ref="tpcq_126" onclick="openRef('tpcq_126')" type="button">#126 খ</button></div><div class="qa-ans"><p data-i18n="k0122">বাইনারি <code>0, 1</code>-এর বদলে মনে রাখার মতো সংক্ষিপ্ত ইংরেজি সংকেত বা <b>নেমোনিক</b> (<code>ADD</code>, <code>SUB</code>, <code>MUL</code>) ব্যবহার করায় অ্যাসেম্বলি ভাষায় প্রোগ্রাম লেখা ও ভুল ধরা মেশিন ভাষার চেয়ে অনেক সহজ। নির্দেশের কাজ বোঝানো অংশকে <b>অপকোড</b> ও যার ওপর কাজ হয় তাকে <b>অপারেন্ড</b> বলে।</p></div></div></div><div class="subcat-blk"><div class="subcat-head" data-i18n="k0123">মধ্যস্তর (C), কেস-সেনসিটিভ ও OOP বৈশিষ্ট্য</div><div class="qa-row"><div class="qa-top" data-i18n="k0124"><span class="qa-q">৪. ‘C’ কেন মধ্যম স্তরের ভাষা (Mid-level Language)?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k0125"><button class="r-link" data-ref="tpcq_28" onclick="openRef('tpcq_28')" type="button">#28 খ</button><button class="r-link" data-ref="tpcq_30" onclick="openRef('tpcq_30')" type="button">#30 খ</button><button class="r-link" data-ref="tpcq_62" onclick="openRef('tpcq_62')" type="button">#62 খ</button><button class="r-link" data-ref="tpcq_94" onclick="openRef('tpcq_94')" type="button">#94 খ</button><button class="r-link" data-ref="tpcq_108" onclick="openRef('tpcq_108')" type="button">#108 খ</button><button class="r-link" data-ref="tpcq_117" onclick="openRef('tpcq_117')" type="button">#117 খ</button><button class="r-link" data-ref="tpcq_161" onclick="openRef('tpcq_161')" type="button">#161 খ</button></div><div class="qa-ans"><p data-i18n="k0126">C-তে উচ্চস্তরের ভাষার মতো সহজ গাণিতিক-যৌক্তিক প্রোগ্রাম তৈরি করা যায়, আবার নিম্নস্তরের ভাষার মতো বিট, বাইট ও মেমোরি অ্যাড্রেস (Pointer, Bitwise) সরাসরি নিয়ন্ত্রণ করা যায় বলে একে মধ্যম স্তরের ভাষা বলে।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k0127"><span class="qa-q">৫. C একটি Case-sensitive ভাষা ও পোর্টেবল — ব্যাখ্যা করো</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k0128"><button class="r-link" data-ref="tpcq_19" onclick="openRef('tpcq_19')" type="button">#19 খ</button><button class="r-link" data-ref="tpcq_23" onclick="openRef('tpcq_23')" type="button">#23 খ</button><button class="r-link" data-ref="tpcq_24" onclick="openRef('tpcq_24')" type="button">#24 খ</button><button class="r-link" data-ref="tpcq_26" onclick="openRef('tpcq_26')" type="button">#26 খ</button><button class="r-link" data-ref="tpcq_59" onclick="openRef('tpcq_59')" type="button">#59 খ</button><button class="r-link" data-ref="tpcq_65" onclick="openRef('tpcq_65')" type="button">#65 খ</button><button class="r-link" data-ref="tpcq_67" onclick="openRef('tpcq_67')" type="button">#67 খ</button><button class="r-link" data-ref="tpcq_87" onclick="openRef('tpcq_87')" type="button">#87 খ</button><button class="r-link" data-ref="tpcq_88" onclick="openRef('tpcq_88')" type="button">#88 খ</button><button class="r-link" data-ref="tpcq_90" onclick="openRef('tpcq_90')" type="button">#90 খ</button><button class="r-link" data-ref="tpcq_93" onclick="openRef('tpcq_93')" type="button">#93 খ</button><button class="r-link" data-ref="tpcq_131" onclick="openRef('tpcq_131')" type="button">#131 খ</button><button class="r-link" data-ref="tpcq_149" onclick="openRef('tpcq_149')" type="button">#149 খ</button><button class="r-link" data-ref="tpcq_153" onclick="openRef('tpcq_153')" type="button">#153 খ</button></div><div class="qa-ans"><p data-i18n="k0129">C ভাষায় ছোট হাতের (<code>a-z</code>) এবং বড় হাতের (<code>A-Z</code>) বর্ণকে সম্পূর্ণ আলাদা হিসেবে গণ্য করা হয় (যেমন <code>int ict;</code> ও <code>int ICT;</code> দুটি ভিন্ন চলক, এবং <code>Printf</code> লিখলে Syntax Error দেয়)। এছাড়া এক মেশিনে লেখা C কোড সামান্য বা কোনো পরিবর্তন ছাড়াই অন্য কম্পিউটারে চালানো যায় বলে এটি পোর্টেবল (মেশিন-নিরপেক্ষ)।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k0130"><span class="qa-q">৬. সোর্স কোড, অবজেক্ট প্রোগ্রাম, 4GL ও মেশিন বনাম উচ্চস্তরের ভাষার পার্থক্য কী?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k0131"><button class="r-link" data-ref="tpcq_6" onclick="openRef('tpcq_6')" type="button">#6 ক</button><button class="r-link" data-ref="tpcq_50" onclick="openRef('tpcq_50')" type="button">#50 খ</button><button class="r-link" data-ref="tpcq_64" onclick="openRef('tpcq_64')" type="button">#64 খ</button><button class="r-link" data-ref="tpcq_74" onclick="openRef('tpcq_74')" type="button">#74 ক</button><button class="r-link" data-ref="tpcq_100" onclick="openRef('tpcq_100')" type="button">#100 ক</button><button class="r-link" data-ref="tpcq_107" onclick="openRef('tpcq_107')" type="button">#107 ক</button><button class="r-link" data-ref="tpcq_131" onclick="openRef('tpcq_131')" type="button">#131 ক</button><button class="r-link" data-ref="tpcq_154" onclick="openRef('tpcq_154')" type="button">#154 খ</button></div><div class="qa-ans"><p data-i18n="k0132">মানুষের বোধগম্য উচ্চস্তরের/অ্যাসেম্বলি কোড হলো <b>সোর্স কোড</b>; অনুবাদকের মাধ্যমে যন্ত্রের <code>0/1</code> ভাষায় রূপান্তরিত কোড হলো <b>অবজেক্ট কোড</b>। ডাটাবেজ ও দ্রুত অ্যাপ নির্মাণে ব্যবহৃত Non-procedural ভাষাকে <b>4GL</b> (যেমন <code>SQL</code>) বলে।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k0133"><span class="qa-q">৭. OOP (অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং), এনক্যাপসুলেশন, ইনহেরিটেন্স ও C বনাম C++</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k0134"><button class="r-link" data-ref="tpcq_9" onclick="openRef('tpcq_9')" type="button">#9 খ</button><button class="r-link" data-ref="tpcq_104" onclick="openRef('tpcq_104')" type="button">#104 ক</button><button class="r-link" data-ref="tpcq_125" onclick="openRef('tpcq_125')" type="button">#125 ক</button><button class="r-link" data-ref="tpcq_140" onclick="openRef('tpcq_140')" type="button">#140 ক</button><button class="r-link" data-ref="tpcq_144" onclick="openRef('tpcq_144')" type="button">#144 খ</button><button class="r-link" data-ref="tpcq_152" onclick="openRef('tpcq_152')" type="button">#152 ক</button></div><div class="qa-ans"><p data-i18n="k0135">বাস্তব জগতের অবজেক্ট ও ক্লাস-ভিত্তিক প্রোগ্রামিং পদ্ধতিই OOP (যেমন <code>C++</code>, <code>Java</code>)। ডেটা ও ফাংশনকে একটি ক্লাসে আবদ্ধ রাখাকে <b>এনক্যাপসুলেশন</b> এবং এক ক্লাসের বৈশিষ্ট্য অন্য ক্লাসে পাওয়ার পদ্ধতিকে <b>ইনহেরিটেন্স</b> বলে। C হলো Procedural ও C++ হলো OOP।</p></div></div></div><div class="cat-title" data-i18n="k0136"><span>২.</span> বোর্ড MCQ অনুশীলন (১ প্রশ্ন · ১ উত্তর)</div><div class="subcat-blk"><div class="subcat-head" data-i18n="k0137">ভাষার স্তর, নেমোনিক ও C বৈশিষ্ট্য MCQ</div><div class="qa-row"><div class="qa-top" data-i18n="k0138"><span class="qa-q">১. কোন ভাষায় অনুবাদকের প্রয়োজন হয় না?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_382" onclick="openRef('tpmcq_382')" type="button">#382</button></div><div class="qa-ans"><p data-i18n="k0139">মেশিন / যান্ত্রিক ভাষা (<button class="r-link mcq" data-ref="tpmcq_382" onclick="openRef('tpmcq_382')" type="button">#382</button>, রা. বো. '১৯)।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k0140"><span class="qa-q">২. ‘OPS5’ কোন প্রজন্মের প্রোগ্রামিং ভাষা?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_383" onclick="openRef('tpmcq_383')" type="button">#383</button></div><div class="qa-ans"><p data-i18n="k0141">পঞ্চম প্রজন্ম / 5GL (<button class="r-link mcq" data-ref="tpmcq_383" onclick="openRef('tpmcq_383')" type="button">#383</button>, কু. বো. '১৯ — সাথে Prolog ও Mercury)।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k0142"><span class="qa-q">৩. অ্যাসেম্বলি ভাষায় ভাগ করার অপকোড কোনটি?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k0143"><button class="r-link mcq" data-ref="bmcq_dha25_q3" onclick="openRef('bmcq_dha25_q3')" type="button">ঢা. ’২৫ #৩</button></div><div class="qa-ans"><p data-i18n="k0144"><code>DIV</code> (<button class="r-link mcq" data-ref="bmcq_dha25_q3" onclick="openRef('bmcq_dha25_q3')" type="button">ঢা. বো. '২৫ #৩</button>)।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k0145"><span class="qa-q">৪. অ্যাসেম্বলি ভাষার নেমোনিক: i. MUL · ii. SUP · iii. ADD — কোনটি সঠিক?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k0146"><button class="r-link mcq" data-ref="tpmcq_359" onclick="openRef('tpmcq_359')" type="button">দি. ’২৫ #359</button></div><div class="qa-ans"><p data-i18n="k0147">i ও iii সঠিক (<button class="r-link mcq" data-ref="tpmcq_359" onclick="openRef('tpmcq_359')" type="button">#359</button> — বিয়োগের সঠিক নেমোনিক <code>SUB</code>, <code>SUP</code> নয়)।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k0148"><span class="qa-q">৫. কৃত্রিম বুদ্ধিমত্তা (AI) প্রয়োগে ব্যবহৃত প্রোগ্রামিং ভাষা কোনটি?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k0149"><button class="r-link mcq" data-ref="bmcq_bar25_q16" onclick="openRef('bmcq_bar25_q16')" type="button">ব. ’২৫ #১৬</button></div><div class="qa-ans"><p data-i18n="k0150">LISP (<button class="r-link mcq" data-ref="bmcq_bar25_q16" onclick="openRef('bmcq_bar25_q16')" type="button">ব. বো. '২৫ #১৬</button>)।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k0151"><span class="qa-q">৬. C প্রোগ্রামিং ভাষা হলো: i. কেস সেনসিটিভ · ii. মধ্যম স্তরের ভাষা · iii. উচ্চ স্তরের ভাষা</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_376" onclick="openRef('tpmcq_376')" type="button">#376</button></div><div class="qa-ans"><p data-i18n="k0152">সঠিক উত্তর: i ও ii (<button class="r-link mcq" data-ref="tpmcq_376" onclick="openRef('tpmcq_376')" type="button">#376</button>, রা. বো. '২৪ — অনেকেই ভুল করে iii দাগায়!)।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k0153"><span class="qa-q">৭. C কোন ধরনের ভাষা এবং IEEE-স্বীকৃত সর্বশ্রেষ্ঠ ভাষা কোনটি?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k0154"><button class="r-link mcq" data-ref="bmcq_ctg25_q6" onclick="openRef('bmcq_ctg25_q6')" type="button">চ. ’২৫ #৬</button><button class="r-link mcq" data-ref="tpmcq_350" onclick="openRef('tpmcq_350')" type="button">#350</button></div><div class="qa-ans"><p data-i18n="k0155">C হলো সর্বজনীন (General purpose) ভাষা (<button class="r-link mcq" data-ref="bmcq_ctg25_q6" onclick="openRef('bmcq_ctg25_q6')" type="button">চ. বো. '২৫ #৬</button>); আর IEEE-স্বীকৃত সর্বশ্রেষ্ঠ ভাষা পাইথন (<button class="r-link mcq" data-ref="tpmcq_350" onclick="openRef('tpmcq_350')" type="button">#350</button>, ম. বো. '২৫)।</p></div></div></div><div class="cat-title" data-i18n="k0156"><span>৩.</span> সৃজনশীল ক্যাটাগরি (গ ও ঘ)</div><div class="subcat-blk"><div class="subcat-head" data-i18n="k0157">ভাষার প্রজন্ম ও উচ্চস্তরের ভাষার সুবিধা-বৈশিষ্ট্য</div><div class="cq-item"><div class="cq-head" data-i18n="k0158"><span class="cq-stem">৪র্থ প্রজন্মের (4GL) ভাষা বনাম ১ম প্রজন্মের (মেশিন) ভাষা</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_30" onclick="openRef('tpcq_30')" type="button">#30 সি. বো. '২৪</button></span></div><div class="cq-sub"><div class="cq-line" data-i18n="k0159"><span class="p-tag">ঘ.</span> পাপনের 4GL ও আপনের মেশিন ভাষার মধ্যে কোনটির ব্যবহার সুবিধাজনক? বিশ্লেষণপূর্বক মতামত দাও।</div></div></div><div class="cq-item"><div class="cq-head" data-i18n="k0160"><span class="cq-stem">৩য় প্রজন্মের উচ্চস্তরের ভাষা (C++) বৈশিষ্ট্য</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_100" onclick="openRef('tpcq_100')" type="button">#100 ঢা. কমার্স</button></span></div><div class="cq-sub"><div class="cq-line" data-i18n="k0161"><span class="p-tag">গ.</span> মিজান যে প্রজন্মের প্রোগ্রাম ভাষায় কাজ করে তার বৈশিষ্ট্যগুলো লেখো।</div></div></div><div class="cq-item"><div class="cq-head" data-i18n="k0162"><span class="cq-stem">হাই-লেভেল ভাষা বর্ণনা (সেন্ট যোসেফ উচ্চ মাধ্যমিক বিদ্যালয়)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_103" onclick="openRef('tpcq_103')" type="button">#103 সেন্ট যোসেফ</button></span></div><div class="cq-sub"><div class="cq-line" data-i18n="k0163"><span class="p-tag">গ.</span> উদ্দীপকে বর্ণিত হাইলেভেল ভাষা বিস্তারিত বর্ণনা করো। (অনুবাদক তুলনা ঘ অংশ প্রশ্নভাণ্ডার ২.২-এ দেখুন)</div></div></div></div><div class="extra-sec"><div class="extra-title" data-i18n="k0164">অতিরিক্ত অনুশীলন (Extra Problems)</div><div class="qa-row"><div class="qa-top" data-i18n="k0165"><span class="qa-q">অতিরিক্ত MCQ: মেমোরি (Volatile/RAM/Register), 4GL, সোর্স কোড, C/C++</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_349" onclick="openRef('tpmcq_349')" type="button">#349</button><button class="r-link mcq" data-ref="tpmcq_366" onclick="openRef('tpmcq_366')" type="button">#366</button><button class="r-link mcq" data-ref="tpmcq_367" onclick="openRef('tpmcq_367')" type="button">#367</button><button class="r-link mcq" data-ref="tpmcq_407" onclick="openRef('tpmcq_407')" type="button">#407</button><button class="r-link mcq" data-ref="tpmcq_410" onclick="openRef('tpmcq_410')" type="button">#410</button><button class="r-link mcq" data-ref="tpmcq_395" onclick="openRef('tpmcq_395')" type="button">#395</button><button class="r-link mcq" data-ref="tpmcq_365" onclick="openRef('tpmcq_365')" type="button">#365</button><button class="r-link mcq" data-ref="tpmcq_368" onclick="openRef('tpmcq_368')" type="button">#368</button><button class="r-link mcq" data-ref="tpmcq_405" onclick="openRef('tpmcq_405')" type="button">#405</button><button class="r-link mcq" data-ref="tpmcq_406" onclick="openRef('tpmcq_406')" type="button">#406</button></div><div class="qa-ans"><p data-i18n="k0166">Volatile মেমোরি: RAM (<button class="r-link mcq" data-ref="tpmcq_349" onclick="openRef('tpmcq_349')" type="button">#349</button>, <button class="r-link mcq" data-ref="tpmcq_366" onclick="openRef('tpmcq_366')" type="button">#366</button>); প্রসেসরের সবচেয়ে কাছের মেমোরি: রেজিস্টার (<button class="r-link mcq" data-ref="tpmcq_367" onclick="openRef('tpmcq_367')" type="button">#367</button>); 4GL/অতি-উচ্চস্তর (<button class="r-link mcq" data-ref="tpmcq_407" onclick="openRef('tpmcq_407')" type="button">#407</button>); সোর্স কোড (<button class="r-link mcq" data-ref="tpmcq_410" onclick="openRef('tpmcq_410')" type="button">#410</button>); মেশিন সুবিধা (<button class="r-link mcq" data-ref="tpmcq_395" onclick="openRef('tpmcq_395')" type="button">#395</button>); C ভাষা (<button class="r-link mcq" data-ref="tpmcq_365" onclick="openRef('tpmcq_365')" type="button">#365</button>); C++ জনক (<button class="r-link mcq" data-ref="tpmcq_368" onclick="openRef('tpmcq_368')" type="button">#368</button>); সর্বনিম্ন স্তর (<button class="r-link mcq" data-ref="tpmcq_405" onclick="openRef('tpmcq_405')" type="button">#405</button>, <button class="r-link mcq" data-ref="tpmcq_406" onclick="openRef('tpmcq_406')" type="button">#406</button>)।</p></div></div></div></div></details>
 <h3 data-tier="S" id="২-৩-অনুবাদক-প্রোগ্রাম-translator-program-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq"><input class="sub-cb" data-i18n-attr="a013" data-sub="py-sub-6" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k0167"><span class="h3-main">১.৩ অনুবাদক প্রোগ্রাম (<code>Translator Program</code>)</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">ক, খ, গ, ঘ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2349"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ১.২-এ দেখা গেছে উচ্চস্তরের ভাষা CPU সরাসরি বোঝে না, তাই মেশিন ভাষায় রূপান্তরের জন্য অনুবাদক প্রোগ্রাম প্রয়োজন।</li><li data-i18n="k2350"><strong>সংজ্ঞা:</strong> যে সিস্টেম সফটওয়্যার উৎস প্রোগ্রামকে (অ্যাসেম্বলি বা উচ্চস্তরের ভাষা) কম্পিউটারের বোধগম্য মেশিন ভাষায় (অবজেক্ট প্রোগ্রামে) রূপান্তর করে, তাকে <mark class="hl-y">অনুবাদক প্রোগ্রাম</mark> বলে।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0168"><strong>সহজ ব্যাখ্যা ও বাস্তব উপমা (<code>দুই বন্ধু ও দোভাষী</code>):</strong> ধরুন আপনি একজন <strong>বাংলাদেশি শিক্ষার্থী</strong> (<code>Python / Source Code</code>), আর আপনার কম্পিউটারের প্রসেসর কেবল <strong>চায়নিজ বোঝে</strong> (<code>Machine Code</code>)। মাঝখানের দোভাষীই হলো <strong>অনুবাদক প্রোগ্রাম</strong>।</li>
 <li data-i18n="k0169"><strong>কম্পাইলার (<code>Compiler</code>):</strong> দোভাষী আপনার পুরো ১০ পৃষ্ঠার চিঠি একসাথে পড়ে, সব ভুলের তালিকা একবারে দেয়, তারপর একসাথে পুরো চিঠিটি অনুবাদ করে। রান করার সময় এটি <strong>দ্রুত</strong> (<code>C</code>, <code>C++</code>)।</li>
 <li data-i18n="k0170"><strong>ইন্টারপ্রেটার (<code>Interpreter</code>):</strong> দোভাষী একটি করে লাইন পড়ে আর সাথে সাথে অনুবাদ করে। ১ম লাইনে ভুল থাকলে ওখানেই <strong>থেমে যায়</strong>; প্রতিবার রান করতে গেলে নতুন করে অনুবাদ হয় বলে কিছুটা ধীর (<code>5 থেকে 25 গুণ</code>), কিন্তু <strong>ডিবাগিং সহজ</strong> ও <strong>মেমোরি কম লাগে</strong> — <strong>Python এটিই ব্যবহার করে</strong>।</li>
@@ -2087,7 +2151,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 </tr>
 </tbody>
 </table></div>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0199"><strong>বইয়ে যেভাবে দেওয়া আছে (মূল পাঠ):</strong></li>
 <li data-i18n="k0200"><strong>এনসিটিবি ২০২৬–২৭ (<button class="ref-pill m" data-ref="p007" onclick="openRef('p007', this)" type="button">📘 পৃ. ১৬৩–১৬৪</button>):</strong> <em>"সোর্স কোড (Source Code) থেকে মেশিন কোড (Machine Code)-এ রূপান্তরের জন্য যে প্রোগ্রাম ব্যবহৃত হয় তাকে অনুবাদক প্রোগ্রাম (Translator Program) বলে।"</em> কম্পাইলার ও ইন্টারপ্রেটারের তুলনা ও <strong>Python-কে ইন্টারপ্রেটেড ভাষা</strong> হিসেবে চিহ্নিতকরণ।</li>
 <li data-i18n="k0201"><strong>মাহবুব ২০২৭ (<button class="ref-pill m27" data-ref="p008" onclick="openRef('p008', this)" type="button">📗 পৃ. ৪৯৯–৫০২</button>):</strong> <em>"যে প্রোগ্রামের মাধ্যমে উৎস (সোর্স) প্রোগ্রামকে বস্তু (অবজেক্ট) প্রোগ্রামে পরিণত করা হয়, তাকে অনুবাদক প্রোগ্রাম বলে।"</em> ইন্টারপ্রেটারে প্রোগ্রাম কার্যকরী করতে কম্পাইলারের তুলনায় <em>"৫ থেকে ২৫ গুণ বেশি সময় লাগে"</em>।</li>
@@ -2095,7 +2159,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 </ul>
 <blockquote class="is-trap">
 <p data-i18n="k0203"><strong><mark class="hl-r">স্ট্যাটাস ও পরীক্ষা ফোকাস (২.৩):</mark></strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0204"><strong>সবচেয়ে জনপ্রিয় CQ (<code>Cum/Dha/Ctg/Bar '17–'25</code>, ১০+ বার):</strong> উদ্দীপকের ছাত্র-১ পুরো কোড একবারে অনুবাদ করেন (<code>Compiler</code>), আর ছাত্র-২ লাইন-বাই-লাইন অনুবাদ করে ভুল ঠিক করেন (<code>Interpreter</code>) $\implies$ <strong>গ:</strong> অনুবাদকদ্বয় চিহ্নিত করুন ও কাজ ব্যাখ্যা করুন; <strong>ঘ:</strong> কোনটি ডিবাগিং-এ সুবিধাজনক ও কোনটি দ্রুতগতির — তুলনা ও সিদ্ধান্ত দিন।</li>
 <li data-i18n="k2479"><strong>Python-এর অনুবাদক:</strong> ভেতরে কোড আগে <code>.pyc</code> Bytecode-এ কম্পাইল হয়ে <code>PVM</code>-এ চললেও HSC বোর্ড অনুযায়ী Python একটি <strong>ইন্টারপ্রেটেড ভাষা</strong>।</li><li data-i18n="k2480"><strong>বইয়ের সংশোধনী (<code>মাহবুব <button class="ref-pill m27" data-ref="p010" onclick="openRef('p010', this)" type="button">📗 পৃ. ৫০১–৫০২</button></code>):</strong> রো-৬ ও রো-১০ উল্টাপাল্টা ছাপা রয়েছে — সঠিক নিয়ম হলো: <em>ইন্টারপ্রেটার প্রতিবার রান করার সময় অনুবাদ করে</em>, আর <em>কম্পাইলার বড় প্রোগ্রামে দ্রুত এক্সিকিউশনের জন্য বেশি ব্যবহৃত হয়</em>।</li>
 </ul>
@@ -2118,9 +2182,9 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 <div class="dhap-sep" data-i18n="k0250"><span>ধাপ ১ সমাপ্ত</span></div>
 <h2 data-i18n="k0251" id="৩-ধাপ-২-প্রোগ্রাম-ডিজাইন-মডেল-oop-ও-প্রোগ্রামের-ত্রুটি-৫-৪">ধাপ ২ — প্রোগ্রাম ডিজাইন মডেল, <code>OOP</code> ও প্রোগ্রামের ত্রুটি (<code>৫.৪</code>)</h2>
 <h3 data-tier="A" id="৩-১-তিনটি-প্রোগ্রাম-ডিজাইন-মডেল-structured-modular-oop-উচ্চ-গুরুত্ব-tier-a-খ-গ-mcq"><input class="sub-cb" data-i18n-attr="a014" data-sub="py-sub-7" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k0252"><span class="h3-main">২.১ তিনটি প্রোগ্রাম ডিজাইন মডেল (<code>Structured</code>, <code>Modular</code>, <code>OOP</code>)</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">খ, গ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2351"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ধাপ ১-এ ভাষা ও অনুবাদক জানার পর এখন বড় প্রোগ্রাম কীভাবে সুশৃঙ্খলভাবে ডিজাইন করা হয় তা শেখা হচ্ছে। <em>(নোট: এখানে কেবল ধারণাগত কাঠামো শেখা হবে; কোড-ভিত্তিক চলক ও ফাংশন যথাক্রমে ধাপ ৪ ও ধাপ ৮-এ রয়েছে)</em></li><li data-i18n="k2352"><strong>সংজ্ঞা:</strong> বড় ও জটিল প্রোগ্রামকে সুশৃঙ্খল, পঠনযোগ্য ও সহজে রক্ষণাবেক্ষণযোগ্য করার কাঠামোগত পদ্ধতিকে <mark class="hl-y">প্রোগ্রাম ডিজাইন মডেল</mark> বলে।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0253"><strong>সহজ ব্যাখ্যা:</strong> বড় বাড়ি বানানোর আগে যেমন নকশা লাগে, তেমনই বড় সফটওয়্যার গোছালো ও ত্রুটিমুক্ত রাখতে তিনটি নকশা বা <strong>ডিজাইন মডেল</strong> ব্যবহার করা হয়:</li>
-<li><span data-i18n="k0254"><strong>কাঠামোগত প্রোগ্রামিং (<code>Structured Programming</code>):</strong> কোড ধাপে ধাপে তিনটি নিয়মে চলে —</span><ul>
+<li><span data-i18n="k0254"><strong>কাঠামোগত প্রোগ্রামিং (<code>Structured Programming</code>):</strong> কোড ধাপে ধাপে তিনটি নিয়মে চলে —</span><ul class="ch6-pts">
 <li data-i18n="k0255"><strong>Sequence (অনুক্রম):</strong> লাইনের পর লাইন ক্রমানুসারে কাজ (<code>Input → Process → Output</code>)।</li>
 <li data-i18n="k0256"><strong>Selection (বাছাই):</strong> শর্ত মেনে সিদ্ধান্ত নেওয়া (<code>if</code>, <code>if-else</code>)।</li>
 <li data-i18n="k0257"><strong>Iteration / Loop (পুনরাবৃত্তি):</strong> একই কাজ শর্ত সাপেক্ষে বারবার করা (<code>for</code>, <code>while</code>)।</li>
@@ -2155,7 +2219,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 </tr>
 </tbody>
 </table></div>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0269"><strong>বইয়ে যেভাবে দেওয়া আছে (মূল পাঠ):</strong></li>
 <li data-i18n="k0270"><strong>এনসিটিবি ২০২৬–২৭ (<button class="ref-pill m" data-ref="p011" onclick="openRef('p011', this)" type="button">📘 পৃ. ১৬৪–১৬৫</button>):</strong> স্ট্রাকচার্ড, মডুলার ও OOP-এর মূল ধারণা এবং <code>Sequence-Selection-Iteration</code> প্রবাহ।</li>
 <li data-i18n="k0271"><strong>মাহবুব ২০২৭ (<button class="ref-pill m27" data-ref="p012" onclick="openRef('p012', this)" type="button">📗 পৃ. ৫০২–৫০৪</button>):</strong> <em>"প্রোগ্রামকে সুশৃঙ্খল, সহজবোধ্য, নির্ভুল ও রক্ষণাবেক্ষণযোগ্য করার জন্য প্রোগ্রামাররা বিভিন্ন ধরনের কাঠামো বা পদ্ধতি অনুসরণ করেন। এসব কাঠামো বা পদ্ধতিকে প্রোগ্রাম ডিজাইন মডেল বলা হয়।"</em></li>
@@ -2200,7 +2264,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 </table></div>
 <blockquote>
 <p data-i18n="k0293"><strong><mark class="hl-y">স্ট্যাটাস ও পরীক্ষা ফোকাস (৩.২):</mark></strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0294"><strong>সেরা কৌশল (<code>MCQ</code> ও <code>খ</code>):</strong> <em>"একই নাম, ভিন্ন আচরণ"</em> = <strong>Polymorphism</strong>; <em>"পুনর্ব্যবহার / Parent $\to$ Child"</em> = <strong>Inheritance</strong>; <em>"তথ্যের নিরাপত্তা / ডেটা লুকানো"</em> = <strong>Encapsulation</strong>; <em>"জটিলতা আড়াল করে মূল কাজ দেখানো"</em> = <strong>Abstraction</strong>।</li>
 </ul>
 </blockquote>
@@ -2209,7 +2273,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 <blockquote class="is-trap">
 <ul class="ch6-pts"><li data-i18n="k2425"><strong>সিলেবাস পরিবর্তন:</strong> পুরোনো বইয়ের ৭ ধাপের <code>PDLC</code> বাদ দিয়ে নতুন ২০২৬–২৭ এনসিটিবি ও ২০২৭ মাহবুব বইয়ে <code>Computational Thinking + IPO + Dry Run</code> (<code>ধাপ ৩</code>) যুক্ত করা হয়েছে।</li><li data-i18n="k2426"><strong>কেন ২.৩ গুরুত্বপূর্ণ:</strong> নতুন বইয়ের <code>Dry Run</code>, <code>Indentation</code>, <code>Dictionary</code> ও <code>try-except</code>-এ <code>Bug/Error</code> রয়েছে এবং বোর্ড <code>ক/খ/MCQ</code>-তে এগুলো নিয়মিত আসে।</li></ul>
 </blockquote>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0297"><strong>বাগ (<code>Bug</code>) ও ডিবাগিং (<code>Debugging</code>):</strong> প্রোগ্রামের যেকোনো ভুলকে <strong>বাগ (Bug)</strong> বলে (মথ পোকার ঐতিহাসিক গল্প থেকে), আর এই ভুল খুঁজে বের করে সংশোধন করার প্রক্রিয়াকে <strong>ডিবাগিং (Debugging)</strong> বলে।</li>
 </ul>
 <div class="tbl-wrap compact"><table>
@@ -2244,7 +2308,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 </table></div>
 <blockquote class="is-trap">
 <p data-i18n="k0314"><strong><mark class="hl-r">স্ট্যাটাস ও পরীক্ষা ফোকাস (৩.৩):</mark></strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0315"><strong><code>খ</code> বোর্ডের প্রিয় প্রশ্ন:</strong> <em>"সিনট্যাক্স এররের চেয়ে লজিক্যাল এরর বেশি ক্ষতিকর / সংশোধন করা কঠিন কেন?"</em> — কারণ সিনট্যাক্স এরর অনুবাদক নিজেই ধরিয়ে দেয় ও প্রোগ্রাম রান করতে দেয় না; কিন্তু লজিক্যাল এররে প্রোগ্রাম কোনো এরর ছাড়াই চলে এবং ভুল ফলাফল দেয়, তাই ব্যবহারকারী ভুল ফলাফলকেই সত্য ভেবে ক্ষতিগ্রস্ত হতে পারে।</li>
 </ul>
 </blockquote>
@@ -2262,7 +2326,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 <ul class="ch6-pts"><li data-i18n="k2427"><strong>মূল নীতি:</strong> সরাসরি কি-বোর্ডে কোড টাইপ করার আগে <mark class="hl-y">মাথায় ও কাগজে সমাধান সাজাতে হবে</mark>।</li><li data-i18n="k2428"><strong>৫-ধাপ ক্রম:</strong> <code>Computational Thinking → IPO → Algorithm → Flowchart → Dry Run / Trace Table</code>।</li></ul>
 </blockquote>
 <h3 data-tier="A" id="৪-১-কম্পিউটেশনাল-থিঙ্কিং-computational-thinking-উচ্চ-গুরুত্ব-tier-a-ক-খ-গ"><input class="sub-cb" data-i18n-attr="a017" data-sub="py-sub-10" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k0367"><span class="h3-main">৩.১ কম্পিউটেশনাল থিঙ্কিং (<code>Computational Thinking</code>)</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">ক, খ, গ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2357"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ধাপ ২-এ ডিজাইন মডেল ও ত্রুটি সম্পর্কে জানার পর এখন কোড লেখার আগে সমস্যা বিশ্লেষণের মানসিক কৌশল শেখা হচ্ছে।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0368"><strong><mark class="hl-y">সহজ ব্যাখ্যা:</mark></strong> কম্পিউটার যেন বুঝতে ও সমাধান করতে পারে, সেভাবে যুক্তি দিয়ে সমস্যা বিশ্লেষণ করার চিন্তাপদ্ধতিকেই <strong>কম্পিউটেশনাল থিঙ্কিং</strong> বলে। এটি কোনো প্রোগ্রামিং ভাষা নয়, বরং <strong>কোড লেখার আগের মানসিক প্রস্তুতি</strong>। এর <strong>৪টি ধাপ</strong>:</li>
 <li data-i18n="k0369"><strong>সমস্যা ভাগ করা (<code>Decomposition</code>):</strong> বিশাল সমস্যাকে ছোট ছোট অংশে ভাগ করা। <em>(যেমন: রেজাল্ট সিস্টেম $\to$ ইনপুট, যোগ, গড়, গ্রেড, প্রিন্ট)</em></li>
 <li data-i18n="k0370"><strong>প্যাটার্ন খোঁজা (<code>Pattern Recognition</code>):</strong> একই নিয়ম বারবার কোথায় ঘটছে তা ধরা। <em>(যেমন: ২ জনের গড় যে নিয়মে বের হয়, ১০০ জনের গড়েও একই লুপ কাজ করবে)</em></li>
@@ -2274,7 +2338,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 </ul>
 <hr/>
 <h3 data-tier="A" id="৪-২-সমস্যা-বিশ্লেষণ-ও-ipo-মডেল-input-process-output-উচ্চ-গুরুত্ব-tier-a-গ-নতুন-সিলেবাস-cq"><input class="sub-cb" data-i18n-attr="a018" data-sub="py-sub-11" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k0376"><span class="h3-main">৩.২ সমস্যা বিশ্লেষণ ও <code>IPO</code> মডেল (<code>Input–Process–Output</code>)</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">গ (নতুন সিলেবাস CQ)</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2358"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ৩.১-এ সমস্যা বিশ্লেষণের পদ্ধতি শেখার পর এখন সেটিকে Input, Process ও Output ছকে রূপান্তর করা হচ্ছে।</li><li data-i18n="k2359"><strong>সংজ্ঞা:</strong> কোনো সমস্যা সমাধানের আগে প্রয়োজনীয় উপাত্ত (<code>Input</code>), প্রক্রিয়াকরণ ধাপ (<code>Process</code>) এবং কাঙ্ক্ষিত ফলাফল (<code>Output</code>) আলাদা করে সাজানোর কাঠামোকে <mark class="hl-y">IPO মডেল</mark> বলে।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0377"><strong><mark class="hl-y">সহজ ব্যাখ্যা:</mark></strong> যেকোনো প্রোগ্রাম লেখার আগে ৩টি প্রশ্ন করলে পুরো প্রোগ্রাম পরিষ্কার হয়ে যায়: <strong>১. কী নেব (<code>Input</code>)? ২. কী হিসাব/সিদ্ধান্ত করব (<code>Process</code>)? ৩. কী দেখাব (<code>Output</code>)?</strong></li>
 <li data-i18n="k0378"><strong>উদাহরণ (তিনটি সংখ্যার গড় ও লিস্টের গড় — <code>মাহবুব <button class="ref-pill m27" data-ref="p015" onclick="openRef('p015', this)" type="button">📗 পৃ. ৫০৯</button></code>, <code>এনসিটিবি CQ</code>):</strong></li>
 </ul>
@@ -2310,13 +2374,13 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 </table></div>
 <blockquote>
 <p data-i18n="k0388"><strong><mark class="hl-y">স্ট্যাটাস ও পরীক্ষা ফোকাস (৪.২):</mark></strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0389"><strong>নতুন সিলেবাসের নিশ্চিত <code>গ</code> প্রশ্ন (<code>এনসিটিবি CQ #1, #2, #3</code> ও <code>মাহবুব CQ #7, #10</code>):</strong> <em>"উদ্দীপকের সমস্যাটি সমাধানের জন্য একটি </em><em>IPO Chart</em><em> তৈরি করো।"</em> — ঠিক উপরের ৩-সারির টেবিলটি এঁকে <code>Input</code>, <code>Process</code> ও <code>Output</code> লিখে দিলেই পূর্ণ নম্বর মিলবে।</li>
 </ul>
 </blockquote>
 <hr/>
 <h3 data-tier="S" id="৪-৩-অ্যালগরিদম-ও-ফ্লোচার্ট-algorithm-flowchart-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq"><input class="sub-cb" data-i18n-attr="a019" data-sub="py-sub-12" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k0390"><span class="h3-main">৩.৩ অ্যালগরিদম ও ফ্লোচার্ট (<code>Algorithm &amp; Flowchart</code>)</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">ক, খ, গ, ঘ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2360"><strong>সংজ্ঞা:</strong> সমস্যা সমাধানের ধাপে ধাপে লিখিত সুনির্দিষ্ট ও সসীম যৌক্তিক বিবরণকে <mark class="hl-y">অ্যালগরিদম</mark> এবং তার চিত্রভিত্তিক উপস্থাপনাকে <mark class="hl-y">ফ্লোচার্ট</mark> বলে।</li><li data-i18n="k2361"><strong>বাস্তব উদাহরণ:</strong> কোথাও যাওয়ার লিখিত নির্দেশনা হলো অ্যালগরিদম, আর গুগল ম্যাপের তীরচিহ্নসহ নকশা হলো ফ্লোচার্ট।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0391"><strong>অ্যালগরিদম (<code>Algorithm</code>):</strong> মুসলিম গণিতবিদ <strong>মুসা আল খারিজমি</strong>-এর নামানুসারে এর নাম। সমস্যা সমাধানের <strong>ধাপে ধাপে লিখিত সুনির্দিষ্ট ও সসীম যৌক্তিক ধারাবাহিকতাকে</strong> অ্যালগরিদম বলে। (বৈশিষ্ট্য: সুনির্দিষ্ট ইনপুট-আউটপুট, স্পষ্টতা, সসীম ধাপ, কার্যকারিতা)।</li>
 <li data-i18n="k0392"><strong>ফ্লোচার্ট (<code>Flowchart</code>):</strong> অ্যালগরিদমের <strong>জ্যামিতিক চিত্ররূপ</strong>।</li>
 </ul>
@@ -2374,7 +2438,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 </table></div>
 <blockquote class="is-trap">
 <p data-i18n="k0413"><strong>বইয়ে যেভাবে দেওয়া আছে (অ্যালগরিদম বনাম ফ্লোচার্ট — এনসিটিবি <button class="ref-pill m" data-ref="p018" onclick="openRef('p018', this)" type="button">📘 পৃ. ১৬৭–১৬৮</button> ও মাহবুব <button class="ref-pill m27" data-ref="p019" onclick="openRef('p019', this)" type="button">📗 পৃ. ৫১২</button>):</strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0414"><strong>এনসিটিবি (<button class="ref-pill m" data-ref="p020" onclick="openRef('p020', this)" type="button">📘 পৃ. ১৬৮</button>):</strong> অ্যালগরিদম বর্ণনামূলক ও ধাপে ধাপে লেখা; ফ্লোচার্ট চিত্রভিত্তিক, তাই ফ্লো-কন্ট্রোল ও শাখা-প্রশাখা দ্রুত চোখে পড়ে।</li>
 <li data-i18n="k0415"><strong>মাহবুব (<button class="ref-pill m27" data-ref="p021" onclick="openRef('p021', this)" type="button">📗 পৃ. ৫১২</button>):</strong> <em>"অ্যালগরিদম বর্ণনানির্ভর; ফ্লোচার্ট চিত্রনির্ভর। ফ্লোচার্ট দেখে প্রোগ্রাম বুঝতে সময় কম লাগে, প্রবাহের দিক অনুধাবন করা যায় এবং ভুলত্রুটি খুঁজে বের করা সহজ।"</em></li>
 </ul>
@@ -2686,7 +2750,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 </div>
 </div></details>
 <h3 data-tier="S" id="৪-৪-ড্রাই-রান-dry-run-ও-ট্রেস-টেবিল-trace-table-অতি-জরুরি-tier-s-গ-ঘ-mcq"><input class="sub-cb" data-i18n-attr="a020" data-sub="py-sub-13" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k0711"><span class="h3-main">৩.৪ ড্রাই রান (<code>Dry Run</code>) ও ট্রেস টেবিল (<code>Trace Table</code>)</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">গ, ঘ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2362"><strong>সংজ্ঞা:</strong> কম্পিউটারে কোড চালানোর আগে কাগজে-কলমে প্রতিটি ধাপে চলকের মান পরিবর্তন যাচাই করাকে <mark class="hl-y">ড্রাই রান</mark> এবং সেই মানের সারণিকে <mark class="hl-y">ট্রেস টেবিল</mark> বলে।</li><li data-i18n="k2363"><strong>বাস্তব উদাহরণ:</strong> ম্যাচ খেলার আগে হোয়াইটবোর্ডে প্রতিটি চালের ফলাফল লিখে যাচাই করাই ড্রাই রান ও ট্রেস টেবিল।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0712"><strong><mark class="hl-y">সহজ ব্যাখ্যা:</mark></strong> কম্পিউটারে কোড রান করার আগেই <strong>খাতা-কলমে নিজেই কম্পিউটার সেজে</strong> প্রতিটি লাইন ধাপে ধাপে চালিয়ে দেখা এবং কোন ধাপে কোন ভ্যারিয়েবলের মান কত হচ্ছে তা একটি ছকে লেখাকে <strong>ড্রাই রান (Dry Run)</strong> ও সেই ছককে <strong>ট্রেস টেবিল (Trace Table)</strong> বলে। <strong>লজিক্যাল এরর</strong> ধরার এবং নতুন সিলেবাসে বোর্ডের <code>গ/ঘ</code> প্রশ্ন উত্তর করার এটিই সেরা অস্ত্র।</li>
 <li data-i18n="k0713"><strong>বইয়ে যেভাবে দেওয়া আছে (<code>মাহবুব <button class="ref-pill m27" data-ref="p022" onclick="openRef('p022', this)" type="button">📗 পৃ. ৫১২</button></code>, <code>এনসিটিবি <button class="ref-pill m" data-ref="p023" onclick="openRef('p023', this)" type="button">📘 পৃ. ১৬৮</button></code>):</strong> <em>"কোড লেখার আগে খাতা-কলমে অ্যালগরিদম চালিয়ে পরীক্ষাকে ড্রাই রান বলে। এর মাধ্যমে কোডের ভুল বা বাগ (Bug) আগেই ধরা পড়ে।"</em></li>
 </ul>
@@ -2750,9 +2814,9 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 <h4 data-i18n="k0729" id="cq-১-ত্রিভুজের-ক্ষেত্রফল-ও-বৃত্তের-ক্ষেত্রফল-ধ্রুবক-pi-3-1416-মাহবুব-পৃ-৫১১-৫৮৮-ও-বোর্ড-কমন">CQ-১: ত্রিভুজের ক্ষেত্রফল ও বৃত্তের ক্ষেত্রফল (ধ্রুবক <code>PI = 3.1416</code>) — <strong>[মাহবুব <button class="ref-pill m27" data-ref="p025" onclick="openRef('p025', this)" type="button">📗 পৃ. ৫১১</button> <button class="ref-pill m27" data-ref="p026" onclick="openRef('p026', this)" type="button">📗 পৃ. ৫৮৮</button> ও বোর্ড কমন]</strong></h4>
 <p data-i18n="k0730"><strong>প্রশ্ন (উদ্দীপক):</strong> একটি ত্রিভুজের ভূমি (<code>b</code>) এবং উচ্চতা (<code>h</code>) অথবা বৃত্তের ব্যাসার্ধ (<code>r</code>) দেওয়া থাকলে ক্ষেত্রফল নির্ণয়ের জন্য অ্যালগরিদম, ফ্লোচার্ট ও পাইথন প্রোগ্রাম লেখো।</p>
 <p data-i18n="k0731"><strong>অ্যালগরিদম ও ফ্লোচার্ট (ত্রিভুজের ক্ষেত্রফল):</strong></p>
-<ul>
+<ul class="ch6-pts">
 <li><strong data-i18n="k0732">অ্যালগরিদম:</strong>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0733">ধাপ ১: শুরু করি।</li>
 <li data-i18n="k0734">ধাপ ২: ত্রিভুজের ভূমি <code>b</code> এবং উচ্চতা <code>h</code>-এর মান গ্রহণ করি।</li>
 <li data-i18n="k0735">ধাপ ৩: <code>area = 0.5 * b * h</code> সূত্র ব্যবহার করে ক্ষেত্রফল নির্ণয় করি।</li>
@@ -2779,7 +2843,7 @@ area = <span class="ck-py-num">0.5</span> * b * h
 <h4 data-i18n="k0746" id="cq-২-সেলসিয়াস-xmathx17xmathx-ফারেনহাইট-তাপমাত্রা-রূপান্তর-চট্টগ্রাম-২৫-কুমিল্লা-২৪-রাজশাহী-২৩-রূপান্তরিত">CQ-২: সেলসিয়াস $\leftrightarrow$ ফারেনহাইট তাপমাত্রা রূপান্তর — <strong>[চট্টগ্রাম '২৫, কুমিল্লা '২৪, রাজশাহী '২৩ রূপান্তরিত]</strong></h4>
 <p data-i18n="k0747"><strong>প্রশ্ন (উদ্দীপক):</strong> সেলসিয়াস স্কেলে প্রদত্ত কোনো স্থানের তাপমাত্রাকে ফারেনহাইট স্কেলে রূপান্তরের জন্য (<code>F = (9 * C) / 5 + 32</code>) অ্যালগরিদম, ফ্লোচার্ট এবং Python প্রোগ্রাম লেখো। <em>(বিপরীতক্রমে: <code>C = (F - 32) * 5 / 9</code>)</em></p>
 <p data-i18n="k0748"><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0749"><strong>অ্যালগরিদম:</strong> ধাপ ১: শুরু। ধাপ ২: সেলসিয়াস তাপমাত্রা <code>c</code> ইনপুট নিই। ধাপ ৩: <code>f = (9 * c) / 5 + 32</code> হিসাব করি। ধাপ ৪: <code>f</code> প্রদর্শন করি। ধাপ ৫: শেষ।</li>
 <li data-i18n="k0750"><strong>ফ্লোচার্ট:</strong> <code>(Start)</code> → <code>/Input c/</code> → <code>[f = (9 * c) / 5 + 32]</code> → <code>/Print f/</code> → <code>(End)</code></li>
 </ul>
@@ -2796,9 +2860,9 @@ f = (<span class="ck-py-num">9</span> * c) / <span class="ck-py-num">5</span> + 
 <h4 data-i18n="k0757" id="cq-৩-১-থেকে-১০০-পর্যন্ত-জোড়-সংখ্যাগুলোর-যোগফল-ও-গড়-মাহবুব-পৃ-৫১০-ও-বোর্ড-লুপ-অ্যালগরিদম">CQ-৩: ১ থেকে ১০০ পর্যন্ত জোড় সংখ্যাগুলোর যোগফল ও গড় — <strong>[মাহবুব <button class="ref-pill m27" data-ref="p027" onclick="openRef('p027', this)" type="button">📗 পৃ. ৫১০</button> ও বোর্ড লুপ-অ্যালগরিদম]</strong></h4>
 <p data-i18n="k0758"><strong>প্রশ্ন (উদ্দীপক):</strong> <code>2 + 4 + 6 + ... + 100</code> ধারার সংখ্যাগুলোর যোগফল ও গড় নির্ণয়ের অ্যালগরিদম, ফ্লোচার্ট ও Python প্রোগ্রাম লেখো।</p>
 <p data-i18n="k0759"><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong></p>
-<ul>
+<ul class="ch6-pts">
 <li><strong data-i18n="k0760">অ্যালগরিদম:</strong>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0761">ধাপ ১: শুরু।</li>
 <li data-i18n="k0762">ধাপ ২: চলক <code>s = 0</code>, <code>count = 0</code>, <code>i = 2</code> ধরি।</li>
 <li data-i18n="k0763">ধাপ ৩: যদি <code>i &lt;= 100</code> সত্য হয়, তবে ধাপ ৪-এ যাই; নচেৎ ধাপ ৬-এ যাই।</li>
@@ -2835,7 +2899,7 @@ avg = s / count
 <ul class="ch6-pts"><li data-i18n="k2431"><strong>নতুন ধাপ:</strong> ডিজাইন ও অ্যালগরিদম শেষ — এখন থেকে সরাসরি <code>Python</code> কোডিং শুরু হচ্ছে।</li><li data-i18n="k2432"><strong>সহজ সিনট্যাক্স:</strong> Python পরিষ্কার ইংরেজি বাক্যের মতো; <code>C</code>-এর মতো <code>#include</code>, <code>main()</code>, <code>{ }</code> বা সেমিকোলন (<code>;</code>) লাগে না।</li></ul>
 </blockquote>
 <h3 data-tier="A" id="৫-১-পাইথনের-ইতিহাস-সংস্করণ-ide-ও-প্রোগ্রামের-সাধারণ-গঠন-উচ্চ-গুরুত্ব-tier-a-ক-খ-mcq"><input class="sub-cb" data-i18n-attr="a022" data-sub="py-sub-15" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k0859"><span class="h3-main">৪.১ পাইথনের ইতিহাস, সংস্করণ, IDE ও প্রোগ্রামের সাধারণ গঠন</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">ক, খ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2365"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ধাপ ৩-এ কাগজে সমাধানের নকশা তৈরি শেখার পর এখন তা Python কোডে লেখার ধাপ শুরু হচ্ছে।</li><li data-i18n="k2366"><strong>সংজ্ঞা:</strong> পাইথন হলো গুইডো ভ্যান রোসাম উদ্ভাবিত একটি উচ্চস্তরের, ইন্টারপ্রেটেড ও ডাইনামিক-টাইপড প্রোগ্রামিং ভাষা, যা সহজবোধ্য সিনট্যাক্সের জন্য পরিচিত।</li><li data-i18n="k2367"><strong>বাস্তব উদাহরণ:</strong> সাধারণ ইংরেজি বাক্যের মতো পড়তে পারা এবং ইন্ডেন্টেশন দিয়ে অনুচ্ছেদ আলাদা করার নিয়মই পাইথনের গঠনকে সহজ করে।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0860"><strong>সংক্ষিপ্ত ইতিহাস (<code>মাহবুব <button class="ref-pill m27" data-ref="p028" onclick="openRef('p028', this)" type="button">📗 পৃ. ৫১৩</button></code>, <code>এনসিটিবি <button class="ref-pill m" data-ref="p029" onclick="openRef('p029', this)" type="button">📘 পৃ. ১৬৯</button></code>):</strong> নেদারল্যান্ডসের <strong>CWI</strong> গবেষণাগারে <strong>গুইডো ভ্যান রোসাম (<code>Guido van Rossum</code>)</strong> ১৯৮০-এর দশকের শেষে পাইথন তৈরি শুরু করেন এবং <strong>১৯৯১ সালে</strong> প্রথম প্রকাশ করেন। জনপ্রিয় ব্রিটিশ কমেডি শো <strong>'মন্টি পাইথন' (<code>Monty Python's Flying Circus</code>)</strong> থেকে ভাষাটির নাম নেওয়া হয় (সাপ থেকে নয়)। পরবর্তীতে ২০০০ সালে Python ২.০ ও ২০০৮ সালে <strong>Python ৩.০</strong> প্রকাশিত হয়।</li>
 <li data-i18n="k0861"><strong>সংস্করণ ও রূপ (<code>MCQ ব্যাকআপ</code>):</strong> স্ট্যান্ডার্ড পাইথন হলো <strong><code>CPython</code></strong> (যেটি সাধারণত পিসিতে ইনস্টল হয়)। এ ছাড়া <strong><code>PyPy</code></strong> (দ্রুতগতির JIT সংস্করণ), <strong><code>Jython</code></strong> (Java ভিত্তিক) ও <strong><code>IronPython</code></strong> (.NET ভিত্তিক) রয়েছে।</li>
 <li data-i18n="k0862"><strong>জনপ্রিয় IDE ও এডিটর:</strong> <code>IDLE</code> (পাইথনের নিজস্ব/অফিসিয়াল আইডিই), <code>VS Code</code>, <code>PyCharm</code>, <code>Thonny</code> (নতুনদের জন্য সহজ) এবং <code>Jupyter Notebook</code> (ডেটা সায়েন্সের জন্য জনপ্রিয়)।</li>
@@ -2854,7 +2918,7 @@ area = <span class="ck-py-bi">math</span>.pi * (radius ** <span class="ck-py-num
 <p data-i18n="k0872"><strong>আউটপুট:</strong></p>
 <pre class="mini-code" data-i18n="k0873"><code>ক্ষেত্রফল = 78.54
 </code></pre>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0874"><strong>কেন পাইথন সি (<code>C</code>) থেকে আলাদা ও সহজ? (<code>বই <button class="ref-pill m27" data-ref="p030" onclick="openRef('p030', this)" type="button">📗 পৃ. ৫১৪–৫১৫</button></code>):</strong></li>
 <li data-i18n="k0875">পাইথনে আলাদা <code>header file</code>, <code>main()</code> ফাংশন, ডেটা টাইপ ডিক্লেয়ার (<code>int x;</code>) বা সেমিকোলন (<code>;</code>) <strong>বাধ্যতামূলক নয়</strong>।</li>
 <li data-i18n="k0876"><code>{ }</code> কার্লি ব্রেস দিয়ে ব্লক তৈরি না করে <strong>ইন্ডেন্টেশন (<code>4 spaces</code>)</strong> ব্যবহার করা হয়।</li>
@@ -2865,7 +2929,7 @@ area = <span class="ck-py-bi">math</span>.pi * (radius ** <span class="ck-py-num
 </ul>
 <blockquote class="is-trap">
 <p data-i18n="k0881"><strong><mark class="hl-r">স্ট্যাটাস ও পরীক্ষা ফোকাস (৫.১):</mark></strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0882"><strong>প্রায়োগিক দিক:</strong> গুইডো ভ্যান রোসাম (<code>১৯৯১</code>), <strong>ইন্টারপ্রেটেড ভাষা</strong>, এবং অফিশিয়াল IDE = <strong><code>IDLE</code></strong> MCQ-তে আসে।</li>
 <li data-i18n="k0883"><strong>⚠️ পরীক্ষার সতর্কতা:</strong> <code>#</code> দিয়ে শুরু হওয়া <strong>সিঙ্গেল-লাইন কমেন্ট</strong> পাইথন রান করে না (<code>""" ... """</code> মাল্টি-লাইন ডকস্ট্রিং/কমেন্ট হিসেবে ব্যবহৃত হয়)। আর পাইথনে ভেরিয়েবল আগে থেকে <code>int a;</code> এভাবে ডিক্লেয়ার করতে <strong>হয় না</strong> — <mark class="hl-y">মান বসালেই টাইপ ঠিক হয়ে যায় (<code>Dynamic Typing</code>)</mark>।</li>
 </ul>
@@ -2921,7 +2985,7 @@ area = <span class="ck-py-bi">math</span>.pi * (radius ** <span class="ck-py-num
 </tbody>
 </table></div>
 <h4 data-i18n="k0900" id="খ-চলক-variable-কী-লেখার-গঠন-নিয়ম-ও-ধ্রুবক-constant">খ. চলক (<code>Variable</code>) কী, লেখার গঠন, নিয়ম ও ধ্রুবক (<code>Constant</code>)</h4>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0901"><strong>সহজ উপমা (<code>রান্নার বাটি</code> / কন্টেইনার):</strong> চলক হলো মেমোরির একটি <strong>নামযুক্ত বাটি</strong>, যেখানে ডেটা রাখা হয় ও প্রয়োজনমতো পাল্টানো যায় (<code>age = 15</code> থেকে <code>age = 16</code>)।</li>
 <li data-i18n="k0902"><strong>চলক তৈরির সাধারণ গঠন (<code>Syntax</code>):</strong> <code>variable_name = value</code> <em>(এখানে <code>=</code> মানে হলো ডান দিকের মানটি বাম দিকের চলকে জমা রাখা)</em></li>
 <li data-i18n="k0903"><strong>সরল উদাহরণ:</strong></li>
@@ -2931,7 +2995,7 @@ age = <span class="ck-py-num">18</span>            <span class="ck-py-com" data-
 age = <span class="ck-py-num">19</span>            <span class="ck-py-com" data-i18n="k0906"># পরে মান পরিবর্তনও করা যায়</span>
 <span class="ck-py-bi">print</span>(name, age)</code></pre>
 <p data-i18n="k0907"><strong>আউটপুট:</strong> <code>Rahim 19</code></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0908"><strong>চলকের (ও Identifier-এর) নামকরণের নিয়ম (<code>বই <button class="ref-pill m27" data-ref="p034" onclick="openRef('p034', this)" type="button">📗 পৃ. ৫২২–৫২৪</button></code>, <code>এনসিটিবি <button class="ref-pill m" data-ref="p035" onclick="openRef('p035', this)" type="button">📘 পৃ. ১৭০</button></code>):</strong></li>
 <li data-i18n="k0909">নাম অবশ্যই ইংরেজি বর্ণ (<code>A–Z</code>, <code>a–z</code>) অথবা আন্ডারস্কোর (<code>_</code>) দিয়ে শুরু হতে হবে। যেমন: <code>_age = 20</code> <strong>(সঠিক)</strong>।</li>
 <li data-i18n="k0910">নামের শুরুতে <strong>সংখ্যা থাকা যাবে না</strong> — <code>1student</code> বা <code>10marks</code> <strong>(ভুল)</strong>, তবে <code>marks10</code> বা <code>num1</code> <strong>(সঠিক)</strong>।</li>
@@ -2947,7 +3011,7 @@ age = <span class="ck-py-num">19</span>            <span class="ck-py-com" data-
 </ul>
 <blockquote class="is-trap">
 <p data-i18n="k0920"><strong><mark class="hl-r">স্ট্যাটাস ও পরীক্ষা ফোকাস (৫.২):</mark></strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0921"><strong>সবচেয়ে কমন <code>MCQ</code> (<code>বোর্ড ১০+ বার</code>):</strong> <em>"নিচের কোনটি বৈধ চলক?"</em> — উত্তর বাছাইয়ে প্রথমে দেখবেন কোনটির শুরুতে সংখ্যা আছে (<code>2value</code> $\times$), স্পেস আছে (<code>my name</code> $\times$), হাইফেন/ডলার আছে (<code>a-b</code> $\times$, <code>tax$</code> $\times$), বা কীওয়ার্ড (<code>for</code>, <code>def</code> $\times$)। সঠিক চলক কেবল বর্ণ/<code>_</code>, অঙ্ক ও <code>_</code> নিয়ে গঠিত (<code>_sum1</code> $\checkmark$, <code>student_roll</code> $\checkmark$)।</li>
 <li data-i18n="k0922"><strong>⚠️ পরীক্ষার সতর্কতা:</strong> <code>true</code> বা <code>false</code> (ছোট হাতের) বৈধ চলক হলেও হতে পারে, কিন্তু <strong><code>True</code> ও <code>False</code> (বড় হাতের)</strong> কীওয়ার্ড — <mark class="hl-r">এগুলো ভেরিয়েবল নাম হতে পারে না</mark>। <code>del</code> ও <code>import</code>-ও কীওয়ার্ড (মাহবুব <code>MCQ #115, #148</code>)।</li>
 </ul>
@@ -3004,7 +3068,7 @@ bool(10) = True | bool(0) = False
 </code></pre>
 <blockquote class="is-trap">
 <p data-i18n="k0941"><strong><mark class="hl-r">স্ট্যাটাস ও পরীক্ষা ফোকাস (৫.৩):</mark></strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0942"><strong><code>MCQ</code> সতর্কতা (<code>মাহবুব MCQ #111, #136, #163</code> ও এনসিটিবি):</strong></li>
 <li data-i18n="k0943"><code>print(type("50"))</code> $\to$ <strong><code>&lt;class 'str'&gt;</code></strong> (<code>50</code> দেখেই <code>int</code> দাগাবেন না — উদ্ধৃতি চিহ্ন রয়েছে)</li>
 <li data-i18n="k0944"><code>bool(10)</code> বা যেকোনো অশূন্য সংখ্যা = <strong><code>True</code></strong>, এবং <code>bool(0)</code> বা ফাঁকা স্ট্রিং <code>bool("")</code> = <strong><code>False</code></strong>।</li>
@@ -3013,7 +3077,7 @@ bool(10) = True | bool(0) = False
 <hr/>
 <h3 data-tier="S" id="৫-৪-input-print-sep-end-f-string-ও-type-casting-অতি-জরুরি-tier-s-খ-গ-mcq"><input class="sub-cb" data-i18n-attr="a025" data-sub="py-sub-18" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k0945"><span class="h3-main">৪.৪ <code>input()</code>, <code>print()</code> (<code>sep</code>, <code>end</code>, <code>f-string</code>) ও Type Casting</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">খ, গ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2374"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ৪.৩-এ ডেটা টাইপ জানার পর এখন ব্যবহারকারীর কাছ থেকে ডেটা নেওয়া ও হিসাবের উপযোগী টাইপে রূপান্তর শেখা হচ্ছে।</li><li data-i18n="k2375"><strong>সংজ্ঞা:</strong> ব্যবহারকারীর কাছ থেকে মান গ্রহণ (<code>input()</code>), ফলাফল প্রদর্শন (<code>print()</code>) এবং এক ডেটা টাইপ থেকে অন্য টাইপে রূপান্তরের প্রক্রিয়াকে <mark class="hl-y">টাইপ কাস্টিং</mark> বলে।</li><li data-i18n="k2376"><strong>বাস্তব উদাহরণ:</strong> ফর্মে লেখা বয়স টেক্সট (<code>str</code>) হিসেবে থাকে; হিসাবের আগে সেটিকে সংখ্যায় (<code>int</code>) রূপান্তর করাই টাইপ কাস্টিং (অথবা সেন্টিমিটারকে মিটারে রূপান্তরের মতো)।</li></ul>
 <h4 data-i18n="k0946" id="ক-input-ফাংশন-ব্যবহারকারীর-কাছ-থেকে-তথ্য-নেওয়া">ক. <code>input()</code> ফাংশন (ব্যবহারকারীর কাছ থেকে তথ্য নেওয়া)</h4>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0947"><strong>কী ও কাজ:</strong> প্রোগ্রাম চলার সময় কীবোর্ড দিয়ে ব্যবহারকারীর কাছ থেকে নাম, বয়স বা সংখ্যা নেওয়ার জন্য পাইথনে <strong><code>input()</code></strong> ফাংশন ব্যবহার করা হয়।</li>
 <li data-i18n="k0948"><strong>গঠন (<code>Syntax</code>):</strong> <code>variable = input("নির্দেশনা বার্তা: ")</code></li>
 <li data-i18n="k0949"><strong>সরল উদাহরণ:</strong></li>
@@ -3025,12 +3089,12 @@ bool(10) = True | bool(0) = False
 স্বাগতম, Rahim
 </code></pre>
 <h4 data-i18n="k0954" id="খ-print-ফাংশন-পর্দায়-ফলাফল-দেখানো">খ. <code>print()</code> ফাংশন (পর্দায় ফলাফল দেখানো)</h4>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0955"><strong><mark class="hl-y">কী ও কাজ:</mark></strong> কম্পিউটারের পর্দায় লেখা, সংখ্যা বা হিসাবের ফলাফল দেখানোর জন্য <strong><code>print()</code></strong> ফাংশন ব্যবহৃত হয়।</li>
 <li data-i18n="k0956"><strong>গঠন (<code>Syntax</code>):</strong> <code>print(value)</code> অথবা কমা দিয়ে একাধিক মান <code>print(value1, value2)</code>।</li>
 </ul>
 <h4 data-i18n="k0957" id="গ-type-casting-ও-সবচেয়ে-জরুরি-নিয়ম-10-20-1020-ফাঁদ">গ. <code>Type Casting</code> ও সবচেয়ে জরুরি নিয়ম (<code>"10" + "20" = "1020"</code> সতর্কতা)</h4>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0958"><strong>সবচেয়ে বড় সত্য (<code>বই <button class="ref-pill m27" data-ref="p040" onclick="openRef('p040', this)" type="button">📗 পৃ. ৫২৫–৫২৬</button></code>):</strong> পাইথনের <code>input()</code> ফাংশন ব্যবহারকারীর কাছ থেকে যাই নিক না কেন (সংখ্যা লিখলেও), সেটিকে <strong>সবসময় <code>String</code> (<code>str</code>) হিসেবেই গ্রহণ করে</strong>।</li>
 <li data-i18n="k0959"><strong>কেন Type Casting করতে হয়? (<code>বোর্ড খ</code> — <code>মাহবুব <button class="ref-pill m27" data-ref="p041" onclick="openRef('p041', this)" type="button">📗 পৃ. ৬০৬</button> #৪</code>):</strong> <code>input()</code> থেকে পাওয়া <code>"10"</code> এবং <code>"20"</code> সরাসরি <code>+</code> করলে যোগফল <code>30</code> না হয়ে পাশাপাশি বসে <code>"1020"</code> (Concatenation) হয়ে যায়। তাই গাণিতিক কাজের জন্য <strong><code>int(input())</code></strong> (পূর্ণসংখ্যা) বা <strong><code>float(input())</code></strong> (দশমিক সংখ্যা) দিয়ে রূপান্তর (<code>Type Casting</code>) করতে হয় (আর সংখ্যাকে লেখায় বদলাতে <code>str()</code> ব্যবহৃত হয়)।</li>
 </ul>
@@ -3054,7 +3118,7 @@ Casting সহ x + y = 30
 Python - Java - C++
 Hello World
 </code></pre>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0973"><strong><code>print()</code>-এর ৩টি বিশেষ কৌশল (<code>বই <button class="ref-pill m27" data-ref="p042" onclick="openRef('p042', this)" type="button">📗 পৃ. ৫২৬</button></code>, <code>খ #৫–#৬</code>):</strong></li>
 <li data-i18n="k0974"><strong><code>sep="..."</code>:</strong> কমা দিয়ে একাধিক মান প্রিন্ট করলে ডিফল্টভাবে মাঝে একটি <code>Space</code> থাকে; <code>sep="-"</code> বা <code>sep=" - "</code> দিলে মানগুলোর মাঝে ওই চিহ্নটি বসে।</li>
 <li data-i18n="k0975"><strong><code>end="..."</code>:</strong> ডিফল্টভাবে প্রতিটি <code>print()</code> কাজ শেষে নতুন লাইনে (<code>\n</code>) চলে যায়; <code>end=" "</code> বা <code>end=""</code> দিলে পরের <code>print()</code> একই লাইনে প্রিন্ট হয় (<strong>লুপের ধারা বা স্টার প্যাটার্নে প্রচুর লাগে।</strong>)।</li>
@@ -3062,7 +3126,7 @@ Hello World
 </ul>
 <blockquote class="is-trap">
 <p data-i18n="k0977"><strong><mark class="hl-r">স্ট্যাটাস ও পরীক্ষা ফোকাস (৫.৪):</mark></strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0978"><strong>প্রায়োগিক সতর্কতা:</strong> <mark class="hl-r"><code>int("3.5")</code> দিলে <strong><code>ValueError</code></strong> হয়</mark> (<code>3.5</code> সরাসরি <code>int()</code> করা যায় না; দশমিক হলে <mark class="hl-y"><code>float("3.5")</code></mark> করতে হবে)। আর সংখ্যাকে স্ট্রিংয়ের সাথে <code>+</code> দিয়ে জোড়া লাগাতে চাইলে <code>str(number)</code> ব্যবহার করতে হয়।</li>
 </ul>
 </blockquote>
@@ -3125,7 +3189,7 @@ Hello World
 </tbody>
 </table></div>
 <h4 data-i18n="k1116" id="খ-তুলনামূলক-relational-যৌক্তিক-logical-ও-অ্যাসাইনমেন্ট-অপারেটর">খ. তুলনামূলক (<code>Relational</code>), যৌক্তিক (<code>Logical</code>) ও অ্যাসাইনমেন্ট অপারেটর</h4>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1117"><strong>তুলনামূলক (<code>True</code> / <code>False</code> দেয়):</strong> <code>==</code> (সমান কিনা?), <code>!=</code> (অসমান কিনা?), <code>&gt;</code> (বড়), <code>&lt;</code> (ছোট), <code>&gt;=</code> (বড় বা সমান), <code>&lt;=</code> (ছোট বা সমান)।</li>
 <li data-i18n="k1118"><em>কমন ভুল:</em> <mark class="hl-y"><code>=</code> মানে মান বসানো (<code>a = 5</code>)</mark>, আর <mark class="hl-y"><code>==</code> মানে সমান কিনা যাচাই (<code>a == 5</code>)</mark>।</li>
 <li data-i18n="k1119"><strong>যৌক্তিক (<code>Logical</code>):</strong></li>
@@ -3169,12 +3233,12 @@ True
 </table></div>
 <h4 data-i18n="k1136" id="ঘ-অপারেটর-অগ্রাধিকার-precedence-আগে-কোন-কাজ-হবে">ঘ. অপারেটর অগ্রাধিকার (<code>Precedence — আগে কোন কাজ হবে?</code>)</h4>
 <p data-i18n="k1137">উচ্চ থেকে নিম্ন: <code>()</code> $\to$ <code>**</code> (ডান থেকে বামে, <code>2**3**2 = 512</code>) $\to$ <code>*, /, //, %</code> (বাম থেকে ডানে) $\to$ <code>+, -</code> $\to$ <code>==, !=, &gt;, &lt;, &gt;=, &lt;=, in, is</code> $\to$ <code>not</code> $\to$ <code>and</code> $\to$ <code>or</code>।</p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1138"><strong>উদাহরণ যাচাই:</strong> <code>print(2 + 3 * 4)</code> $\to$ <code>14</code> (<code>20</code> নয়, কারণ <code>*</code> আগে হবে) | <code>print(10 // 3 + 2 ** 3)</code> $\to$ <code>3 + 8 = 11</code>।</li>
 </ul>
 <blockquote class="is-trap">
 <p data-i18n="k1139"><strong><mark class="hl-r">স্ট্যাটাস ও পরীক্ষা ফোকাস (৬.১):</mark></strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1140"><strong>সবচেয়ে জনপ্রিয় MCQ সতর্কতা:</strong> <code>7 / 2</code> = <strong><code>3.5</code></strong>, কিন্তু <code>7 // 2</code> = <strong><code>3</code></strong>। আর <code>10 % 3</code> = <strong><code>1</code></strong>।</li>
 <li data-i18n="k1141"><code>b = a.copy()</code> করলে <code>a == b</code> এবং <code>a is b</code>-এর উত্তর যথাক্রমে <strong><code>True</code></strong> এবং <strong><code>False</code></strong> (<code>মাহবুব MCQ #114, #140, #168–169</code>)।</li>
 <li data-i18n="k1142"><code>print(2 ** 3)</code> = <strong><code>8</code></strong>, কিন্তু <code>print(2 ^ 3)</code> = <code>1</code> (বাইনারি <code>10 XOR 11 = 01</code>)।</li>
@@ -3183,7 +3247,7 @@ True
 <hr/>
 <details class="q-drawer"><summary data-i18n="k1143"><span class="qd-arrow">▶</span><span class="qd-title">প্রশ্নভাণ্ডার ৫.১ — অপারেটর ও ট্রেস: ক, খ, MCQ ও পাঞ্জেরী CQ (Python-রূপান্তরযোগ্য)</span><span class="qd-badge">৩ ক্যাটাগরি · ১৪ প্রশ্ন · ৩৯ CQ</span></summary><div class="q-drawer-body"><div class="cat-title" data-i18n="k1144"><span>১.</span> জ্ঞানমূলক ও অনুধাবনমূলক (ক ও খ)</div><div class="subcat-blk"><div class="subcat-head" data-i18n="k1145">অপারেটর, এক্সপ্রেশন, / বনাম %, = বনাম == ও ++x/x++</div><div class="qa-row"><div class="qa-top" data-i18n="k1146"><span class="qa-q">১. অপারেটর, এক্সপ্রেশন, পোস্ট ইনক্রিমেন্ট, লজিক্যাল ও রিলেশনাল অপারেটর কী?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k1147"><button class="r-link" data-ref="tpcq_2" onclick="openRef('tpcq_2')" type="button">#2 ক</button><button class="r-link" data-ref="tpcq_4" onclick="openRef('tpcq_4')" type="button">#4 ক</button><button class="r-link" data-ref="tpcq_8" onclick="openRef('tpcq_8')" type="button">#8 ক</button><button class="r-link" data-ref="tpcq_16" onclick="openRef('tpcq_16')" type="button">#16 ক</button><button class="r-link" data-ref="tpcq_48" onclick="openRef('tpcq_48')" type="button">#48 ক</button><button class="r-link" data-ref="tpcq_62" onclick="openRef('tpcq_62')" type="button">#62 ক</button><button class="r-link" data-ref="tpcq_66" onclick="openRef('tpcq_66')" type="button">#66 ক</button><button class="r-link" data-ref="tpcq_73" onclick="openRef('tpcq_73')" type="button">#73 ক</button><button class="r-link" data-ref="tpcq_122" onclick="openRef('tpcq_122')" type="button">#122 ক</button><button class="r-link" data-ref="tpcq_134" onclick="openRef('tpcq_134')" type="button">#134 ক</button><button class="r-link" data-ref="tpcq_150" onclick="openRef('tpcq_150')" type="button">#150 ক</button><button class="r-link" data-ref="tpcq_158" onclick="openRef('tpcq_158')" type="button">#158 ক</button><button class="r-link" data-ref="tpcq_161" onclick="openRef('tpcq_161')" type="button">#161 ক</button></div><div class="qa-ans"><p data-i18n="k1148">গাণিতিক বা যৌক্তিক কাজ সম্পাদনের বিশেষ চিহ্ন (<code>+</code>, <code>==</code>, <code>&amp;&amp;</code>) হলো <b>অপারেটর</b>; অপারেন্ড ও অপারেটরের অর্থবোধক সমন্বয়ই <b>এক্সপ্রেশন</b>। চলকের পরে <code>++</code> বসলে <b>পোস্ট ইনক্রিমেন্ট</b>।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k1149"><span class="qa-q">২. ভাগ অপারেটর / এবং মডুলাস % এক নয় কেন?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k1150"><button class="r-link" data-ref="tpcq_11" onclick="openRef('tpcq_11')" type="button">#11 খ</button><button class="r-link" data-ref="tpcq_84" onclick="openRef('tpcq_84')" type="button">#84 খ</button><button class="r-link" data-ref="tpcq_156" onclick="openRef('tpcq_156')" type="button">#156 খ</button></div><div class="qa-ans"><p data-i18n="k1151"><code>5 / 2</code> দেয় ভাগফল <code>2</code>, আর <code>5 % 2</code> দেয় ভাগশেষ <code>1</code>; এছাড়া <code>%</code> কেবল পূর্ণসংখ্যায় কাজ করে, ভগ্নাংশে নয়।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k1152"><span class="qa-q">৩. x++ এবং ++x (এবং x-- / --x) এক নয় কেন? ব্যাখ্যা করো</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k1153"><button class="r-link" data-ref="tpcq_2" onclick="openRef('tpcq_2')" type="button">#2 খ</button><button class="r-link" data-ref="tpcq_8" onclick="openRef('tpcq_8')" type="button">#8 খ</button><button class="r-link" data-ref="tpcq_31" onclick="openRef('tpcq_31')" type="button">#31 খ</button><button class="r-link" data-ref="tpcq_37" onclick="openRef('tpcq_37')" type="button">#37 খ</button><button class="r-link" data-ref="tpcq_52" onclick="openRef('tpcq_52')" type="button">#52 খ</button><button class="r-link" data-ref="tpcq_71" onclick="openRef('tpcq_71')" type="button">#71 খ</button><button class="r-link" data-ref="tpcq_72" onclick="openRef('tpcq_72')" type="button">#72 খ</button><button class="r-link" data-ref="tpcq_83" onclick="openRef('tpcq_83')" type="button">#83 খ</button><button class="r-link" data-ref="tpcq_97" onclick="openRef('tpcq_97')" type="button">#97 খ</button><button class="r-link" data-ref="tpcq_109" onclick="openRef('tpcq_109')" type="button">#109 খ</button><button class="r-link" data-ref="tpcq_112" onclick="openRef('tpcq_112')" type="button">#112 খ</button><button class="r-link" data-ref="tpcq_125" onclick="openRef('tpcq_125')" type="button">#125 খ</button><button class="r-link" data-ref="tpcq_127" onclick="openRef('tpcq_127')" type="button">#127 খ</button><button class="r-link" data-ref="tpcq_140" onclick="openRef('tpcq_140')" type="button">#140 খ</button><button class="r-link" data-ref="tpcq_145" onclick="openRef('tpcq_145')" type="button">#145 খ</button><button class="r-link" data-ref="tpcq_150" onclick="openRef('tpcq_150')" type="button">#150 খ</button><button class="r-link" data-ref="tpcq_151" onclick="openRef('tpcq_151')" type="button">#151 খ</button><button class="r-link" data-ref="tpcq_159" onclick="openRef('tpcq_159')" type="button">#159 খ</button></div><div class="qa-ans"><p data-i18n="k1154"><code>y = x++;</code> ক্ষেত্রে <code>x</code>-এর পুরোনো মান আগে <code>y</code>-তে গিয়ে তারপর <code>x</code> ১ বাড়ে; কিন্তু <code>y = ++x;</code> ক্ষেত্রে <code>x</code> আগে ১ বেড়ে সেই নতুন মান <code>y</code>-তে যায়।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k1155"><span class="qa-q">৪. a = 5 এবং a == 5 এক নয় কেন ও লজিক্যাল/এক্সপ্রেশন ব্যাখ্যা</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k1156"><button class="r-link" data-ref="tpcq_32" onclick="openRef('tpcq_32')" type="button">#32 খ</button><button class="r-link" data-ref="tpcq_47" onclick="openRef('tpcq_47')" type="button">#47 খ</button><button class="r-link" data-ref="tpcq_113" onclick="openRef('tpcq_113')" type="button">#113 খ</button><button class="r-link" data-ref="tpcq_124" onclick="openRef('tpcq_124')" type="button">#124 খ</button><button class="r-link" data-ref="tpcq_155" onclick="openRef('tpcq_155')" type="button">#155 খ</button></div><div class="qa-ans"><p data-i18n="k1157"><code>a = 5</code> হলো অ্যাসাইনমেন্ট (চলকে মান সংরক্ষণ), আর <code>a == 5</code> হলো রিলেশনাল তুলনা (সমান কি না যাচাই করে <code>1</code> বা <code>0</code> দেয়)।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k1158"><span class="qa-q">৫. &lt;math.h&gt; হেডার ফাইল কেন ব্যবহৃত হয়?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k1159"><button class="r-link" data-ref="tpcq_6" onclick="openRef('tpcq_6')" type="button">#6 খ</button></div><div class="qa-ans"><p data-i18n="k1160">বর্গমূল (<code>sqrt</code>), ঘাত/পাওয়ার (<code>pow</code>), পরম মান ও ত্রিকোণমিতিক গাণিতিক ফাংশন ব্যবহার করতে <code>&lt;math.h&gt;</code> হেডার ফাইল যুক্ত করা হয়।</p></div></div></div><div class="cat-title" data-i18n="k1161"><span>২.</span> বোর্ড MCQ অনুশীলন (১ প্রশ্ন · ১ উত্তর)</div><div class="subcat-blk"><div class="subcat-head" data-i18n="k1162">মডুলাস (%), ইনক্রিমেন্ট ও রিলেশনাল/লজিক্যাল ট্রেস MCQ</div><div class="qa-row"><div class="qa-top" data-i18n="k1163"><span class="qa-q">১. b = 125; a = b % 25; হলে a-এর মান কত?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_364" onclick="openRef('tpmcq_364')" type="button">#364</button><button class="r-link mcq" data-ref="tpmcq_375" onclick="openRef('tpmcq_375')" type="button">#375</button></div><div class="qa-ans"><p><code>0</code> (<button class="r-link mcq" data-ref="tpmcq_364" onclick="openRef('tpmcq_364')" type="button">#364</button>, <button class="r-link mcq" data-ref="tpmcq_375" onclick="openRef('tpmcq_375')" type="button">#375</button>)।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k1164"><span class="qa-q">২. int x=100; x/=20; pow(x,2); এবং X=100; X/=5; X%=10; -এর মান কত?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_362" onclick="openRef('tpmcq_362')" type="button">#362</button><button class="r-link mcq" data-ref="tpmcq_421" onclick="openRef('tpmcq_421')" type="button">#421</button></div><div class="qa-ans"><p data-i18n="k1165">প্রথমটির মান <code>25</code> (<button class="r-link mcq" data-ref="tpmcq_362" onclick="openRef('tpmcq_362')" type="button">#362</button>, ম. বো. '২৫) এবং দ্বিতীয়টির মান <code>0</code> (<button class="r-link mcq" data-ref="tpmcq_421" onclick="openRef('tpmcq_421')" type="button">#421</button>, ব. বো. '১৬)।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k1166"><span class="qa-q">৩. k = i++; (i = 8 হলে) এবং a = 3 ইনক্রিমেন্ট-ডিক্রিমেন্ট ট্রেসের মান কত?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_391" onclick="openRef('tpmcq_391')" type="button">#391</button><button class="r-link mcq" data-ref="tpmcq_343" onclick="openRef('tpmcq_343')" type="button">#343</button><button class="r-link mcq" data-ref="tpmcq_344" onclick="openRef('tpmcq_344')" type="button">#344</button></div><div class="qa-ans"><p data-i18n="k1167"><code>i = 9, k = 8</code> (<button class="r-link mcq" data-ref="tpmcq_391" onclick="openRef('tpmcq_391')" type="button">#391</button>); <code>b = 2*a</code> → <code>6</code> (<button class="r-link mcq" data-ref="tpmcq_343" onclick="openRef('tpmcq_343')" type="button">#343</button>); এবং <code>b=a++; b=a--;</code> → <code>3</code> (<button class="r-link mcq" data-ref="tpmcq_344" onclick="openRef('tpmcq_344')" type="button">#344</button>)।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k1168"><span class="qa-q">৪. রিলেশনাল অপারেটর কয়টি? == ও ! কী ধরনের অপারেটর?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_399" onclick="openRef('tpmcq_399')" type="button">#399</button><button class="r-link mcq" data-ref="tpmcq_358" onclick="openRef('tpmcq_358')" type="button">#358</button><button class="r-link mcq" data-ref="tpmcq_372" onclick="openRef('tpmcq_372')" type="button">#372</button></div><div class="qa-ans"><p data-i18n="k1169">রিলেশনাল মোট ৬টি (<button class="r-link mcq" data-ref="tpmcq_399" onclick="openRef('tpmcq_399')" type="button">#399</button>), সমান যাচাই <code>==</code> (<button class="r-link mcq" data-ref="tpmcq_358" onclick="openRef('tpmcq_358')" type="button">#358</button>), এবং লজিক্যাল <code>!</code> অপারেটরের উত্তর i, ii ও iii (<button class="r-link mcq" data-ref="tpmcq_372" onclick="openRef('tpmcq_372')" type="button">#372</button>)।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k1170"><span class="qa-q">৫. for কোডের অপারেটর এবং POW(5, 7 MOD 3)-এর আউটপুট কত?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_374" onclick="openRef('tpmcq_374')" type="button">#374</button><button class="r-link mcq" data-ref="tpmcq_355" onclick="openRef('tpmcq_355')" type="button">#355</button></div><div class="qa-ans"><p data-i18n="k1171"><code>for</code> লুপে থাকে Arithmetic ও Relational (i ও iii, <button class="r-link mcq" data-ref="tpmcq_374" onclick="openRef('tpmcq_374')" type="button">#374</button>, ঢা. বো. '২৪); এবং <code>5^(7%3) = 5^1</code> বা সিরিজ অনুযায়ী উত্তর ১৪ (<button class="r-link mcq" data-ref="tpmcq_355" onclick="openRef('tpmcq_355')" type="button">#355</button>)।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k1172"><span class="qa-q">৬. ২০২৫ সালের বোর্ড অপারেটর MCQ ট্রেস (ঢা / রা / সি ’২৫)</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta" data-i18n="k1173"><button class="r-link mcq" data-ref="bmcq_dha25_q24" onclick="openRef('bmcq_dha25_q24')" type="button">ঢা. ’২৫ #২৪</button><button class="r-link mcq" data-ref="bmcq_raj25_q8" onclick="openRef('bmcq_raj25_q8')" type="button">রা. ’২৫ #৮</button><button class="r-link mcq" data-ref="bmcq_raj25_q9" onclick="openRef('bmcq_raj25_q9')" type="button">রা. ’২৫ #৯</button><button class="r-link mcq" data-ref="bmcq_syl25_q14_15" onclick="openRef('bmcq_syl25_q14_15')" type="button">সি. ’২৫ #১৪–১৫</button></div><div class="qa-ans"><p data-i18n="k1174">ঢা. বো. '২৫ #২৪ (<code>i++</code> ট্রেস): <button class="r-link mcq" data-ref="bmcq_dha25_q24" onclick="openRef('bmcq_dha25_q24')" type="button">ঢা. ’২৫ #২৪</button> · রা. বো. '২৫ #৮ (<code>!</code>): <button class="r-link mcq" data-ref="bmcq_raj25_q8" onclick="openRef('bmcq_raj25_q8')" type="button">রা. ’২৫ #৮</button> · রা. বো. '২৫ #৯ (<code>X%5=0</code>): <button class="r-link mcq" data-ref="bmcq_raj25_q9" onclick="openRef('bmcq_raj25_q9')" type="button">রা. ’২৫ #৯</button> · সি. বো. '২৫ #১৪–১৫ (২১ ও ১০): <button class="r-link mcq" data-ref="bmcq_syl25_q14_15" onclick="openRef('bmcq_syl25_q14_15')" type="button">সি. ’২৫ #১৪–১৫</button> <span style="color:var(--muted);">(টার্নারি <code>?:</code> ঢা. ’২৫ #৯ প্রশ্নভাণ্ডার ৯-এ দেখুন)</span>।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k1175"><span class="qa-q">৭. sqrt ফাংশন ব্যবহারে কোন হেডার ফাইল লাগে?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_352" onclick="openRef('tpmcq_352')" type="button">#352</button></div><div class="qa-ans"><p data-i18n="k1176"><code>&lt;math.h&gt;</code> (<button class="r-link mcq" data-ref="tpmcq_352" onclick="openRef('tpmcq_352')" type="button">#352</button>, কু. বো. '২৫)।</p></div></div><div class="qa-row"><div class="qa-top" data-i18n="k1177"><span class="qa-q">৮. scanf ও sqrt / pow একসাথে থাকলে কোন কোন হেডার ফাইল লাগে?</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_363" onclick="openRef('tpmcq_363')" type="button">#363</button><button class="r-link mcq" data-ref="tpmcq_420" onclick="openRef('tpmcq_420')" type="button">#420</button></div><div class="qa-ans"><p data-i18n="k1178"><code>&lt;stdio.h&gt;</code> এবং <code>&lt;math.h&gt;</code> উভয়ই (<button class="r-link mcq" data-ref="tpmcq_363" onclick="openRef('tpmcq_363')" type="button">#363</button>, <button class="r-link mcq" data-ref="tpmcq_420" onclick="openRef('tpmcq_420')" type="button">#420</button>)।</p></div></div></div><div class="cat-title" data-i18n="k1179"><span>৩.</span> সৃজনশীল ক্যাটাগরি (গ ও ঘ)</div><div class="subcat-blk"><div class="subcat-head" data-i18n="k1180">অপারেটর বিশ্লেষণ ও আউটপুট ট্রেস CQ</div><div class="cq-item"><div class="cq-head" data-i18n="k1181"><span class="cq-stem">প্রোগ্রামে ব্যবহৃত সব ধরনের অপারেটরের বর্ণনা</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_20" onclick="openRef('tpcq_20')" type="button">#20 ম. ’২৪</button></span></div><div class="cq-sub"><div class="cq-line" data-i18n="k1182"><span class="p-tag">ঘ.</span> প্রোগ্রামে ব্যবহৃত অ্যাসাইনমেন্ট, অ্যাড্রেস (<code>&amp;</code>), রিলেশনাল ও অ্যারিথমেটিক অপারেটরগুলো বর্ণনা করো।</div></div></div><div class="cq-item"><div class="cq-head" data-i18n="k1183"><span class="cq-stem">ইনক্রিমেন্ট-ডিক্রিমেন্ট আউটপুট ট্রেস (z = x++; x = --y; y = z;)</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_85" onclick="openRef('tpcq_85')" type="button">#85 ভিকারুননিসা</button></span></div><div class="cq-sub"><div class="cq-line" data-i18n="k1184"><span class="p-tag">গ.</span> উদ্দীপকের কোডটি ট্রেস করে চূড়ান্ত আউটপুট (<code>8 6</code>) ব্যাখ্যা করো।</div></div></div><div class="cq-item"><div class="cq-head" data-i18n="k1185"><span class="cq-stem">b = a++; c = ++a; if(b&gt;=10)... ফ্লোচার্ট ও আউটপুট বিশ্লেষণ</span><span class="cq-refs"><button class="r-link" data-ref="tpcq_158" onclick="openRef('tpcq_158')" type="button">#158 মোংলা কলেজ</button></span></div><div class="cq-sub"><div class="cq-line" data-i18n="k1186"><span class="p-tag">গ.</span> দৃশ্যকল্প প্রোগ্রামটির প্রবাহচিত্র (Flowchart) অঙ্কন করো।</div><div class="cq-line" data-i18n="k1187"><span class="p-tag">ঘ.</span> <code>a=7</code> ইনপুট দিলে ফলাফল (<code>7 -2</code>) কীভাবে পাওয়া যায় তা ট্রেস করে দেখাও।</div></div></div></div><div class="extra-sec"><div class="extra-title" data-i18n="k1188">অতিরিক্ত অনুশীলন (Extra Problems)</div><div class="qa-row"><div class="qa-top" data-i18n="k1189"><span class="qa-q">অতিরিক্ত বোর্ড MCQ: ৫x²+৩x+৪ এক্সপ্রেশন, অ্যারিথমেটিক/অ্যাসাইনমেন্ট ও Logical &amp;&amp;</span><button class="qa-btn" onclick="toggleQA(this)" type="button">উত্তর দেখুন</button></div><div class="qa-meta"><button class="r-link mcq" data-ref="tpmcq_389" onclick="openRef('tpmcq_389')" type="button">#389</button><button class="r-link mcq" data-ref="tpmcq_422" onclick="openRef('tpmcq_422')" type="button">#422</button><button class="r-link mcq" data-ref="tpmcq_398" onclick="openRef('tpmcq_398')" type="button">#398</button></div><div class="qa-ans"><p data-i18n="k1190">C এক্সপ্রেশন 5x²+3x+4 (<button class="r-link mcq" data-ref="tpmcq_389" onclick="openRef('tpmcq_389')" type="button">#389</button>), অ্যারিথমেটিক/অ্যাসাইনমেন্ট (<button class="r-link mcq" data-ref="tpmcq_422" onclick="openRef('tpmcq_422')" type="button">#422</button>), এবং Logical <code>&amp;&amp;</code> (<button class="r-link mcq" data-ref="tpmcq_398" onclick="openRef('tpmcq_398')" type="button">#398</button>)।</p></div></div></div></div></details>
 <h3 data-tier="S" id="৬-২-শর্তসাপেক্ষ-নিয়ন্ত্রণ-if-elif-else-ternary-match-case-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq"><input class="sub-cb" data-i18n-attr="a027" data-sub="py-sub-20" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k1191"><span class="h3-main">৫.২ শর্তসাপেক্ষ নিয়ন্ত্রণ (<code>if</code>, <code>elif</code>, <code>else</code>, <code>Ternary</code>, <code>match-case</code>)</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">ক, খ, গ, ঘ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2380"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ৫.১-এ তুলনামূলক ও যৌক্তিক অপারেটর দিয়ে শর্ত গঠন শেখার পর এখন সেই শর্তের ভিত্তিতে সিদ্ধান্ত নেওয়ার কাঠামো শেখা হচ্ছে।</li><li data-i18n="k2381"><strong>সংজ্ঞা:</strong> নির্দিষ্ট শর্ত সত্য বা মিথ্যা হওয়ার ওপর ভিত্তি করে প্রোগ্রামের নির্বাহ-পথ নির্ধারণ করার কাঠামোকে <mark class="hl-y">শর্তসাপেক্ষ নিয়ন্ত্রণ (Selection Structure)</mark> বলে।</li><li data-i18n="k2382"><strong>বাস্তব উদাহরণ:</strong> ট্রাফিক সিগন্যাল লাল হলে থামা, হলুদ হলে প্রস্তুত হওয়া এবং সবুজ হলে চলা <code>if-elif-else</code> কাঠামোর বাস্তব রূপ।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1192"><strong>কীভাবে কাজ করে (<code>Selection Structure</code>):</strong> কোনো শর্ত সত্য (<code>True</code>) হলে একটি কাজ করবে, মিথ্যা (<code>False</code>) হলে অন্য কাজ করবে। <strong>গুরুত্বপূর্ণ সিনট্যাক্স নিয়ম:</strong></li>
 <li data-i18n="k1193">প্রতিটি <code>if</code>, <code>elif</code>, <code>else</code>, <code>match</code>, <code>case</code> লাইনের শেষে <strong>কোলন (<code>:</code>)</strong> দিতেই হবে।</li>
 <li data-i18n="k1194">পরের ব্লকের কোডগুলো <strong>সমান পরিমাণ ডানে সরিয়ে (<code>Indentation</code> — সাধারণত ৪টি স্পেস)</strong> লিখতে হবে; তা না হলে <code>IndentationError</code> হবে।</li>
@@ -3222,14 +3286,14 @@ result = <span class="ck-py-str" data-i18n="k1204">"জোড়"</span> <span clas
     <span class="ck-py-kw">case</span> _:
         <span class="ck-py-bi">print</span>(<span class="ck-py-str" data-i18n="k1211">"ভুল দিন সংখ্যা!"</span>)</code></pre>
 <p data-i18n="k1212"><strong>আউটপুট:</strong> <code>কাজের দিন (Working Day)</code></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1213"><strong>বইয়ে যেভাবে দেওয়া আছে (মূল পাঠ):</strong></li>
 <li data-i18n="k1214"><strong>এনসিটিবি ২০২৬–২৭ (<button class="ref-pill m" data-ref="p046" onclick="openRef('p046', this)" type="button">📘 পৃ. ১৭১–১৭২</button>):</strong> <code>if</code>, <code>if-else</code>, <code>if-elif-else</code>, Nested <code>if</code> ও <code>Indentation</code>-এর বাধ্যবাধকতা।</li>
 <li data-i18n="k1215"><strong>মাহবুব ২০২৭ (<button class="ref-pill m27" data-ref="p047" onclick="openRef('p047', this)" type="button">📗 পৃ. ৫৩৩–৫৩৮</button>):</strong> <code>if</code>, <code>if-else</code>, <code>if-elif-else</code>, নেস্টেড <code>if</code>, টার্নারি অপারেটর ও <code>match-case</code> (<code>case 1 | 2:</code> ও <code>case _:</code>)।</li>
 </ul>
 <blockquote class="is-trap">
 <p data-i18n="k1216"><strong><mark class="hl-r">স্ট্যাটাস ও পরীক্ষা ফোকাস (৬.২):</mark></strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1217"><strong>নতুন সিলেবাস সতর্কতা:</strong> পরীক্ষায় একাধিক শর্ত (<code>elif</code>) লিখতে গিয়ে অনেকেই <mark class="hl-r">ভুল করে C-এর মতো <strong><code>else if</code></strong></mark> বা প্রতি কেসে <code>break</code> (<code>match-case</code>-এ অপ্রয়োজনীয়) লিখে ফেলে। পাইথনে <mark class="hl-y">সঠিক কীওয়ার্ড হলো <strong><code>elif</code></strong></mark>। আর <strong><code>case _:</code></strong> সর্বদা সবার শেষে বসে।</li>
 </ul>
 </blockquote>
@@ -3241,7 +3305,7 @@ result = <span class="ck-py-str" data-i18n="k1204">"জোড়"</span> <span clas
 <h4 data-i18n="k1220" id="cq-৪-সংখ্যাটি-জোড়-বিজোড়-ও-ধনাত্মক-ঋণাত্মক-শূন্য-যাচাই-মাহবুব-পৃ-৫৯২-৭-৮-বোর্ড-বেসিক">CQ-৪: সংখ্যাটি জোড়/বিজোড় ও ধনাত্মক/ঋণাত্মক/শূন্য যাচাই — <strong>[মাহবুব <button class="ref-pill m27" data-ref="p048" onclick="openRef('p048', this)" type="button">📗 পৃ. ৫৯২</button> (#৭–#৮) &amp; বোর্ড বেসিক]</strong></h4>
 <p data-i18n="k1221"><strong>প্রশ্ন (উদ্দীপক):</strong> কোনো পূর্ণসংখ্যা <code>n</code> ইনপুট নিয়ে সেটি <strong>জোড় (<code>Even</code>) নাকি বিজোড় (<code>Odd</code>)</strong> এবং সেটি <strong>ধনাত্মক, ঋণাত্মক নাকি শূন্য</strong> তা নির্ণয়ের অ্যালগরিদম, ফ্লোচার্ট ও Python প্রোগ্রাম লেখো।</p>
 <p data-i18n="k1222"><strong>অ্যালগরিদম ও ফ্লোচার্ট (জোড়-বিজোড়):</strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1223"><strong>অ্যালগরিদম:</strong> ধাপ ১: শুরু। ধাপ ২: পূর্ণসংখ্যা <code>n</code> ইনপুট নিই। ধাপ ৩: যদি <code>n % 2 == 0</code> হয় তবে <code>"Even"</code> প্রিন্ট করি, নচেৎ <code>"Odd"</code> প্রিন্ট করি। ধাপ ৪: শেষ।</li>
 <li data-i18n="k1224"><strong>ফ্লোচার্ট:</strong> <code>(Start)</code> → <code>/Input n/</code> → <code>◇ n % 2 == 0?</code> → [হ্যাঁ: <code>/Print Even/</code>, না: <code>/Print Odd/</code>] → <code>(End)</code></li>
 </ul>
@@ -3269,9 +3333,9 @@ n = <span class="ck-py-bi">int</span>(<span class="ck-py-bi">input</span>(<span 
 <h4 data-i18n="k1236" id="cq-৫-৩টি-সংখ্যার-মধ্যে-বৃহত্তম-ও-ক্ষুদ্রতম-নির্ণয়-ঢাকা-২৫-সিলেট-২৫-দিনাজপুর-২৫-রূপান্তরিত-মাহবুব-পৃ-৫৯০-৫৯১-৫-৬">CQ-৫: ৩টি সংখ্যার মধ্যে বৃহত্তম ও ক্ষুদ্রতম নির্ণয় — <strong>[ঢাকা '২৫, সিলেট '২৫, দিনাজপুর '২৫ রূপান্তরিত | মাহবুব <button class="ref-pill m27" data-ref="p049" onclick="openRef('p049', this)" type="button">📗 পৃ. ৫৯০–৫৯১</button> (#৫–#৬)]</strong></h4>
 <p data-i18n="k1237"><strong>প্রশ্ন (উদ্দীপক):</strong> তিনটি অসমান সংখ্যা <code>a</code>, <code>b</code>, <code>c</code> ইনপুট নিয়ে <strong>বৃহত্তম (<code>Largest</code>)</strong> সংখ্যাটি নির্ণয়ের ফ্লোচার্ট, অ্যালগরিদম এবং Python কোড লিখুন। <em>(<code>ঘ</code>: ক্ষুদ্রতম নির্ণয় করতে হলে কী পরিবর্তন করবেন?)</em></p>
 <p data-i18n="k1238"><strong>অ্যালগরিদম ও ফ্লোচার্ট (বৃহত্তম সংখ্যা):</strong></p>
-<ul>
+<ul class="ch6-pts">
 <li><strong data-i18n="k1239">অ্যালগরিদম:</strong>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1240">ধাপ ১: শুরু।</li>
 <li data-i18n="k1241">ধাপ ২: তিনটি সংখ্যা <code>a</code>, <code>b</code>, <code>c</code> ইনপুট নিই।</li>
 <li data-i18n="k1242">ধাপ ৩: যদি <code>a &gt;= b and a &gt;= c</code> হয়, তবে বৃহত্তম = <code>a</code> প্রিন্ট করি।</li>
@@ -3327,7 +3391,7 @@ c = <span class="ck-py-bi">float</span>(<span class="ck-py-bi">input</span>(<spa
 <li data-i18n="k1263">সালটি <strong><code>4</code> দিয়ে বিভাজ্য এবং (<code>and</code>) <code>100</code> দিয়ে বিভাজ্য নয়</strong> (<code>year % 4 == 0 and year % 100 != 0</code>)।</li>
 </ol>
 <p data-i18n="k1264"><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k2464"><strong>অ্যালগরিদম — ধাপ ১–২:</strong> শুরু করে <code>year</code> ইনপুট নিন।</li><li data-i18n="k2465"><strong>ধাপ ৩:</strong> যদি <code>(year % 400 == 0) or (year % 4 == 0 and year % 100 != 0)</code> সত্য হয় তবে <code>"Leap Year"</code>, নচেৎ <code>"Not Leap Year"</code> প্রিন্ট করুন।</li><li data-i18n="k2466"><strong>ধাপ ৪:</strong> শেষ।</li>
 <li data-i18n="k1266"><strong>ফ্লোচার্ট:</strong> <code>(Start)</code> → <code>/Input year/</code> → <code>◇ (year % 400 == 0) or (year % 4 == 0 and year % 100 != 0)?</code> → [হ্যাঁ: <code>/Print Leap Year/</code>, না: <code>/Print Not Leap Year/</code>] → <code>(End)</code>।</li>
 </ul>
@@ -3466,7 +3530,7 @@ j = <span class="ck-py-num">1</span>
 </code></pre>
 <h4 data-i18n="k1360" id="খ-range-start-stop-step-কীভাবে-কাজ-করে">খ. <code>range(start, stop, step)</code> কীভাবে কাজ করে?</h4>
 <p data-i18n="k1361">পাইথনের <code>for</code> লুপ মূলত কোনো ধারা বা তালিকার প্রতিটি মান একে একে নিয়ে চলে:</p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1362"><code>range(5)</code> $\to$ <code>0, 1, 2, 3, 4</code> <em>(শুরু ডিফল্ট <code>0</code>, এবং শেষ সীমা </em><em><code>5</code> অন্তর্ভুক্ত হয় না — <code>stop - 1</code> পর্যন্ত যায়।</em><em>)</em></li>
 <li><code>range(1, 6)</code> $\to$ <code>1, 2, 3, 4, 5</code></li>
 <li><code>range(2, 11, 2)</code> $\to$ <code>2, 4, 6, 8, 10</code> <em>(<code>step = 2</code>)</em></li>
@@ -3571,7 +3635,7 @@ i = <span class="ck-py-num">1</span>                            <span class="ck-
 <span style="color:#f472b6;">④ মূল কাজ (Body)</span>
 </div></div>
 <h3 data-tier="S" id="৭-২-break-বনাম-continue-এবং-while-এ-অসীম-লুপ-ফাঁদ-অতি-জরুরি-tier-s-খ-গ-mcq"><input class="sub-cb" data-i18n-attr="a030" data-sub="py-sub-23" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k1403"><span class="h3-main">৬.২ <code>break</code> বনাম <code>continue</code> এবং <code>while</code>-এ অসীম লুপ সতর্কতা</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">খ, গ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2387"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ৬.১-এ লুপ চালানো শেখার পর এখন প্রয়োজনে লুপের স্বাভাবিক প্রবাহ নিয়ন্ত্রণ বা থামানোর কৌশল শেখা হচ্ছে।</li><li data-i18n="k2388"><strong>সংজ্ঞা:</strong> <mark class="hl-y"><code>break</code></mark> তাৎক্ষণিকভাবে পুরো লুপ থামিয়ে দেয়, আর <mark class="hl-y"><code>continue</code></mark> কেবল বর্তমান ধাপ বাদ দিয়ে লুপের পরবর্তী ধাপে চলে যায়।</li><li data-i18n="k2389"><strong>বাস্তব উদাহরণ:</strong> উপস্থিতি ডাকার সময় জরুরি নোটিশে ক্লাস ছুটি হলে তা <code>break</code>, আর অনুপস্থিত শিক্ষার্থীকে বাদ দিয়ে পরের রোলে যাওয়া হলো <code>continue</code>।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1404"><strong><code>break</code>:</strong> শর্ত মিললেই <strong>পুরো লুপটি সাথে সাথে চিরতরে ভেঙে বেরিয়ে যায়</strong> (আর একটি ধাপও চলে না)।</li>
 <li data-i18n="k1405"><strong><code>continue</code>:</strong> কেবল <strong>বর্তমান ধাপটি (<code>Iteration</code>) বাদ দিয়ে</strong> পরের ধাপে চলে যায় (লুপ থামে না)।</li>
 </ul>
@@ -3606,7 +3670,7 @@ i = <span class="ck-py-num">1</span>                            <span class="ck-
 </div></div>
 <div class="traps-body" id="trapsLabBody"></div></div>
 <h3 data-tier="S" id="৭-৩-৪টি-মৌলিক-লুপ-প্যাটার্ন-sum-0-বনাম-fact-1-অতি-জরুরি-tier-s-গ-ঘ"><input class="sub-cb" data-i18n-attr="a031" data-sub="py-sub-24" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k1415"><span class="h3-main">৬.৩ ৪টি মৌলিক লুপ প্যাটার্ন (<code>sum = 0</code> বনাম <code>fact = 1</code>)</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">গ, ঘ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2390"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ৬.১ ও ৬.২-এ লুপের সিনট্যাক্স ও নিয়ন্ত্রণ শেখার পর এখন গাণিতিক সমস্যা সমাধানে চারটি মূল অ্যাকুমুলেটর প্যাটার্ন সাজানো হচ্ছে।</li><li data-i18n="k2391"><strong>সংজ্ঞা:</strong> লুপের ভেতরে যোগফল, গুণফল, গণনা বা সর্বোচ্চ-সর্বনিম্ন মান বের করার জন্য সঠিক প্রারম্ভিক মান (<code>sum = 0</code>, <code>fact = 1</code>) নির্ধারণের কাঠামোকে <mark class="hl-y">লুপ প্যাটার্ন</mark> বলে।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1416"><strong>নোটবুকএলএম / পরীক্ষার গোল্ডেন নিয়ম:</strong></li>
 <li data-i18n="k1417">যখন <strong>যোগফল</strong> (<code>total</code> / <code>sum</code>) বের করতে বলবে, তখন প্রারম্ভিক মান ধরবে <strong><code>s = 0</code></strong> (যোগের অভেদক <code>0</code>)।</li>
 <li data-i18n="k1418">যখন <strong>গুণফল বা ফ্যাক্টরিয়াল</strong> (<code>product</code> / <code>fact</code>) বের করতে বলা হবে, তখন অবশ্যই ধরবেন <strong><code>fact = 1</code></strong> (<code>0</code> ধরলে সব গুণফল <code>0</code> হয়ে যাবে)।</li>
@@ -3618,7 +3682,7 @@ i = <span class="ck-py-num">1</span>                            <span class="ck-
 </ul>
 <hr/>
 <h3 data-tier="A" id="৭-৬-নেস্টেড-লুপ-nested-loop-ও-প্যাটার্ন-প্রিন্টিং-উচ্চ-গুরুত্ব-tier-a-গ-ঘ"><input class="sub-cb" data-i18n-attr="a034" data-sub="py-sub-27" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k1687"><span class="h3-main">৬.৪ নেস্টেড লুপ (<code>Nested Loop</code>) ও প্যাটার্ন প্রিন্টিং</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">গ, ঘ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2392"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> একক লুপ ও চারটি মৌলিক প্যাটার্ন শেখার পর এখন সারি-কলামভিত্তিক প্যাটার্ন ও টেবিল তৈরির জন্য নেস্টেড লুপ শেখা হচ্ছে।</li><li data-i18n="k2393"><strong>সংজ্ঞা:</strong> একটি লুপের ভেতরে অপর একটি লুপ স্থাপন করে দ্বিমাত্রিক পুনরাবৃত্তি চালানোকে <mark class="hl-y">নেস্টেড লুপ</mark> বলে।</li><li data-i18n="k2394"><strong>বাস্তব উদাহরণ:</strong> ঘড়ির ঘণ্টার কাঁটা ১ ঘর ঘোরার বিপরীতে মিনিটের কাঁটা ৬০ ঘর ঘোরা নেস্টেড লুপের বাস্তব উদাহরণ।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1688"><strong>সহজ নিয়ম (<code>মাহবুব <button class="ref-pill m27" data-ref="p070" onclick="openRef('p070', this)" type="button">📗 পৃ. ৫৫৭–৫৫৮</button></code>, <code>এনসিটিবি <button class="ref-pill m" data-ref="p071" onclick="openRef('p071', this)" type="button">📘 পৃ. ১৮১–১৮২</button></code>):</strong> একটি লুপের ভেতরে আরেকটি লুপ থাকাকে <strong>নেস্টেড লুপ</strong> বলে। এখানে:</li>
 <li data-i18n="k1689"><strong>বাইরের লুপ (<code>Outer Loop — i</code>):</strong> কতগুলো <strong>সারি (<code>Row</code>)</strong> হবে তা নিয়ন্ত্রণ করে।</li>
 <li data-i18n="k1690"><strong>ভেতরের লুপ (<code>Inner Loop — j</code>):</strong> প্রতিটি সারিতে কয়টি <strong>তারকা বা সংখ্যা (<code>Column</code>)</strong> প্রিন্ট হবে তা নিয়ন্ত্রণ করে।</li>
@@ -3648,7 +3712,7 @@ n = <span class="ck-py-num">4</span>
 </code></pre>
 <blockquote class="is-trap">
 <p data-i18n="k1698"><strong>⚠️ বইয়ের মুদ্রণ ত্রুটি সতর্কতা (<code>এনসিটিবি <button class="ref-pill m" data-ref="p072" onclick="openRef('p072', this)" type="button">📘 পৃ. ১৮১–১৮২</button></code>):</strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1699"><code>এনসিটিবি <button class="ref-pill m" data-ref="p073" onclick="openRef('p073', this)" type="button">📘 পৃ. ১৮১</button></code>-এর নেস্টেড লুপ কোডে <code>print</code> লাইনে কমার বদলে ভুলবশত ডট (<code>.</code>) ছাপা আছে — সঠিক হবে <strong><code>print(j, end=" ")</code></strong>।</li>
 <li data-i18n="k1700"><code>এনসিটিবি <button class="ref-pill m" data-ref="p074" onclick="openRef('p074', this)" type="button">📘 পৃ. ১৮২</button></code>-এর নেস্টেড লুপ ফ্লোচার্টে <code>[j = j + 1]</code> প্রক্রিয়াকরণ বাক্সের তীরটি ভুলক্রমে উপরে <code>[j = 1]</code>-এ ফিরে গেছে (যেটি অসীম লুপ বানাবে); আসল তীরটি অবশ্যই সরাসরি <strong><code>◇ j &lt;= i?</code></strong> সিদ্ধান্ত বাক্সের ঠিক উপরে ফিরবে।</li>
 </ul>
@@ -3661,7 +3725,7 @@ n = <span class="ck-py-num">4</span>
 <h4 data-i18n="k1426" id="cq-৯-সমান্তর-ধারা-1-2-n-ও-5-10-15-n-ঢা-রা-য-২৩-২৫">CQ-৯: সমান্তর ধারা (<code>1 + 2 + ... + N</code> ও <code>5 + 10 + 15 + ... + N</code>) — <strong>[ঢা./রা./য. '২৩–'২৫]</strong></h4>
 <p data-i18n="k1427"><strong>প্রশ্ন (উদ্দীপক):</strong> <code>5 + 10 + 15 + ... + N</code> ধারাটির যোগফল নির্ণয়ের অ্যালগরিদম, ফ্লোচার্ট ও Python প্রোগ্রাম (<code>for</code> এবং <code>while</code> উভয় লুপে) লেখো।</p>
 <p data-i18n="k1428"><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k2467"><strong>অ্যালগরিদম — ধাপ ১–২:</strong> শুরু করে <code>n</code> ইনপুট নিন; <code>s = 0</code> ও <code>i = 5</code> ধরুন।</li><li data-i18n="k2468"><strong>ধাপ ৩–৫ (লুপ):</strong> <code>i &lt;= n</code> সত্য হলে <code>s = s + i</code> এবং <code>i = i + 5</code> করে ধাপ ৩-এ ফিরুন; মিথ্যা হলে ধাপ ৬-এ যান।</li><li data-i18n="k2469"><strong>ধাপ ৬–৭:</strong> <code>s</code> প্রিন্ট করে শেষ করুন।</li>
 <li data-i18n="k1430"><strong>ফ্লোচার্ট:</strong> <code>(Start)</code> → <code>/Input n/</code> → <code>[s = 0, i = 5]</code> → <code>◇ i &lt;= n?</code> → [হ্যাঁ: <code>[s = s + i; i = i + 5]</code> → আবার <code>◇ i &lt;= n?</code>] / [না: <code>/Print s/</code> → <code>(End)</code>]।</li>
 </ul>
@@ -3763,7 +3827,7 @@ s = <span class="ck-py-num">0</span>
 <h4 data-i18n="k1479" id="cq-১৪-ফ্যাক্টরিয়াল-n-নির্ণয়-চ-য-২৫-বোর্ড-রূপান্তরিত">CQ-১৪: ফ্যাক্টরিয়াল (<code>n!</code>) নির্ণয় — <strong>[চ./য. '২৫ বোর্ড রূপান্তরিত]</strong></h4>
 <p data-i18n="k1480"><strong>প্রশ্ন (উদ্দীপক):</strong> কোনো অঋণাত্মক পূর্ণসংখ্যা <code>n</code>-এর ফ্যাক্টরিয়াল (<code>n! = 1 × 2 × 3 × ... × n</code>, এবং <code>0! = 1</code>) নির্ণয়ের অ্যালগরিদম, ফ্লোচার্ট, Python কোড ও <code>n = 4</code>-এর ট্রেস টেবিল তৈরি করো।</p>
 <p data-i18n="k1481"><strong>অ্যালগরিদম ও ফ্লোচার্ট:</strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k2470"><strong>অ্যালগরিদম — ধাপ ১–২:</strong> শুরু করে <code>n</code> ইনপুট নিন; <code>fact = 1</code> ও <code>i = 1</code> ধরুন।</li><li data-i18n="k2471"><strong>ধাপ ৩ (লুপ):</strong> <code>i &lt;= n</code> সত্য হলে <code>fact = fact * i</code> এবং <code>i = i + 1</code> করে পুনরাবৃত্তি করুন।</li><li data-i18n="k2472"><strong>ধাপ ৪–৫:</strong> <code>fact</code> প্রিন্ট করে শেষ করুন।</li>
 <li data-i18n="k2473"><strong>ফ্লোচার্ট প্রবাহ:</strong> <code>(Start)</code> → <code>/Input n/</code> → <code>[fact = 1, i = 1]</code> → <code>◇ i &lt;= n?</code> → হ্যাঁ হলে <code>[fact = fact * i; i = i + 1]</code> হয়ে লুপে ফিরবে; না হলে <code>/Print fact/</code> → <code>(End)</code>।</li><li data-i18n="k2474"><strong>বিশেষ নোট:</strong> <code>i = 1</code> দিয়ে শুরু করলে <code>n = 0</code> হলেও শর্ত মিথ্যা হয়ে সঠিক উত্তর <code>fact = 1</code> পাওয়া যায়।</li>
 </ul>
@@ -4068,7 +4132,7 @@ reverse_num = <span class="ck-py-num">0</span>
 <ul class="ch6-pts"><li data-i18n="k2447"><strong>মূল সমস্যা:</strong> একজন ছাত্রের নম্বর রাখতে ১টি চলক যথেষ্ট (<code>m = 85</code>), কিন্তু <mark class="hl-r">১০০০ শিক্ষার্থীর নম্বর বা রোল-নাম জোড়া রাখতে আলাদা চলক নেওয়া অবাস্তব</mark>।</li><li data-i18n="k2448"><strong>সমাধান:</strong> বহু ডেটা সুশৃঙ্খলভাবে সাজিয়ে রাখার জন্য Python-এ <mark class="hl-y"><strong>৫টি Data Structure</strong></mark> ব্যবহৃত হয়।</li></ul>
 </blockquote>
 <h3 data-tier="A" id="৮-১-ডেটা-স্ট্রাকচার-কী-ও-c-array-বনাম-python-list-উচ্চ-গুরুত্ব-tier-a-ক-খ"><input class="sub-cb" data-i18n-attr="a035" data-sub="py-sub-28" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k1704"><span class="h3-main">৭.১ ডেটা স্ট্রাকচার কী ও <code>C Array</code> বনাম <code>Python List</code></span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">ক, খ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2397"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ধাপ ৬-এ লুপ দিয়ে অনেক ডেটা প্রক্রিয়াকরণ শেখার পর এখন সেই বহু ডেটা একত্রে সংরক্ষণের জন্য ডেটা স্ট্রাকচার শুরু হচ্ছে।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1705"><strong>সহজ ব্যাখ্যা:</strong> বাজারে যাওয়ার সময় সব জিনিস হাতে না ধরে যেমন একটি <strong>ব্যাগ বা তাকের (কন্টেইনার)</strong> মধ্যে সাজিয়ে রাখি, তেমনই প্রোগ্রামে অনেকগুলো তথ্যকে সুশৃঙ্খলভাবে রাখার কাঠামোই হলো <strong>Data Structure</strong>। পাইথনে প্রধান ৫টি ডেটা স্ট্রাকচার হলো: <strong><code>List</code></strong> (বদলযোগ্য তালিকা), <strong><code>Tuple</code></strong> (স্থির তালিকা), <strong><code>String</code></strong> (লেখা), <strong><code>Dictionary</code></strong> (<code>Key: Value</code> জোড়া), এবং <strong><code>Set</code></strong> (ডুপ্লিকেটমুক্ত সংগ্রহ)।</li>
 <li data-i18n="k1706"><strong>বইয়ে যেভাবে দেওয়া আছে (<code>মাহবুব <button class="ref-pill m27" data-ref="p075" onclick="openRef('p075', this)" type="button">📗 পৃ. ৫৫৯</button></code>, <code>এনসিটিবি <button class="ref-pill m" data-ref="p076" onclick="openRef('p076', this)" type="button">📘 পৃ. ১৮৩</button></code>):</strong></li>
 <li data-i18n="k1707"><strong>সংজ্ঞা (মাহবুব <button class="ref-pill m27" data-ref="p077" onclick="openRef('p077', this)" type="button">📗 পৃ. ৫৫৯</button>):</strong> <em>"ডেটা স্ট্রাকচার (Data Structure) হলো কম্পিউটারের মেমোরিতে ডেটা বা তথ্যকে সুশৃঙ্খলভাবে সংগঠিত ও সংরক্ষণ করার পদ্ধতি, যাতে প্রয়োজন অনুযায়ী তথ্য সহজে খুঁজে বের করা, যোগ করা, পরিবর্তন করা, মুছে ফেলা ও ব্যবহার করা যায়।"</em></li>
@@ -4076,7 +4140,7 @@ reverse_num = <span class="ck-py-num">0</span>
 </ul>
 <hr/>
 <h3 data-tier="S" id="৮-২-list-৫-১৫-১-অপরিহার্য-তালিকা-ও-৪টি-কম্পিউটেশনাল-প্যাটার্ন-অতি-জরুরি-tier-s-গ-ঘ-mcq"><input class="sub-cb" data-i18n-attr="a036" data-sub="py-sub-29" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k1709"><span class="h3-main">৭.২ <code>List</code> (<code>৫.১৫.১</code>) — অপরিহার্য তালিকা ও ৪টি কম্পিউটেশনাল প্যাটার্ন</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">গ, ঘ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2398"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ৭.১-এ ডেটা স্ট্রাকচারের প্রয়োজনীয়তা বোঝার পর এখন সবচেয়ে বেশি ব্যবহৃত পরিবর্তনশীল সংগ্রহ List দিয়ে শুরু করা হচ্ছে।</li><li data-i18n="k2399"><strong>সংজ্ঞা:</strong> তৃতীয় বন্ধনী <code>[]</code> দিয়ে গঠিত ক্রমবদ্ধ ও পরিবর্তনশীল (<code>Mutable</code>) উপাদানের সংগ্রহকে পাইথনে <mark class="hl-y">List</mark> বলে।</li><li data-i18n="k2400"><strong>বাস্তব উদাহরণ:</strong> সম্পাদনাযোগ্য বাজারের ফর্দ—যেখানে প্রয়োজনমতো নতুন নাম যোগ, পরিবর্তন বা বাদ দেওয়া যায়—তা হলো List।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1710"><strong>মূল বৈশিষ্ট্য ও গঠন (<code>Syntax</code>):</strong> <code>list_name = [item1, item2, item3]</code> — তৃতীয় বন্ধনী <strong><code>[ ]</code></strong> দিয়ে তৈরি, <strong>ক্রমবদ্ধ (<code>Ordered</code>)</strong>, <strong>পরিবর্তনশীল (<code>Mutable</code>)</strong>, ডুপ্লিকেট মান থাকতে পারে, এবং ইনডেক্স <strong><code>0</code></strong> থেকে শুরু হয় (ডান দিক থেকে ঋণাত্মক ইনডেক্স <code>-1</code>, <code>-2</code>, ... হয়)।</li>
 </ul>
 <div class="tbl-wrap compact"><table>
@@ -4171,7 +4235,7 @@ found = <span class="ck-py-kw">False</span>
 </blockquote>
 <hr/>
 <h3 data-tier="A" id="৮-৩-tuple-৫-১৫-২-ও-list-বনাম-tuple-উচ্চ-গুরুত্ব-tier-a-খ-mcq"><input class="sub-cb" data-i18n-attr="a037" data-sub="py-sub-30" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k1744"><span class="h3-main">৭.৩ <code>Tuple</code> (<code>৫.১৫.২</code>) ও <code>List</code> বনাম <code>Tuple</code></span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">খ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2401"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ৭.২-এ পরিবর্তনশীল List শেখার পর স্থায়ী ও অপরিবর্তনীয় তথ্য সংরক্ষণের জন্য Tuple শেখা হচ্ছে।</li><li data-i18n="k2402"><strong>সংজ্ঞা:</strong> প্রথম বন্ধনী <code>()</code> দিয়ে গঠিত ক্রমবদ্ধ কিন্তু অপরিবর্তনীয় (<code>Immutable</code>) উপাদানের সংগ্রহকে <mark class="hl-y">Tuple</mark> বলে।</li><li data-i18n="k2403"><strong>বাস্তব উদাহরণ:</strong> বাজারের সম্পাদনাযোগ্য ফর্দ হলো List, আর দোকানের ছাপা স্থায়ী রশিদ হলো Tuple।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1745"><strong>সহজ ব্যাখ্যা ও গঠন (<code>Syntax</code>):</strong> <code>tuple_name = (item1, item2, ...)</code> — <strong>Tuple (<code>টপল</code>)</strong> হলো এমন তালিকা যা প্রথম বন্ধনী <strong><code>( )</code></strong> দিয়ে তৈরি হয় এবং একবার তৈরি করলে তার ভেতরের কোনো মান বদলানো, যোগ করা বা মোছা যায় না — অর্থাৎ এটি <strong>অপরিবর্তনযোগ্য (<code>Immutable</code>)</strong>। মান পরিবর্তনের চেষ্টা করলে Python <strong><code>TypeError</code></strong> দেয়।</li>
 </ul>
 <pre class="code-pre"><code class="language-python">colors = (<span class="ck-py-str" data-i18n="k1746">"লাল"</span>, <span class="ck-py-str" data-i18n="k1747">"সবুজ"</span>, <span class="ck-py-str" data-i18n="k1748">"নীল"</span>)
@@ -4211,7 +4275,7 @@ found = <span class="ck-py-kw">False</span>
 </table></div>
 <hr/>
 <h3 data-tier="S" id="৮-৪-string-৫-১৫-৩-মেথড-vowel-গণনা-split-palindrome-ও-test-cases-অতি-জরুরি-tier-s-খ-গ-ঘ-mcq"><input class="sub-cb" data-i18n-attr="a038" data-sub="py-sub-31" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k1767"><span class="h3-main">৭.৪ <code>String</code> (<code>৫.১৫.৩</code>) — মেথড, Vowel গণনা, <code>split()</code>, <code>Palindrome</code> ও Test Cases</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">খ, গ, ঘ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2404"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> List ও Tuple-এ ইনডেক্সিং ও স্লাইসিং শেখার পর এখন একই কৌশল টেক্সট ডেটা বা String-এ প্রয়োগ করা হচ্ছে।</li><li data-i18n="k2405"><strong>সংজ্ঞা:</strong> একক বা দ্বৈত উদ্ধৃতি চিহ্নের ভেতর থাকা অক্ষরের ক্রমবদ্ধ ও অপরিবর্তনীয় অনুক্রমকে <mark class="hl-y">String</mark> বলে।</li><li data-i18n="k2406"><strong>বাস্তব উদাহরণ:</strong> বইয়ের একটি বাক্য—যেখান থেকে নির্দিষ্ট শব্দ কেটে নেওয়া বা বড়-ছোট হাতের অক্ষরে রূপান্তর করা যায়—তা হলো String।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1768"><strong>মূল কথা ও গঠন (<code>Syntax</code>):</strong> <code>text = "Python"</code> — স্ট্রিং (<code>str</code>) এক বা একাধিক অক্ষরের সমষ্টি (<code>' '</code> বা <code>" "</code>)। লিস্টের মতো এরও <code>0</code>-ভিত্তিক পজিটিভ ও নেগেটিভ ইনডেক্সিং এবং <code>[start:end]</code> স্লাইসিং কাজ করে; তবে <strong>Tuple-এর মতো String-ও <code>Immutable</code></strong> (অর্থাৎ <code>s[0] = "K"</code> লিখলে <strong><code>TypeError</code></strong> হয় — <code>replace()</code> দিয়ে নতুন স্ট্রিং বানাতে হয়)।</li>
 </ul>
 <div class="tbl-wrap compact"><table>
@@ -4338,7 +4402,7 @@ count = <span class="ck-py-num">0</span>
 </table></div>
 <hr/>
 <h3 data-tier="S" id="৮-৫-dictionary-৫-১৫-৪-ও-frequency-counting-প্যাটার্ন-অতি-জরুরি-tier-s-গ-ঘ-mcq"><input class="sub-cb" data-i18n-attr="a039" data-sub="py-sub-32" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k1800"><span class="h3-main">৭.৫ <code>Dictionary</code> (<code>৫.১৫.৪</code>) ও Frequency Counting প্যাটার্ন</span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">গ, ঘ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2407"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ৭.২–৭.৪-এ অবস্থানভিত্তিক ইনডেক্স দিয়ে ডেটা খোঁজার পর এখন নাম বা আইডি (Key) দিয়ে দ্রুত ডেটা খুঁজতে Dictionary শেখা হচ্ছে।</li><li data-i18n="k2408"><strong>সংজ্ঞা:</strong> দ্বিতীয় বন্ধনী <code>{}</code>-এর ভেতর অনন্য Key ও তার সংশ্লিষ্ট Value জোড়া আকারে ডেটা সংরক্ষণের পরিবর্তনশীল কাঠামোকে <mark class="hl-y">Dictionary</mark> বলে।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1801"><strong>সহজ উপমা ও গঠন (<code>Syntax</code>):</strong> <code>dict_name = {"key1": value1, "key2": value2}</code> — <strong>ফোনবুক বা রোল-তালিকার</strong> মতো ডিকশনারিতে ডেটা ইনডেক্স (<code>0, 1, 2</code>) দিয়ে নয়, বরং <strong><code>Key : Value</code> জোড়া (<code>{ }</code>)</strong> হিসেবে থাকে। যেমন ছাত্রের নাম বা কী (<code>"name"</code>) দিয়ে সরাসরি তার মান (<code>"Karim"</code>) পাওয়া যায়। প্রতিটি <strong>Key অনন্য (Unique)</strong>।</li>
 </ul>
 <pre class="code-pre"><code class="language-python">student = {<span class="ck-py-str">"name"</span>: <span class="ck-py-str">"Karim"</span>, <span class="ck-py-str">"roll"</span>: <span class="ck-py-num">102</span>, <span class="ck-py-str">"marks"</span>: <span class="ck-py-num">85</span>}
@@ -4423,7 +4487,7 @@ counts = {}
 </table></div>
 <hr/>
 <h3 data-tier="A" id="৮-৬-set-৫-১৫-৫-ও-ডেটা-স্ট্রাকচার-নির্বাচন-সিদ্ধান্ত-ছক-৫-১৫-৬-উচ্চ-গুরুত্ব-tier-a-খ-গ-mcq"><input class="sub-cb" data-i18n-attr="a040" data-sub="py-sub-33" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k1829"><span class="h3-main">৭.৬ <code>Set</code> (<code>৫.১৫.৫</code>) ও ডেটা স্ট্রাকচার নির্বাচন সিদ্ধান্ত ছক (<code>৫.১৫.৬</code>)</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">খ, গ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2409"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> চারটি ডেটা স্ট্রাকচার শেখার পর এখন অনন্য উপাদানের জন্য Set এবং সঠিক কাঠামো নির্বাচনের সিদ্ধান্ত ছক দেখা হচ্ছে।</li><li data-i18n="k2410"><strong>সংজ্ঞা:</strong> দ্বিতীয় বন্ধনী <code>{}</code> দিয়ে গঠিত অক্রমবদ্ধ ও ডুপ্লিকেটমুক্ত অনন্য উপাদানের সংগ্রহকে <mark class="hl-y">Set</mark> বলে।</li><li data-i18n="k2411"><strong>বাস্তব উদাহরণ:</strong> কোনো অনুষ্ঠানে উপস্থিত অতিথিদের ডুপ্লিকেটমুক্ত অনন্য নামের তালিকা হলো Set (অন্যদিকে একই নাম একাধিকবার থাকতে পারে List-এ)।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1830"><strong><code>Set</code> কী ও গঠন (<code>Syntax</code>) (<code>মাহবুব <button class="ref-pill m27" data-ref="p092" onclick="openRef('p092', this)" type="button">📗 পৃ. ৫৭৩</button></code>, <code>এনসিটিবি <button class="ref-pill m" data-ref="p093" onclick="openRef('p093', this)" type="button">📘 পৃ. ১৯৯</button></code>):</strong> <code>set_name = {item1, item2, ...}</code> — দ্বিতীয় বন্ধনী <code>{ }</code> দিয়ে গঠিত <strong>অক্রমবদ্ধ (Unordered)</strong> সংগ্রহ যেখানে কোনো <strong>ডুপ্লিকেট মান থাকে না</strong>। লিস্ট থেকে ডুপ্লিকেট সরাতে <strong><code>set(my_list)</code></strong> ব্যবহার করা হয়। <em>(তবে ফাঁকা সেট বানাতে <code>{}</code> নয়, <code>set()</code> লিখতে হয় — কারণ <code>{}</code> তৈরি করে খালি Dictionary)</em></li>
 </ul>
 <pre class="code-pre"><code class="language-python">unique_nums = <span class="ck-py-bi">set</span>([<span class="ck-py-num">1</span>, <span class="ck-py-num">2</span>, <span class="ck-py-num">2</span>, <span class="ck-py-num">3</span>, <span class="ck-py-num">3</span>, <span class="ck-py-num">4</span>])
@@ -4475,7 +4539,7 @@ B = {<span class="ck-py-num">3</span>, <span class="ck-py-num">4</span>, <span c
 <ul class="ch6-pts"><li data-i18n="k2449"><strong>ফাংশন:</strong> একই কোড বারবার না লিখে পুনর্ব্যবহারযোগ্য একক তৈরি করা — ইনপুট (<code>Argument</code>) দিলে প্রসেস করে ফলাফল (<code>return</code>) দেয়।</li><li data-i18n="k2450"><strong>ফাইল:</strong> প্রোগ্রাম বন্ধ করার পরও তথ্য স্থায়ীভাবে সংরক্ষণে <code>File</code> ব্যবহৃত হয় (<strong>ধাপ ৯</strong>)।</li></ul>
 </blockquote>
 <h3 data-tier="S" id="৯-১-ফাংশন-def-function-contract-parameter-vs-argument-ও-return-অতি-জরুরি-tier-s-ক-খ-গ-ঘ-mcq"><input class="sub-cb" data-i18n-attr="a041" data-sub="py-sub-34" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k1907"><span class="h3-main">৮.১ ফাংশন (<code>def</code>), <code>Function Contract</code>, <code>Parameter vs Argument</code> ও <code>return</code></span><span class="h3-badges"><span class="tier-tag tier-s">অতি জরুরি (Tier S)</span><span class="qtype-tag">ক, খ, গ, ঘ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2412"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ধাপ ৭-এ ডেটা সাজানো শেখার পর এখন বড় প্রোগ্রামের পুনরাবৃত্ত কোডকে আলাদা পুনর্ব্যবহারযোগ্য অংশে ভাগ করতে ফাংশন শেখা হচ্ছে।</li><li data-i18n="k2413"><strong>বাস্তব উদাহরণ:</strong> ক্যালকুলেটরের বর্গমূল বোতামটি একটি ফাংশনের মতো—একবার তৈরি করা হয়েছে, আর যেকোনো সংখ্যা (<code>Argument</code>) দিলেই তা ফলাফল (<code>return</code>) দেয়।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1908"><strong>সংজ্ঞা (<code>বই <button class="ref-pill m27" data-ref="p094" onclick="openRef('p094', this)" type="button">📗 পৃ. ৫৭৫</button></code>):</strong> <em>"ফাংশন হলো প্রোগ্রামের এমন একটি নামযুক্ত কোডের অংশ, যা একটি নির্দিষ্ট কাজ সম্পন্ন করে। একবার তৈরি করার পর প্রয়োজন অনুযায়ী সেটিকে প্রোগ্রামের বিভিন্ন জায়গায় বারবার ব্যবহার করা যায়।"</em></li>
 <li data-i18n="k1909"><strong>ফাংশন তৈরি ও চালানোর একদম মূল গঠন (<code>Syntax</code>):</strong></li>
 <li data-i18n="k1910">তৈরি: <code>def function_name():</code> (নিচে ইন্ডেন্ট দিয়ে কাজ)</li>
@@ -4486,7 +4550,7 @@ B = {<span class="ck-py-num">3</span>, <span class="ck-py-num">4</span>, <span c
 
 say_hello()     <span class="ck-py-com" data-i18n="k1913"># ফাংশনটি কল করলে তবেই ভেতরের কোড চলবে!</span></code></pre>
 <p data-i18n="k1914"><strong>আউটপুট:</strong> <code>স্বাগতম! আমরা ফাংশন শিখছি।</code></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1915"><strong>ফাংশনের ৪টি প্রধান সুবিধা:</strong> (১) কোড পুনর্ব্যবহার (<code>Reusability</code>), (২) সহজবোধ্যতা (<code>Readability</code>), (৩) ভুল ধরা সহজ (<code>Debugging</code>), এবং (৪) বড় সমস্যাকে ছোট অংশে ভাগ করা (<code>Decomposition</code>)।</li>
 <li data-i18n="k1916"><strong>কম্পিউটেশনাল থিঙ্কিং: <code>Function Contract</code> (<code>৫.১৬.১</code> — <code>এনসিটিবি <button class="ref-pill m" data-ref="p095" onclick="openRef('p095', this)" type="button">📘 পৃ. ২০০–২০১</button></code>, <code>মাহবুব <button class="ref-pill m27" data-ref="p096" onclick="openRef('p096', this)" type="button">📗 পৃ. ৫৭৬</button></code>):</strong> কোড লেখার আগেই ৩টি প্রশ্নের চুক্তি ঠিক করতে হয় —</li>
 <li data-i18n="k1917">ফাংশনের <strong>নাম</strong> কী হবে? (কাজের সাথে মিল রেখে)</li>
@@ -4516,7 +4580,7 @@ ans = add_numbers(num1, num2)   <span class="ck-py-com" data-i18n="k1927"># num1
 </blockquote>
 <hr/>
 <h3 data-tier="A" id="৯-২-স্কোপ-scope-৫-১৬-২-এবং-decomposition-৫-১৬-৩-উচ্চ-গুরুত্ব-tier-a-খ-গ-ঘ"><input class="sub-cb" data-i18n-attr="a042" data-sub="py-sub-35" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k1933"><span class="h3-main">৮.২ স্কোপ (<code>Scope</code> — <code>৫.১৬.২</code>) এবং <code>Decomposition</code> (<code>৫.১৬.৩</code>)</span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">খ, গ, ঘ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2414"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ৮.১-এ ফাংশন তৈরি শেখার পর এখন ফাংশনের ভেতরের ও বাইরের চলকের সীমানা এবং বড় সমস্যাকে ফাংশনে ভাগ করার নিয়ম শেখা হচ্ছে।</li><li data-i18n="k2415"><strong>সংজ্ঞা:</strong> প্রোগ্রামের যে অংশে কোনো চলক ব্যবহারযোগ্য তা হলো <mark class="hl-y">Scope</mark>, আর বড় সমস্যাকে ছোট স্বতন্ত্র ফাংশনে ভাগ করার পদ্ধতিকে <mark class="hl-y">Decomposition</mark> বলে।</li><li data-i18n="k2416"><strong>বাস্তব উদাহরণ:</strong> বিদ্যালয়ের সাধারণ নোটিশ বোর্ড সবার জন্য উন্মুক্ত (<code>Global</code>), আর ব্যক্তিগত লকার বা শ্রেণিকক্ষের বোর্ড কেবল নির্ধারিত পরিসরের জন্য (<code>Local</code>)।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1934"><strong>স্কোপ (<code>Scope</code>):</strong> একটি ভ্যারিয়েবল প্রোগ্রামের কোন সীমানা বা অংশের ভেতরে ব্যবহারযোগ্য তা বোঝাতে <strong>স্কোপ</strong> বলা হয়:</li>
 <li data-i18n="k1935"><strong>লোকাল ভ্যারিয়েবল (<code>Local Variable</code>):</strong> ফাংশনের <strong>ভেতরে</strong> তৈরি করা ভ্যারিয়েবল। এটি কেবল ওই ফাংশনের ভেতরেই কাজ করে — ফাংশনের বাইরে <code>print(x)</code> করলে <strong><code>NameError</code></strong> হয়।</li>
 <li data-i18n="k1936"><strong>গ্লোবাল ভ্যারিয়েবল (<code>Global Variable</code>):</strong> ফাংশনের <strong>বাইরে</strong> (মূল প্রোগ্রামে) তৈরি ভ্যারিয়েবল। এটি পুরো প্রোগ্রামের ফাংশনের ভেতর ও বাইরে থেকে পড়া যায়।</li>
@@ -4605,7 +4669,7 @@ result = calculate_sum(n)
 <p data-i18n="k1955"><em>(বোনাস <code>Tier C</code> — মডিউল ও ত্রুটি সামলানো (<code>মাহবুব MCQ #148–149</code>): স্ট্যান্ডার্ড বা নিজস্ব লাইব্রেরি আনতে <code>import math</code> বা <code>from math import sqrt</code> ব্যবহার করা হয়, এবং রানটাইমে প্রোগ্রাম ক্র্যাশ আটকাতে <code>try: ... except: ...</code> ব্লক ব্যবহার করা হয়)</em></p>
 <hr/>
 <div class="dhap-sep"><span data-i18n="k2343">ধাপ ৮ সমাপ্ত</span></div><h2 data-i18n="k2344" id="৯-ধাপ-৯-ফাইল-হ্যান্ডলিং-ও-csv-পাইপলাইন-৫-১৭">ধাপ ৯ — ফাইল হ্যান্ডলিং ও <code>CSV</code> পাইপলাইন (<code>৫.১৭</code>)</h2><h3 data-tier="A" id="৯-৩-ফাইল-হ্যান্ডলিং-৫-১৭-৫-১৭-১-ram-বনাম-file-মোড-w-a-r-ও-with-open-উচ্চ-গুরুত্ব-tier-a-ক-খ-গ-ঘ-mcq"><input class="sub-cb" data-i18n-attr="a043" data-sub="py-sub-36" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k1956"><span class="h3-main">৯.১ ফাইল হ্যান্ডলিং (<code>৫.১৭–৫.১৭.১</code>): RAM বনাম File, মোড (<code>w</code>/<code>a</code>/<code>r</code>) ও <code>with open</code></span><span class="h3-badges"><span class="tier-tag tier-a">উচ্চ গুরুত্ব (Tier A)</span><span class="qtype-tag">ক, খ, গ, ঘ, MCQ</span></span></div></h3><ul class="ch6-pts topic-lead"><li data-i18n="k2417"><strong>পূর্ববর্তী টপিকের সাথে সম্পর্ক:</strong> ধাপ ৮-এ ফাংশন দিয়ে কোড গোছানো শেখার পর এখন প্রোগ্রামের ফলাফল স্থায়ীভাবে সংরক্ষণের জন্য ফাইল হ্যান্ডলিং শেখা হচ্ছে।</li><li data-i18n="k2418"><strong>সংজ্ঞা:</strong> প্রোগ্রাম বন্ধ হওয়ার পরও তথ্য স্থায়ীভাবে হার্ডডিস্ক বা SSD-তে সংরক্ষণ, পড়া ও হালনাগাদ করার প্রক্রিয়াকে <mark class="hl-y">ফাইল হ্যান্ডলিং</mark> বলে।</li><li data-i18n="k2419"><strong>বাস্তব উদাহরণ:</strong> হোয়াইটবোর্ডে লেখা তথ্য মুছে যায় (<code>RAM</code>), কিন্তু রেজিস্টার খাতায় লেখা তথ্য স্থায়ী থাকে (<code>File</code>); পুরো খাতা বদলে ফেলা হলো <code>w</code> মোড, আর নতুন পাতা যোগ করা হলো <code>a</code> মোড।</li></ul>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k1957"><strong>কেন ফাইল প্রয়োজন?</strong> ভ্যারিয়েবল বা লিস্টের তথ্য <strong>RAM</strong>-এ <strong>অস্থায়ীভাবে</strong> থাকে — <mark class="hl-r">প্রোগ্রাম বা কম্পিউটার বন্ধ হলে সব ডেটা মুছে যায়</mark>। হার্ডডিস্ক/SSD-তে <mark class="hl-y">স্থায়ীভাবে তথ্য জমা রাখতে ফাইল (<code>.txt</code> এবং <code>.csv</code>) ব্যবহৃত হয়</mark>।</li>
 <li data-i18n="k1958"><strong>ফাইল খোলার মূল গঠন (<code>Syntax</code>):</strong> <code>with open("filename.txt", "mode", encoding="utf-8") as f:</code></li>
 <li data-i18n="k1959"><strong>ফাইল খোলার ৩টি প্রধান মোড (<code>open()</code> ফাংশন):</strong></li>
@@ -5301,6 +5365,8 @@ function syncDynamicLabels() {
     liveBtn.textContent = tr('🎙 লাইভ ভয়েস চালু (১ ক্লিকে মুখে প্রশ্ন-উত্তর)', '🎙 Start Live Voice (1-click Q&A)');
   }
   if (typeof window.updateAiCtx === 'function') window.updateAiCtx();
+  if (typeof window.updatePageFooters === 'function') window.updatePageFooters();
+  if (typeof window.syncNotePageJump === 'function') window.syncNotePageJump();
 }
 async function applyLang(lang, save) {
   if (lang === 'en') {
@@ -7661,7 +7727,7 @@ function switchTrap(n, btn) {
 
 function initLeadCaptions() {
   document.querySelectorAll('#noteInner li').forEach(li => {
-    if (li.closest('.fc-lab-body') || li.closest('.widget-card') || li.closest('.ch6-pts') || li.classList.contains('has-cap')) return;
+    if (li.closest('.fc-lab-body') || li.closest('.widget-card') || li.closest('.ch6-pts') || li.classList.contains('has-cap') || li.closest('.air-sub')) return;
     let first = li.firstChild;
     while (first && first.nodeType === 3 && !first.textContent.trim()) first = first.nextSibling;
     if (!first || first.nodeType !== 1 || first.tagName !== 'STRONG') return;
@@ -8314,6 +8380,93 @@ function initLeadCaptions() {
     });
   }
 })();
+</script>
+<div id="notePageJump" aria-label="Go to page">
+  <span id="npjLbl">পৃ.</span>
+  <input id="npjInput" type="number" min="1" max="1" placeholder="1" onkeydown="if(event.key==='Enter') jumpToNotePage()" />
+  <span id="npjTot">/ 1</span>
+  <button type="button" onclick="jumpToNotePage()" title="Jump to page">↵</button>
+</div>
+<script id="in-page-num-js">
+(function(){
+  const note = document.getElementById('noteArea');
+  if (!note) return;
+  const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  const _tr = (b, e) => (typeof tr === 'function' ? tr(b, e) : b);
+  if (!document.querySelector('.in-page-num')) {
+    const h3s = Array.from(note.querySelectorAll('h3'));
+    const total = h3s.length;
+    h3s.forEach((h, i) => {
+      let cur = h.nextElementSibling;
+      let last = h;
+      while (cur && cur.tagName !== 'H3' && cur.tagName !== 'H2' && !cur.classList.contains('dhap-sep')) {
+        last = cur;
+        cur = cur.nextElementSibling;
+      }
+      const p = document.createElement('div');
+      p.className = 'in-page-num';
+      p.dataset.pgI = String(i + 1); p.dataset.pgT = String(total);
+      p.textContent = _tr(`— পৃষ্ঠা ${bn(i + 1)} / ${bn(total)} —`, `— Page ${i + 1} / ${total} —`);
+      if (last && last.parentNode) {
+        last.parentNode.insertBefore(p, last.nextSibling);
+      }
+    });
+  }
+  window.updatePageFooters = function() {
+    document.querySelectorAll('.in-page-num').forEach(p => {
+      const a = p.dataset.pgI, b = p.dataset.pgT;
+      if (a && b) p.textContent = _tr(`— পৃষ্ঠা ${bn(a)} / ${bn(b)} —`, `— Page ${a} / ${b} —`);
+    });
+  };
+})();
+
+window.jumpToNotePage = function() {
+  const inp = document.getElementById('npjInput');
+  if (!inp) return;
+  const footers = document.querySelectorAll('.in-page-num');
+  if (!footers.length) return;
+  const max = footers.length;
+  let n = parseInt(inp.value, 10);
+  if (isNaN(n) || n < 1) n = 1;
+  if (n > max) n = max;
+  inp.value = String(n);
+  const target = document.querySelector('.in-page-num[data-pg-i="' + n + '"]') || footers[n - 1];
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    target.style.transition = 'background 0.3s';
+    target.style.background = 'rgba(59, 130, 246, 0.18)';
+    setTimeout(() => { target.style.background = ''; }, 900);
+  }
+};
+window.positionNotePageJump = function() {
+  const npj = document.getElementById('notePageJump');
+  if (!npj) return;
+  const nav = document.querySelector('.gh-pw-nav') || document.querySelector('.gh-home-pill');
+  if (nav) {
+    const cs = getComputedStyle(nav);
+    const r = nav.getBoundingClientRect();
+    if (cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 10 && r.bottom > window.innerHeight - 80) {
+      npj.style.left = Math.round(r.right + 8) + 'px';
+      return;
+    }
+  }
+  npj.style.left = (window.innerWidth <= 800 ? 10 : 14) + 'px';
+};
+window.syncNotePageJump = function() {
+  const tot = document.querySelectorAll('.in-page-num').length;
+  const inp = document.getElementById('npjInput');
+  const totEl = document.getElementById('npjTot');
+  const lbl = document.getElementById('npjLbl');
+  if (inp && tot) inp.max = String(tot);
+  const _toBn = x => String(x).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  const _tr = (b, e) => (typeof tr === 'function' ? tr(b, e) : b);
+  if (totEl && tot) totEl.textContent = '/ ' + _tr(_toBn(tot), String(tot));
+  if (lbl) lbl.textContent = _tr('পৃ.', 'p.');
+  window.positionNotePageJump();
+};
+window.addEventListener('resize', window.positionNotePageJump);
+setTimeout(window.syncNotePageJump, 250);
+setTimeout(window.syncNotePageJump, 900);
 </script>
 </body>
 </html>

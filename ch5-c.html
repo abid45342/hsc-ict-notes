@@ -1553,6 +1553,70 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
   border-radius: 0 9px 9px 0 !important;
 }
 </style>
+<style id="parity-npj-pts-css">
+/* === PARITY UPDATE: DIRECT PAGE JUMP PILL & WHITE-DOT BULLETS === */
+#notePageJump {
+  position: fixed; bottom: 14px; left: 118px; z-index: 95;
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 10px;
+  font-size: 12px; color: var(--muted);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+}
+#notePageJump input {
+  width: 44px; padding: 2px 5px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--bg);
+  color: var(--text); font-size: 12px; text-align: center;
+  outline: none;
+}
+#notePageJump input:focus { border-color: var(--accent); }
+#notePageJump button {
+  background: var(--accent); color: #0b1118; border: none;
+  border-radius: 6px; padding: 2px 7px; font-size: 11px;
+  cursor: pointer; font-weight: 700;
+}
+html[data-theme="light"] #notePageJump button { color: #ffffff; }
+#notePageJump button:hover { opacity: 0.9; }
+@media (max-width: 800px) {
+  #notePageJump { bottom: 10px; left: 110px; padding: 3px 8px; gap: 4px; font-size: 11.5px; }
+  #notePageJump input { width: 38px; padding: 2px 3px; font-size: 11.5px; }
+}
+@media print { #notePageJump { display: none !important; } }
+
+#tocList { padding-bottom: 74px !important; }
+
+/* White-dot bullet list parity (.ch6-pts + .air-sub) */
+#noteInner ul.ch6-pts,
+#noteInner ul.air-sub {
+  margin: 6px 0 8px !important;
+  padding-left: 20px !important;
+  list-style-type: disc !important;
+}
+#noteInner ul.ch6-pts li,
+#noteInner ul.air-sub li {
+  margin: 4px 0 !important;
+  line-height: 1.66;
+  color: inherit;
+  border-left: none !important;
+  padding-left: 0 !important;
+  background: transparent !important;
+}
+#noteInner ul.ch6-pts li::marker,
+#noteInner ul.air-sub li::marker {
+  color: rgba(241, 245, 249, 0.90);
+  font-size: 0.92em;
+}
+html[data-theme="light"] #noteInner ul.ch6-pts li::marker,
+html[data-theme="light"] #noteInner ul.air-sub li::marker {
+  color: #334155;
+}
+#noteInner ul.ch6-pts li > strong:first-child,
+#noteInner ul.air-sub li > strong:first-child,
+#noteInner ul.air-sub li > .sub-k:first-child {
+  color: var(--cap-fg, var(--blue));
+  font-weight: 700;
+}
+</style>
 </head>
 <body>
 <a class="gh-home-pill" data-i18n="k0000" data-i18n-attr="a000" href="./" title="সব অধ্যায়ের সূচিপত্রে ফিরে যান">🏠 সব অধ্যায়</a>
@@ -1603,7 +1667,7 @@ html[data-theme="light"] #noteInner ul.ch6-pts li::marker {
 <p class="doc-sub" data-i18n="k0013">মাহবুব স্যারের বই (পৃ. ৩৮৪–৫০৯), ২টি YouTube লেকচার ও পাঞ্জেরী ২০২৬ টেস্ট পেপার <span class="ref-group">(#1–#162 CQ, #340–#424 ও ২০২৫ বোর্ড MCQ)</span>-এর সমন্বিত সংস্করণ</p>
 <blockquote>
 <p data-i18n="k0014"><strong>পড়ার নির্দেশিকা ও বৈশিষ্ট্য:</strong></p>
-<ul>
+<ul class="ch6-pts">
 <li data-i18n="k0015">প্রতিটি ধাপ <strong>একেবারে শূন্য থেকে পূর্বশর্ত মেনে (Zero Forward-Dependency)</strong> সাজানো হয়েছে — যাতে আগের ধাপ না পড়ে পরের ধাপে আটকে যেতে না হয় এবং সিলেবাসের সকল টপিক <strong>পূর্ণাঙ্গ</strong> থাকে।</li>
 <li data-i18n="k0016"><strong>হাইলাইট সংকেত:</strong> <mark class="hl-y">মূল সংজ্ঞা ও গুরুত্বপূর্ণ নিয়ম</mark> এবং <mark class="hl-r">গুরুত্বপূর্ণ সতর্কতা ও সাধারণ ভুল</mark> — ওপরের রিভিশন ফোকাস বাটনে ক্লিক করলে কেবল এই জরুরি অংশগুলো ভেসে উঠবে।</li>
 <li data-i18n="k0017">প্রতিটি টপিকের নিচে পরিচ্ছন্ন <strong>প্রশ্নভাণ্ডার ড্রয়ার (▼)</strong> রয়েছে: <strong>ক/খ ও MCQ</strong> নিজে উত্তর যাচাই করার জন্য এবং <strong>পাঞ্জেরী CQ #1–#162</strong> বোর্ড-কলেজ তালিকা ও ক্লিকেবল রেফারেন্স পিলসহ — যাতে ক্লিক করেই ডান পাশের প্যানে উত্তর সরাসরি দেখা যায়।</li>
@@ -5006,6 +5070,8 @@ function syncDynamicLabels() {
     liveBtn.textContent = tr('🎙 লাইভ ভয়েস চালু (১ ক্লিকে মুখে প্রশ্ন-উত্তর)', '🎙 Start Live Voice (1-click Q&A)');
   }
   if (typeof window.updateAiCtx === 'function') window.updateAiCtx();
+  if (typeof window.updatePageFooters === 'function') window.updatePageFooters();
+  if (typeof window.syncNotePageJump === 'function') window.syncNotePageJump();
 }
 async function applyLang(lang, save) {
   if (lang === 'en') {
@@ -6921,7 +6987,7 @@ function switchTrap(n, btn) {
 
 function initLeadCaptions() {
   document.querySelectorAll('#noteInner li').forEach(li => {
-    if (li.closest('.fc-lab-body') || li.closest('.widget-card')) return;
+    if (li.closest('.fc-lab-body') || li.closest('.widget-card') || li.closest('.ch6-pts') || li.closest('.air-sub')) return;
     // Find first non-empty node (skip leading whitespace text)
     let first = li.firstChild;
     while (first && first.nodeType === 3 && !first.textContent.trim()) first = first.nextSibling;
@@ -7605,35 +7671,92 @@ function initPortionHeaders() {
   }
 })();
 </script>
+<div id="notePageJump" aria-label="Go to page">
+  <span id="npjLbl">পৃ.</span>
+  <input id="npjInput" type="number" min="1" max="1" placeholder="1" onkeydown="if(event.key==='Enter') jumpToNotePage()" />
+  <span id="npjTot">/ 1</span>
+  <button type="button" onclick="jumpToNotePage()" title="Jump to page">↵</button>
+</div>
 <script id="in-page-num-js">
 (function(){
   const note = document.getElementById('noteArea');
   if (!note) return;
   const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-  const h3s = Array.from(note.querySelectorAll('h3'));
-  const total = h3s.length;
-  h3s.forEach((h, i) => {
-    let cur = h.nextElementSibling;
-    let last = h;
-    while (cur && cur.tagName !== 'H3' && cur.tagName !== 'H2' && !cur.classList.contains('dhap-sep')) {
-      last = cur;
-      cur = cur.nextElementSibling;
-    }
-    const p = document.createElement('div');
-    p.className = 'in-page-num';
-    p.dataset.pgI = String(i + 1); p.dataset.pgT = String(total);
-    p.textContent = tr(`— পৃষ্ঠা ${bn(i + 1)} / ${bn(total)} —`, `— Page ${i + 1} / ${total} —`);
-    if (last && last.parentNode) {
-      last.parentNode.insertBefore(p, last.nextSibling);
-    }
-  });
+  const _tr = (b, e) => (typeof tr === 'function' ? tr(b, e) : b);
+  if (!document.querySelector('.in-page-num')) {
+    const h3s = Array.from(note.querySelectorAll('h3'));
+    const total = h3s.length;
+    h3s.forEach((h, i) => {
+      let cur = h.nextElementSibling;
+      let last = h;
+      while (cur && cur.tagName !== 'H3' && cur.tagName !== 'H2' && !cur.classList.contains('dhap-sep')) {
+        last = cur;
+        cur = cur.nextElementSibling;
+      }
+      const p = document.createElement('div');
+      p.className = 'in-page-num';
+      p.dataset.pgI = String(i + 1); p.dataset.pgT = String(total);
+      p.textContent = _tr(`— পৃষ্ঠা ${bn(i + 1)} / ${bn(total)} —`, `— Page ${i + 1} / ${total} —`);
+      if (last && last.parentNode) {
+        last.parentNode.insertBefore(p, last.nextSibling);
+      }
+    });
+  }
   window.updatePageFooters = function() {
     document.querySelectorAll('.in-page-num').forEach(p => {
       const a = p.dataset.pgI, b = p.dataset.pgT;
-      if (a && b) p.textContent = tr(`— পৃষ্ঠা ${bn(a)} / ${bn(b)} —`, `— Page ${a} / ${b} —`);
+      if (a && b) p.textContent = _tr(`— পৃষ্ঠা ${bn(a)} / ${bn(b)} —`, `— Page ${a} / ${b} —`);
     });
   };
 })();
+
+window.jumpToNotePage = function() {
+  const inp = document.getElementById('npjInput');
+  if (!inp) return;
+  const footers = document.querySelectorAll('.in-page-num');
+  if (!footers.length) return;
+  const max = footers.length;
+  let n = parseInt(inp.value, 10);
+  if (isNaN(n) || n < 1) n = 1;
+  if (n > max) n = max;
+  inp.value = String(n);
+  const target = document.querySelector('.in-page-num[data-pg-i="' + n + '"]') || footers[n - 1];
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    target.style.transition = 'background 0.3s';
+    target.style.background = 'rgba(59, 130, 246, 0.18)';
+    setTimeout(() => { target.style.background = ''; }, 900);
+  }
+};
+window.positionNotePageJump = function() {
+  const npj = document.getElementById('notePageJump');
+  if (!npj) return;
+  const nav = document.querySelector('.gh-pw-nav') || document.querySelector('.gh-home-pill');
+  if (nav) {
+    const cs = getComputedStyle(nav);
+    const r = nav.getBoundingClientRect();
+    if (cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 10 && r.bottom > window.innerHeight - 80) {
+      npj.style.left = Math.round(r.right + 8) + 'px';
+      return;
+    }
+  }
+  npj.style.left = (window.innerWidth <= 800 ? 10 : 14) + 'px';
+};
+window.syncNotePageJump = function() {
+  const tot = document.querySelectorAll('.in-page-num').length;
+  const inp = document.getElementById('npjInput');
+  const totEl = document.getElementById('npjTot');
+  const lbl = document.getElementById('npjLbl');
+  if (inp && tot) inp.max = String(tot);
+  const _toBn = x => String(x).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  const _tr = (b, e) => (typeof tr === 'function' ? tr(b, e) : b);
+  if (totEl && tot) totEl.textContent = '/ ' + _tr(_toBn(tot), String(tot));
+  if (lbl) lbl.textContent = _tr('পৃ.', 'p.');
+  window.positionNotePageJump();
+};
+window.addEventListener('resize', window.positionNotePageJump);
+setTimeout(window.syncNotePageJump, 250);
+setTimeout(window.syncNotePageJump, 900);
 </script>
 </body>
 </html>
