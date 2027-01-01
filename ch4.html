@@ -2018,6 +2018,26 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
   line-height: 1.65;
   color: var(--note-text);
 }
+.web-story-card {
+  margin: 10px 0 14px;
+  padding: 12px 15px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 8px;
+  line-height: 1.75;
+}
+.web-story-card .ws-title {
+  color: var(--cap-fg);
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.web-story-card p {
+  margin: 0 0 8px;
+}
+.web-story-card p:last-child {
+  margin-bottom: 0;
+}
 .point-lbl {
   color: var(--cap-fg);
   font-weight: 700;
@@ -2375,6 +2395,12 @@ textarea.cc-ed {
 <h2 data-i18n="k0064" id="step-1">ধাপ ১ — ওয়েবের মৌলিক পরিচয় ও ইতিহাস (৪.১ সূচনা)</h2>
 <h3 id="t1-1"><input class="sub-cb" data-i18n-attr="a008" data-sub="t1-1" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k0065"><span class="h3-main">১.১ ওয়েবপেজ, ওয়েবসাইট, হোমপেজ, ওয়েব পোর্টাল ও হাইপারমিডিয়া</span> <span class="h3-badges"><span class="tier-tag tier-a">Tier A</span> <span class="qtype-tag">ক · খ · MCQ</span></span></div></h3>
 <p class="topic-bridge" data-i18n="k0066"><strong>অধ্যায়ের শুরু:</strong> ইন্টারনেট ব্যবহার করে আমরা প্রতিদিন খবর পড়ি, ভর্তি ফরম পূরণ করি বা ভিডিও দেখি। কিন্তু এই তথ্যগুলো আসলে কী আকারে জমা থাকে এবং কীভাবে একে অপরের সাথে যুক্ত থাকে, তা বুঝতে সবার আগে ওয়েবের ৫টি মৌলিক ধারণা জানা প্রয়োজন।</p>
+<div class="web-story-card" data-i18n="k1328">
+  <div class="ws-title">সংজ্ঞা পড়ার আগে একটি সহজ বাস্তব গল্প (১ মিনিটে ৫টি ধারণা চিনে নিন)</div>
+  <p>ধরুন, আপনি আপনার বন্ধুকে ফেসবুকে একটি মেসেজ পাঠাবেন। সবার আগে ফোনে <strong>Chrome</strong> (বা Safari/Edge)-এর মতো একটি অ্যাপ খুললেন—ইন্টারনেটে ঢোকার এই অ্যাপটিই হলো <span class="hl-y">ওয়েব ব্রাউজার (Web Browser)</span>।</p>
+  <p>অ্যাপটি খোলার পর কোনো কিছু খোঁজার জন্য আপনি <strong>Google</strong> (বা Yahoo)-এ গেলেন—ইন্টারনেটে যেকোনো তথ্য বা ঠিকানা খুঁজে দেওয়ার এই জায়গাটিই হলো <span class="hl-y">সার্চ ইঞ্জিন (Search Engine)</span>।</p>
+  <p>এবার আপনি <code>www.facebook.com</code> লিখে (বা সার্চ করে) ফেসবুকে ঢুকলেন—ফেসবুকের এই পুরো প্ল্যাটফর্মটিই হলো একটি <span class="hl-y">ওয়েবসাইট (Website)</span>। লগইন করার পর সবার আগে আপনার সামনে যে মূল পাতাটি (নিউজ ফিড) আসবে, সেটি হলো <span class="hl-y">হোমপেজ (Home Page)</span>। আর এই হোমপেজে থাকা মেসেজ, প্রোফাইল বা নোটিফিকেশন—এমন অনেকগুলো বাটনে ক্লিক করলে আপনাকে যে নতুন নতুন আলাদা পাতায় নিয়ে যাবে, সেই প্রতিটি আলাদা পাতাই একেকটি <span class="hl-y">ওয়েবপেজ (Web Page)</span>।</p>
+</div>
 <ul class="ch4-pts">
 <li data-i18n="k0067"><span class="point-lbl">সংজ্ঞা — ওয়েবপেজ (Web Page):</span> ইন্টারনেটে ওয়েব সার্ভারে সংরক্ষিত এবং <span class="hl-y">HTML ভাষায় তৈরি একক ডিজিটাল ডকুমেন্ট</span>, যা ওয়েব ব্রাউজারের মাধ্যমে দেখা যায়, তাকে ওয়েবপেজ বলে। এতে টেক্সট, ছবি, অডিও, ভিডিও বা অ্যানিমেশন থাকতে পারে। <button class="r-link nctb" data-ref="p001" onclick="openRef('p001')" type="button">NCTB পৃ. ১২৭</button></li>
 <li data-i18n="k0068"><span class="point-lbl">সংজ্ঞা — ওয়েবসাইট (Website):</span> <span class="hl-y">একই ডোমেইন নামের অধীনে পরস্পর সম্পর্কযুক্ত এক বা একাধিক ওয়েবপেজের সমষ্টিকে</span> ওয়েবসাইট বলে।</li>
@@ -2462,7 +2488,7 @@ textarea.cc-ed {
 <span class="point-lbl">প্রশ্ন বিশ্লেষণ:</span> এই অংশটি মূলত <strong>Tier B/C</strong> (MCQ ও ক)। HTML/WWW-এর জনক কে <button class="r-link mcq" data-ref="tpmcq_321" onclick="openRef('tpmcq_321')" type="button">#321</button>, CERN কোথায় অবস্থিত <button class="r-link mcq" data-ref="tpmcq_299" onclick="openRef('tpmcq_299')" type="button">#299</button>, এবং টিম বার্নার্স-লির পরিচয় <button class="r-link mcq" data-ref="tpmcq_313" onclick="openRef('tpmcq_313')" type="button">#313</button> যাচাইকৃত পাঞ্জেরী MCQ-তে এসেছে।
 </div>
 <h3 id="t1-3"><input class="sub-cb" data-i18n-attr="a010" data-sub="t1-3" onchange="toggleSubDone(this)" title="সম্পন্ন মার্ক করুন" type="checkbox"/><div class="h3-body" data-i18n="k0126"><span class="h3-main">১.৩ ওয়েব ব্রাউজার বনাম সার্চ ইঞ্জিন</span> <span class="h3-badges"><span class="badge-new">নতুন ২০২৬–২৭: Brave</span> <span class="tier-tag tier-s">Tier S</span> <span class="qtype-tag">ক · খ · MCQ</span></span></div></h3>
-<p class="topic-bridge" data-i18n="k0127"><strong>পূর্ববর্তী টপিকের সাথে সংযোগ:</strong> ওয়েবপেজ কী এবং কে এটি তৈরি করেছেন তা জানা হলো। এবার প্রশ্ন হলো—আপনার মোবাইল বা কম্পিউটারে এই ওয়েবপেজগুলো খুলে দেখবেন কোন সফটওয়্যার দিয়ে, আর কোটি কোটি ওয়েবপেজের ভিড়ে প্রয়োজনীয় তথ্যটি খুঁজে পাবেন কীভাবে?</p>
+<p class="topic-bridge" data-i18n="k0127"><strong>পূর্ববর্তী টপিকের সাথে সংযোগ:</strong> শুরুর ফেসবুক গল্পে আমরা <code>Chrome</code>-কে ওয়েব ব্রাউজার আর <code>Google</code>-কে সার্চ ইঞ্জিন হিসেবে চিনেছি—এবার এদের আনুষ্ঠানিক সংজ্ঞা ও পরীক্ষার জন্য মূল পার্থক্য জানব।</p>
 <ul class="ch4-pts">
 <li data-i18n="k0128"><span class="point-lbl">সংজ্ঞা — ওয়েব ব্রাউজার (Web Browser):</span> যে অ্যাপ্লিকেশন সফটওয়্যার ব্যবহার করে ইন্টারনেট বা কম্পিউটারে থাকা HTML ডকুমেন্ট ও ওয়েবপেজ <span class="hl-y">পড়া, অনুবাদ ও প্রদর্শন করা হয়</span>, তাকে ওয়েব ব্রাউজার বলে।</li>
 <li data-i18n="k0129"><span class="point-lbl">সংজ্ঞা — সার্চ ইঞ্জিন (Search Engine):</span> যে বিশেষ ওয়েব অ্যাপ্লিকেশন বা টুল ব্যবহার করে কিওয়ার্ড লিখে <span class="hl-y">বিশ্বের কোটি কোটি ওয়েবপেজ থেকে কাঙ্ক্ষিত তথ্য খুঁজে বের করা হয়</span>, তাকে সার্চ ইঞ্জিন বলে।</li>
