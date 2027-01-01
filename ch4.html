@@ -2077,50 +2077,31 @@ textarea.cc-ed {
 @media print { .gh-home-pill { display: none !important; } }
 </style>
 <style id="ch4-syntax-hl-css">
-/* Colorful HTML & CSS syntax highlighting (dark code editors + dark/light inline chips) */
-.ht-punct   { color: #94a3b8; }
-.ht-doctype { color: #c084fc; font-weight: 700; }
-.ht-tag     { color: #ff7b72; font-weight: 600; }
-.ht-attr    { color: #79c0ff; }
-.ht-val     { color: #7ee787; }
-.ht-cmt     { color: #8b949e; font-style: italic; }
-.ht-ent     { color: #fbbf24; font-weight: 600; }
-.ht-sel     { color: #f472b6; font-weight: 600; }
-.ht-prop    { color: #7dd3fc; }
-.ht-cval    { color: #fcd34d; }
+/* Reference-matched HTML & CSS syntax highlighting palette (#1a1a1a card + blue/gold/green/orange) */
+.ht-punct   { color: #b8c0cc; }
+.ht-doctype { color: #5aa9f8; font-weight: 600; }
+.ht-tag     { color: #5aa9f8; font-weight: 600; }
+.ht-attr    { color: #e8b954; }
+.ht-val     { color: #6ecf8e; }
+.ht-cmt     { color: #848d97; font-style: italic; }
+.ht-ent     { color: #e8b954; font-weight: 600; }
+.ht-sel     { color: #5aa9f8; font-weight: 600; }
+.ht-prop    { color: #e8b954; }
+.ht-cval    { color: #e0824d; }
+.ht-cnum    { color: #6ecf8e; }
 .ht-text    { color: #f1f5f9; }
-.syntax-box {
-  padding: 11px 15px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
-  font-size: calc(var(--note-fs) * 0.88);
-  line-height: 1.6;
-  overflow-x: auto;
-  white-space: pre-wrap;
-  word-break: break-word;
-  background: var(--code-bg);
-  color: var(--code-text);
-  border-color: rgba(96, 165, 250, 0.35);
+#noteInner .code-card {
+  background: #1a1a1a !important;
+  border-color: #2f2f2f !important;
+  border-radius: 12px !important;
 }
-.code-pre .ht-tag, .code-pre .ht-attr, .code-pre .ht-val,
-.code-pre .ht-doctype, .code-pre .ht-ent, .code-pre .ht-sel,
-.code-pre .ht-prop, .code-pre .ht-cval, .code-pre .ht-punct,
-.code-pre .ht-cmt, .code-pre .ht-text { font-family: inherit; }
-/* Light theme: keep .code-pre & .syntax-box vibrant on dark editor bg; adjust inline <code> chips */
-[data-theme="light"] #noteInner code .ht-punct   { color: #64748b; }
-[data-theme="light"] #noteInner code .ht-doctype { color: #7e22ce; }
-[data-theme="light"] #noteInner code .ht-tag     { color: #be123c; }
-[data-theme="light"] #noteInner code .ht-attr    { color: #0369a1; }
-[data-theme="light"] #noteInner code .ht-val     { color: #047857; }
-[data-theme="light"] #noteInner code .ht-cmt     { color: #64748b; }
-[data-theme="light"] #noteInner code .ht-ent     { color: #b45309; }
-[data-theme="light"] #noteInner code .ht-sel     { color: #a21caf; }
-[data-theme="light"] #noteInner code .ht-prop    { color: #0369a1; }
-[data-theme="light"] #noteInner code .ht-cval    { color: #b45309; }
-[data-theme="light"] #noteInner code .ht-text    { color: #0f172a; }
-[data-theme="light"] .syntax-box { background: #161f2c; color: #f1f5f9; }
-/* Bigger, cleaner, readable code font size & wrapping across all Chapter 4 code */
+#noteInner .code-card .cc-bar {
+  background: #202020 !important;
+  border-bottom-color: #2f2f2f !important;
+}
 #noteInner .code-card pre.code-pre,
 #noteInner .code-card textarea.cc-ed {
+  background: #1a1a1a !important;
   font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, 'Noto Sans Bengali', 'Kalpurush', monospace !important;
   font-size: 16px !important;
   line-height: 1.72 !important;
@@ -2131,12 +2112,16 @@ textarea.cc-ed {
 }
 .code-pre .ht-tag, .code-pre .ht-attr, .code-pre .ht-val,
 .code-pre .ht-doctype, .code-pre .ht-ent, .code-pre .ht-sel,
-.code-pre .ht-prop, .code-pre .ht-cval, .code-pre .ht-punct,
-.code-pre .ht-cmt, .code-pre .ht-text {
+.code-pre .ht-prop, .code-pre .ht-cval, .code-pre .ht-cnum,
+.code-pre .ht-punct, .code-pre .ht-cmt, .code-pre .ht-text {
   font-family: inherit;
   font-size: inherit;
 }
 .syntax-box {
+  background: #1a1a1a !important;
+  color: #f1f5f9 !important;
+  border-color: #2f2f2f !important;
+  border-radius: 10px !important;
   font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, 'Noto Sans Bengali', 'Kalpurush', monospace !important;
   font-size: 15.5px !important;
   line-height: 1.68 !important;
@@ -2149,6 +2134,19 @@ textarea.cc-ed {
   padding: 1px 4px;
   border-radius: 4px;
 }
+/* Light theme: keep .code-card & .syntax-box crisp #1a1a1a; high-contrast colors on inline <code> */
+[data-theme="light"] #noteInner code .ht-punct   { color: #64748b; }
+[data-theme="light"] #noteInner code .ht-doctype { color: #1d4ed8; }
+[data-theme="light"] #noteInner code .ht-tag     { color: #1d4ed8; }
+[data-theme="light"] #noteInner code .ht-attr    { color: #a16207; }
+[data-theme="light"] #noteInner code .ht-val     { color: #047857; }
+[data-theme="light"] #noteInner code .ht-cmt     { color: #64748b; }
+[data-theme="light"] #noteInner code .ht-ent     { color: #b45309; }
+[data-theme="light"] #noteInner code .ht-sel     { color: #1d4ed8; }
+[data-theme="light"] #noteInner code .ht-prop    { color: #a16207; }
+[data-theme="light"] #noteInner code .ht-cval    { color: #c2410c; }
+[data-theme="light"] #noteInner code .ht-cnum    { color: #047857; }
+[data-theme="light"] #noteInner code .ht-text    { color: #0f172a; }
 @media (max-width: 800px) {
   #noteInner .code-card pre.code-pre,
   #noteInner .code-card textarea.cc-ed {
@@ -2189,9 +2187,9 @@ textarea.cc-ed {
   color: #a7f3d0;
 }
 #noteInner .code-card.runner-open .cc-tri {
-  background: rgba(56, 189, 248, 0.14);
-  color: #7dd3fc;
-  border-color: rgba(56, 189, 248, 0.36);
+  background: rgba(90, 169, 248, 0.14);
+  color: #5aa9f8;
+  border-color: rgba(90, 169, 248, 0.36);
 }
 #noteInner .code-card .cc-hint {
   max-width: none;
@@ -5554,6 +5552,8 @@ setTimeout(window.syncNotePageJump, 250);
   function hlCssDecls(css) {
     let out = '', i = 0, n = css.length;
     while (i < n) {
+      const wsC = /^\s+/.exec(css.slice(i));
+      if (wsC) { out += escHtml(wsC[0]); i += wsC[0].length; continue; }
       if (css[i] === '/' && css[i + 1] === '*') {
         let e = css.indexOf('*/', i + 2);
         if (e === -1) e = n; else e += 2;
@@ -5563,7 +5563,12 @@ setTimeout(window.syncNotePageJump, 250);
       }
       const m = /^(\s*)([a-zA-Z-]+)(\s*)(:)([^;]*)(;?)/.exec(css.slice(i));
       if (m) {
-        out += escHtml(m[1]) + sp('ht-prop', m[2]) + escHtml(m[3]) + sp('ht-punct', m[4]) + sp('ht-cval', m[5]) + (m[6] ? sp('ht-punct', m[6]) : '');
+        const vHtml = m[5].replace(/(#[0-9a-fA-F]{3,8}\b|-?\d+(?:\.\d+)?(?:px|em|rem|%|vh|vw|s|ms|deg)?\b)|([a-zA-Z_-]+)|([^#0-9a-zA-Z_-]+)/g, function (_, num, kw, oth) {
+          if (num) return sp('ht-cnum', num);
+          if (kw) return sp('ht-cval', kw);
+          return sp('ht-punct', oth);
+        });
+        out += escHtml(m[1]) + sp('ht-prop', m[2]) + escHtml(m[3]) + sp('ht-punct', m[4]) + vHtml + (m[6] ? sp('ht-punct', m[6]) : '');
         i += m[0].length;
         continue;
       }
@@ -5574,6 +5579,8 @@ setTimeout(window.syncNotePageJump, 250);
   function hlCssBlock(css) {
     let out = '', i = 0, n = css.length;
     while (i < n) {
+      const wsC = /^\s+/.exec(css.slice(i));
+      if (wsC) { out += escHtml(wsC[0]); i += wsC[0].length; continue; }
       if (css[i] === '/' && css[i + 1] === '*') {
         let e = css.indexOf('*/', i + 2);
         if (e === -1) e = n; else e += 2;
