@@ -2162,6 +2162,40 @@ textarea.cc-ed {
     padding: 11px 12px !important;
   }
 }
+/* Move code-card run/toggle button to the right side */
+#noteInner .code-card .cc-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#noteInner .code-card .cc-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+#noteInner .code-card .cc-tri {
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.1;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.42);
+}
+#noteInner .code-card .cc-tri:hover {
+  background: rgba(16, 185, 129, 0.28);
+  color: #a7f3d0;
+}
+#noteInner .code-card.runner-open .cc-tri {
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.36);
+}
+#noteInner .code-card .cc-hint {
+  max-width: none;
+}
 </style>
 </head>
 <body>
@@ -5318,7 +5352,7 @@ function initHtmlRunners(root) {
     const hint = document.createElement('span');
     hint.className = 'cc-hint';
     hint.textContent = label;
-    meta.append(tri, lang, hint);
+    meta.append(lang, hint);
 
     const acts = document.createElement('div');
     acts.className = 'cc-acts';
@@ -5335,7 +5369,10 @@ function initHtmlRunners(root) {
     btnRun.className = 'cc-btn cc-run';
     btnRun.textContent = '▶ Run';
     acts.append(btnEdit, btnReset, btnRun);
-    bar.append(meta, acts);
+    const right = document.createElement('div');
+    right.className = 'cc-right';
+    right.append(acts, tri);
+    bar.append(meta, right);
 
     const split = document.createElement('div');
     split.className = 'cc-split';
