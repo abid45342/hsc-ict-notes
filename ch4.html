@@ -2118,6 +2118,50 @@ textarea.cc-ed {
 [data-theme="light"] #noteInner code .ht-cval    { color: #b45309; }
 [data-theme="light"] #noteInner code .ht-text    { color: #0f172a; }
 [data-theme="light"] .syntax-box { background: #161f2c; color: #f1f5f9; }
+/* Bigger, cleaner, readable code font size & wrapping across all Chapter 4 code */
+#noteInner .code-card pre.code-pre,
+#noteInner .code-card textarea.cc-ed {
+  font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, 'Noto Sans Bengali', 'Kalpurush', monospace !important;
+  font-size: 16px !important;
+  line-height: 1.72 !important;
+  padding: 16px 20px !important;
+  tab-size: 2 !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+.code-pre .ht-tag, .code-pre .ht-attr, .code-pre .ht-val,
+.code-pre .ht-doctype, .code-pre .ht-ent, .code-pre .ht-sel,
+.code-pre .ht-prop, .code-pre .ht-cval, .code-pre .ht-punct,
+.code-pre .ht-cmt, .code-pre .ht-text {
+  font-family: inherit;
+  font-size: inherit;
+}
+.syntax-box {
+  font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Consolas, 'Noto Sans Bengali', 'Kalpurush', monospace !important;
+  font-size: 15.5px !important;
+  line-height: 1.68 !important;
+  padding: 13px 16px !important;
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+}
+#noteInner code:not(.code-pre code):not(.syntax-box code) {
+  font-size: 0.94em;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+@media (max-width: 800px) {
+  #noteInner .code-card pre.code-pre,
+  #noteInner .code-card textarea.cc-ed {
+    font-size: 14.5px !important;
+    line-height: 1.65 !important;
+    padding: 13px 14px !important;
+  }
+  .syntax-box {
+    font-size: 14px !important;
+    line-height: 1.62 !important;
+    padding: 11px 12px !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -3143,7 +3187,10 @@ textarea.cc-ed {
 &lt;h2&gt;মাঝারি উপ-শিরোনাম (h2)&lt;/h2&gt;
 &lt;h3&gt;ছোট শিরোনাম (h3)&lt;/h3&gt;
 &lt;hr&gt;
-&lt;p style="text-align: center;"&gt;প্রথম লাইন&lt;br&gt;দ্বিতীয় লাইন (একই অনুচ্ছেদ)&lt;/p&gt;</pre>
+&lt;p style="text-align: center;"&gt;
+  প্রথম লাইন&lt;br&gt;
+  দ্বিতীয় লাইন (একই অনুচ্ছেদ)
+&lt;/p&gt;</pre>
 </div>
 <p class="sub-label" data-i18n="k0731">সম্পর্ক ও পার্থক্য: <code>&lt;br&gt;</code> বনাম <code>&lt;p&gt;</code></p>
 <ul class="ch4-pts">
@@ -3362,11 +3409,14 @@ Roll:    101&lt;/pre&gt;</pre>
 </ul>
 <div class="syntax-box">&lt;a href="https://www.example.com" target="_blank"&gt;Click Here&lt;/a&gt;</div>
 <div class="code-card" data-i18n-attr="a032" data-label="এক্সটার্নাল, ইন্টারনাল, ইমেইল, PDF ও বুকমার্ক লিংক (▸ রান করুন)" data-lang="HTML">
-<pre class="code-pre">&lt;p id="notice-sec"&gt;&lt;strong&gt;নোটিশ অংশ:&lt;/strong&gt; এটি এই পেজের একটি বুকমার্ক লক্ষ্য।&lt;/p&gt;
+<pre class="code-pre">&lt;p id="notice-sec"&gt;
+  &lt;strong&gt;নোটিশ অংশ:&lt;/strong&gt; এটি এই পেজের একটি বুকমার্ক লক্ষ্য।
+&lt;/p&gt;
 &lt;p&gt;External: &lt;a href="https://www.moedu.gov.bd" target="_blank"&gt;শিক্ষা মন্ত্রণালয়&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;Internal: &lt;a href="notice.html"&gt;নোটিশ পাতা&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;Bookmark: &lt;a href="#notice-sec"&gt;নোটিশ অংশে যান&lt;/a&gt;&lt;/p&gt;
-&lt;p&gt;PDF / Email: &lt;a href="routine.pdf"&gt;রুটিন&lt;/a&gt; · &lt;a href="mailto:info@example.com"&gt;ইমেইল&lt;/a&gt;&lt;/p&gt;</pre>
+&lt;p&gt;PDF: &lt;a href="routine.pdf"&gt;রুটিন&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Email: &lt;a href="mailto:info@example.com"&gt;ইমেইল&lt;/a&gt;&lt;/p&gt;</pre>
 </div>
 <p class="sub-label" data-i18n="k0860">প্রধান অ্যাট্রিবিউট ও প্রকারভেদ</p>
 <ul class="ch4-pts">
@@ -3389,13 +3439,20 @@ Roll:    101&lt;/pre&gt;</pre>
 <ul class="ch4-pts">
 <li data-i18n="k0874"><strong>সংজ্ঞা — <code>&lt;img&gt;</code> ট্যাগ:</strong> ওয়েবপেজে ছবি বসানোর void (এম্পটি) এলিমেন্ট। সাধারণ কোডে <code>src</code> ছবির URL এবং <code>alt</code> বিকল্প লেখা দেয়; সাজসজ্জার ছবিতে <code>alt=""</code> ও লিংকের ছবিতে গন্তব্যের নাম দিন। ওয়েবে লোকাল ড্রাইভ (<code>C:/...</code>) নয়, <code>images/logo.jpg</code> বা <code>../images/logo.jpg</code> ব্যবহার করুন।</li>
 </ul>
-<div class="syntax-box">&lt;a href="https://www.example.com"&gt;&lt;img src="C:/picture/Logo.jpg" width="300" height="200" alt="College Logo"&gt;&lt;/a&gt;</div>
+<div class="syntax-box">&lt;a href="https://www.example.com"&gt;
+  &lt;img src="C:/picture/Logo.jpg" width="300" height="200" alt="College Logo"&gt;
+&lt;/a&gt;</div>
 <div class="code-card" data-i18n-attr="a034" data-label="ইনলাইন SVG ডেমো ছবি ও ক্লিকেবল ইমেজ (▸ রান করুন)" data-lang="HTML">
 <pre class="code-pre">&lt;p&gt;সাধারণ ছবি (বিকল্প alt সহ):&lt;/p&gt;
-&lt;img src="data:image/svg+xml;charset=UTF-8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='220' height='70'&gt;&lt;rect width='220' height='70' rx='8' fill='%231d4ed8'/&gt;&lt;text x='110' y='42' fill='white' font-size='18' text-anchor='middle'&gt;ICT Logo&lt;/text&gt;&lt;/svg&gt;" width="220" height="70" alt="ICT Logo"&gt;
+&lt;img
+  src="data:image/svg+xml;charset=UTF-8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='220' height='70'&gt;&lt;rect width='220' height='70' rx='8' fill='%231d4ed8'/&gt;&lt;text x='110' y='42' fill='white' font-size='18' text-anchor='middle'&gt;ICT Logo&lt;/text&gt;&lt;/svg&gt;"
+  width="220" height="70" alt="ICT Logo"&gt;
+
 &lt;p&gt;ক্লিকেবল ইমেজ (a ট্যাগের ভেতরে img):&lt;/p&gt;
 &lt;a href="https://www.moedu.gov.bd" target="_blank"&gt;
-  &lt;img src="data:image/svg+xml;charset=UTF-8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='220' height='54'&gt;&lt;rect width='220' height='54' rx='8' fill='%23059669'/&gt;&lt;text x='110' y='33' fill='white' font-size='15' text-anchor='middle'&gt;Click Logo → Site&lt;/text&gt;&lt;/svg&gt;" width="220" height="54" alt="Click to visit"&gt;
+  &lt;img
+    src="data:image/svg+xml;charset=UTF-8,&lt;svg xmlns='http://www.w3.org/2000/svg' width='220' height='54'&gt;&lt;rect width='220' height='54' rx='8' fill='%23059669'/&gt;&lt;text x='110' y='33' fill='white' font-size='15' text-anchor='middle'&gt;Click Logo → Site&lt;/text&gt;&lt;/svg&gt;"
+    width="220" height="54" alt="Click to visit"&gt;
 &lt;/a&gt;</pre>
 </div>
 <p class="sub-label" data-i18n="k0875">প্রধান অ্যাট্রিবিউট ও ৪টি সমর্থিত ইমেজ ফরম্যাট</p>
@@ -3568,6 +3625,7 @@ Roll:    101&lt;/pre&gt;</pre>
   &lt;li&gt;English&lt;/li&gt;
   &lt;li&gt;ICT&lt;/li&gt;
 &lt;/ol&gt;
+
 &lt;h4&gt;Unordered List (CSS list-style-type):&lt;/h4&gt;
 &lt;ul style="list-style-type: square;"&gt;
   &lt;li&gt;Notebook&lt;/li&gt;
@@ -3616,8 +3674,11 @@ Roll:    101&lt;/pre&gt;</pre>
       &lt;li&gt;2nd Paper&lt;/li&gt;
     &lt;/ul&gt;
   &lt;/li&gt;
-  &lt;li&gt;&lt;a href="https://www.moedu.gov.bd" target="_blank"&gt;শিক্ষা মন্ত্রণালয়&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;
+    &lt;a href="https://www.moedu.gov.bd" target="_blank"&gt;শিক্ষা মন্ত্রণালয়&lt;/a&gt;
+  &lt;/li&gt;
 &lt;/ol&gt;
+
 &lt;dl&gt;
   &lt;dt&gt;HTML&lt;/dt&gt;
   &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
@@ -3688,11 +3749,23 @@ Roll:    101&lt;/pre&gt;</pre>
 <pre class="code-pre">&lt;table border="1" cellspacing="0" cellpadding="6"&gt;
   &lt;caption&gt;Student Result&lt;/caption&gt;
   &lt;thead&gt;
-    &lt;tr&gt;&lt;th&gt;Roll&lt;/th&gt;&lt;th&gt;Name&lt;/th&gt;&lt;th&gt;GPA&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Roll&lt;/th&gt;
+      &lt;th&gt;Name&lt;/th&gt;
+      &lt;th&gt;GPA&lt;/th&gt;
+    &lt;/tr&gt;
   &lt;/thead&gt;
   &lt;tbody&gt;
-    &lt;tr&gt;&lt;td align="center"&gt;101&lt;/td&gt;&lt;td&gt;Rafiq&lt;/td&gt;&lt;td bgcolor="#bbf7d0"&gt;5.00&lt;/td&gt;&lt;/tr&gt;
-    &lt;tr height="44"&gt;&lt;td valign="top"&gt;102&lt;/td&gt;&lt;td valign="bottom"&gt;Anika&lt;/td&gt;&lt;td align="right"&gt;4.85&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td align="center"&gt;101&lt;/td&gt;
+      &lt;td&gt;Rafiq&lt;/td&gt;
+      &lt;td bgcolor="#bbf7d0"&gt;5.00&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr height="44"&gt;
+      &lt;td valign="top"&gt;102&lt;/td&gt;
+      &lt;td valign="bottom"&gt;Anika&lt;/td&gt;
+      &lt;td align="right"&gt;4.85&lt;/td&gt;
+    &lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;</pre>
 </div>
@@ -3759,13 +3832,21 @@ Roll:    101&lt;/pre&gt;</pre>
     &lt;th colspan="3"&gt;Bills&lt;/th&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;th&gt;Electricity&lt;/th&gt;&lt;th&gt;Water&lt;/th&gt;&lt;th&gt;Gas&lt;/th&gt;
+    &lt;th&gt;Electricity&lt;/th&gt;
+    &lt;th&gt;Water&lt;/th&gt;
+    &lt;th&gt;Gas&lt;/th&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td&gt;January&lt;/td&gt;&lt;td&gt;1200&lt;/td&gt;&lt;td&gt;350&lt;/td&gt;&lt;td&gt;975&lt;/td&gt;
+    &lt;td&gt;January&lt;/td&gt;
+    &lt;td&gt;1200&lt;/td&gt;
+    &lt;td&gt;350&lt;/td&gt;
+    &lt;td&gt;975&lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-    &lt;td&gt;February&lt;/td&gt;&lt;td&gt;1350&lt;/td&gt;&lt;td&gt;&amp;nbsp;&lt;/td&gt;&lt;td&gt;975&lt;/td&gt;
+    &lt;td&gt;February&lt;/td&gt;
+    &lt;td&gt;1350&lt;/td&gt;
+    &lt;td&gt;&amp;nbsp;&lt;/td&gt;
+    &lt;td&gt;975&lt;/td&gt;
   &lt;/tr&gt;
 &lt;/table&gt;</pre>
 </div>
@@ -3818,13 +3899,18 @@ Roll:    101&lt;/pre&gt;</pre>
 </div>
 <div class="code-card" data-i18n-attr="a044" data-label="সেলের ভেতর লিস্ট + লিংক + সমীকরণ (▸ রান করুন)" data-lang="HTML">
 <pre class="code-pre">&lt;table border="1" cellspacing="0" cellpadding="6"&gt;
-  &lt;tr&gt;&lt;th&gt;Topic&lt;/th&gt;&lt;th&gt;Details&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Topic&lt;/th&gt;
+    &lt;th&gt;Details&lt;/th&gt;
+  &lt;/tr&gt;
   &lt;tr&gt;
     &lt;td&gt;Science&lt;/td&gt;
     &lt;td&gt;
       &lt;ol type="i"&gt;
         &lt;li&gt;H&lt;sub&gt;2&lt;/sub&gt;O&lt;/li&gt;
-        &lt;li&gt;&lt;a href="https://www.moedu.gov.bd" target="_blank"&gt;Ministry of Education&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;
+          &lt;a href="https://www.moedu.gov.bd" target="_blank"&gt;Ministry of Education&lt;/a&gt;
+        &lt;/li&gt;
       &lt;/ol&gt;
     &lt;/td&gt;
   &lt;/tr&gt;
@@ -3934,9 +4020,12 @@ Roll:    101&lt;/pre&gt;</pre>
 <pre class="code-pre">&lt;div style="border: 2px solid #2563eb; padding: 10px; background-color: #eff6ff;"&gt;
   &lt;h4 style="margin: 0 0 6px;"&gt;নোটিশ বোর্ড (div সেকশন)&lt;/h4&gt;
   &lt;p style="margin: 0;"&gt;
-    পরীক্ষা শুরু হবে &lt;span style="color: red; font-weight: bold;"&gt;আগামী রবিবার&lt;/span&gt; সকাল ১০টায়।
+    পরীক্ষা শুরু হবে
+    &lt;span style="color: red; font-weight: bold;"&gt;আগামী রবিবার&lt;/span&gt;
+    সকাল ১০টায়।
   &lt;/p&gt;
 &lt;/div&gt;
+
 &lt;div style="display: inline-block; background: pink; padding: 6px 12px; margin-top: 8px;"&gt;Box 1&lt;/div&gt;
 &lt;div style="display: inline-block; background: lightgreen; padding: 6px 12px;"&gt;Box 2&lt;/div&gt;
 &lt;div style="display: inline-block; background: lightblue; padding: 6px 12px;"&gt;Box 3&lt;/div&gt;</pre>
@@ -3979,24 +4068,30 @@ Roll:    101&lt;/pre&gt;</pre>
 <div class="code-card" data-i18n-attr="a048" data-label="Internal CSS, Style Overriding, rgba() ও CSS লিস্ট (▸ রান করুন)" data-lang="HTML">
 <pre class="code-pre">&lt;!DOCTYPE html&gt;
 &lt;html lang="bn"&gt;
-&lt;head&gt;
-&lt;meta charset="utf-8"&gt;
-&lt;title&gt;CSS demo&lt;/title&gt;
-&lt;style&gt;
-/* সব div-এর সাধারণ স্টাইল */
-div {
-  max-width: 100%; width: 260px; box-sizing: border-box;
-  padding: 10px; margin: 6px;
-  border: 2px solid #2563eb; border-radius: 6px;
-  color: #111827;
-  background-color: rgba(59, 130, 246, 0.14);
-}
-&lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;div&gt;সাধারণ Internal CSS বক্স&lt;/div&gt;
-  &lt;div style="color: #dc2626; font-size: 15px;"&gt;Inline style দিয়ে রং বদলে গেছে&lt;/div&gt;
-&lt;/body&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;CSS demo&lt;/title&gt;
+    &lt;style&gt;
+      /* সব div-এর সাধারণ স্টাইল */
+      div {
+        max-width: 100%;
+        width: 260px;
+        box-sizing: border-box;
+        padding: 10px;
+        margin: 6px;
+        border: 2px solid #2563eb;
+        border-radius: 6px;
+        color: #111827;
+        background-color: rgba(59, 130, 246, 0.14);
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div&gt;সাধারণ Internal CSS বক্স&lt;/div&gt;
+    &lt;div style="color: #dc2626; font-size: 15px;"&gt;
+      Inline style দিয়ে রং বদলে গেছে
+    &lt;/div&gt;
+  &lt;/body&gt;
 &lt;/html&gt;</pre>
 </div>
 <p class="sub-label" data-i18n="k1164">NCTB ২০২৬–২৭-এর ১২টি প্রধান CSS প্রোপার্টি</p>
@@ -4017,14 +4112,20 @@ div {
 </ul>
 <div class="code-card" data-i18n-attr="a050" data-label="HTML ফর্ম ও ড্রপডাউন ডেমো (MCQ ব্যাকআপ) (▸ রান করুন)" data-lang="HTML">
 <pre class="code-pre">&lt;form action="#" method="get"&gt;
-  &lt;label&gt;Name &lt;input type="text" name="student" placeholder="Your name"&gt;&lt;/label&gt;&lt;br&gt;&lt;br&gt;
-  &lt;label&gt;Group
+  &lt;label&gt;
+    Name:
+    &lt;input type="text" name="student" placeholder="Your name"&gt;
+  &lt;/label&gt;
+  &lt;br&gt;&lt;br&gt;
+  &lt;label&gt;
+    Group:
     &lt;select name="group"&gt;
       &lt;option&gt;Science&lt;/option&gt;
       &lt;option&gt;Business&lt;/option&gt;
       &lt;option&gt;Humanities&lt;/option&gt;
     &lt;/select&gt;
-  &lt;/label&gt;&lt;br&gt;&lt;br&gt;
+  &lt;/label&gt;
+  &lt;br&gt;&lt;br&gt;
   &lt;button type="submit"&gt;Submit&lt;/button&gt;
 &lt;/form&gt;</pre>
 </div>
@@ -5400,7 +5501,6 @@ setTimeout(window.syncNotePageJump, 250);
 <span id="npjTot">/ ৩০</span>
 <button onclick="jumpToNotePage()" title="Jump to page" type="button">↵</button>
 </div>
-
 <script id="ch4-syntax-hl-js">
 (function () {
   function escHtml(s) {
