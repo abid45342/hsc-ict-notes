@@ -1638,6 +1638,62 @@ html[data-theme="light"] .q-sum-box {
   max-width: 100%;
   overflow-wrap: break-word;
 }
+.w8421-title {
+  font-size: 0.98em;
+  font-weight: 700;
+  color: var(--cap-fg);
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.w8421-pill {
+  font-size: 0.8em;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--green-bg);
+  border: 1px solid var(--green-line);
+  color: var(--green);
+}
+.w8421-steps {
+  list-style-type: decimal;
+  margin: 0 0 10px;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--note-text);
+  line-height: 1.62;
+  font-size: 0.95em;
+}
+.w8421-steps li { margin: 0; }
+.w8421-steps li::marker {
+  color: var(--cap-fg);
+  font-weight: 700;
+}
+.w8421-key {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 3px 6px 3px 2px;
+  margin-right: 2px;
+  border-right: 1.5px solid var(--border);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.55;
+  flex: 0 0 auto;
+}
+.w8421-card.b2d .w8421-cell:not(.on) .w-bot {
+  text-decoration: line-through;
+  opacity: 0.48;
+}
 @media (max-width: 520px) {
   .w8421-cell { min-width: 32px; padding: 3px 4px; }
   .w8421-cell.frac { min-width: 42px; }
@@ -2147,10 +2203,18 @@ html[data-theme="light"] .q-sum-box {
 </div>
 </div>
 <div class="w8421-card d2b" id="w8421-d2b">
-<p class="w8421-head" data-i18n="k0251"><span class="sub-k">শর্টকাট <code>64 32 16 8 4 2 1</code> (<b>শুধু Decimal → Binary</b>):</span> ডান থেকে ২-এর ঘাত/ওজন (<code>1, 2, 4, 8, 16, 32, 64…</code>) লিখে যে ওজনগুলোর যোগফলে সংখ্যাটি মিলে সেগুলোর নিচে <code>1</code> ও বাকিগুলোতে <code>0</code> বসান।</p>
+<div class="w8421-intro" data-i18n="k0251">
+<div class="w8421-title">⚡ শর্টকাট নিয়ম: <code>1, 2, 4, 8, 16, 32, 64…</code> <span class="w8421-pill">শুধু Decimal → Binary</span></div>
+<ol class="w8421-steps">
+<li><b>সারি লিখুন:</b> ডান থেকে বাঁয়ে দ্বিগুণ করে মান লিখুন (<code>1, 2, 4, 8, 16, 32, 64…</code>) — প্রদত্ত সংখ্যাটির চেয়ে বড় মান নেবেন না।</li>
+<li><b><code>1</code> বসান:</b> বাঁ থেকে বড় যে মানগুলো যোগ করলে সংখ্যাটি মিলে (প্রতিটি নিয়ে বাকি অংশ বিয়োগ করে দেখুন), সেগুলোর নিচে <code>1</code> বসান।</li>
+<li><b><code>0</code> বসান:</b> বাকি অপ্রয়োজনীয় মানগুলোর নিচে <code>0</code> বসিয়ে বাঁ থেকে ডানে পড়লেই বাইনারি উত্তর। <i>(ভগ্নাংশে দশমিকের ডানে অর্ধেক সারি: <code>.5, .25, .125, .0625</code>)</i></li>
+</ol>
+</div>
 <div class="w8421-row">
-<span class="w8421-tag" data-i18n="k1738">পূর্ণাংশ (Integer) · ওজন → বিট · যেমন (68)₁₀ = 64 + 4</span>
+<span class="w8421-tag" data-i18n="k1738">উদাহরণ ১ (পূর্ণাংশ): (68)₁₀ → সর্বোচ্চ মান 64; বাকি 68 − 64 = 4 ⇒ নেব 64 ও 4</span>
 <div class="w8421-strip">
+<span class="w8421-key" data-i18n="k1744"><span>মান</span><span>বিট</span></span>
 <span class="w8421-cell on"><span class="w-top">64</span><span class="w-bot">1</span></span>
 <span class="w8421-cell"><span class="w-top">32</span><span class="w-bot">0</span></span>
 <span class="w8421-cell"><span class="w-top">16</span><span class="w-bot">0</span></span>
@@ -2163,8 +2227,9 @@ html[data-theme="light"] .q-sum-box {
 </div>
 </div>
 <div class="w8421-row">
-<span class="w8421-tag" data-i18n="k1739">ভগ্নাংশ (Fraction) · ওজন → বিট · যেমন (0.75)₁₀ = 0.5 + 0.25</span>
+<span class="w8421-tag" data-i18n="k1739">উদাহরণ ২ (ভগ্নাংশ): (0.75)₁₀ → 0.5 নিলে বাকি 0.25 ⇒ নেব .5 ও .25</span>
 <div class="w8421-strip">
+<span class="w8421-key" data-i18n="k1745"><span>মান</span><span>বিট</span></span>
 <span class="w8421-dot">.</span>
 <span class="w8421-cell frac on"><span class="w-top">.5</span><span class="w-bot">1</span></span>
 <span class="w8421-cell frac on"><span class="w-top">.25</span><span class="w-bot">1</span></span>
@@ -2174,7 +2239,7 @@ html[data-theme="light"] .q-sum-box {
 <span class="w8421-res">(.11)₂</span>
 </div>
 </div>
-<p class="w8421-note" data-i18n="k1740">ভগ্নাংশে দশমিকের পর ওজন অর্ধেক হতে থাকে ($0.5, 0.25, 0.125, 0.0625$) — একসাথে $(68.75)_{10}$ $=$ $(1000100.11)_2$।</p>
+<p class="w8421-note" data-i18n="k1740">একসাথে $(68.75)_{10}$ $=$ $(1000100.11)_2$। <b>আরেকটি উদাহরণ:</b> $(25)_{10}$ $=$ $16 + 8 + 1$ $\Rightarrow$ $(11001)_2$।</p>
 </div>
 </div>
 <div class="conv-sec">
@@ -2187,10 +2252,18 @@ html[data-theme="light"] .q-sum-box {
 <div class="m-row" data-i18n="k0250"><span class="m-eq">$= (111.234375)_{10}$</span><span class="m-note">একইভাবে $(36F)_{16} = 3\times 256 + 6\times 16 + 15\times 1$</span></div>
 </div>
 <div class="w8421-card b2d" id="w8421-b2d">
-<p class="w8421-head" data-i18n="k0252"><span class="sub-k">শর্টকাট <code>64 32 16 8 4 2 1</code> (<b>শুধু Binary → Decimal</b>):</span> প্রতিটি বিটের নিচে ওজন বসান (পূর্ণাংশে ডান থেকে <code>1, 2, 4, 8…</code>; ভগ্নাংশে বাম থেকে <code>.5, .25, .125…</code>) এবং কেবল <code>1</code>-এর নিচের ওজনগুলো যোগ করুন।</p>
+<div class="w8421-intro" data-i18n="k0252">
+<div class="w8421-title">⚡ শর্টকাট নিয়ম: <code>1, 2, 4, 8, 16, 32, 64…</code> <span class="w8421-pill">শুধু Binary → Decimal</span></div>
+<ol class="w8421-steps">
+<li><b>পূর্ণাংশে মান বসান:</b> প্রতিটি বিটের নিচে ডান থেকে বাঁয়ে <code>1, 2, 4, 8, 16, 32, 64…</code> লিখুন।</li>
+<li><b>ভগ্নাংশে মান বসান:</b> দশমিকের পর প্রতিটি বিটের নিচে বাম থেকে ডানে অর্ধেক করে <code>.5, .25, .125, .0625…</code> লিখুন।</li>
+<li><b>শুধু <code>1</code>-এর নিচের মান যোগ:</b> যেখানে বিট <code>1</code> আছে সেই মানগুলো যোগ করুন; <code>0</code>-এর নিচের মান বাদ দিন — যোগফলই দশমিক উত্তর!</li>
+</ol>
+</div>
 <div class="w8421-row">
-<span class="w8421-tag" data-i18n="k1741">পূর্ণাংশ (Integer) · বিট → ওজন · যেমন (1000100)₂</span>
+<span class="w8421-tag" data-i18n="k1741">উদাহরণ ১ (পূর্ণাংশ): (1000100)₂ → শুধু 1-এর নিচের মান (64 ও 4) যোগ, 0-এর মান বাদ</span>
 <div class="w8421-strip">
+<span class="w8421-key" data-i18n="k1746"><span>বিট</span><span>মান</span></span>
 <span class="w8421-cell on"><span class="w-top">1</span><span class="w-bot">64</span></span>
 <span class="w8421-cell"><span class="w-top">0</span><span class="w-bot">32</span></span>
 <span class="w8421-cell"><span class="w-top">0</span><span class="w-bot">16</span></span>
@@ -2203,8 +2276,9 @@ html[data-theme="light"] .q-sum-box {
 </div>
 </div>
 <div class="w8421-row">
-<span class="w8421-tag" data-i18n="k1742">ভগ্নাংশ (Fraction) · বিট → ওজন · যেমন (.101)₂</span>
+<span class="w8421-tag" data-i18n="k1742">উদাহরণ ২ (ভগ্নাংশ): (.101)₂ → শুধু 1-এর নিচের মান (.5 ও .125) যোগ, .25 বাদ</span>
 <div class="w8421-strip">
+<span class="w8421-key" data-i18n="k1747"><span>বিট</span><span>মান</span></span>
 <span class="w8421-dot">.</span>
 <span class="w8421-cell frac on"><span class="w-top">1</span><span class="w-bot">.5</span></span>
 <span class="w8421-cell frac"><span class="w-top">0</span><span class="w-bot">.25</span></span>
@@ -2213,7 +2287,7 @@ html[data-theme="light"] .q-sum-box {
 <span class="w8421-res">0.5 + 0.125 = (0.625)₁₀</span>
 </div>
 </div>
-<p class="w8421-note" data-i18n="k1743">একসাথে $(1000100.101)_2$ $=$ $64 + 4 + 0.5 + 0.125$ $=$ $(68.625)_{10}$ — $2^n$ হিসাব ছাড়াই MCQ-তে ৫ সেকেন্ডে উত্তর বের করা যায়।</p>
+<p class="w8421-note" data-i18n="k1743">একসাথে $(1000100.101)_2$ $=$ $64 + 4 + 0.5 + 0.125$ $=$ $(68.625)_{10}$। <b>আরেকটি উদাহরণ:</b> $(1101)_2$ $=$ $8 + 4 + 1$ $=$ $(13)_{10}$।</p>
 </div>
 </div>
 <div class="conv-sec">
