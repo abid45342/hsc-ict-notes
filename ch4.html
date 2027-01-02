@@ -2475,25 +2475,165 @@ textarea.cc-ed {
 <li data-i18n="k0231"><strong>ওয়েব সার্ভার (Web Server):</strong> HTTP অনুরোধ গ্রহণ করে জবাব দেওয়া সফটওয়্যার; যে কম্পিউটারে এটি চলে তাকেও সাধারণত সার্ভার বলা হয়। একই কম্পিউটারে ক্লায়েন্ট ও সার্ভার—দুটি ভূমিকাই চলতে পারে।</li>
 </ul>
 <div class="svg-wrap">
-<svg aria-label="Client Server Request Response Diagram" role="img" viewbox="0 0 640 165" width="600" xmlns="http://www.w3.org/2000/svg">
+<svg id="svg-cs-flow" class="cs-flow-svg" aria-label="Client Server Architecture and Data Flow Diagram" role="img" viewBox="0 0 760 322" width="720" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .cs-flow-svg .cs-box { fill: #18232c; stroke: #34d399; stroke-width: 2; }
+  .cs-flow-svg .cs-title { fill: #6ee7b7; }
+  .cs-flow-svg .cs-sub { fill: #cbd5e1; }
+  .cs-flow-svg .cs-srv-name { fill: #e2e8f0; }
+  .cs-flow-svg .cs-srv-sub { fill: #94a3b8; }
+  .cs-flow-svg .cs-seam { stroke: #475569; }
+  .cs-flow-svg .cs-slot { fill: #64748b; opacity: 0.45; }
+  .cs-flow-svg .cs-led { fill: #f59e0b; stroke: #78350f; stroke-width: 0.8; }
+  .cs-flow-svg .cs-led-hi { fill: #fef08a; opacity: 0.85; }
+  .cs-flow-svg .cs-a1 { stroke: #38bdf8; }
+  .cs-flow-svg .cs-d1, .cs-flow-svg .cs-m1 { fill: #38bdf8; }
+  .cs-flow-svg .cs-t1 { fill: #7dd3fc; }
+  .cs-flow-svg .cs-a2 { stroke: #fbbf24; }
+  .cs-flow-svg .cs-d2, .cs-flow-svg .cs-m2 { fill: #fbbf24; }
+  .cs-flow-svg .cs-t2 { fill: #fde68a; }
+  .cs-flow-svg .cs-a3 { stroke: #60a5fa; }
+  .cs-flow-svg .cs-d3, .cs-flow-svg .cs-m3 { fill: #60a5fa; }
+  .cs-flow-svg .cs-t3 { fill: #93c5fd; }
+  .cs-flow-svg .cs-a4 { stroke: #34d399; }
+  .cs-flow-svg .cs-d4, .cs-flow-svg .cs-m4 { fill: #34d399; }
+  .cs-flow-svg .cs-t4 { fill: #6ee7b7; }
+  .cs-flow-svg .cs-badge-bg { fill: #1e293b; stroke: #334155; stroke-width: 1; }
+  .cs-flow-svg .cs-badge-fg { fill: #94a3b8; }
+
+  [data-theme="light"] .cs-flow-svg .cs-box { fill: #ecfdf5; stroke: #059669; }
+  [data-theme="light"] .cs-flow-svg .cs-title { fill: #065f46; }
+  [data-theme="light"] .cs-flow-svg .cs-sub { fill: #334155; }
+  [data-theme="light"] .cs-flow-svg .cs-srv-name { fill: #0f172a; }
+  [data-theme="light"] .cs-flow-svg .cs-srv-sub { fill: #334155; }
+  [data-theme="light"] .cs-flow-svg .cs-seam { stroke: #64748b; }
+  [data-theme="light"] .cs-flow-svg .cs-slot { fill: #475569; opacity: 0.35; }
+  [data-theme="light"] .cs-flow-svg .cs-a1 { stroke: #0284c7; }
+  [data-theme="light"] .cs-flow-svg .cs-d1, [data-theme="light"] .cs-flow-svg .cs-m1 { fill: #0284c7; }
+  [data-theme="light"] .cs-flow-svg .cs-t1 { fill: #0369a1; }
+  [data-theme="light"] .cs-flow-svg .cs-a2 { stroke: #d97706; }
+  [data-theme="light"] .cs-flow-svg .cs-d2, [data-theme="light"] .cs-flow-svg .cs-m2 { fill: #d97706; }
+  [data-theme="light"] .cs-flow-svg .cs-t2 { fill: #b45309; }
+  [data-theme="light"] .cs-flow-svg .cs-a3 { stroke: #2563eb; }
+  [data-theme="light"] .cs-flow-svg .cs-d3, [data-theme="light"] .cs-flow-svg .cs-m3 { fill: #2563eb; }
+  [data-theme="light"] .cs-flow-svg .cs-t3 { fill: #1d4ed8; }
+  [data-theme="light"] .cs-flow-svg .cs-a4 { stroke: #059669; }
+  [data-theme="light"] .cs-flow-svg .cs-d4, [data-theme="light"] .cs-flow-svg .cs-m4 { fill: #059669; }
+  [data-theme="light"] .cs-flow-svg .cs-t4 { fill: #047857; }
+  [data-theme="light"] .cs-flow-svg .cs-badge-bg { fill: #e2e8f0; stroke: #cbd5e1; }
+  [data-theme="light"] .cs-flow-svg .cs-badge-fg { fill: #334155; }
+</style>
 <defs>
-<marker id="arB" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"></path></marker>
-<marker id="arG" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"></path></marker>
+  <linearGradient id="srvBody" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#94a3b8"/>
+    <stop offset="22%" stop-color="#e2e8f0"/>
+    <stop offset="55%" stop-color="#f1f5f9"/>
+    <stop offset="82%" stop-color="#cbd5e1"/>
+    <stop offset="100%" stop-color="#64748b"/>
+  </linearGradient>
+  <linearGradient id="srvTopDns" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#475569"/>
+    <stop offset="55%" stop-color="#64748b"/>
+    <stop offset="100%" stop-color="#334155"/>
+  </linearGradient>
+  <linearGradient id="srvTopWeb" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#cbd5e1"/>
+    <stop offset="55%" stop-color="#e2e8f0"/>
+    <stop offset="100%" stop-color="#94a3b8"/>
+  </linearGradient>
+  <marker id="arCS1" markerWidth="7" markerHeight="7" refX="8.5" refY="5" orient="auto" viewBox="0 0 10 10">
+    <path class="cs-m1" d="M 0 1 L 10 5 L 0 9 z"/>
+  </marker>
+  <marker id="arCS2" markerWidth="7" markerHeight="7" refX="8.5" refY="5" orient="auto" viewBox="0 0 10 10">
+    <path class="cs-m2" d="M 0 1 L 10 5 L 0 9 z"/>
+  </marker>
+  <marker id="arCS3" markerWidth="7" markerHeight="7" refX="8.5" refY="5" orient="auto" viewBox="0 0 10 10">
+    <path class="cs-m3" d="M 0 1 L 10 5 L 0 9 z"/>
+  </marker>
+  <marker id="arCS4" markerWidth="7" markerHeight="7" refX="8.5" refY="5" orient="auto" viewBox="0 0 10 10">
+    <path class="cs-m4" d="M 0 1 L 10 5 L 0 9 z"/>
+  </marker>
 </defs>
-<rect fill="#1e293b" height="96" rx="10" stroke="#60a5fa" stroke-width="2" width="165" x="20" y="32"></rect>
-<text data-i18n="k0237" fill="#93c5fd" font-size="16" font-weight="700" text-anchor="middle" x="102" y="68">ক্লায়েন্ট (Client)</text>
-<text data-i18n="k0238" fill="#e2e8f0" font-size="13" text-anchor="middle" x="102" y="92">মোবাইল / কম্পিউটার</text>
-<text data-i18n="k0239" fill="#94a3b8" font-size="12" text-anchor="middle" x="102" y="112">ওয়েব ব্রাউজার</text>
-<rect fill="#1e293b" height="96" rx="10" stroke="#34d399" stroke-width="2" width="165" x="455" y="32"></rect>
-<text data-i18n="k0240" fill="#6ee7b7" font-size="16" font-weight="700" text-anchor="middle" x="537" y="68">ওয়েব সার্ভার</text>
-<text data-i18n="k0241" fill="#e2e8f0" font-size="13" text-anchor="middle" x="537" y="92">সার্ভার সফটওয়্যার (যেমন Apache/Nginx)</text>
-<text data-i18n="k0242" fill="#94a3b8" font-size="12" text-anchor="middle" x="537" y="112">ফাইল / অ্যাপ / ডেটাবেজ</text>
-<line marker-end="url(#arB)" stroke="#60a5fa" stroke-width="2.5" x1="190" x2="447" y1="62" y2="62"></line>
-<text data-i18n="k0243" fill="#93c5fd" font-size="13" font-weight="700" text-anchor="middle" x="320" y="52">HTTP Request (অনুরোধ)</text>
-<line marker-end="url(#arG)" stroke="#34d399" stroke-width="2.5" x1="447" x2="190" y1="100" y2="100"></line>
-<text data-i18n="k0244" fill="#6ee7b7" font-size="13" font-weight="700" text-anchor="middle" x="320" y="122">HTTP Response (জবাব)</text>
+
+<!-- Orthogonal Data-Flow Arrows with Diamond Bend Anchors -->
+<!-- Arrow 1: USER -> DNS-SERVER (Top Outer Lane) -->
+<polyline class="cs-a1" fill="none" stroke-width="2.2" stroke-linejoin="round" points="66,126 66,52 505,52" marker-end="url(#arCS1)"/>
+<polygon class="cs-d1" points="66,46.5 71.5,52 66,57.5 60.5,52"/>
+<text class="cs-t1" data-i18n="k0241" x="288" y="40" font-size="13" font-weight="700" text-anchor="middle">১. ডোমেইন নামের অনুরোধ (Domain Request)</text>
+
+<!-- Arrow 2: DNS-SERVER -> USER (Upper Inner Lane) -->
+<polyline class="cs-a2" fill="none" stroke-width="2.2" stroke-linejoin="round" points="511,84 106,84 106,121" marker-end="url(#arCS2)"/>
+<polygon class="cs-d2" points="106,78.5 111.5,84 106,89.5 100.5,84"/>
+<text class="cs-t2" data-i18n="k0242" x="308" y="105" font-size="13" font-weight="700" text-anchor="middle">২. ওয়েব সার্ভারের IP জবাব (Respond Server IP)</text>
+
+<!-- Arrow 4: WEB-SERVER -> USER (Lower Inner Lane) -->
+<polyline class="cs-a4" fill="none" stroke-width="2.2" stroke-linejoin="round" points="511,236 106,236 106,199" marker-end="url(#arCS4)"/>
+<polygon class="cs-d4" points="106,230.5 111.5,236 106,241.5 100.5,236"/>
+<text class="cs-t4" data-i18n="k0244" x="308" y="224" font-size="13" font-weight="700" text-anchor="middle">৪. ফাইল ও ডেটা জবাব (HTTP Response)</text>
+
+<!-- Arrow 3: USER -> WEB-SERVER (Bottom Outer Lane) -->
+<polyline class="cs-a3" fill="none" stroke-width="2.2" stroke-linejoin="round" points="66,194 66,270 505,270" marker-end="url(#arCS3)"/>
+<polygon class="cs-d3" points="66,264.5 71.5,270 66,275.5 60.5,270"/>
+<text class="cs-t3" data-i18n="k0243" x="288" y="292" font-size="13" font-weight="700" text-anchor="middle">৩. IP-তে HTTP অনুরোধ (HTTP Request to IP)</text>
+
+<!-- Phase Sequence Pill in Middle Gap -->
+<rect class="cs-badge-bg" x="234" y="147" width="144" height="26" rx="13"/>
+<text class="cs-badge-fg" x="306" y="164" font-size="11" font-weight="600" text-anchor="middle" font-family="ui-monospace,Consolas,monospace">DNS (1→2)  •  HTTP (3→4)</text>
+
+<!-- Left Node: USER (Client) -->
+<rect class="cs-box" x="18" y="126" width="142" height="68" rx="8"/>
+<text class="cs-title" data-i18n="k0237" x="89" y="155" font-size="15.5" font-weight="700" text-anchor="middle">ক্লায়েন্ট (USER)</text>
+<text class="cs-sub" data-i18n="k0238" x="89" y="177" font-size="12" text-anchor="middle">ওয়েব ব্রাউজার</text>
+
+<!-- Top-Right 3-Tier Cylinder: DNS-SERVER -->
+<g aria-label="DNS Server">
+  <!-- Tier 3 (bottom) -->
+  <path fill="url(#srvBody)" class="cs-seam" stroke-width="1" d="M 513,86 L 513,110 A 44 10 0 0 0 601,110 L 601,86 Z"/>
+  <rect class="cs-slot" x="526" y="99" width="44" height="4.5" rx="2"/>
+  <circle class="cs-led" cx="584" cy="101" r="4"/>
+  <circle class="cs-led-hi" cx="582.8" cy="99.8" r="1.2"/>
+  <!-- Tier 2 (middle) -->
+  <path fill="url(#srvBody)" class="cs-seam" stroke-width="1" d="M 513,60 L 513,84 A 44 10 0 0 0 601,84 L 601,60 Z"/>
+  <rect class="cs-slot" x="526" y="73" width="44" height="4.5" rx="2"/>
+  <circle class="cs-led" cx="584" cy="75" r="4"/>
+  <circle class="cs-led-hi" cx="582.8" cy="73.8" r="1.2"/>
+  <!-- Tier 1 (top body) -->
+  <path fill="url(#srvBody)" class="cs-seam" stroke-width="1" d="M 513,34 L 513,58 A 44 10 0 0 0 601,58 L 601,34 Z"/>
+  <rect class="cs-slot" x="526" y="47" width="44" height="4.5" rx="2"/>
+  <circle class="cs-led" cx="584" cy="49" r="4"/>
+  <circle class="cs-led-hi" cx="582.8" cy="47.8" r="1.2"/>
+  <!-- Top Lid Ellipse (Dark Slate for DNS-SERVER) -->
+  <ellipse cx="557" cy="34" rx="44" ry="10.5" fill="url(#srvTopDns)" class="cs-seam" stroke-width="1.1"/>
+  <!-- Right Labels -->
+  <text class="cs-srv-name" x="618" y="69" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="800" text-anchor="start">DNS-SERVER</text>
+  <text class="cs-srv-sub" data-i18n="k0239" x="618" y="90" font-size="13" font-weight="600" text-anchor="start">DNS সার্ভার</text>
+</g>
+
+<!-- Bottom-Right 3-Tier Cylinder: WEB-SERVER -->
+<g aria-label="Web Server">
+  <!-- Tier 3 (bottom) -->
+  <path fill="url(#srvBody)" class="cs-seam" stroke-width="1" d="M 513,258 L 513,282 A 44 10 0 0 0 601,282 L 601,258 Z"/>
+  <rect class="cs-slot" x="526" y="271" width="44" height="4.5" rx="2"/>
+  <circle class="cs-led" cx="584" cy="273" r="4"/>
+  <circle class="cs-led-hi" cx="582.8" cy="271.8" r="1.2"/>
+  <!-- Tier 2 (middle) -->
+  <path fill="url(#srvBody)" class="cs-seam" stroke-width="1" d="M 513,232 L 513,256 A 44 10 0 0 0 601,256 L 601,232 Z"/>
+  <rect class="cs-slot" x="526" y="245" width="44" height="4.5" rx="2"/>
+  <circle class="cs-led" cx="584" cy="247" r="4"/>
+  <circle class="cs-led-hi" cx="582.8" cy="245.8" r="1.2"/>
+  <!-- Tier 1 (top body) -->
+  <path fill="url(#srvBody)" class="cs-seam" stroke-width="1" d="M 513,206 L 513,230 A 44 10 0 0 0 601,230 L 601,206 Z"/>
+  <rect class="cs-slot" x="526" y="219" width="44" height="4.5" rx="2"/>
+  <circle class="cs-led" cx="584" cy="221" r="4"/>
+  <circle class="cs-led-hi" cx="582.8" cy="219.8" r="1.2"/>
+  <!-- Top Lid Ellipse (Light Metallic for WEB-SERVER) -->
+  <ellipse cx="557" cy="206" rx="44" ry="10.5" fill="url(#srvTopWeb)" class="cs-seam" stroke-width="1.1"/>
+  <!-- Right Labels -->
+  <text class="cs-srv-name" x="618" y="241" font-family="ui-monospace,Consolas,monospace" font-size="14" font-weight="800" text-anchor="start">WEB-SERVER</text>
+  <text class="cs-srv-sub" data-i18n="k0240" x="618" y="262" font-size="13" font-weight="600" text-anchor="start">ওয়েব সার্ভার</text>
+</g>
 </svg>
-<div class="svg-cap" data-i18n="k0245">চিত্র ২.১ — ক্লায়েন্ট ও ওয়েব সার্ভারের Request–Response যোগাযোগ (খ প্রশ্নে এই চিত্রটি আঁকলে উত্তর স্পষ্ট ও পূর্ণাঙ্গ হয়)</div>
+<div class="svg-cap" data-i18n="k0245">চিত্র ২.১ — ক্লায়েন্ট–সার্ভার আর্কিটেকচার ও ডেটা প্রবাহ (DNS থেকে IP সংগ্রহ → ওয়েব সার্ভারে HTTP Request ও Response)</div>
 </div>
 <p class="sub-label" data-i18n="k0246">সম্পর্ক ও পার্থক্য</p>
 <ul class="ch4-pts">
