@@ -16,10 +16,10 @@
     --amber: #fbbf24; --amber-soft: rgba(251,191,36,0.12);
   }
   html[data-theme="light"] {
-    --bg: #f8fafc; --surface: #ffffff; --card: #ffffff; --border: #cbd5e1;
-    --text: #0f172a; --muted: #475569; --accent: #0284c7; --accent-soft: rgba(2,132,199,0.08);
-    --green: #059669; --green-soft: rgba(5,150,105,0.10);
-    --amber: #d97706; --amber-soft: rgba(217,119,6,0.10);
+    --bg: #FAF8F5; --surface: #F2EFE9; --card: #FFFFFF; --border: #DDD7CB;
+    --text: #0E0D0C; --muted: #554F47; --accent: #1A4870; --accent-soft: rgba(26, 72, 112, 0.08);
+    --green: #13603E; --green-soft: rgba(19, 96, 62, 0.09);
+    --amber: #8A4E00; --amber-soft: rgba(138, 78, 0, 0.09);
   }
   * { box-sizing: border-box; }
   body {
@@ -108,12 +108,30 @@
     transition: opacity .15s, transform .14s;
   }
   .au-wa:hover { opacity: 0.85; transform: translateY(-1px); }
-  html[data-theme="light"] .au-wa { color: #15803d; }
+  html[data-theme="light"] .au-wa { color: #13603E; }
   @media (max-width: 760px) {
     .hero { flex-direction: column; align-items: flex-start; gap: 18px; }
     .author-col { border-left: 0; border-top: 1px solid var(--border); padding-left: 0; padding-top: 14px; width: 100%; }
   }
   .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+  /* === Warm Paper Light Theme Overrides === */
+  html[data-theme="light"] .hero { background: linear-gradient(135deg, rgba(26,72,112,0.065), rgba(19,96,62,0.055)); border-color: #DDD7CB; }
+  html[data-theme="light"] .card:hover { box-shadow: 0 10px 28px rgba(14,13,12,0.10); }
+  html[data-theme="light"] .ch-pill { border-color: rgba(26,72,112,0.28); }
+  html[data-theme="light"] .type-badge { border-color: rgba(19,96,62,0.28); }
+  html[data-theme="light"] .type-badge.note { border-color: rgba(138,78,0,0.28); }
+  html[data-theme="light"] .brand,
+  html[data-theme="light"] .hero h1,
+  html[data-theme="light"] .card h2,
+  html[data-theme="light"] .ch-pill,
+  html[data-theme="light"] .type-badge,
+  html[data-theme="light"] .card-foot,
+  html[data-theme="light"] .au-name {
+    font-weight: 700;
+    text-shadow: 0.30px 0 0 currentColor, -0.14px 0 0 currentColor;
+  }
+  html[data-theme="light"] .au-phone { text-shadow: none; }
 </style>
 </head>
 <body>

@@ -1774,6 +1774,210 @@ html[data-theme="light"] .ch6-rel-mob-note { color: #b91c1c; }
   .ch6-svg-wrap svg { max-width: 100% !important; height: auto !important; }
 }
 </style>
+<style id="ict-warm-paper-light-css">
+/* === Warm Paper Light Theme (Claude / Kindle Editorial + Deep Crisp Ink) === */
+html[data-theme="light"] {
+  --bg: #FAF8F5;
+  --panel: #F2EFE9;
+  --panel-2: #EAE5DC;
+  --border: #DDD7CB;
+  --border-soft: #EBE6DC;
+  --tp-bg: #FBEEEE; --tp-fg: #A81E14; --tp-bd: #E5B9B6;
+  --mcq-bg: #FBF4E4; --mcq-fg: #8A4E00; --mcq-bd: #E5CC94;
+  --bk-bg: #EDF3F9; --bk-fg: #1A4870; --bk-bd: #B9CFE3;
+  --m27-bg: #E9F3EE; --m27-fg: #13603E; --m27-bd: #B5D6C5;
+  --text: #0E0D0C;
+  --cap-fg: #1A4870;
+  --cap-bar: #235A8C;
+  --note-text: #0E0D0C;
+  --muted: #554F47;
+  --accent: #1A4870;
+  --accent-soft: rgba(26, 72, 112, 0.08);
+  --blue-bg: rgba(26, 72, 112, 0.065);
+  --blue-line: rgba(26, 72, 112, 0.28);
+  --red: #A81E14;
+  --red-bg: rgba(168, 30, 20, 0.06);
+  --red-line: rgba(168, 30, 20, 0.30);
+  --green: #13603E;
+  --amber: #8A4E00;
+  --green-bg: rgba(19, 96, 62, 0.075);
+  --green-line: rgba(19, 96, 62, 0.32);
+  --inline-code-bg: rgba(14, 13, 12, 0.06);
+  --inline-code-fg: #0A0A0A;
+  --m-y: rgba(196, 132, 24, 0.18);
+  --m-r: rgba(168, 30, 20, 0.10);
+  --tbl-head: #F2EFE9;
+  --tbl-zebra: rgba(14, 13, 12, 0.02);
+  --quote-bg: #FFFFFF;
+  --shadow: 0 4px 16px rgba(14, 13, 12, 0.07);
+}
+
+/* Strong/Bold vs Body Contrast (Deep Crisp Ink on Warm Paper; protect dark code cards) */
+html[data-theme="light"] .note-inner { color: #0E0D0C; line-height: 1.72; }
+html[data-theme="light"] .note-inner strong,
+html[data-theme="light"] .note-inner b { color: #000000; font-weight: 700; }
+html[data-theme="light"] .note-inner .code-card strong,
+html[data-theme="light"] .note-inner .code-card b,
+html[data-theme="light"] .note-inner .cc-bar strong,
+html[data-theme="light"] .note-inner .cc-bar b { color: inherit; }
+
+/* Headlines & Captions */
+html[data-theme="light"] .note-inner h1,
+html[data-theme="light"] .note-inner h2,
+html[data-theme="light"] .note-inner h3,
+html[data-theme="light"] .note-inner h4 { font-weight: 700; color: #0E0D0C; }
+html[data-theme="light"] .note-inner h3 { color: #1A4870; }
+
+/* 4-Color Pure-Text Hierarchy (Lead Blue / Body Ink / Key Amber / Warn Red) */
+html[data-theme="light"] .note-inner li > strong:first-child,
+html[data-theme="light"] .note-inner .air-sub .sub-k,
+html[data-theme="light"] .note-inner .pt-cap,
+html[data-theme="light"] .note-inner .sub-label { color: #1A4870; font-weight: 700; }
+html[data-theme="light"] #noteArea mark.hl-y,
+html[data-theme="light"] #noteArea .hl-y {
+  background: transparent !important;
+  color: #8A4E00 !important;
+  font-weight: 700 !important;
+}
+html[data-theme="light"] #noteArea mark.hl-r,
+html[data-theme="light"] #noteArea .hl-r {
+  background: transparent !important;
+  color: #A81E14 !important;
+  font-weight: 700 !important;
+}
+html[data-theme="light"] #noteInner ul.ch6-pts li::marker,
+html[data-theme="light"] #noteInner ul.ch4-pts li::marker,
+html[data-theme="light"] #noteInner ul.air-sub li::marker { color: #2E2A26; }
+
+/* Topic Bridge */
+html[data-theme="light"] .note-inner .cd-bridge {
+  border-left: 3px solid #1A4870;
+  background: rgba(26, 72, 112, 0.065);
+  color: #0E0D0C;
+}
+html[data-theme="light"] .note-inner .cd-bridge > b:first-child,
+html[data-theme="light"] .note-inner .cd-bridge > strong:first-child { color: #1A4870; font-weight: 700; }
+
+/* Tables (Clean White Rows, Warm Header, Accent Lead Col) */
+html[data-theme="light"] .note-inner table {
+  background: #FFFFFF;
+  border-color: #DDD7CB;
+}
+html[data-theme="light"] .note-inner table th {
+  background: #F2EFE9;
+  color: #0E0D0C;
+  font-weight: 700;
+  border-bottom-color: #DDD7CB;
+}
+html[data-theme="light"] .note-inner table td {
+  color: #0E0D0C;
+  border-top-color: #EBE6DC;
+}
+html[data-theme="light"] .note-inner table td:first-child { color: #1A4870; font-weight: 700; }
+
+/* Muted Secondary Notes */
+html[data-theme="light"] .in-page-num,
+html[data-theme="light"] .m-note,
+html[data-theme="light"] .doc-sub { color: #554F47; }
+
+/* Drawers, Summary Box, Ref Pills, Badges & Chapter Widgets */
+html[data-theme="light"] .q-drawer,
+html[data-theme="light"] .q-drawer-body { background: #FFFFFF; }
+html[data-theme="light"] .q-sum-box {
+  background: rgba(19, 96, 62, 0.075);
+  border-color: rgba(19, 96, 62, 0.30);
+  border-left-color: #13603E;
+}
+html[data-theme="light"] .ref-pill.m    { background: #EDF3F9; color: #1A4870; border-color: #B9CFE3; font-weight: 600; }
+html[data-theme="light"] .ref-pill.nctb { background: #E9F3EE; color: #13603E; border-color: #B5D6C5; font-weight: 600; }
+html[data-theme="light"] .ref-pill.m27  { background: #E9F3EE; color: #13603E; border-color: #B5D6C5; font-weight: 600; }
+html[data-theme="light"] .ref-pill.tp   { background: #FBEEEE; color: #A81E14; border-color: #E5B9B6; font-weight: 600; }
+html[data-theme="light"] .ref-pill.mcq  { background: #FBF4E4; color: #8A4E00; border-color: #E5CC94; font-weight: 600; }
+html[data-theme="light"] .ref-pill.hn   { background: #F3EEF8; color: #533178; border-color: #D4C3E6; font-weight: 600; }
+html[data-theme="light"] .r-link.nctb   { background: #E9F3EE; color: #13603E; border-color: #B5D6C5; }
+html[data-theme="light"] .tier-s { background: #FBF1DA; color: #8A4E00; border-color: #E2C686; }
+html[data-theme="light"] .tier-a { background: #EDF3F9; color: #1A4870; border-color: #B9CFE3; }
+html[data-theme="light"] .badge-new { background: rgba(19, 96, 62, 0.09); color: #13603E; border-color: rgba(19, 96, 62, 0.34); }
+html[data-theme="light"] .badge-old,
+html[data-theme="light"] .ch6-old-badge { background: rgba(138, 78, 0, 0.09); color: #8A4E00; border-color: rgba(138, 78, 0, 0.32); }
+
+/* Chapter 6 SQL Light Surfaces Harmonized to Warm Paper */
+html[data-theme="light"] #sqlPreview.ch6-sql,
+html[data-theme="light"] .ch6-sql,
+html[data-theme="light"] pre.sql-c {
+  background: #F2EFE9 !important;
+  color: #0E0D0C !important;
+  border-color: #DDD7CB !important;
+  border-left-color: #1A4870 !important;
+}
+html[data-theme="light"] #sqlPreview.ch6-sql .kw,
+html[data-theme="light"] .ch6-sql .kw,
+html[data-theme="light"] pre.sql-c .kw { color: #1A4870; }
+html[data-theme="light"] #sqlPreview.ch6-sql .str,
+html[data-theme="light"] .ch6-sql .str,
+html[data-theme="light"] pre.sql-c .st { color: #13603E; }
+html[data-theme="light"] #sqlPreview.ch6-sql .num,
+html[data-theme="light"] pre.sql-c .nu { color: #8A4E00; }
+html[data-theme="light"] .ch6-sql .cm { color: #554F47; }
+html[data-theme="light"] .sql-mini-tw th { background: #F2EFE9; }
+html[data-theme="light"] .ch6-chip:hover,
+html[data-theme="light"] .ch6-chip.active { border-color: #1A4870; background: #EDF3F9; color: #1A4870; }
+
+/* Navigation Pills & Active Buttons */
+html[data-theme="light"] .gh-home-pill {
+  background: #FFFFFF;
+  color: #0E0D0C;
+  border-color: #DDD7CB;
+  box-shadow: 0 3px 12px rgba(14, 13, 12, 0.10);
+}
+html[data-theme="light"] .gh-home-pill:hover { border-color: #1A4870; color: #1A4870; }
+html[data-theme="light"] .toc-now { box-shadow: 0 -14px 0 var(--panel), 0 2px 8px rgba(14, 13, 12, 0.08); }
+html[data-theme="light"] #noteArea.focus-mode .note-inner {
+  --note-text: rgba(14, 13, 12, 0.24);
+  --cap-fg: rgba(26, 72, 112, 0.34);
+}
+html[data-theme="light"] .toc-seg-tab.active,
+html[data-theme="light"] .book-tab.active,
+html[data-theme="light"] .pdf-bar .btn.active,
+html[data-theme="light"] .topbar .btn.active,
+html[data-theme="light"] #notePageJump button,
+html[data-theme="light"] .qd-badge { color: #FFFFFF !important; }
+
+/* Crisp bold-vs-regular visual weight for Kalpurush in Warm Paper Light Mode */
+html[data-theme="light"] .note-inner h1,
+html[data-theme="light"] .note-inner h2,
+html[data-theme="light"] .note-inner h3,
+html[data-theme="light"] .note-inner h4,
+html[data-theme="light"] .note-inner strong,
+html[data-theme="light"] .note-inner b,
+html[data-theme="light"] .note-inner table th,
+html[data-theme="light"] .note-inner table td:first-child,
+html[data-theme="light"] .note-inner .pt-cap,
+html[data-theme="light"] .note-inner .air-sub .sub-k,
+html[data-theme="light"] .note-inner .sub-label,
+html[data-theme="light"] #noteArea mark.hl-y,
+html[data-theme="light"] #noteArea .hl-y,
+html[data-theme="light"] #noteArea mark.hl-r,
+html[data-theme="light"] #noteArea .hl-r {
+  font-weight: 700 !important;
+  text-shadow: 0.32px 0 0 currentColor, -0.15px 0 0 currentColor;
+}
+html[data-theme="light"] .note-inner .code-card,
+html[data-theme="light"] .note-inner .code-card *,
+html[data-theme="light"] .note-inner pre,
+html[data-theme="light"] .note-inner pre *,
+html[data-theme="light"] .note-inner code,
+html[data-theme="light"] .note-inner .ch6-sql,
+html[data-theme="light"] .note-inner .ch6-sql *,
+html[data-theme="light"] .note-inner .fc-svg-box,
+html[data-theme="light"] .note-inner .fc-svg-box *,
+html[data-theme="light"] .note-inner svg,
+html[data-theme="light"] .note-inner svg *,
+html[data-theme="light"] .note-inner mjx-container,
+html[data-theme="light"] .note-inner mjx-container * {
+  text-shadow: none;
+}
+</style>
 </head>
 <body>
 <a class="gh-home-pill" href="./" title="সব অধ্যায়ের সূচিপত্রে ফিরে যান" data-i18n-attr="a000" data-i18n="k0000">🏠 সব অধ্যায়</a>
