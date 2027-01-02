@@ -3788,7 +3788,7 @@ function loadEnPack() {
   if (__enPackPromise) return __enPackPromise;
   __enPackPromise = new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = 'lang/ch3.en.js';
+    s.src = 'lang/ch3.en.js?v=20270102b';
     s.onload = () => resolve(window.CH3_EN);
     s.onerror = () => { __enPackPromise = null; reject(new Error('Failed to load lang/ch3.en.js')); };
     document.head.appendChild(s);
@@ -5685,6 +5685,235 @@ window.syncNotePageJump = function() {
 window.addEventListener('resize', window.positionNotePageJump);
 setTimeout(window.syncNotePageJump, 250);
 setTimeout(window.syncNotePageJump, 900);
+</script>
+<script id="ch3-scroll-restore-js">
+(function() {
+  const STORE_KEY = 'ch3all_scroll_pos_v1';
+  const note = document.getElementById('noteArea');
+  const inner = document.getElementById('noteInner');
+  if (!note || !inner) return;
+
+  const bootTs = Date.now();
+  const isAutoEn = (() => {
+    try { return localStorage.getItem('ch3_lang') === 'en'; } catch (e) { return false; }
+  })();
+  const hasHashTarget = (() => {
+    if (!location.hash || location.hash.length < 2) return false;
+    try {
+      const id = decodeURIComponent(location.hash.slice(1));
+      return !!document.getElementById(id);
+    } catch (e) { return false; }
+  })();
+
+  let saved = null;
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) saved = JSON.parse(raw);
+  } catch (e) { saved = null; }
+
+  const shouldRestore = !hasHashTarget && saved && typeof saved.scrollTop === 'number' && saved.scrollTop >= 20;
+  let restoring = shouldRestore;
+  let userInteracted = false;
+  let saveTimer = 0;
+
+  function isVisible(el) {
+    if (!el || el.closest('svg')) return false;
+    const closedDetails = el.closest('details:not([open])');
+    if (closedDetails && el !== closedDetails && !el.matches('details:not([open]) > summary')) {
+      return false;
+    }
+    const r = el.getBoundingClientRect();
+    return r.height > 0 && r.width > 0 && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden';
+  }
+
+  function pickAnchor() {
+    const noteRect = note.getBoundingClientRect();
+    const candidates = inner.querySelectorAll(
+      'h2, h3, h4, .conv-type-head, .w8421-card, .pt-cap, .sub-label, .cd-bridge, details.q-drawer, p[data-i18n], li[data-i18n], div[data-i18n], [id]'
+    );
+    let bestTop = null;
+    let bestFallback = null;
+    for (const el of candidates) {
+      const id = el.id;
+      const i18n = el.getAttribute('data-i18n');
+      if (!id && !i18n) continue;
+      if (!isVisible(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.top <= noteRect.top + 48 && r.bottom > noteRect.top) {
+        if (!bestTop || r.top > bestTop.r.top) {
+          bestTop = { el, r, id, i18n };
+        }
+      } else if (r.top >= noteRect.top && r.top < noteRect.bottom) {
+        if (!bestFallback || r.top < bestFallback.r.top) {
+          bestFallback = { el, r, id, i18n };
+        }
+      }
+    }
+    const chosen = bestTop || bestFallback;
+    if (!chosen) return { anchorType: null, anchorVal: null, offset: 0 };
+    if (chosen.id) {
+      return { anchorType: 'id', anchorVal: chosen.id, offset: Math.round(chosen.r.top - noteRect.top) };
+    }
+    return { anchorType: 'i18n', anchorVal: chosen.i18n, offset: Math.round(chosen.r.top - noteRect.top) };
+  }
+
+  function saveNow() {
+    if (restoring && !userInteracted) return;
+    try {
+      const maxScroll = Math.max(1, note.scrollHeight - note.clientHeight);
+      const st = Math.round(note.scrollTop);
+      const anchor = pickAnchor();
+      const payload = {
+        anchorType: anchor.anchorType,
+        anchorVal: anchor.anchorVal,
+        offset: anchor.offset,
+        scrollTop: st,
+        ratio: Math.min(1, Math.max(0, st / maxScroll)),
+        ts: Date.now()
+      };
+      localStorage.setItem(STORE_KEY, JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function syncIndicators() {
+    if (typeof updateActiveToc === 'function') {
+      try { updateActiveToc({ autoScroll: true, forceCenter: false }); } catch (e) {}
+    }
+    if (typeof window.positionNotePageJump === 'function') {
+      try { window.positionNotePageJump(); } catch (e) {}
+    }
+  }
+
+  function resolveAnchor(rec) {
+    if (!rec || !rec.anchorVal) return null;
+    let el = null;
+    if (rec.anchorType === 'id') {
+      el = document.getElementById(rec.anchorVal);
+    } else if (rec.anchorType === 'i18n') {
+      el = inner.querySelector('[data-i18n="' + rec.anchorVal.replace(/"/g, '') + '"]');
+    }
+    return isVisible(el) ? el : null;
+  }
+
+  function applyRestore() {
+    if (!shouldRestore || userInteracted || !saved) return;
+    const prevBehavior = note.style.scrollBehavior;
+    note.style.scrollBehavior = 'auto';
+    const el = resolveAnchor(saved);
+    if (el) {
+      const noteRect = note.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const diff = (elRect.top - noteRect.top) - (saved.offset || 0);
+      if (Math.abs(diff) > 1) {
+        note.scrollTop = Math.max(0, note.scrollTop + diff);
+      }
+    } else {
+      const maxScroll = Math.max(0, note.scrollHeight - note.clientHeight);
+      const target = (typeof saved.ratio === 'number' && maxScroll > 0)
+        ? Math.round(saved.ratio * maxScroll)
+        : saved.scrollTop;
+      note.scrollTop = Math.max(0, Math.min(maxScroll, target));
+    }
+    requestAnimationFrame(() => {
+      note.style.scrollBehavior = prevBehavior;
+      syncIndicators();
+    });
+  }
+
+  function markUserOverride() {
+    if (!userInteracted) {
+      userInteracted = true;
+      restoring = false;
+    }
+  }
+
+  // Cancel auto-restore immediately on real user input
+  note.addEventListener('wheel', markUserOverride, { passive: true });
+  note.addEventListener('touchstart', markUserOverride, { passive: true });
+  note.addEventListener('pointerdown', markUserOverride, { passive: true });
+  const tocEl = document.getElementById('tocDrawer');
+  if (tocEl) tocEl.addEventListener('click', markUserOverride, { passive: true });
+  const npjEl = document.getElementById('notePageJump');
+  if (npjEl) npjEl.addEventListener('click', markUserOverride, { passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+      const ae = document.activeElement;
+      if (!ae || !/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) markUserOverride();
+    }
+  }, { passive: true });
+
+  // Debounced save on scroll + sync save on unload/hide
+  note.addEventListener('scroll', () => {
+    if (restoring && !userInteracted) return;
+    if (saveTimer) clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveNow, 150);
+  }, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') saveNow();
+  });
+  window.addEventListener('pagehide', saveNow);
+  window.addEventListener('beforeunload', saveNow);
+
+  if (shouldRestore) {
+    // Run across layout-settling milestones while user hasn't interacted
+    applyRestore();
+    requestAnimationFrame(applyRestore);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => { applyRestore(); }, { once: true });
+    }
+    window.addEventListener('load', () => {
+      applyRestore();
+      setTimeout(applyRestore, 150);
+    }, { once: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => { applyRestore(); }).catch(() => {});
+    }
+    // Wait for MathJax startup promise (poll briefly if loaded async)
+    let mjTries = 0;
+    const waitMJ = () => {
+      if (userInteracted || !restoring) return;
+      if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+        window.MathJax.startup.promise.then(() => {
+          applyRestore();
+          setTimeout(applyRestore, 120);
+        }).catch(() => {});
+      } else if (mjTries < 20) {
+        mjTries++;
+        setTimeout(waitMJ, 150);
+      }
+    };
+    waitMJ();
+
+    // Wrap applyLang during startup window so auto-EN load re-locks after translation + MathJax
+    if (typeof applyLang === 'function' && !window._ch3ScrollLangWrapped) {
+      const _prevApplyLang = applyLang;
+      window._ch3ScrollLangWrapped = true;
+      applyLang = async function() {
+        const res = await _prevApplyLang.apply(this, arguments);
+        if (shouldRestore && !userInteracted && (Date.now() - bootTs < 5000)) {
+          applyRestore();
+          setTimeout(applyRestore, 220);
+          if (window.MathJax && window.MathJax.typesetPromise) {
+            try { await window.MathJax.typesetPromise(); } catch (e) {}
+          }
+          if (!userInteracted) applyRestore();
+        }
+        return res;
+      };
+    }
+
+    // Post-pagination safety passes (after ch3's 250ms & 900ms page-jump syncs)
+    setTimeout(applyRestore, 350);
+    setTimeout(applyRestore, 1050);
+    const lockMs = isAutoEn ? 2600 : 1600;
+    setTimeout(() => {
+      if (!userInteracted) {
+        applyRestore();
+        restoring = false;
+      }
+    }, lockMs);
+  }
+})();
 </script>
 </body>
 </html>
