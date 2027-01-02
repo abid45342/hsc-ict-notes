@@ -4820,7 +4820,7 @@ function loadEnPack() {
   if (__enPackPromise) return __enPackPromise;
   __enPackPromise = new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = 'lang/ch5-python.en.js';
+    s.src = 'lang/ch5-python.en.js?v=20270102c';
     s.onload = () => resolve(window.CH5PY_EN);
     s.onerror = () => { __enPackPromise = null; reject(new Error('Failed to load lang/ch5-python.en.js')); };
     document.head.appendChild(s);
@@ -7426,6 +7426,760 @@ window.syncNotePageJump = function() {
 window.addEventListener('resize', window.positionNotePageJump);
 setTimeout(window.syncNotePageJump, 250);
 setTimeout(window.syncNotePageJump, 900);
+</script>
+<script id="ict-reader-state-js">
+(function() {
+  const CH_KEY = 'ch5py';
+  const LANG_KEY = 'ch5py_lang';
+  const UI_KEY = 'ict_state_' + CH_KEY + '_ui_v1';
+  const SCROLL_KEY = 'ict_state_' + CH_KEY + '_scroll_v1';
+  const PDF_KEY = 'ict_state_' + CH_KEY + '_pdf_v1';
+
+  const note = document.getElementById('noteArea');
+  const inner = document.getElementById('noteInner');
+  const pdfSc = document.getElementById('pdfScroll');
+  const pdfPane = document.getElementById('pdfPane');
+  if (!note || !inner) return;
+
+  const bootTs = Date.now();
+  const isAutoEn = (() => {
+    try { return localStorage.getItem(LANG_KEY) === 'en'; } catch (e) { return false; }
+  })();
+  const hasHashTarget = (() => {
+    if (!location.hash || location.hash.length < 2) return false;
+    try {
+      const id = decodeURIComponent(location.hash.slice(1));
+      return !!document.getElementById(id);
+    } catch (e) { return false; }
+  })();
+
+  function loadJson(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function getEnPack() {
+    return window.CH2_EN || window.CH3_EN || window.CH4_EN || window.CH5C_EN || window.CH5PY_EN || window.CH6_EN || null;
+  }
+
+  function getBookInfo(book) {
+    if (!book) return null;
+    if (typeof BOOKS !== 'undefined' && BOOKS[book]) {
+      const b = BOOKS[book];
+      return {
+        min: b.min,
+        max: b.max,
+        title: (p) => (typeof b.title === 'function' ? b.title(p) : String(book + ' ' + p))
+      };
+    }
+    if (typeof PAGES_META !== 'undefined' && Array.isArray(PAGES_META[book]) && PAGES_META[book].length) {
+      const arr = PAGES_META[book];
+      const pages = arr.map(x => x.p);
+      return {
+        min: Math.min.apply(null, pages),
+        max: Math.max.apply(null, pages),
+        title: (p) => (typeof defaultBookTitle === 'function' ? defaultBookTitle(book, p) : String(book + ' ' + p))
+      };
+    }
+    return null;
+  }
+
+  const savedUi = loadJson(UI_KEY);
+  const savedScroll = loadJson(SCROLL_KEY);
+  const savedPdf = loadJson(PDF_KEY);
+
+  const shouldRestoreUi = Boolean(
+    savedUi && (
+      (Array.isArray(savedUi.openStatic) && savedUi.openStatic.length) ||
+      (Array.isArray(savedUi.openBank) && savedUi.openBank.length) ||
+      (Array.isArray(savedUi.closedBankDefaults) && savedUi.closedBankDefaults.length) ||
+      (Array.isArray(savedUi.openQA) && savedUi.openQA.length)
+    )
+  );
+  let uiRestoring = shouldRestoreUi;
+  let uiUserInteracted = false;
+  let inInternalUiRestore = false;
+  let internalToggleGuardUntil = 0;
+
+  const shouldRestoreScroll = !hasHashTarget && savedScroll && typeof savedScroll.scrollTop === 'number' && savedScroll.scrollTop >= 20;
+  let scrollRestoring = shouldRestoreScroll;
+  let userInteracted = false;
+  let scrollSaveTimer = 0;
+
+  const shouldRestorePdf = Boolean(pdfSc && savedPdf && savedPdf.book && getBookInfo(savedPdf.book));
+  let pdfRestoring = shouldRestorePdf;
+  let pdfUserInteracted = false;
+  let pdfSaveTimer = 0;
+  let inInternalPdfRestore = false;
+
+  // === Helper: identify static & dynamic <details> deterministically ===
+  function getStaticDetails() {
+    return [...inner.querySelectorAll('details')].filter(d => !d.closest('.pattern-bank'));
+  }
+
+  function staticDetailKey(d, idx) {
+    const sum = d.querySelector(':scope > summary[data-i18n]');
+    if (sum) return 'i18n:' + sum.getAttribute('data-i18n');
+    if (d.id) return 'id:' + d.id;
+    return 'idx:' + idx;
+  }
+
+  function bankDetailKey(d) {
+    const bank = d.closest('.pattern-bank');
+    if (!bank) return null;
+    const banks = [...inner.querySelectorAll('.pattern-bank')];
+    const bIdx = banks.indexOf(bank);
+    const grp = d.dataset.group || '';
+    if (bIdx < 0 || !grp) return null;
+    return 'bank:' + bIdx + ':' + grp;
+  }
+
+  function isBankDefaultOpen(d) {
+    return d.dataset.group === 'cq0';
+  }
+
+  function saveUiNow(forceFromAction) {
+    if (inInternalUiRestore) return;
+    if (!forceFromAction && uiRestoring && !uiUserInteracted) return;
+    try {
+      const openStatic = [];
+      getStaticDetails().forEach((d, idx) => {
+        if (d.open) openStatic.push(staticDetailKey(d, idx));
+      });
+      const openBank = [];
+      const closedBankDefaults = [];
+      const banksReady = [...inner.querySelectorAll('.pattern-bank')].some(b => b.dataset.ready === '1');
+      if (banksReady) {
+        inner.querySelectorAll('.pattern-bank details').forEach(d => {
+          const bk = bankDetailKey(d);
+          if (!bk) return;
+          if (d.open) openBank.push(bk);
+          else if (isBankDefaultOpen(d)) closedBankDefaults.push(bk);
+        });
+      } else if (savedUi) {
+        // Preserve previously saved bank drawer states until dynamic banks finish rendering
+        if (Array.isArray(savedUi.openBank)) openBank.push(...savedUi.openBank);
+        if (Array.isArray(savedUi.closedBankDefaults)) closedBankDefaults.push(...savedUi.closedBankDefaults);
+      }
+      const openQA = [];
+      inner.querySelectorAll('.qa-row').forEach((row, idx) => {
+        if (row.classList.contains('open')) openQA.push(idx);
+      });
+      const payload = { openStatic, openBank, closedBankDefaults, openQA, ts: Date.now() };
+      localStorage.setItem(UI_KEY, JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function restoreUiState(includeBank) {
+    if (!shouldRestoreUi || !savedUi) return;
+    inInternalUiRestore = true;
+    internalToggleGuardUntil = Date.now() + 250;
+    try {
+      const staticSet = new Set(Array.isArray(savedUi.openStatic) ? savedUi.openStatic : []);
+      getStaticDetails().forEach((d, idx) => {
+        const key = staticDetailKey(d, idx);
+        if (staticSet.has(key) && !d.open) {
+          d.open = true;
+        }
+      });
+
+      if (includeBank) {
+        const bankSet = new Set(Array.isArray(savedUi.openBank) ? savedUi.openBank : []);
+        const closedDefSet = new Set(Array.isArray(savedUi.closedBankDefaults) ? savedUi.closedBankDefaults : []);
+        inner.querySelectorAll('.pattern-bank details').forEach(d => {
+          const bk = bankDetailKey(d);
+          if (!bk) return;
+          if (bankSet.has(bk)) {
+            if (!d.open) {
+              d.open = true;
+              if (d.classList.contains('bank-preview') && !d.querySelector('img') && typeof d.ontoggle === 'function') {
+                try { d.ontoggle(); } catch (e) {}
+              }
+            }
+          } else if (closedDefSet.has(bk) && d.open) {
+            d.open = false;
+          }
+        });
+      }
+
+      if (Array.isArray(savedUi.openQA) && savedUi.openQA.length) {
+        const qaRows = inner.querySelectorAll('.qa-row');
+        const trFn = (b, e) => (typeof tr === 'function' ? tr(b, e) : b);
+        savedUi.openQA.forEach(idx => {
+          const row = qaRows[idx];
+          if (!row) return;
+          if (!row.classList.contains('open')) {
+            row.classList.add('open');
+            const btn = row.querySelector('.qa-btn');
+            if (btn) btn.textContent = trFn('উত্তর লুকাও', 'Hide Answer');
+          }
+        });
+      }
+    } finally {
+      inInternalUiRestore = false;
+    }
+  }
+
+  // === Helper: visibility & anchor picking (supports open <details> and dynamic bank rows!) ===
+  function isVisible(el) {
+    if (!el || el.closest('svg')) return false;
+    // Reject elements strictly inside ANY closed ancestor <details>
+    let cur = el.parentElement;
+    while (cur && cur !== inner) {
+      if (cur.tagName === 'DETAILS' && !cur.open) {
+        if (!(el.tagName === 'SUMMARY' && el.parentElement === cur)) return false;
+      }
+      cur = cur.parentElement;
+    }
+    const r = el.getBoundingClientRect();
+    return r.height > 0 && r.width > 0 && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden';
+  }
+
+  function getDrawerIdx(el) {
+    const d = el.closest('details.q-drawer');
+    if (!d) return -1;
+    return [...inner.querySelectorAll('details.q-drawer')].indexOf(d);
+  }
+
+  function buildAnchorInfo(el, r, noteRect) {
+    const offset = Math.round(r.top - noteRect.top);
+    const dIdx = getDrawerIdx(el);
+    if (el.id) {
+      return { anchorType: 'id', anchorVal: el.id, drawerIdx: dIdx, offset };
+    }
+    const i18n = el.getAttribute('data-i18n');
+    if (i18n) {
+      return { anchorType: 'i18n', anchorVal: i18n, drawerIdx: dIdx, offset };
+    }
+    if (el.matches('.cq-item, .qa-row')) {
+      const refEl = el.querySelector('[data-ref]');
+      if (refEl) {
+        return { anchorType: 'ref', anchorVal: refEl.getAttribute('data-ref'), drawerIdx: dIdx, offset };
+      }
+    }
+    if (el.matches('details, details > summary')) {
+      const det = el.tagName === 'DETAILS' ? el : el.parentElement;
+      const allD = [...inner.querySelectorAll('details')];
+      const idx = allD.indexOf(det);
+      if (idx >= 0) {
+        return { anchorType: 'details', anchorVal: String(idx), drawerIdx: dIdx, offset };
+      }
+    }
+    return null;
+  }
+
+  function pickAnchor() {
+    const noteRect = note.getBoundingClientRect();
+    const candidates = inner.querySelectorAll(
+      'h2, h3, h4, .conv-type-head, .w8421-card, .pt-cap, .sub-label, .cd-bridge, details.q-drawer, details.q-drawer > summary, details.subcat-blk > summary, .cq-item, .qa-row, .cat-title, .subcat-head, .code-card, p[data-i18n], li[data-i18n], div[data-i18n], [id]'
+    );
+    let bestTop = null;
+    let bestFallback = null;
+    for (const el of candidates) {
+      if (!isVisible(el)) continue;
+      const r = el.getBoundingClientRect();
+      const info = buildAnchorInfo(el, r, noteRect);
+      if (!info) continue;
+      // Prefer tighter/inner visible anchor near top edge so open-drawer content locks precisely
+      if (r.top <= noteRect.top + 56 && r.bottom > noteRect.top) {
+        if (!bestTop || r.top > bestTop.r.top || (r.top === bestTop.r.top && r.height < bestTop.r.height)) {
+          bestTop = { el, r, info };
+        }
+      } else if (r.top >= noteRect.top && r.top < noteRect.bottom) {
+        if (!bestFallback || r.top < bestFallback.r.top) {
+          bestFallback = { el, r, info };
+        }
+      }
+    }
+    const chosen = bestTop || bestFallback;
+    if (!chosen) return { anchorType: null, anchorVal: null, drawerIdx: -1, offset: 0 };
+    return chosen.info;
+  }
+
+  function saveScrollNow(forceFromAction) {
+    if (!forceFromAction && scrollRestoring && !userInteracted) return;
+    try {
+      const maxScroll = Math.max(1, note.scrollHeight - note.clientHeight);
+      const st = Math.round(note.scrollTop);
+      const anchor = pickAnchor();
+      const payload = {
+        anchorType: anchor.anchorType,
+        anchorVal: anchor.anchorVal,
+        drawerIdx: anchor.drawerIdx,
+        offset: anchor.offset,
+        scrollTop: st,
+        ratio: Math.min(1, Math.max(0, st / maxScroll)),
+        ts: Date.now()
+      };
+      localStorage.setItem(SCROLL_KEY, JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function resolveAnchor(rec) {
+    if (!rec || !rec.anchorVal) return null;
+    let el = null;
+    if (rec.anchorType === 'id') {
+      el = document.getElementById(rec.anchorVal);
+    } else if (rec.anchorType === 'i18n') {
+      el = inner.querySelector('[data-i18n="' + String(rec.anchorVal).replace(/"/g, '') + '"]');
+    } else if (rec.anchorType === 'ref') {
+      const scope = (typeof rec.drawerIdx === 'number' && rec.drawerIdx >= 0)
+        ? (inner.querySelectorAll('details.q-drawer')[rec.drawerIdx] || inner)
+        : inner;
+      const refBtn = scope.querySelector('[data-ref="' + String(rec.anchorVal).replace(/"/g, '') + '"]');
+      el = refBtn ? (refBtn.closest('.cq-item, .qa-row') || refBtn) : null;
+    } else if (rec.anchorType === 'details') {
+      const idx = parseInt(rec.anchorVal, 10);
+      if (!isNaN(idx)) el = inner.querySelectorAll('details')[idx] || null;
+    }
+    return isVisible(el) ? el : null;
+  }
+
+  function syncIndicators() {
+    if (typeof updateActiveToc === 'function') {
+      try { updateActiveToc({ autoScroll: true, forceCenter: false }); } catch (e) {}
+    }
+    if (typeof window.positionNotePageJump === 'function') {
+      try { window.positionNotePageJump(); } catch (e) {}
+    }
+  }
+
+  function applyScrollRestore() {
+    if (!shouldRestoreScroll || userInteracted || !savedScroll) return;
+    const prevBehavior = note.style.scrollBehavior;
+    note.style.scrollBehavior = 'auto';
+    const el = resolveAnchor(savedScroll);
+    if (el) {
+      const noteRect = note.getBoundingClientRect();
+      const elRect = el.getBoundingClientRect();
+      const diff = (elRect.top - noteRect.top) - (savedScroll.offset || 0);
+      if (Math.abs(diff) > 1) {
+        note.scrollTop = Math.max(0, note.scrollTop + diff);
+      }
+    } else {
+      const maxScroll = Math.max(0, note.scrollHeight - note.clientHeight);
+      const target = (typeof savedScroll.ratio === 'number' && maxScroll > 0)
+        ? Math.round(savedScroll.ratio * maxScroll)
+        : savedScroll.scrollTop;
+      note.scrollTop = Math.max(0, Math.min(maxScroll, target));
+    }
+    requestAnimationFrame(() => {
+      note.style.scrollBehavior = prevBehavior;
+      syncIndicators();
+    });
+  }
+
+  // === Right PDF Pane Persistence (supports BOOKS & PAGES_META) ===
+  function savePdfNow(forceFromAction) {
+    if (!pdfSc || typeof state === 'undefined') return;
+    if (inInternalPdfRestore) return;
+    if (!forceFromAction && pdfRestoring && !pdfUserInteracted) return;
+    const bInfo = getBookInfo(state.book);
+    if (!bInfo) return;
+    try {
+      const wraps = document.querySelectorAll('#pdfPages .page-wrap');
+      const probeY = pdfSc.scrollTop + pdfSc.clientHeight * 0.25;
+      let best = null;
+      let bestDist = Infinity;
+      for (const w of wraps) {
+        const top = w.offsetTop;
+        const bot = top + w.clientHeight;
+        if (probeY >= top && probeY <= bot) { best = w; break; }
+        const d = Math.abs(top - pdfSc.scrollTop);
+        if (d < bestDist) { bestDist = d; best = w; }
+      }
+      let curPage = state.page || bInfo.min;
+      let pageOffsetRatio = 0;
+      if (best) {
+        curPage = parseInt(best.dataset.page, 10) || curPage;
+        pageOffsetRatio = (pdfSc.scrollTop - best.offsetTop) / Math.max(1, best.clientHeight);
+      }
+      curPage = Math.max(bInfo.min, Math.min(bInfo.max, curPage));
+
+      let refKey = null;
+      if (state.lastRefKey && typeof HIGHLIGHTS !== 'undefined' && HIGHLIGHTS[state.lastRefKey]) {
+        const h = HIGHLIGHTS[state.lastRefKey];
+        if (h.book === state.book && (forceFromAction || curPage === h.pdfPage)) {
+          refKey = state.lastRefKey;
+          if (forceFromAction) {
+            const refWrap = document.querySelector('#pdfPages .page-wrap[data-page="' + h.pdfPage + '"]');
+            if (refWrap) {
+              curPage = h.pdfPage;
+              pageOffsetRatio = (pdfSc.scrollTop - refWrap.offsetTop) / Math.max(1, refWrap.clientHeight);
+            }
+          }
+        }
+      }
+      const paneHidden = Boolean(pdfPane && pdfPane.classList.contains('hidden'));
+      const payload = {
+        book: state.book,
+        page: curPage,
+        pageOffsetRatio: Number(pageOffsetRatio.toFixed(4)),
+        scrollTop: Math.round(pdfSc.scrollTop),
+        refKey,
+        paneHidden,
+        ts: Date.now()
+      };
+      localStorage.setItem(PDF_KEY, JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function schedulePdfSave(delay, forceFromAction) {
+    if (pdfSaveTimer) clearTimeout(pdfSaveTimer);
+    pdfSaveTimer = setTimeout(() => savePdfNow(forceFromAction), delay);
+  }
+
+  function applyPdfScroll() {
+    if (!shouldRestorePdf || pdfUserInteracted || !savedPdf || !pdfSc) return;
+    const bInfo = getBookInfo(savedPdf.book);
+    if (!bInfo) return;
+    const targetPage = Math.max(bInfo.min, Math.min(bInfo.max, parseInt(savedPdf.page, 10) || bInfo.min));
+    const container = document.getElementById('pdfPages');
+    if (!container) return;
+    for (let p = Math.max(bInfo.min, targetPage - 2); p <= Math.min(bInfo.max, targetPage + 2); p++) {
+      const w = container.querySelector('.page-wrap[data-page="' + p + '"]');
+      const img = w && w.querySelector('img');
+      if (img && img.dataset.src && !img.src) {
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+      }
+    }
+    const wrap = container.querySelector('.page-wrap[data-page="' + targetPage + '"]');
+    let targetTop = savedPdf.scrollTop || 0;
+    if (wrap && wrap.clientHeight > 0) {
+      const ratio = (typeof savedPdf.pageOffsetRatio === 'number' && isFinite(savedPdf.pageOffsetRatio))
+        ? savedPdf.pageOffsetRatio
+        : 0;
+      targetTop = Math.round(wrap.offsetTop + ratio * wrap.clientHeight);
+    }
+    if (typeof state !== 'undefined') state.progScrollUntil = Date.now() + 650;
+    pdfSc.scrollTo({ top: Math.max(0, targetTop), behavior: 'instant' });
+  }
+
+  function syncRestoredRefTitle() {
+    if (!shouldRestorePdf || !savedPdf || !savedPdf.refKey) return;
+    if (typeof HIGHLIGHTS === 'undefined' || !HIGHLIGHTS[savedPdf.refKey]) return;
+    const h = HIGHLIGHTS[savedPdf.refKey];
+    if (typeof state !== 'undefined' && state.lastRefKey === savedPdf.refKey) {
+      const titleEl = document.getElementById('refTitle');
+      const pack = getEnPack();
+      if (titleEl) {
+        const localized = (typeof isEN === 'function' && isEN() && pack && pack.hlTitles && pack.hlTitles[savedPdf.refKey]) || h.title || savedPdf.refKey;
+        titleEl.textContent = localized;
+      }
+    }
+  }
+
+  function restorePdf() {
+    if (!shouldRestorePdf || pdfUserInteracted || !savedPdf || !pdfSc) return;
+    const bInfo = getBookInfo(savedPdf.book);
+    if (!bInfo || typeof loadPage !== 'function') return;
+    const targetPage = Math.max(bInfo.min, Math.min(bInfo.max, parseInt(savedPdf.page, 10) || bInfo.min));
+    inInternalPdfRestore = true;
+    try {
+      if (savedPdf.paneHidden && pdfPane && !pdfPane.classList.contains('hidden') && typeof togglePane === 'function') {
+        togglePane(document.getElementById('paneBtn'));
+      }
+      const refObj = (savedPdf.refKey && typeof HIGHLIGHTS !== 'undefined' && HIGHLIGHTS[savedPdf.refKey])
+        ? HIGHLIGHTS[savedPdf.refKey]
+        : null;
+      if (refObj && refObj.book === savedPdf.book && refObj.pdfPage === targetPage) {
+        state.lastRefKey = savedPdf.refKey;
+        const pack = getEnPack();
+        const localizedTitle = (typeof isEN === 'function' && isEN() && pack && pack.hlTitles && pack.hlTitles[savedPdf.refKey]) || refObj.title || savedPdf.refKey;
+        const pdfUrl = refObj.pdf ? (refObj.pdf.startsWith('http') || refObj.pdf.startsWith('..') ? refObj.pdf : '..' + refObj.pdf) : undefined;
+        loadPage(refObj.book, refObj.pdfPage, refObj.boxes || [], refObj.focusY ?? null, localizedTitle, pdfUrl);
+      } else {
+        state.lastRefKey = null;
+        loadPage(savedPdf.book, targetPage, [], null, bInfo.title(targetPage));
+      }
+      applyPdfScroll();
+    } finally {
+      inInternalPdfRestore = false;
+    }
+  }
+
+  // === User interaction overrides ===
+  function markUserOverride() {
+    if (!userInteracted) {
+      userInteracted = true;
+      scrollRestoring = false;
+    }
+  }
+
+  function markUiUserOverride() {
+    if (inInternalUiRestore) return;
+    if (!uiUserInteracted) {
+      uiUserInteracted = true;
+      uiRestoring = false;
+    }
+  }
+
+  function markPdfUserOverride() {
+    if (inInternalPdfRestore) return;
+    if (!pdfUserInteracted) {
+      pdfUserInteracted = true;
+      pdfRestoring = false;
+    }
+  }
+
+  // Track real user clicks/keys on <summary> so async programmatic toggles never cancel restore
+  let userSummaryActionUntil = 0;
+  inner.addEventListener('pointerdown', (e) => {
+    if (e.target && e.target.closest && e.target.closest('summary')) {
+      userSummaryActionUntil = Date.now() + 600;
+    }
+  }, true);
+  inner.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest && e.target.closest('summary')) {
+      userSummaryActionUntil = Date.now() + 600;
+    }
+  }, true);
+
+  // Capture-phase toggle listener (<details> toggle does not bubble!)
+  inner.addEventListener('toggle', () => {
+    if (inInternalUiRestore || (Date.now() < internalToggleGuardUntil && Date.now() >= userSummaryActionUntil)) return;
+    markUiUserOverride();
+    saveUiNow(true);
+    setTimeout(() => saveScrollNow(false), 60);
+  }, true);
+
+  // Track QA answer open/close clicks
+  inner.addEventListener('click', (e) => {
+    if (e.target && e.target.closest && e.target.closest('.qa-btn')) {
+      markUiUserOverride();
+      setTimeout(() => saveUiNow(true), 20);
+    }
+  }, true);
+
+  note.addEventListener('wheel', markUserOverride, { passive: true });
+  note.addEventListener('touchstart', markUserOverride, { passive: true });
+  note.addEventListener('pointerdown', markUserOverride, { passive: true });
+  const tocEl = document.getElementById('tocDrawer');
+  if (tocEl) tocEl.addEventListener('click', markUserOverride, { passive: true });
+  const npjEl = document.getElementById('notePageJump');
+  if (npjEl) npjEl.addEventListener('click', markUserOverride, { passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+      const ae = document.activeElement;
+      if (!ae || !/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) markUserOverride();
+    }
+  }, { passive: true });
+
+  if (pdfSc) {
+    pdfSc.addEventListener('wheel', markPdfUserOverride, { passive: true });
+    pdfSc.addEventListener('touchstart', markPdfUserOverride, { passive: true });
+    pdfSc.addEventListener('pointerdown', markPdfUserOverride, { passive: true });
+    pdfSc.addEventListener('scroll', () => {
+      if (inInternalPdfRestore || (pdfRestoring && !pdfUserInteracted)) return;
+      schedulePdfSave(150, false);
+    }, { passive: true });
+  }
+  document.querySelectorAll('.book-tab').forEach(tab => {
+    tab.addEventListener('click', markPdfUserOverride, { passive: true });
+  });
+
+  // Wrap openRef / selectBook / loadPage / togglePane / toggleAllQA idempotently
+  if (!window._ictReaderHooksWrapped) {
+    window._ictReaderHooksWrapped = true;
+    if (typeof openRef === 'function') {
+      const _origOpenRef = openRef;
+      openRef = function() {
+        if (!inInternalPdfRestore) {
+          markPdfUserOverride();
+          markUiUserOverride();
+        }
+        const res = _origOpenRef.apply(this, arguments);
+        if (!inInternalPdfRestore) {
+          saveUiNow(true);
+          saveScrollNow(true);
+          schedulePdfSave(120, true);
+          setTimeout(() => { saveUiNow(true); saveScrollNow(true); savePdfNow(true); }, 850);
+        }
+        return res;
+      };
+    }
+    if (typeof selectBook === 'function') {
+      const _origSelectBook = selectBook;
+      selectBook = function() {
+        if (!inInternalPdfRestore) markPdfUserOverride();
+        const res = _origSelectBook.apply(this, arguments);
+        if (!inInternalPdfRestore) {
+          schedulePdfSave(120, true);
+          setTimeout(() => savePdfNow(true), 850);
+        }
+        return res;
+      };
+    }
+    if (typeof loadPage === 'function') {
+      const _origLoadPage = loadPage;
+      loadPage = function() {
+        const res = _origLoadPage.apply(this, arguments);
+        if (!inInternalPdfRestore && !(pdfRestoring && !pdfUserInteracted)) {
+          schedulePdfSave(120, false);
+          setTimeout(() => savePdfNow(false), 850);
+        }
+        return res;
+      };
+    }
+    if (typeof togglePane === 'function') {
+      const _origTogglePane = togglePane;
+      togglePane = function() {
+        if (!inInternalPdfRestore) markPdfUserOverride();
+        const res = _origTogglePane.apply(this, arguments);
+        if (!inInternalPdfRestore) {
+          schedulePdfSave(80, false);
+        }
+        return res;
+      };
+    }
+    if (typeof toggleAllQA === 'function') {
+      const _origToggleAllQA = toggleAllQA;
+      toggleAllQA = function() {
+        const res = _origToggleAllQA.apply(this, arguments);
+        if (!inInternalUiRestore) {
+          markUiUserOverride();
+          saveUiNow(true);
+        }
+        return res;
+      };
+    }
+  }
+
+  function wrapRenderBankOnce() {
+    if (typeof window.renderChapterBank === 'function' && !window._ictBankWrapped) {
+      window._ictBankWrapped = true;
+      const _origRenderBank = window.renderChapterBank;
+      window.renderChapterBank = function() {
+        const res = _origRenderBank.apply(this, arguments);
+        if (shouldRestoreUi && !uiUserInteracted) {
+          restoreUiState(true);
+          if (!userInteracted) applyScrollRestore();
+        }
+        return res;
+      };
+    }
+  }
+
+  // Debounced scroll save + sync save on hide/unload
+  note.addEventListener('scroll', () => {
+    if (scrollRestoring && !userInteracted) return;
+    if (scrollSaveTimer) clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => saveScrollNow(false), 150);
+  }, { passive: true });
+
+  function saveAllNow() {
+    saveUiNow(false);
+    saveScrollNow(false);
+    savePdfNow(false);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') saveAllNow();
+  });
+  window.addEventListener('pagehide', saveAllNow);
+  window.addEventListener('beforeunload', saveAllNow);
+
+  // === Restore Sequence: 1) Static UI drawers, 2) Right PDF pane, 3) Dynamic Bank + Scroll across async passes ===
+  if (shouldRestoreUi) {
+    restoreUiState(false);
+  }
+  if (shouldRestorePdf) {
+    restorePdf();
+    requestAnimationFrame(applyPdfScroll);
+    window.addEventListener('load', () => {
+      if (!pdfUserInteracted) applyPdfScroll();
+    }, { once: true });
+    setTimeout(() => { if (!pdfUserInteracted) applyPdfScroll(); }, 250);
+    setTimeout(() => { if (!pdfUserInteracted) applyPdfScroll(); }, 650);
+    setTimeout(() => {
+      if (!pdfUserInteracted) {
+        applyPdfScroll();
+        pdfRestoring = false;
+      }
+    }, 1000);
+  }
+
+  function runFullRestorePass() {
+    if (shouldRestoreUi && !uiUserInteracted) restoreUiState(true);
+    if (shouldRestoreScroll && !userInteracted) applyScrollRestore();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      wrapRenderBankOnce();
+      runFullRestorePass();
+    }, { once: true });
+  } else {
+    wrapRenderBankOnce();
+    runFullRestorePass();
+  }
+
+  if (shouldRestoreScroll || shouldRestoreUi) {
+    requestAnimationFrame(runFullRestorePass);
+    window.addEventListener('load', () => {
+      wrapRenderBankOnce();
+      runFullRestorePass();
+      setTimeout(runFullRestorePass, 150);
+    }, { once: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(runFullRestorePass).catch(() => {});
+    }
+    let mjTries = 0;
+    const waitMJ = () => {
+      if (userInteracted && uiUserInteracted) return;
+      if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+        window.MathJax.startup.promise.then(() => {
+          runFullRestorePass();
+          setTimeout(runFullRestorePass, 120);
+        }).catch(() => {});
+      } else if (mjTries < 20) {
+        mjTries++;
+        setTimeout(waitMJ, 150);
+      }
+    };
+    waitMJ();
+
+    setTimeout(runFullRestorePass, 350);
+    setTimeout(runFullRestorePass, 1050);
+    const lockMs = isAutoEn ? 2800 : 1800;
+    setTimeout(() => {
+      if (!uiUserInteracted) {
+        restoreUiState(true);
+        uiRestoring = false;
+      }
+      if (!userInteracted) {
+        applyScrollRestore();
+        scrollRestoring = false;
+      }
+    }, lockMs);
+  }
+
+  if (typeof applyLang === 'function' && !window._ictStateLangWrapped) {
+    const _prevApplyLang = applyLang;
+    window._ictStateLangWrapped = true;
+    applyLang = async function() {
+      const res = await _prevApplyLang.apply(this, arguments);
+      if (Date.now() - bootTs < 5500) {
+        if (shouldRestorePdf && !pdfUserInteracted) {
+          syncRestoredRefTitle();
+          applyPdfScroll();
+        }
+        if (shouldRestoreUi && !uiUserInteracted) restoreUiState(true);
+        if (shouldRestoreScroll && !userInteracted) {
+          applyScrollRestore();
+          setTimeout(runFullRestorePass, 220);
+          if (window.MathJax && window.MathJax.typesetPromise) {
+            try { await window.MathJax.typesetPromise(); } catch (e) {}
+          }
+          runFullRestorePass();
+        }
+      }
+      return res;
+    };
+  }
+})();
 </script>
 </body>
 </html>
