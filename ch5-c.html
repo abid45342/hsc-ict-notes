@@ -1588,6 +1588,91 @@ html[data-theme="light"] .note-inner mjx-container * {
   text-shadow: none;
 }
 </style>
+<style id="ict-scrollbar-css">
+/* === Comfortable Wide & Long Scrollbar (Desktop Light & Dark) === */
+html, body, .note-pane, .pdf-scroll, .toc-drawer, #tocList {
+  scrollbar-width: auto !important;
+  scrollbar-color: auto !important;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.note-pane::-webkit-scrollbar,
+.pdf-scroll::-webkit-scrollbar,
+.toc-drawer::-webkit-scrollbar,
+#tocList::-webkit-scrollbar {
+  width: 15px !important;
+  height: 13px !important;
+}
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+.note-pane::-webkit-scrollbar-track,
+.pdf-scroll::-webkit-scrollbar-track,
+.toc-drawer::-webkit-scrollbar-track,
+#tocList::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+.note-pane::-webkit-scrollbar-thumb,
+.pdf-scroll::-webkit-scrollbar-thumb,
+.toc-drawer::-webkit-scrollbar-thumb,
+#tocList::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.50) !important;
+  border-radius: 999px !important;
+  border: 2px solid transparent !important;
+  background-clip: content-box !important;
+  min-height: 84px !important;
+  min-width: 68px !important;
+}
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover,
+.note-pane::-webkit-scrollbar-thumb:hover,
+.pdf-scroll::-webkit-scrollbar-thumb:hover,
+.toc-drawer::-webkit-scrollbar-thumb:hover,
+#tocList::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.78) !important;
+}
+html::-webkit-scrollbar-thumb:active,
+body::-webkit-scrollbar-thumb:active,
+.note-pane::-webkit-scrollbar-thumb:active,
+.pdf-scroll::-webkit-scrollbar-thumb:active,
+.toc-drawer::-webkit-scrollbar-thumb:active,
+#tocList::-webkit-scrollbar-thumb:active {
+  background: #38bdf8 !important;
+}
+html[data-theme="light"]::-webkit-scrollbar-track,
+html[data-theme="light"] body::-webkit-scrollbar-track,
+html[data-theme="light"] .note-pane::-webkit-scrollbar-track,
+html[data-theme="light"] .pdf-scroll::-webkit-scrollbar-track,
+html[data-theme="light"] .toc-drawer::-webkit-scrollbar-track,
+html[data-theme="light"] #tocList::-webkit-scrollbar-track {
+  background: rgba(14, 13, 12, 0.05) !important;
+}
+html[data-theme="light"]::-webkit-scrollbar-thumb,
+html[data-theme="light"] body::-webkit-scrollbar-thumb,
+html[data-theme="light"] .note-pane::-webkit-scrollbar-thumb,
+html[data-theme="light"] .pdf-scroll::-webkit-scrollbar-thumb,
+html[data-theme="light"] .toc-drawer::-webkit-scrollbar-thumb,
+html[data-theme="light"] #tocList::-webkit-scrollbar-thumb {
+  background: rgba(85, 79, 71, 0.48) !important;
+}
+html[data-theme="light"]::-webkit-scrollbar-thumb:hover,
+html[data-theme="light"] body::-webkit-scrollbar-thumb:hover,
+html[data-theme="light"] .note-pane::-webkit-scrollbar-thumb:hover,
+html[data-theme="light"] .pdf-scroll::-webkit-scrollbar-thumb:hover,
+html[data-theme="light"] .toc-drawer::-webkit-scrollbar-thumb:hover,
+html[data-theme="light"] #tocList::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 72, 112, 0.72) !important;
+}
+html[data-theme="light"]::-webkit-scrollbar-thumb:active,
+html[data-theme="light"] body::-webkit-scrollbar-thumb:active,
+html[data-theme="light"] .note-pane::-webkit-scrollbar-thumb:active,
+html[data-theme="light"] .pdf-scroll::-webkit-scrollbar-thumb:active,
+html[data-theme="light"] .toc-drawer::-webkit-scrollbar-thumb:active,
+html[data-theme="light"] #tocList::-webkit-scrollbar-thumb:active {
+  background: #1A4870 !important;
+}
+</style>
 </head>
 <body>
 <a class="gh-home-pill" data-i18n="k0000" data-i18n-attr="a000" href="./" title="সব অধ্যায়ের সূচিপত্রে ফিরে যান">🏠 সব অধ্যায়</a>
